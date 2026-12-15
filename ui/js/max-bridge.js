@@ -105,6 +105,17 @@
     /** Vedi `trattenuto` in cima al file. */
     hold(on) { trattenuto = !!on; },
 
+    /** I parametri del motore che appartengono a un gruppo condiviso, per
+        mandarli alle altre istanze (vedi groups.js). */
+    groupParams(gruppo) {
+      if (gruppo === 'rig') {
+        const R = window.RigAPI;
+        return { params: (R && R.getSpeakerPositions) ? parametriRig(R.getSpeakerPositions()) : {} };
+      }
+      if (gruppo === 'audio') return parametriAudio();
+      return { params: {} };
+    },
+
     /** Riapplica lo stato dei paradigmi (chi e' acceso) e rimanda il resto. */
     refresh() { applicaStato(); }
   };
@@ -405,19 +416,9 @@
     }
 
     /* --- pannello Settings > Audio --- */
-    const atk = rng('au-speakers-attack');   if (atk !== null) MaxBridge.send('renderer/spkAtk', atk);
-    const jt  = rng('au-jump-threshold');    if (jt  !== null) MaxBridge.send('test_zones/thrdeg', jt);
-    const it  = rng('au-interp-time');
-    if (it !== null) { msTrasf = it; MaxBridge.send('interp/msTrasferimento', it); }
-    const ifc = rng('au-interp-factor');     if (ifc !== null) MaxBridge.send('interp/factorTrasferimento', ifc);
-    /* Su quale delle 64 uscite esce il sub: e' il [gate~ 64] dentro
-       [p sub], quindi 0 = chiuso, 1..64 = canale. Intero per forza. */
-    const sch = rng('au-sub-chan');          if (sch !== null) MaxBridge.send('sub/sub_chan', Math.round(sch));
-    /* Stereo Sphere Mode: nel renderer e' `sphmode`, e vale solo per
-       Mirrored e Opposite — ribalta di segno l'elevazione del canale R.
-       Su un emisfero va lasciato off, altrimenti il canale R va sotto il
-       pavimento dove non ci sono casse. */
-    const sph = seg('au-sphere-mode');       if (sph) MaxBridge.send('renderer/sphmode', sph === 'on' ? 1 : 0);
+    const audio = parametriAudio().params;
+    if (audio['interp/msTrasferimento'] !== undefined) msTrasf = audio['interp/msTrasferimento'];
+    Object.keys(audio).forEach(k => MaxBridge.send(k, audio[k]));
 
     /* ---------------------------------------------------------------------
        NON COLLEGATI, di proposito.
@@ -595,6 +596,51 @@
     return m;
   }
 
+  /** I parametri del motore che descrivono l'IMPIANTO: posizione di ogni
+      cassa e gruppi a cui appartiene. Come oggetto { nome: valore } e non
+      come invii, perche' servono due volte: a questo motore (pushSpeakers)
+      e alle altre istanze, quando l'impianto e' "global" (groups.js).
+      NON ci sono i tagN_on: quali gruppi sono accesi lo sceglie ogni
+      istanza per conto suo. */
+  function parametriRig(casse) {
+    const out = {};
+    for (let i = 0; i < MAX_SPK; i++) {
+      const s = casse[i];
+      // Slot vuoto: maschera 0 = nessun gruppo = cassa sempre spenta.
+      // E' anche cio' che la rende "cancellabile" senza lasciare residui.
+      if (!s) { out['subset_params/grp_spk' + i] = 0; continue; }
+      const az = ((s.az % 360) + 360) % 360;
+      out['spk_parameters/spk' + i + '_az'] = az > 180 ? az - 360 : az;
+      out['spk_parameters/spk' + i + '_el'] = num(s.el, 0);
+      out['spk_parameters/spk' + i + '_d']  = num(s.dist, 1) * METRI_RIF;
+      out['subset_params/grp_spk' + i]      = maschera(s.subsetTags);
+    }
+    return out;
+  }
+
+  /** Lo stesso per il pannello Audio. Qui c'e' anche un "remap": l'uscita
+      ambisonica (decoder o ambiX) si traduce nell'algoritmo 3 o 2, ma solo
+      per chi e' in ambisonico. A un'altra istanza non si puo' quindi
+      mandare un valore: le si manda la regola, "se sei a 3 passa a 2". */
+  function parametriAudio() {
+    const out = {};
+    const atk = rng('au-speakers-attack');   if (atk !== null) out['renderer/spkAtk'] = atk;
+    const jt  = rng('au-jump-threshold');    if (jt  !== null) out['test_zones/thrdeg'] = jt;
+    const it  = rng('au-interp-time');       if (it  !== null) out['interp/msTrasferimento'] = it;
+    const ifc = rng('au-interp-factor');     if (ifc !== null) out['interp/factorTrasferimento'] = ifc;
+    /* Su quale delle 64 uscite esce il sub: e' il [gate~ 64] dentro
+       [p sub], quindi 0 = chiuso, 1..64 = canale. Intero per forza. */
+    const sch = rng('au-sub-chan');          if (sch !== null) out['sub/sub_chan'] = Math.round(sch);
+    /* Stereo Sphere Mode: nel renderer e' `sphmode`, e vale solo per
+       Mirrored e Opposite — ribalta di segno l'elevazione del canale R.
+       Su un emisfero va lasciato off, altrimenti il canale R va sotto il
+       pavimento dove non ci sono casse. */
+    const sph = seg('au-sphere-mode');       if (sph) out['renderer/sphmode'] = sph === 'on' ? 1 : 0;
+    const usc = seg('au-output') || uscitaAmbi;
+    return { params: out,
+             remap: { 'renderer/algo': usc === 'bformat' ? { '3': 2 } : { '2': 3 } } };
+  }
+
   function pushSpeakers() {
     const R = window.RigAPI;
     if (!R || !R.getSpeakerPositions) return;
@@ -606,20 +652,8 @@
                    'ne dichiara ' + MAX_SPK + ' (spk0..spk36): le altre non vengono mandate.');
     }
 
-    for (let i = 0; i < MAX_SPK; i++) {
-      const s = casse[i];
-      // Slot vuoto: maschera 0 = nessun gruppo = cassa sempre spenta.
-      // E' anche cio' che la rende "cancellabile" senza lasciare residui.
-      if (!s) {
-        MaxBridge.send('subset_params/grp_spk' + i, 0);
-        continue;
-      }
-      const az = ((s.az % 360) + 360) % 360;
-      MaxBridge.send('spk_parameters/spk' + i + '_az', az > 180 ? az - 360 : az);
-      MaxBridge.send('spk_parameters/spk' + i + '_el', num(s.el, 0));
-      MaxBridge.send('spk_parameters/spk' + i + '_d',  num(s.dist, 1) * METRI_RIF);
-      MaxBridge.send('subset_params/grp_spk' + i, maschera(s.subsetTags));
-    }
+    const p = parametriRig(casse);
+    Object.keys(p).forEach(k => MaxBridge.send(k, p[k]));
 
     /* Gruppi accesi. La UI ne tiene selezionato uno solo per volta, ma la
        funzione ne restituisce un array e il codebox fa l'unione, quindi
@@ -1242,6 +1276,9 @@
        e a motore acceso vorrebbe dire spegnere il paradigma che sta
        suonando per poi riaccenderlo. */
     const ripreso = window.GloboSession ? window.GloboSession.avvia() : false;
+    // i gruppi condivisi con le altre istanze: dopo la sessione, perche'
+    // quello che e' "global" ha l'ultima parola su quello che era salvato qui
+    if (window.GloboGroups) window.GloboGroups.avvia();
     applicaStato(ripreso);
     if (!raf) raf = requestAnimationFrame(tick);
     console.log('[max-bridge] attivo' + (inMax ? ' (dentro Max)' : ' (fuori da Max: non manda niente)'));

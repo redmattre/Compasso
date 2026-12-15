@@ -51,6 +51,8 @@ juce::var GloboEditor::currentStateFor (GloboProcessor& p)
     juce::DynamicObject::Ptr data (new juce::DynamicObject());
     data->setProperty ("state",  p.getUiState());                 // testo JSON, o vuoto
     data->setProperty ("params", p.getParameterValuesAsJson());   // testo JSON
+    data->setProperty ("shared", p.getSharedGroupsAsJson());      // i gruppi condivisi, testo JSON
+    data->setProperty ("sync",   p.getSyncInfo());                // per la scheda Network
     return juce::var (data.get());
 }
 
@@ -69,6 +71,21 @@ GloboEditor::GloboEditor (GloboProcessor& p)
                    .withInitialisationData ("globo", currentStateFor (p))
                    .withEventListener ("globoSend",  [this] (juce::var payload) { fromPage (payload); })
                    .withEventListener ("globoState", [this] (juce::var text)    { processor.setUiState (text.toString()); })
+                   .withEventListener ("globoShare", [this] (juce::var m)
+                   {
+                       processor.shareGroup (m.getProperty ("group", {}).toString(),
+                                             m.getProperty ("payload", {}).toString());
+                   })
+                   .withEventListener ("globoWanted", [this] (juce::var m)
+                   {
+                       processor.setGroupWanted (m.getProperty ("group", {}).toString(),
+                                                 static_cast<bool> (m.getProperty ("wanted", true)));
+                   })
+                   .withEventListener ("globoSyncSet", [this] (juce::var m)
+                   {
+                       processor.setSyncConfig (static_cast<bool> (m.getProperty ("enabled", true)),
+                                                static_cast<int> (m.getProperty ("basePort", GloboSync::defaultBasePort)));
+                   })
                    .withResourceProvider ([this] (const juce::String& url) { return getResource (url); }))
 {
     addAndMakeVisible (browser);
@@ -81,6 +98,19 @@ GloboEditor::GloboEditor (GloboProcessor& p)
     processor.onStateReplaced = [this]
     {
         browser.emitEventIfBrowserIsVisible ("globoRestore", currentStateFor (processor));
+    };
+
+    processor.onSharedGroup = [this] (const juce::String& group, const juce::String& payload)
+    {
+        juce::DynamicObject::Ptr message (new juce::DynamicObject());
+        message->setProperty ("group", group);
+        message->setProperty ("payload", payload);
+        browser.emitEventIfBrowserIsVisible ("globoShared", juce::var (message.get()));
+    };
+
+    processor.onSyncInfoChanged = [this]
+    {
+        browser.emitEventIfBrowserIsVisible ("globoSyncInfo", processor.getSyncInfo());
     };
 
     // La misura la ricorda il processore: si riapre grande com'era stata
@@ -101,8 +131,10 @@ GloboEditor::GloboEditor (GloboProcessor& p)
 
 GloboEditor::~GloboEditor()
 {
-    processor.onPatcherMessage = nullptr;
-    processor.onStateReplaced  = nullptr;
+    processor.onPatcherMessage  = nullptr;
+    processor.onStateReplaced   = nullptr;
+    processor.onSharedGroup     = nullptr;
+    processor.onSyncInfoChanged = nullptr;
 }
 
 void GloboEditor::paint (juce::Graphics& g)

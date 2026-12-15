@@ -163,6 +163,9 @@
     toggle.querySelectorAll('.gs-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.gs === current);
     });
+    // Nella scheda Network non c'e' niente da rendere global o stray: e' lei
+    // che decide COME le istanze si parlano, e deve valere per tutte.
+    toggle.style.display = state.currentSettings === 'network' ? 'none' : '';
   }
 
   /* ═══════════════════════════════════════════════════════════════════════
@@ -338,9 +341,79 @@
   }
 
   /* ── Network tab (placeholder — nothing here yet) ─────────────────────── */
-  function renderNetwork() {
-    return '';
+  /* ── Network tab: la sincronizzazione fra le istanze ───────────────────
+     Le impostazioni "global" (l'impianto, il pannello Audio) vengono tenute
+     uguali fra tutte le istanze aperte su questo computer. Qui si accende,
+     si spegne, e si sceglie la porta da cui le istanze partono a cercarsi.
+     Lo stato vero lo tiene il plugin: la pagina lo chiede e lo mostra. */
+  function networkStatusText(info) {
+    if (!info) return 'Disponibile solo dentro il plugin.';
+    if (!info.enabled) return 'Spenta: questa istanza non manda e non riceve.';
+    if (!info.running) return 'Nessuna porta libera fra ' + info.basePort + ' e ' + (info.basePort + info.maxInstances - 1) + '.';
+    const n = info.peers || 0;
+    return 'In ascolto sulla porta ' + info.port + ' · ' +
+           (n === 0 ? 'nessun\'altra istanza' : n === 1 ? '1 altra istanza' : n + ' altre istanze');
   }
+
+  function renderNetwork() {
+    const host = window.GloboHost;
+    const info = host && host.syncInfo ? host.syncInfo() : null;
+    const on   = info ? !!info.enabled : true;
+    const port = info ? info.basePort : 41840;
+    const off  = info ? '' : ' disabled';
+    return `
+      <div class="settings-right audio-right">
+        <div id="network-params">
+          <div class="param-row">
+            <span class="param-name">Instance Sync</span>
+            <div class="gs-toggle param-toggle${info ? '' : ' disabled-ui'}" id="net-sync">
+              <button class="gs-btn${on ? '' : ' active'}" data-value="off"${off}>Off</button>
+              <button class="gs-btn${on ? ' active' : ''}" data-value="on"${off}>On</button>
+            </div>
+          </div>
+          <div class="param-row">
+            <span class="param-name">Base Port</span>
+            <input type="number" class="che-input param-numbox mono" id="net-port" min="1024" max="65000" step="1" value="${port}"${off}>
+            <span class="param-value mono"></span>
+          </div>
+          <div class="param-row">
+            <span class="param-name mono" id="net-status" style="opacity:.6">${networkStatusText(info)}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function bindNetwork(body) {
+    const host = window.GloboHost;
+    if (!host || !host.setSync) return;
+    const leggi = () => {
+      const acceso = body.querySelector('#net-sync .gs-btn.active');
+      const porta  = parseInt((body.querySelector('#net-port') || {}).value, 10);
+      const info   = host.syncInfo() || {};
+      return { enabled: acceso ? acceso.dataset.value === 'on' : true,
+               basePort: isFinite(porta) ? porta : info.basePort };
+    };
+    body.querySelectorAll('#net-sync .gs-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        body.querySelectorAll('#net-sync .gs-btn').forEach(b => b.classList.toggle('active', b === btn));
+        host.setSync(leggi());
+      });
+    });
+    // 'change' e non 'input': la porta parte quando hai finito di scriverla,
+    // non a ogni cifra (ogni cambio fa spostare tutte le istanze)
+    const porta = body.querySelector('#net-port');
+    if (porta) porta.addEventListener('change', () => host.setSync(leggi()));
+  }
+
+  /** Chiamata da host-bridge quando il plugin dice che qualcosa e' cambiato. */
+  function refreshNetwork(info) {
+    if (!(state.secondaryOpen && state.currentSettings === 'network')) return;
+    const st = document.getElementById('net-status');
+    if (st) st.textContent = networkStatusText(info);
+    const porta = document.getElementById('net-port');
+    if (porta && info && document.activeElement !== porta) porta.value = info.basePort;
+  }
+  window.NetworkAPI = { refresh: refreshNetwork };
 
   /* ── Bind settings events (sliders, spat list) ─────────────────── */
   function bindRangeSliders(container) {
@@ -416,6 +489,7 @@
 
     // Rig tab: roster, position editor, subsets (own module — see rig.js)
     if (tab === 'rig' && window.RigAPI) window.RigAPI.bind();
+    if (tab === 'network') bindNetwork(body);
   }
 
   /* ═══════════════════════════════════════════════════════════════════════
@@ -1829,6 +1903,8 @@
         if (!btn) return;
         state.gsState[state.currentSettings] = btn.dataset.gs;
         syncGSToggle();
+        // la sincronizzazione fra istanze deve saperlo (vedi groups.js)
+        if (window.GloboGroups) window.GloboGroups.gsCambiato(state.currentSettings, btn.dataset.gs);
       });
 
     // Transport toggle (mockup play/pause)
@@ -1937,6 +2013,26 @@
     getCurrentModule() { return state.currentModule; },
     switchModule,
     rebuildSubgroupMenu,
+
+    /* Il gruppo "audio" della sincronizzazione (vedi groups.js): i valori
+       di tutto il pannello Audio, cosi' come sono in AUDIO_PARAMS. */
+    getAudioSession() {
+      const audio = {};
+      Object.keys(AUDIO_PARAMS).forEach(k => AUDIO_PARAMS[k].forEach(p => { audio[p.id] = p.val; }));
+      return audio;
+    },
+    setAudioSession(audio) {
+      if (!audio) return;
+      Object.keys(audio).forEach(id => {
+        const e = audioEntry(id);
+        if (e && typeof audio[id] === typeof e.val) e.val = audio[id];
+      });
+      // se il pannello Audio e' a schermo va ridisegnato, altrimenti
+      // continuerebbe a mostrare (e a rimandare) i valori di prima
+      if (state.secondaryOpen && state.currentSettings === 'audio') renderSettings('audio');
+    },
+    /** 'global' o 'stray' per una scheda delle impostazioni. */
+    getGs(tab) { return state.gsState[tab] || 'global'; },
 
     /* Sessione (vedi session.js): tutto cio' che questo file tiene per se'
        e che non sta ne' nei preset ne' nell'impianto. */

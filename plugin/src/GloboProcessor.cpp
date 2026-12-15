@@ -58,7 +58,235 @@ GloboProcessor::GloboProcessor (const nlohmann::json& patcherDescription,
         parametersByName[_rnboObject.getParameterId (i)] = t;
     }
 
-    stateNotifier.callback = [this] { if (onStateReplaced) onStateReplaced(); };
+    /*  La sincronizzazione parte dal thread dei messaggi, non da qui: certe
+        DAW costruiscono il plugin su un thread loro, e tutto cio' che riguarda
+        GloboSync deve stare su uno solo. Lo stesso passaggio serve quando la
+        DAW carica uno stato: prima si sistema la sincronizzazione, poi si
+        avvisa la finestra. */
+    sync.onGroup = [this] (const juce::String& group, const GloboSync::Group& g)
+    {
+        if (group == "network")
+        {
+            // un'altra istanza ha cambiato porta: la si segue
+            const auto message = nlohmann::json::parse (g.payload.toStdString(), nullptr, false);
+            if (message.is_object() && message.contains ("basePort") && message["basePort"].is_number())
+            {
+                const auto port = message["basePort"].get<int>();
+                if (port != syncBasePort)
+                {
+                    syncBasePort = port;
+                    restartSync();
+                }
+            }
+            refreshSyncMirror();
+            return;
+        }
+
+        applyGroupToEngine (g.payload);
+        refreshSyncMirror();
+        if (onSharedGroup)
+            onSharedGroup (group, g.payload);
+    };
+
+    sync.onPeersChanged = [this] { if (onSyncInfoChanged) onSyncInfoChanged(); };
+
+    stateNotifier.callback = [this]
+    {
+        juce::String pending;
+        bool hasPending = false;
+        {
+            const juce::ScopedLock lock (syncLock);
+            hasPending = hasSyncStatePending;
+            pending = syncStatePending;
+            hasSyncStatePending = false;
+            syncStatePending.clear();
+        }
+
+        if (hasPending)
+        {
+            applySyncState (pending);          // un progetto caricato
+            if (onStateReplaced)
+                onStateReplaced();
+        }
+        else if (! sync.isRunning() && syncEnabled)
+        {
+            restartSync();                     // la prima partenza
+        }
+    };
+
+    stateNotifier.triggerAsyncUpdate();
+}
+
+//==============================================================================
+// Sincronizzazione fra istanze
+
+void GloboProcessor::restartSync()
+{
+    if (syncEnabled)
+        sync.start (syncBasePort);
+    else
+        sync.stop();
+
+    refreshSyncMirror();
+    if (onSyncInfoChanged)
+        onSyncInfoChanged();
+}
+
+void GloboProcessor::shareGroup (const juce::String& group, const juce::String& payloadJson)
+{
+    sync.publish (group, payloadJson);
+    refreshSyncMirror();
+}
+
+void GloboProcessor::setGroupWanted (const juce::String& group, bool wanted)
+{
+    if (sync.isWanted (group) == wanted)
+        return;
+
+    sync.setWanted (group, wanted);
+    refreshSyncMirror();
+}
+
+void GloboProcessor::setSyncConfig (bool enabled, int basePort)
+{
+    basePort = juce::jlimit (1024, 65535 - GloboSync::portRange, basePort);
+
+    if (enabled == syncEnabled && basePort == syncBasePort)
+        return;
+
+    if (syncEnabled && enabled && basePort != syncBasePort && sync.isRunning())
+    {
+        // l'annuncio parte dalla porta VECCHIA, dove le altre ascoltano ancora
+        nlohmann::json message;
+        message["basePort"] = basePort;
+        sync.publish ("network", juce::String (message.dump()));
+    }
+
+    syncEnabled  = enabled;
+    syncBasePort = basePort;
+    restartSync();
+}
+
+/*  Un gruppo arrivato da un'altra istanza, scritto nel motore di questa.
+    Funziona a finestra chiusa: non passa dalla pagina. */
+void GloboProcessor::applyGroupToEngine (const juce::String& payloadJson)
+{
+    const auto message = nlohmann::json::parse (payloadJson.toStdString(), nullptr, false);
+    if (! message.is_object())
+        return;
+
+    if (message.contains ("params") && message["params"].is_object())
+        for (const auto& item : message["params"].items())
+            if (item.value().is_number())
+                setParameterByName (juce::String (item.key()), item.value().get<double>());
+
+    /*  "remap": per i parametri il cui valore giusto dipende da com'e' messa
+        QUESTA istanza. L'esempio e' l'uscita ambisonica: "passa ad ambiX"
+        vuol dire algoritmo 2 per chi e' in ambisonico (2 o 3) e niente per
+        chi e' in VBAP. Chi manda scrive { "3": 2 }: se vale 3, mettilo a 2. */
+    if (message.contains ("remap") && message["remap"].is_object())
+    {
+        for (const auto& item : message["remap"].items())
+        {
+            const auto found = parametersByName.find (item.key());
+            if (found == parametersByName.end() || ! item.value().is_object())
+                continue;
+
+            const auto current = juce::roundToInt (_rnboObject.getParameterValue (found->second.index));
+            const auto key = std::to_string (current);
+
+            if (item.value().contains (key) && item.value()[key].is_number())
+                setParameterByName (juce::String (item.key()), item.value()[key].get<double>());
+        }
+    }
+}
+
+juce::String GloboProcessor::getSharedGroupsAsJson() const
+{
+    nlohmann::json all = nlohmann::json::object();
+    for (const auto& name : sync.getGroupNames())
+        if (name != "network")
+            all[name.toStdString()] = sync.get (name).payload.toStdString();
+    return juce::String (all.dump());
+}
+
+juce::var GloboProcessor::getSyncInfo() const
+{
+    juce::DynamicObject::Ptr info (new juce::DynamicObject());
+    info->setProperty ("enabled",  syncEnabled);
+    info->setProperty ("running",  sync.isRunning());
+    info->setProperty ("basePort", syncBasePort);
+    info->setProperty ("port",     sync.getPort());
+    info->setProperty ("peers",    sync.getNumPeers());
+    info->setProperty ("maxInstances", GloboSync::portRange);
+    return juce::var (info.get());
+}
+
+// Cio' che della sincronizzazione finisce nel progetto: se e' accesa, su che
+// porta, quali gruppi qui sono stray, e i gruppi stessi con la loro versione.
+void GloboProcessor::refreshSyncMirror()
+{
+    nlohmann::json state;
+    state["enabled"]  = syncEnabled;
+    state["basePort"] = syncBasePort;
+
+    auto groups = nlohmann::json::object();
+    for (const auto& name : sync.getGroupNames())
+    {
+        const auto g = sync.get (name);
+        groups[name.toStdString()] = { { "rev",     std::to_string (g.revision) },
+                                       { "origin",  g.origin.toStdString() },
+                                       { "payload", g.payload.toStdString() } };
+    }
+    state["groups"] = groups;
+
+    auto declined = nlohmann::json::array();
+    for (const auto& name : sync.getDeclinedGroups())
+        declined.push_back (name.toStdString());
+    state["declined"] = declined;
+
+    const juce::ScopedLock lock (syncLock);
+    syncStateForSaving = juce::String (state.dump());
+}
+
+void GloboProcessor::applySyncState (const juce::String& json)
+{
+    const auto state = nlohmann::json::parse (json.toStdString(), nullptr, false);
+
+    // si riparte da "tutto global", poi si riapplica cio' che dice lo stato
+    for (const auto& name : sync.getDeclinedGroups())
+        sync.setWanted (name, true);
+
+    if (state.is_object())
+    {
+        if (state.contains ("enabled") && state["enabled"].is_boolean())
+            syncEnabled = state["enabled"].get<bool>();
+        if (state.contains ("basePort") && state["basePort"].is_number())
+            syncBasePort = juce::jlimit (1024, 65535 - GloboSync::portRange, state["basePort"].get<int>());
+
+        if (state.contains ("declined") && state["declined"].is_array())
+            for (const auto& name : state["declined"])
+                if (name.is_string())
+                    sync.setWanted (juce::String (name.get<std::string>()), false);
+
+        if (state.contains ("groups") && state["groups"].is_object())
+        {
+            for (const auto& item : state["groups"].items())
+            {
+                const auto& saved = item.value();
+                if (! saved.is_object() || ! saved.contains ("payload") || ! saved["payload"].is_string())
+                    continue;
+
+                GloboSync::Group g;
+                g.payload  = juce::String (saved["payload"].get<std::string>());
+                g.origin   = juce::String (saved.value ("origin", std::string()));
+                g.revision = juce::String (saved.value ("rev", std::string ("0"))).getLargeIntValue();
+                sync.restore (juce::String (item.key()), g);
+            }
+        }
+    }
+
+    restartSync();
 }
 
 //==============================================================================
@@ -90,7 +318,7 @@ juce::String GloboProcessor::getParameterValuesAsJson()
     blocco viene messo dentro una busta insieme allo stato dell'interfaccia:
 
         'GLBO'  versione  lunghezza  [ blocco dell'adapter ]  [ stato UI ]
-                [ larghezza e altezza della finestra ]
+                [ larghezza e altezza della finestra ]  [ sincronizzazione ]
 
     I pezzi in coda sono facoltativi in lettura: uno stato scritto prima che
     esistessero si carica lo stesso, e quel pezzo resta al suo default.
@@ -117,6 +345,9 @@ void GloboProcessor::getStateInformation (juce::MemoryBlock& destData)
     out.writeString (getUiState());
     out.writeInt (getEditorWidth());
     out.writeInt (getEditorHeight());
+
+    const juce::ScopedLock lock (syncLock);
+    out.writeString (syncStateForSaving);
 }
 
 void GloboProcessor::setStateInformation (const void* data, int sizeInBytes)
@@ -143,11 +374,23 @@ void GloboProcessor::setStateInformation (const void* data, int sizeInBytes)
             if (width > 100 && height > 100 && width < 10000 && height < 10000)
                 setEditorSize (width, height);
         }
+
+        juce::String savedSync;
+        if (! in.isExhausted())
+            savedSync = in.readString();
+
+        const juce::ScopedLock lock (syncLock);
+        syncStatePending = savedSync;
+        hasSyncStatePending = true;
     }
     else
     {
         RNBO::JuceAudioProcessor::setStateInformation (data, sizeInBytes);
         setUiState ({});
+
+        const juce::ScopedLock lock (syncLock);
+        syncStatePending.clear();
+        hasSyncStatePending = true;
     }
 
     stateNotifier.triggerAsyncUpdate();

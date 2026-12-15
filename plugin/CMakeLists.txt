@@ -146,7 +146,8 @@ target_sources(GloboPlugin PRIVATE
   ${RNBO_BINARY_DATA_FILE}
   src/Plugin.cpp
   src/GloboProcessor.cpp
-  src/GloboEditor.cpp)
+  src/GloboEditor.cpp
+  src/GloboSync.cpp)
 
 # l'adapter di Cycling include <JuceHeader.h>
 juce_generate_juce_header(GloboPlugin)

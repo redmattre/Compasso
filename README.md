@@ -1,19 +1,24 @@
 # Smov2 / Globo
 
 Panner 3D perifonico con paradigmi di movimento. Il motore audio è un patcher
-RNBO, l'interfaccia è una pagina web, e da queste due cose si ottengono un
-plugin VST3 e un device Max for Live.
+RNBO, l'interfaccia è una pagina web, e da queste due cose si ottiene un
+plugin VST3. Un device Max for Live costruito sulle stesse due cose esiste
+come prova, ma non è ancora in questo progetto (vedi *Limiti noti*).
 
 ## Cosa c'è qui dentro
 
 | cartella | cosa contiene | chi ci lavora |
 |---|---|---|
-| `max/` | il progetto Max: patcher RNBO, gen, patcher di prova, device | chi lavora in Max |
+| `max/` | il progetto Max (`max.maxproj`): patcher RNBO, gen, patcher di prova | chi lavora in Max |
 | `ui/` | l'interfaccia: HTML, CSS, JavaScript | chi lavora sull'interfaccia |
 | `export/` | il C++ che RNBO genera dal patcher | nessuno a mano: lo scrive Max |
 | `plugin/` | la colla che tiene insieme motore e interfaccia in un VST3 | nessuno, in condizioni normali |
 
-**`ui/` è l'unica copia dell'interfaccia.** La leggono sia Max sia il plugin.
+**`ui/` è l'unica copia dell'interfaccia.** La leggono sia il plugin sia Max,
+dal patcher di lavoro `max/patchers/main_3.maxpat`: lì il jweb la carica con
+un percorso costruito a partire da quello del patcher, quindi funziona
+ovunque venga messo il progetto. Gli altri patcher della cartella sono
+versioni precedenti e puntano ancora a percorsi vecchi.
 
 Il C++ in `plugin/` non nomina nessun parametro: l'elenco lo legge
 dall'export quando il plugin parte. Aggiungere, togliere o rinominare un
@@ -50,6 +55,9 @@ xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Globo.vst3
   Register-PackageSource -provider NuGet -name nugetRepository -location https://www.nuget.org/api/v2
   Install-Package Microsoft.Web.WebView2 -Scope CurrentUser -Source nugetRepository
   ```
+  È il metodo indicato dalla documentazione di JUCE. La build automatica ne
+  usa un altro (`nuget install` più l'opzione `JUCE_WEBVIEW2_PACKAGE_LOCATION`):
+  se il primo non funziona, i passi esatti sono in `.github/workflows/build.yml`.
 
 JUCE non va installato: lo scarica CMake da solo alla prima configurazione
 (serve la rete, e qualche minuto).
@@ -128,13 +136,48 @@ vive nella pagina ma nel plugin, che lo scrive anche nel progetto della DAW:
 e lo tieni in una variabile tua, va aggiunto alla sessione: le istruzioni
 sono in testa a `ui/js/session.js`. Il C++ non va toccato.
 
+## Le impostazioni "global": sincronizzazione fra istanze
+
+Nelle impostazioni, le schede Rig e Audio hanno in basso l'interruttore
+**global / stray**. Global: quello che imposti vale per tutte le istanze del
+plugin aperte su questo computer, anche quelle con la finestra chiusa e
+quelle che aprirai dopo. Stray: quell'istanza fa per conto suo.
+
+Le istanze si parlano con messaggi OSC sull'indirizzo locale del computer
+(127.0.0.1): non serve una rete e niente esce dalla macchina. Ognuna ascolta
+su una porta sua, la prima libera a partire dalla **porta base** (41840,
+modificabile nella scheda Network), e si cercano fra loro in un intervallo
+di 64 porte che comincia da quella: 64 è quindi anche il numero massimo di
+istanze. Le istanze possono stare anche in programmi diversi.
+
+Tre cose da sapere:
+
+- Un gruppo parte solo quando lo **modifichi**. Aprire una finestra non
+  impone niente a nessuno.
+- Se due istanze hanno versioni diverse vince la modifica più recente.
+- Cambiando la porta base in un'istanza, le altre la seguono da sole.
+
+Dove sta il codice: il trasporto in `plugin/src/GloboSync.cpp`; cosa
+viaggia in `ui/js/groups.js`, che è anche il posto dove si aggiunge un
+gruppo nuovo (le istruzioni sono in testa al file). Il C++ non conosce né
+i gruppi dell'interfaccia né i parametri: glieli porta il messaggio. L'unico
+gruppo che conosce è il suo, `network`, con cui le istanze si passano il
+cambio di porta.
+
 ## Se qualcosa non torna
 
 - **Un controllo dell'interfaccia non fa niente.** Con ogni probabilità il
   nome che la pagina manda non esiste più nel patcher: succede dopo aver
   rinominato un parametro o un subpatcher in RNBO. Nella console della
-  pagina compare `il motore non ha un parametro chiamato "..."`. Per vedere
-  la console usa la modalità di sviluppo qui sopra.
+  pagina compare `il motore non ha un parametro chiamato "..."`. La console
+  c'è solo nelle build di Debug, dove JUCE abilita l'ispettore del browser
+  (clic destro sull'interfaccia → *Inspect Element*):
+  ```
+  cmake -S plugin -B build -DCMAKE_BUILD_TYPE=Debug
+  cmake --build build --config Debug --parallel
+  ```
+  Il plugin esce in `build/GloboPlugin_artefacts/Debug/VST3/`. Finito, torna
+  a Release ripetendo i due comandi con `Release` al posto di `Debug`.
 - **CMake dice che non trova l'export.** `export/` deve contenere
   `description.json` e la sottocartella `rnbo/`.
 - **CMake dice che trova due file .cpp.** Hai esportato due volte con nomi
@@ -150,7 +193,15 @@ sono in testa a `ui/js/session.js`. Il C++ non va toccato.
   lo riporta al valore che ricordava.
 - Il morph fra preset gira nella pagina: a finestra chiusa non avanza.
 - La DAW vede tutti i parametri RNBO come automabili, casse e subset compresi.
-- Nessuna sincronizzazione fra istanze.
+- Sincronizzazione: il valore di *Order* del pannello Audio arriva alle altre
+  istanze come impostazione, ma l'ordine ambisonico effettivo di ciascuna
+  resta legato al suo Spread finché non se ne apre la finestra.
+- Un'istanza la cui finestra non è mai stata aperta, in una sessione dove
+  nessuno ha ancora modificato l'impianto, ha l'impianto di default del
+  patcher RNBO e non quello di default dell'interfaccia.
+- Max for Live: il device di prova non è in questo progetto, ha una sua
+  copia dell'interfaccia e non ha né il salvataggio dello stato né la
+  sincronizzazione. In `max/` ci sono solo i patcher da cui è nato.
 - Solo VST3.
 
 ## Licenze

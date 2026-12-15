@@ -67,10 +67,34 @@
     saveState:  function (testo) { juce.backend.emitEvent('globoState', testo); },
     onRestore:  function (cb) {
       juce.backend.addEventListener('globoRestore', function (m) {
-        cb(daTesto(m && m.state), daTesto(m && m.params));
+        if (m && m.sync) sincronia = m.sync;
+        cb(daTesto(m && m.state), daTesto(m && m.params), daTesto(m && m.shared));
       });
+    },
+
+    /* --- i gruppi condivisi con le altre istanze (vedi groups.js) ---------
+       Un gruppo e' un nome ("rig", "audio") piu' un testo JSON. La pagina
+       lo consegna al plugin quando lo modifica; il plugin lo spedisce alle
+       altre istanze e riconsegna alla pagina quelli che arrivano da fuori. */
+    loadShared: function () { return daTesto(iniziale.shared) || {}; },
+    shareGroup: function (nome, testo) { juce.backend.emitEvent('globoShare', { group: nome, payload: testo }); },
+    setWanted:  function (nome, vuole) { juce.backend.emitEvent('globoWanted', { group: nome, wanted: !!vuole }); },
+    onShared:   function (cb) {
+      juce.backend.addEventListener('globoShared', function (m) { if (m) cb(m.group, m.payload); });
+    },
+
+    /* --- la scheda Network ------------------------------------------------ */
+    syncInfo: function () { return sincronia; },
+    setSync:  function (cfg) {
+      juce.backend.emitEvent('globoSyncSet', { enabled: !!cfg.enabled, basePort: cfg.basePort | 0 });
     }
   };
+
+  var sincronia = iniziale.sync || null;
+  juce.backend.addEventListener('globoSyncInfo', function (info) {
+    sincronia = info;
+    if (window.NetworkAPI) window.NetworkAPI.refresh(info);
+  });
 
   window.max = {
     host: 'juce',

@@ -137,9 +137,10 @@
     // 4. lo stato puo' anche essere sostituito a finestra aperta: succede
     //    quando la DAW carica un progetto o richiama un suo preset
     if (host.onRestore) {
-      host.onRestore(function (nuovo, nuoviValori) {
+      host.onRestore(function (nuovo, nuoviValori, condivisi) {
         if (nuoviValori && window.MaxBridge && window.MaxBridge.seed) window.MaxBridge.seed(nuoviValori);
         if (nuovo) restore(nuovo);
+        if (window.GloboGroups) window.GloboGroups.riparti(condivisi);
         ultimoSalvato = prova('snapshot', function () { return JSON.stringify(snapshot()); }) || null;
         if (window.MaxBridge && window.MaxBridge.refresh) window.MaxBridge.refresh();
       });

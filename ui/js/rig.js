@@ -950,7 +950,28 @@
     notifySubgroupUsageChanged();
   }
 
+  /* Il gruppo "rig" della sincronizzazione (vedi groups.js): cio' che tutte
+     le istanze devono avere uguale. E' la sessione MENO le due cose che
+     restano di ogni finestra: quale cassa e' selezionata e da che angolo
+     si guarda l'anteprima. */
+  function getShared() {
+    return {
+      speakers:      JSON.parse(JSON.stringify(speakers)),
+      subsets:       JSON.parse(JSON.stringify(subsets)),
+      nextSpeakerId: nextSpeakerId,
+    };
+  }
+  function setShared(s) {
+    if (!s) return;
+    setSession({
+      speakers: s.speakers, subsets: s.subsets, nextSpeakerId: s.nextSpeakerId,
+      selectedSpeakerId: selectedSpeakerId, vizRotationDeg: vizRotationDeg,
+    });
+    refreshRight();          // se la scheda Rig e' aperta, la tabella si aggiorna
+  }
+
   window.RigAPI = {
+    getShared: getShared, setShared: setShared,
     render: render, bind: bind,
     getSpeakers: getSpeakers, getSpeakerPositions: getSpeakerPositions,
     getUsedSubsets: getUsedSubsets,
