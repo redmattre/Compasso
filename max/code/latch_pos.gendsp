@@ -1,0 +1,146 @@
+{
+	"patcher" : 	{
+		"fileversion" : 1,
+		"appversion" : 		{
+			"major" : 9,
+			"minor" : 0,
+			"revision" : 9,
+			"architecture" : "x64",
+			"modernui" : 1
+		}
+,
+		"classnamespace" : "dsp.gen",
+		"rect" : [ 57.0, 111.0, 600.0, 450.0 ],
+		"gridsize" : [ 15.0, 15.0 ],
+		"boxes" : [ 			{
+				"box" : 				{
+					"id" : "obj-3",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 388.0, 423.0, 35.0, 22.0 ],
+					"text" : "out 3"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-7",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 258.0, 422.0, 35.0, 22.0 ],
+					"text" : "out 2"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-6",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 355.0, 14.0, 28.0, 22.0 ],
+					"text" : "in 3"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"code" : "// ============================================================\n//  LATCH DI POSIZIONE v3\n//  Come la v2 per la parte che gia' funziona, ma con le uscite\n//  pensate per due cose nuove:\n//    - tenere sempre aggiornata la testina manuale\n//    - passare al manuale da soli quando i paradigmi si spengono\n//\n//  L'IDEA\n//  Il latch produce una posizione che non vale MAI zero: segue il\n//  generatore mentre suona, e resta ferma sull'ultimo valore buono\n//  quando tutte le voci vanno in mute. Essendo sempre valida, e'\n//  quella giusta da mandare a setTestine: cosi' testinaA e testinaH\n//  valgono sempre \"dove si trova il suono adesso\", e quando prendi\n//  in mano la testina parte da li' invece che da zero.\n//  E il gate, invertito, diventa da solo l'interruttore del manuale:\n//  nessun paradigma vivo = manuale acceso. Il parametro testinaState\n//  non serve piu'.\n//\n//  ATTENZIONE AL GIRO VIZIOSO\n//  In in3 vanno SOLO i tre generatori. Se ci metti anche il \"sono\n//  viva\" di testine, testine tiene alto il gate che comanda testine:\n//  il gate non scende mai e non si congela piu' niente.\n// ------------------------------------------------------------\n//  INGRESSI\n//    in1 = somma delle posizioni azimutali dei tre generatori (0..1)\n//    in2 = somma delle elevazioni dei tre generatori          (0..1)\n//    in3 = somma dei \"sono viva\" dei TRE GENERATORI, testine esclusa\n//  USCITE\n//    out1 = azimuth  sempre valido -> setTestine\n//    out2 = elevazione sempre valida -> setTestine\n//    out3 = 1 quando NESSUN paradigma e' vivo -> comanda il selector~\n//           dentro p testine, al posto di testinaState\n//    out4 = il valore tenuto da parte: serve solo a controllare, si\n//           puo' togliere quando sei convinto che funzioni\n// ============================================================\n\nHistory hA(0);    // il ricordo buono, azimuth\nHistory hB(0);    // il ricordo buono, elevazione\nHistory cA(0);    // stadio intermedio della pipeline\nHistory cB(0);\nHistory cnt(0);\n\nPASSO = 64;       // ogni quanti campioni si promuove il ricordo.\n                  // Il mute puo' azzerare a confine di blocco, quindi\n                  // il ricordo va tenuto indietro di almeno un vettore:\n                  // qui e' vecchio fra 64 e 128 campioni, 1.3 - 2.7 ms.\n\nvA = in1;\nvB = in2;\nk  = 0;           // dichiarato QUI: in gen~ una variabile assegnata solo\n                  // dentro un ramo non esiste fuori da quel ramo\n\nvivo = in3 > 0.5;\n\nif (vivo) {\n    // un generatore sta guidando: fai scorrere la pipeline del ricordo\n    k = cnt + 1;\n    if (k >= PASSO) {\n        k = 0;\n        hA = cA;    hB = cB;     // promuovi: questo diventa il ricordo\n        cA = in1;   cB = in2;    // e ricampiona il presente\n    }\n    cnt = k;\n} else {\n    // tutte le voci in mute: esci con l'ultimo ricordo buono\n    vA = hA;\n    vB = hB;\n}\n\nout1 = vA;\nout2 = vB;\nout3 = 1 - vivo;   // manuale acceso quando nessuno guida\nout4 = hA;         // controllo, togliibile",
+					"fontface" : 0,
+					"fontname" : "<Monospaced>",
+					"fontsize" : 12.0,
+					"id" : "obj-5",
+					"maxclass" : "codebox",
+					"numinlets" : 3,
+					"numoutlets" : 4,
+					"outlettype" : [ "", "", "", "" ],
+					"patching_rect" : [ 34.0, 47.0, 505.0, 351.0 ]
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-1",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 34.0, 14.0, 28.0, 22.0 ],
+					"text" : "in 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-2",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 194.5, 14.0, 28.0, 22.0 ],
+					"text" : "in 2"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-4",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 40.0, 414.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+ ],
+		"lines" : [ 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 0 ],
+					"source" : [ "obj-1", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 1 ],
+					"source" : [ "obj-2", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-3", 0 ],
+					"source" : [ "obj-5", 2 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-4", 0 ],
+					"source" : [ "obj-5", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-7", 0 ],
+					"source" : [ "obj-5", 1 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 2 ],
+					"source" : [ "obj-6", 0 ]
+				}
+
+			}
+ ],
+		"autosave" : 0
+	}
+
+}

@@ -1,0 +1,38 @@
+{
+	"filetype" : "C74Snapshot",
+	"version" : 2,
+	"minorversion" : 0,
+	"name" : "untitled",
+	"origin" : "dcecc885-8ceb-11f1-8885-c2203eef32b8",
+	"type" : "rnbo",
+	"subtype" : "",
+	"embed" : 1,
+	"snapshot" : 	{
+		"gentilde_obj_18/hoaord" : 		{
+			"value" : 7.0
+		}
+,
+		"gentilde_obj_18/az1" : 		{
+			"value" : -52.0
+		}
+,
+		"gentilde_obj_18/el1" : 		{
+			"value" : 0.0
+		}
+,
+		"gentilde_obj_18/azdir" : 		{
+			"value" : -1.0
+		}
+,
+		"gentilde_obj_18/el2" : 		{
+			"value" : 0.0
+		}
+,
+		"gentilde_obj_18/az2" : 		{
+			"value" : 0.0
+		}
+,
+		"__presetid" : "dcecc885-8ceb-11f1-8885-c2203eef32b8"
+	}
+
+}

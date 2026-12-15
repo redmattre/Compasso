@@ -1,0 +1,60 @@
+#pragma once
+
+#include <juce_gui_extra/juce_gui_extra.h>
+#include "GloboProcessor.h"
+
+/*  La finestra del plugin: una pagina web e nient'altro.
+
+    La pagina e' la stessa cartella che in Max carica jweb. Viene servita da
+    uno zip incluso nel binario (lo prepara CMake), quindi il plugin non ha
+    file accanto e non ha bisogno di rete.
+
+    Fra pagina e motore passano due soli tipi di messaggio:
+
+        "globoSend"  { name, args }   la pagina scrive un parametro per nome
+        "globoIn"    { tag,  args }   un messaggio uscito dal patcher
+
+    Dal lato della pagina li traduce js/host-bridge.js in window.max.outlet
+    e window.max.bindInlet, cioe' nelle stesse funzioni che offre jweb.
+
+    Questa finestra viene distrutta a ogni chiusura. Perche' si riapra
+    com'era, alla pagina vengono consegnati, nel momento in cui nasce, lo
+    stato che aveva lasciato e i valori che il motore ha adesso; e ogni
+    volta che lo stato cambia la pagina lo riconsegna:
+
+        initialisationData.globo  { state, params }   alla nascita
+        "globoState"    testo                         la pagina salva
+        "globoRestore"  { state, params }             la DAW ha caricato altro */
+class GloboEditor : public juce::AudioProcessorEditor
+{
+public:
+    explicit GloboEditor (GloboProcessor&);
+    ~GloboEditor() override;
+
+    void paint (juce::Graphics&) override;
+    void resized() override;
+
+private:
+    using Resource = juce::WebBrowserComponent::Resource;
+
+    void fromPage (const juce::var& payload);
+    void toPage (const juce::String& tag, const juce::Array<juce::var>& values);
+    static juce::var currentStateFor (GloboProcessor&);
+    std::optional<Resource> getResource (const juce::String& url);
+
+    struct Browser : juce::WebBrowserComponent
+    {
+        using juce::WebBrowserComponent::WebBrowserComponent;
+        bool pageAboutToLoad (const juce::String& url) override;
+    };
+
+    GloboProcessor& processor;
+
+    // lo zip dell'interfaccia: va costruito prima del browser, che lo legge
+    juce::MemoryInputStream uiZipStream;
+    juce::ZipFile uiZip;
+
+    Browser browser;
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (GloboEditor)
+};

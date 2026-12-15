@@ -1,0 +1,17 @@
+/* JetBrains Mono, incluso nel pacchetto (licenza OFL 1.1, vedi fonts/).
+   Prima arrivava da Google Fonts: dentro un plugin, o su una macchina senza
+   rete, non arrivava affatto e l'interfaccia ricadeva su Menlo. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../fonts/JetBrainsMono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../fonts/JetBrainsMono-500.woff2') format('woff2');
+}

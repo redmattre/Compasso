@@ -1,0 +1,10 @@
+# prodotti della compilazione
+build/
+plugin/build/
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# quello che Max sposta da solo quando togli un file dal progetto
+max/_DeletedItems/

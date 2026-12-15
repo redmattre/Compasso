@@ -1,0 +1,200 @@
+{
+	"patcher" : 	{
+		"fileversion" : 1,
+		"appversion" : 		{
+			"major" : 9,
+			"minor" : 0,
+			"revision" : 9,
+			"architecture" : "x64",
+			"modernui" : 1
+		}
+,
+		"classnamespace" : "dsp.gen",
+		"rect" : [ 59.0, 111.0, 886.0, 653.0 ],
+		"gridsize" : [ 15.0, 15.0 ],
+		"boxes" : [ 			{
+				"box" : 				{
+					"id" : "obj-10",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 831.0, 14.0, 28.0, 22.0 ],
+					"text" : "in 4"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-9",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 570.666666666666629, 14.0, 28.0, 22.0 ],
+					"text" : "in 3"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-8",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 831.0, 591.0, 35.0, 22.0 ],
+					"text" : "out 5"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-7",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 310.333333333333314, 14.0, 28.0, 22.0 ],
+					"text" : "in 2"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-6",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 635.75, 591.0, 35.0, 22.0 ],
+					"text" : "out 4"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-5",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 440.5, 591.0, 35.0, 22.0 ],
+					"text" : "out 3"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-3",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 245.0, 591.0, 35.0, 22.0 ],
+					"text" : "out 2"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"code" : "// ===== 8-ZONE CIRCULAR READER x2  (gen~ codebox) + ELEVATION + TRIGGER UNICO =====\n// in1: az A 0..1   in2: el A 0..1   in3: az B 0..1   in4: el B 0..1\n// out1: az A gradi   out2: el A gradi   out3: az B gradi   out4: el B gradi\n// out5: trigger UNICO (impulso 1 campione) su discontinuità di A OPPURE di B\n\n// --- param azimuth (condivisi tra A e B) ---\nParam z1min(0,min=0,max=360);  Param z1max(0,min=0,max=360);\nParam z2min(0,min=0,max=360);  Param z2max(0,min=0,max=360);\nParam z3min(0,min=0,max=360);  Param z3max(0,min=0,max=360);\nParam z4min(0,min=0,max=360);  Param z4max(0,min=0,max=360);\nParam z5min(0,min=0,max=360);  Param z5max(0,min=0,max=360);\nParam z6min(0,min=0,max=360);  Param z6max(0,min=0,max=360);\nParam z7min(0,min=0,max=360);  Param z7max(0,min=0,max=360);\nParam z8min(0,min=0,max=360);  Param z8max(0,min=0,max=360);\n// --- param elevation ---\nParam z1elmin(0,min=-90,max=90); Param z1elmax(0,min=-90,max=90);\nParam z2elmin(0,min=-90,max=90); Param z2elmax(0,min=-90,max=90);\nParam z3elmin(0,min=-90,max=90); Param z3elmax(0,min=-90,max=90);\nParam z4elmin(0,min=-90,max=90); Param z4elmax(0,min=-90,max=90);\nParam z5elmin(0,min=-90,max=90); Param z5elmax(0,min=-90,max=90);\nParam z6elmin(0,min=-90,max=90); Param z6elmax(0,min=-90,max=90);\nParam z7elmin(0,min=-90,max=90); Param z7elmax(0,min=-90,max=90);\nParam z8elmin(0,min=-90,max=90); Param z8elmax(0,min=-90,max=90);\n// --- soglie discontinuità (tarabili a runtime) ---\nParam thrAz(5, min=0, max=360);   // salto azimuth in gradi\nParam thrEl(5, min=0, max=180);   // salto elevation in gradi\n\nData zmins(8);   Data zmaxs(8);\nData zelmins(8); Data zelmaxs(8);\n\nHistory prevAzA(0);  History prevElA(0);  History primedA(0);\nHistory prevAzB(0);  History prevElB(0);  History primedB(0);\n\n// copia param -> Data (una volta)\npoke(zmins,z1min,0); poke(zmaxs,z1max,0); poke(zelmins,z1elmin,0); poke(zelmaxs,z1elmax,0);\npoke(zmins,z2min,1); poke(zmaxs,z2max,1); poke(zelmins,z2elmin,1); poke(zelmaxs,z2elmax,1);\npoke(zmins,z3min,2); poke(zmaxs,z3max,2); poke(zelmins,z3elmin,2); poke(zelmaxs,z3elmax,2);\npoke(zmins,z4min,3); poke(zmaxs,z4max,3); poke(zelmins,z4elmin,3); poke(zelmaxs,z4elmax,3);\npoke(zmins,z5min,4); poke(zmaxs,z5max,4); poke(zelmins,z5elmin,4); poke(zelmaxs,z5elmax,4);\npoke(zmins,z6min,5); poke(zmaxs,z6max,5); poke(zelmins,z6elmin,5); poke(zelmaxs,z6elmax,5);\npoke(zmins,z7min,6); poke(zmaxs,z7max,6); poke(zelmins,z7elmin,6); poke(zelmaxs,z7elmax,6);\npoke(zmins,z8min,7); poke(zmaxs,z8max,7); poke(zelmins,z8elmin,7); poke(zelmaxs,z8elmax,7);\n\n// conta zone attive (condiviso)\nn = 0;\nfor (i = 0; i < 8; i += 1) {\n    mn = peek(zmins, i);\n    mx = peek(zmaxs, i);\n    n += ((mn != 0) || (mx != 0));\n}\n\n// ---------------- OGGETTO A ----------------\nposA  = clamp(in1, 0, 1);\nposEA = clamp(in2, 0, 1);\ndegA = 0;  elevA = 0;\nif (n > 0) {\n    slot = floor(posA * n);\n    if (slot > n - 1) slot = n - 1;\n    count = 0;  chosen = 0;\n    for (i = 0; i < 8; i += 1) {\n        mn = peek(zmins, i);\n        mx = peek(zmaxs, i);\n        if ((mn != 0) || (mx != 0)) {\n            if (count == slot) chosen = i;\n            count += 1;\n        }\n    }\n    f  = posA * n - slot;\n    mn = peek(zmins, chosen);\n    mx = peek(zmaxs, chosen);\n    if (mx < mn) mx = mx + 360;\n    degA = mn + f * (mx - mn);\n    if (degA >= 360) degA = degA - 360;\n    elevA = peek(zelmins, chosen) + posEA * (peek(zelmaxs, chosen) - peek(zelmins, chosen));\n}\n// discontinuità A (salto sull'uscita: azimuth wrapped OPPURE elevation)\ndAzA = abs(degA - prevAzA);\nif (dAzA > 180) dAzA = 360 - dAzA;\ndElA = abs(elevA - prevElA);\ndiscA = (primedA != 0) && ((dAzA > thrAz) || (dElA > thrEl));\nprevAzA = degA;  prevElA = elevA;  primedA = 1;\n\n// ---------------- OGGETTO B ----------------\nposB  = clamp(in3, 0, 1);\nposEB = clamp(in4, 0, 1);\ndegB = 0;  elevB = 0;\nif (n > 0) {\n    slot = floor(posB * n);\n    if (slot > n - 1) slot = n - 1;\n    count = 0;  chosen = 0;\n    for (i = 0; i < 8; i += 1) {\n        mn = peek(zmins, i);\n        mx = peek(zmaxs, i);\n        if ((mn != 0) || (mx != 0)) {\n            if (count == slot) chosen = i;\n            count += 1;\n        }\n    }\n    f  = posB * n - slot;\n    mn = peek(zmins, chosen);\n    mx = peek(zmaxs, chosen);\n    if (mx < mn) mx = mx + 360;\n    degB = mn + f * (mx - mn);\n    if (degB >= 360) degB = degB - 360;\n    elevB = peek(zelmins, chosen) + posEB * (peek(zelmaxs, chosen) - peek(zelmins, chosen));\n}\n// discontinuità B\ndAzB = abs(degB - prevAzB);\nif (dAzB > 180) dAzB = 360 - dAzB;\ndElB = abs(elevB - prevElB);\ndiscB = (primedB != 0) && ((dAzB > thrAz) || (dElB > thrEl));\nprevAzB = degB;  prevElB = elevB;  primedB = 1;\n\n// ---------------- TRIGGER UNICO ----------------\ntrig = 0;\nif (discA || discB) trig = 1;\n\nout1 = degA;\nout2 = elevA;\nout3 = degB;\nout4 = elevB;\nout5 = trig;",
+					"fontface" : 0,
+					"fontname" : "<Monospaced>",
+					"fontsize" : 12.0,
+					"id" : "obj-2",
+					"maxclass" : "codebox",
+					"numinlets" : 4,
+					"numoutlets" : 5,
+					"outlettype" : [ "", "", "", "", "" ],
+					"patching_rect" : [ 50.0, 54.0, 800.0, 504.0 ]
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-1",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 50.0, 14.0, 28.0, 22.0 ],
+					"text" : "in 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-4",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 50.0, 591.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+ ],
+		"lines" : [ 			{
+				"patchline" : 				{
+					"destination" : [ "obj-2", 0 ],
+					"source" : [ "obj-1", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-2", 3 ],
+					"source" : [ "obj-10", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-3", 0 ],
+					"source" : [ "obj-2", 1 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-4", 0 ],
+					"source" : [ "obj-2", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 0 ],
+					"source" : [ "obj-2", 2 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-6", 0 ],
+					"source" : [ "obj-2", 3 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-8", 0 ],
+					"source" : [ "obj-2", 4 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-2", 1 ],
+					"source" : [ "obj-7", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-2", 2 ],
+					"source" : [ "obj-9", 0 ]
+				}
+
+			}
+ ]
+	}
+
+}

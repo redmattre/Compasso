@@ -1,0 +1,378 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   IN-GLOBO  —  main.css
+   Variables, reset, layout structure
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── DESIGN TOKENS ─────────────────────────────────────────────────────────── */
+:root {
+  /* Colours — Bauhaus: bianco/nero netti + accenti primari sobri */
+  --bg:              #EFEEEB;   /* neutral paper */
+  --surface:         #FAFAF8;
+  --white:           #FFFFFF;
+  --border:          #DBD9D4;   /* hairline */
+  --border-strong:   #ACAAA4;
+  --ink:             #1A1917;   /* near-black — selection / navigation */
+  --ink-fill:        rgba(26, 25, 23, 0.06);
+  --text:            #1A1917;
+  --text-2:          #56534E;
+  --text-3:          #918D87;
+  --accent:          #2B4C9B;   /* sober Bauhaus blue — value / position */
+  --accent-hover:    #35599E;
+  --accent-fill:     rgba(43, 76, 155, 0.08);
+  --accent-mid:      rgba(43, 76, 155, 0.30);
+  --accent-light:    #E7ECF7;
+
+  /* Typography */
+  --font:            'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono:       'JetBrains Mono', 'Menlo', monospace;
+
+  /* Sizes */
+  --sz-xs:  9px;
+  --sz-sm:  10px;
+  --sz-base:11px;
+  --sz-md:  12px;
+
+  /* Radii — geometric / sharp */
+  --r-sm:   1px;
+  --r:      2px;
+  --r-md:   2px;
+
+  /* Spacing grid (8px base) */
+  --pad-x:  10px;      /* shared horizontal padding for every bar */
+  --gap:    8px;
+
+  /* Layout constants — aligned bar heights */
+  --hdr-h:    40px;
+  --rh-h:     36px;     /* readhead bar height (matches params footer) */
+  --footer-h: 36px;     /* params footer height */
+  --circle-w: 62%;      /* circle section default width (user-resizable) */
+}
+
+/* ── RESET ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: var(--font);
+  font-size: var(--sz-base);
+  color: var(--text);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  /* This is a plugin UI, not a document — nothing here is meant to be
+     selected/copied like page text, and a click-drag on a control (or a
+     stray shift-click, see below) shouldn't paint a text selection over
+     the interface. Re-enabled below for the actual text inputs, where
+     normal selection is still expected. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  line-height: 1;
+  /* No default browser focus ring on any button in this app — see the
+     specific per-control :focus overrides elsewhere (components.css) for
+     inputs/sliders, which keep their own visible focus styling. */
+  outline: none;
+}
+
+select, input {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Global catch-all: wherever a focus outline still shows (any control not
+   individually overridden above/in components.css), it's black instead of
+   the browser's default blue. Low-specificity on purpose — any existing
+   per-control :focus rule still wins over this without needing !important. */
+:focus {
+  outline-color: #000;
+}
+
+ul { list-style: none; }
+
+/* ── PLUGIN WINDOW ──────────────────────────────────────────────────────────── */
+.plugin-window {
+  position: relative;
+  width:  100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ── PANEL ──────────────────────────────────────────────────────────────────── */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+
+.panel.overlay {
+  z-index: 10;
+  background: var(--surface);
+}
+
+.panel.overlay[hidden] { display: none; }
+
+/* ── PANEL HEADER ───────────────────────────────────────────────────────────── */
+.panel-header {
+  flex: 0 0 var(--hdr-h);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  /* padding: 0 var(--pad-x); */
+  padding: 0 .5rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── PANEL BODY ─────────────────────────────────────────────────────────────── */
+.panel-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+/* Draggable divider between circle section and params section — invisible
+   until you're actually near it (hover) or dragging it, since the floating
+   params card (see .params-section) now reads as its own separate surface
+   and doesn't need a permanent line drawn next to it. Same drag JS as
+   always (initResize in app.js) — only the resting appearance changed. */
+.panel-resize-handle {
+  width: 3px;
+  flex-shrink: 0;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.15s;
+  position: relative;
+  z-index: 2;
+}
+.panel-resize-handle:hover,
+.panel-resize-handle.dragging { background: var(--ink); }
+/* ═══════════════════════════════════════════════════════════════════════════
+   MAIN PANEL  –  two-column layout
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── CIRCLE SECTION (left column) ──────────────────────────────────────────── */
+.circle-section {
+  position: relative;
+  flex: 0 0 var(--circle-w);
+  display: flex;
+  flex-direction: column;
+  /* border-right: 1px solid var(--border); */
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Upper part: SVG circle + height control */
+.circle-area {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  /* Reserves room on the left for .pattern-sidebar (a floating overlay, see
+     that class) so the circle doesn't render underneath it — same idea as
+     the fixed-width height-control columns already reserving space on the
+     right. Also what re-centres the circle a bit (previously only the
+     right side had a reservation, pulling the visual centre left of true
+     centre) — see .pattern-sidebar-ghost for the matching compensation
+     applied to .az-slider-wrap/.arc-btn-bar-wrap below the circle. */
+  padding-left: 44px;
+  /* gap: 8px; */
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Wraps the flat + isometric SVGs (only one un-hidden at a time) so the
+   view-toggle/rotate buttons have a positioning context scoped to just the
+   circle graphic — not the whole .circle-area row, which also contains the
+   height-control widget. */
+.circle-svg-wrap {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle-svg {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  /* How big the circle (flat) / isometric sphere can grow relative to its
+     wrap — bump these two together to make it bigger or smaller. */
+  max-height: 100%;
+  max-width: 100%;
+  overflow: visible;
+  display: block;
+}
+/* Author rules beat the UA stylesheet's [hidden]{display:none} at equal
+   specificity — without this, the "hidden" SVG never actually hid, so
+   flat + iso rendered simultaneously, squeezed into half the space each. */
+.circle-svg[hidden] {
+  display: none;
+}
+
+/* Height slider controls to the right of the circle */
+.height-control {
+  /* flex: 0 0 auto; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 60%;
+  /* gap: 5px; */
+  /* padding: 6px 8px 6px 0; */
+  margin-right: 8px;
+  min-width: 24px;
+  max-width: 26px;
+  overflow: visible;
+}
+
+.height-track {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 0;
+}
+
+/* Elevation readhead (H) — a sibling of .height-control itself (not nested
+   inside it), reusing that exact class (see the "height-control el-slider-
+   col" markup) so its track ends up precisely as long as .height-range —
+   same fixed-size button/val stand-ins competing for the same 60%-height
+   box, just invisible. This rule only overrides the gap from
+   .height-control's own 8px margin-right — CHANGE THIS VALUE to move it
+   closer to/further from the height-range slider. */
+.el-slider-col {
+  margin-right: 0px;
+}
+/* Invisible stand-in for .height-control's own .mode-toggle button, same
+   fixed box so the flexible middle row below it doesn't get a bigger
+   share of the column's height than .height-track does in the real one. */
+.el-slider-btn-spacer {
+  width: 2rem;
+  height: 2rem;
+  visibility: hidden;
+}
+
+/* Ease/intensity controls — parked, not deleted (see the HTML comment
+   above #readhead-bar). Hiding the whole bar, not just its contents, so it
+   stops reserving its old var(--rh-h) strip at the bottom of the circle
+   section. The [hidden] attribute selector needs this explicit rule to
+   beat .readhead-bar's own display:flex at equal specificity — same
+   gotcha as .circle-svg[hidden] elsewhere. */
+.readhead-bar {
+  flex: 0 0 var(--rh-h);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--pad-x);
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+#readhead-bar[hidden] {
+  display: none;
+}
+
+/* ── PARAMS SECTION (right column) — floating card, not flush with the
+   window edge, so it reads as a separate surface over the app background.
+   Only this side got the floating treatment (not .circle-section). ──────── */
+.params-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  margin: 8px 8px 8px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--white);
+  box-shadow: 0 2px 12px rgba(26, 25, 23, 0.08);
+}
+
+/* Speed — shared by every movement paradigm, so it's a persistent row
+   pinned above .module-params rather than part of the per-paradigm HTML
+   modules.js swaps in and out (which would otherwise wipe it on every
+   paradigm switch). */
+.params-speed-row {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px var(--pad-x) 0;
+}
+
+.module-params {
+  flex: 1;
+  padding: 12px var(--pad-x) 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Slave diagonal-line indicator – absolute, bottom-right corner */
+.slave-canvas {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECONDARY PANEL  –  two-column settings layout
+   ═══════════════════════════════════════════════════════════════════════════ */
+.settings-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.settings-left {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.settings-right {
+  flex: 0 0 38%;
+  border-left: 1px solid var(--border);
+  padding: 16px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.settings-footer {
+  flex: 0 0 var(--footer-h);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--pad-x);
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+
+/* ── UTILITY ────────────────────────────────────────────────────────────────── */
+.mono { font-family: var(--font-mono); }

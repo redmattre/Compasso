@@ -1,0 +1,519 @@
+{
+	"patcher" : 	{
+		"fileversion" : 1,
+		"appversion" : 		{
+			"major" : 9,
+			"minor" : 0,
+			"revision" : 9,
+			"architecture" : "x64",
+			"modernui" : 1
+		}
+,
+		"classnamespace" : "dsp.gen",
+		"rect" : [ 59.0, 111.0, 946.0, 678.0 ],
+		"gridsize" : [ 15.0, 15.0 ],
+		"boxes" : [ 			{
+				"box" : 				{
+					"id" : "obj-43",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 580.0, 14.0, 115.0, 22.0 ],
+					"text" : "in 4 @comment dist"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-42",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 403.333333333333314, 14.0, 118.0, 22.0 ],
+					"text" : "in 3 @comment elev"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-34",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 344.0, 557.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-35",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 302.0, 557.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-36",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 260.0, 557.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-37",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 218.0, 557.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-38",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 176.0, 557.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-39",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 134.0, 557.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-40",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 92.0, 557.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-41",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 50.0, 557.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-18",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 512.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-19",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 470.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-20",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 428.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-21",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 386.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-22",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 344.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-23",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 302.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-24",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 260.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-25",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 218.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-26",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 176.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-27",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 134.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-28",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 92.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-29",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 50.0, 524.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-16",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 512.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-15",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 470.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-14",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 428.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-13",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 386.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-12",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 344.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 8"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-11",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 302.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 7"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-10",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 260.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 6"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-9",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 218.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 5"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-8",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 176.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 4"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-7",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 134.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 3"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-6",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 92.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 2"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"code" : "// ============================================================\n//  RENDERER SPAZIALE — gen~ (GenExpr, da incollare in un codebox)\n//  Selettore d'algoritmo + VBAP (Pulkki 1997). Tutto audio-rate.\n// ------------------------------------------------------------\n//  INLET\n//    in1 = segnale sorgente (mono)\n//    in2 = azimuth  sorgente (gradi, senso orario)\n//    in3 = elevation sorgente (gradi)\n//    in4 = distanza sorgente\n//  PARAM\n//    n_spk  = numero speaker attivi (1..32)\n//    algo   = 0 VBAP | 1,2,... altri algoritmi (stub)\n//    e_thr  = soglia gradi: |el| < e_thr => \"equatoriale\" (anello)\n//    smooth = coeff. one-pole sui gain (1 = nessuno smoothing; 0.05 = anti-click)\n//  OUTLET\n//    out1..out32 = segnale per lo speaker 0..31\n//\n//  Speaker letti dal buffer \"diffusori\":\n//    canale 0 = azimuth (gradi)   canale 1 = elevation (gradi)\n//  (uso az/el per garantire vettori unitari; distanza gestita a parte)\n// ============================================================\n\nBuffer diffusori(\"diffusori\");\nData   gains(32);      // target di questo campione\nData   gains_sm(32);   // gain smussati (stato persistente)\n\nParam n_spk(8,min=1,max=32);\nParam algo(0);\nParam e_thr(1);\nParam smooth(2);\n\nDEG2RAD = pi / 180;\n\n// ---- azzera i target ----\nfor (i = 0; i < 32; i += 1) { poke(gains, 0, i); }\n\n// ---- sorgente -> vettore unitario ----\nsaz = in2 * DEG2RAD;\nsel = in3 * DEG2RAD;\nsx = cos(sel) * cos(saz);\nsy = cos(sel) * sin(saz);\nsz = sin(sel);\n\nN = n_spk;\nif (N > 32) { N = 32; }\nif (N < 0)  { N = 0; }\n\n// ============================================================\n//  ALGORITMO 0 : VBAP\n// ============================================================\nif (algo < 0.5) {\n\n    use2d = (abs(in3) < e_thr);   // sorgente sull'anello?\n\n    best_min = -1;\n    b0 = -1; b1 = -1; b2 = -1;\n    gg0 = 0; gg1 = 0; gg2 = 0;\n\n    if (use2d > 0) {\n        // ---------- VBAP 2D : miglior coppia ----------\n        plen = sqrt(sx*sx + sy*sy);\n        if (plen < 1e-9) { plen = 1e-9; }\n        px = sx / plen;\n        py = sy / plen;\n\n        for (i = 0; i < N; i += 1) {\n            eli = peek(diffusori, i, 1);\n            if (abs(eli) < e_thr) {                 // solo speaker anello\n                azi = peek(diffusori, i, 0) * DEG2RAD;\n                xi = cos(azi); yi = sin(azi);\n\n                for (j = i + 1; j < N; j += 1) {\n                    elj = peek(diffusori, j, 1);\n                    if (abs(elj) < e_thr) {\n                        azj = peek(diffusori, j, 0) * DEG2RAD;\n                        xj = cos(azj); yj = sin(azj);\n\n                        det = xi*yj - xj*yi;\n                        if (abs(det) > 1e-9) {\n                            inv = 1 / det;\n                            g0 = ( yj*px - xj*py) * inv;\n                            g1 = (-yi*px + xi*py) * inv;\n                            ok = (g0 >= 0) * (g1 >= 0);\n                            if (ok > 0) {\n                                mg = min(g0, g1);\n                                if (mg > best_min) {\n                                    best_min = mg;\n                                    b0 = i; b1 = j; b2 = -1;\n                                    gg0 = g0; gg1 = g1;\n                                }\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        if (b0 >= 0) {\n            nrm = sqrt(gg0*gg0 + gg1*gg1);\n            if (nrm < 1e-9) { nrm = 1e-9; }\n            poke(gains, gg0 / nrm, b0);\n            poke(gains, gg1 / nrm, b1);\n        }\n\n    } else {\n        // ---------- VBAP 3D : miglior tripletta ----------\n        for (i = 0; i < N; i += 1) {\n            azi = peek(diffusori, i, 0) * DEG2RAD; eli = peek(diffusori, i, 1) * DEG2RAD;\n            xi = cos(eli)*cos(azi); yi = cos(eli)*sin(azi); zi = sin(eli);\n\n            for (j = i + 1; j < N; j += 1) {\n                azj = peek(diffusori, j, 0) * DEG2RAD; elj = peek(diffusori, j, 1) * DEG2RAD;\n                xj = cos(elj)*cos(azj); yj = cos(elj)*sin(azj); zj = sin(elj);\n\n                for (k = j + 1; k < N; k += 1) {\n                    azk = peek(diffusori, k, 0) * DEG2RAD; elk = peek(diffusori, k, 1) * DEG2RAD;\n                    xk = cos(elk)*cos(azk); yk = cos(elk)*sin(azk); zk = sin(elk);\n\n                    // det della matrice L = [li lj lk] (colonne)\n                    det = xi*(yj*zk - yk*zj) - xj*(yi*zk - yk*zi) + xk*(yi*zj - yj*zi);\n                    if (abs(det) > 1e-9) {\n                        inv = 1 / det;\n                        // g = L^-1 * p  (regola di Cramer)\n                        g0 = ( (yj*zk - yk*zj)*sx + (xk*zj - xj*zk)*sy + (xj*yk - xk*yj)*sz ) * inv;\n                        g1 = ( (yk*zi - yi*zk)*sx + (xi*zk - xk*zi)*sy + (xk*yi - xi*yk)*sz ) * inv;\n                        g2 = ( (yi*zj - yj*zi)*sx + (xj*zi - xi*zj)*sy + (xi*yj - xj*yi)*sz ) * inv;\n\n                        ok = (g0 >= 0) * (g1 >= 0) * (g2 >= 0);\n                        if (ok > 0) {\n                            mg = min(g0, min(g1, g2));\n                            if (mg > best_min) {\n                                best_min = mg;\n                                b0 = i; b1 = j; b2 = k;\n                                gg0 = g0; gg1 = g1; gg2 = g2;\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        if (b0 >= 0) {\n            nrm = sqrt(gg0*gg0 + gg1*gg1 + gg2*gg2);\n            if (nrm < 1e-9) { nrm = 1e-9; }\n            poke(gains, gg0 / nrm, b0);\n            poke(gains, gg1 / nrm, b1);\n            poke(gains, gg2 / nrm, b2);\n        }\n    }\n}\n// else if (algo < 1.5) {\n//     // ---- ALGORITMO 1 (stub) : scrivi qui i target in gains[] ----\n// } else if (algo < 2.5) {\n//     // ---- ALGORITMO 2 (stub) ----\n// }\n\n// ============================================================\n//  SMOOTHING one-pole (smooth=1 => nessuno) + DISTANZA + USCITE\n// ============================================================\nsm = smooth;\nif (sm > 1) { sm = 1; }\nif (sm < 0) { sm = 0; }\nfor (i = 0; i < 32; i += 1) {\n    tg  = peek(gains, i);\n    cur = peek(gains_sm, i);\n    cur = cur + sm * (tg - cur);\n    poke(gains_sm, cur, i);\n}\n\ndgain = 1;\ndd = in4;\nif (dd >= 0.001) { dgain = 1 / dd; }\ns = in1 * dgain;\n\nout1  = s * peek(gains_sm, 0);\nout2  = s * peek(gains_sm, 1);\nout3  = s * peek(gains_sm, 2);\nout4  = s * peek(gains_sm, 3);\nout5  = s * peek(gains_sm, 4);\nout6  = s * peek(gains_sm, 5);\nout7  = s * peek(gains_sm, 6);\nout8  = s * peek(gains_sm, 7);\nout9  = s * peek(gains_sm, 8);\nout10 = s * peek(gains_sm, 9);\nout11 = s * peek(gains_sm, 10);\nout12 = s * peek(gains_sm, 11);\nout13 = s * peek(gains_sm, 12);\nout14 = s * peek(gains_sm, 13);\nout15 = s * peek(gains_sm, 14);\nout16 = s * peek(gains_sm, 15);\nout17 = s * peek(gains_sm, 16);\nout18 = s * peek(gains_sm, 17);\nout19 = s * peek(gains_sm, 18);\nout20 = s * peek(gains_sm, 19);\nout21 = s * peek(gains_sm, 20);\nout22 = s * peek(gains_sm, 21);\nout23 = s * peek(gains_sm, 22);\nout24 = s * peek(gains_sm, 23);\nout25 = s * peek(gains_sm, 24);\nout26 = s * peek(gains_sm, 25);\nout27 = s * peek(gains_sm, 26);\nout28 = s * peek(gains_sm, 27);\nout29 = s * peek(gains_sm, 28);\nout30 = s * peek(gains_sm, 29);\nout31 = s * peek(gains_sm, 30);\nout32 = s * peek(gains_sm, 31);",
+					"fontface" : 0,
+					"fontname" : "<Monospaced>",
+					"fontsize" : 13.744966506954572,
+					"id" : "obj-5",
+					"maxclass" : "codebox",
+					"numinlets" : 4,
+					"numoutlets" : 32,
+					"outlettype" : [ "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "" ],
+					"patching_rect" : [ 50.0, 50.0, 695.0, 427.0 ]
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-1",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 50.0, 14.0, 132.0, 22.0 ],
+					"text" : "in 1 @comment source"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-2",
+					"maxclass" : "newobj",
+					"numinlets" : 0,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 226.666666666666657, 14.0, 121.0, 22.0 ],
+					"text" : "in 2 @comment azim"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-4",
+					"maxclass" : "newobj",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 50.0, 491.0, 35.0, 22.0 ],
+					"text" : "out 1"
+				}
+
+			}
+ ],
+		"lines" : [ 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 0 ],
+					"source" : [ "obj-1", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 1 ],
+					"source" : [ "obj-2", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 2 ],
+					"source" : [ "obj-42", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-5", 3 ],
+					"source" : [ "obj-43", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-10", 0 ],
+					"source" : [ "obj-5", 5 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-11", 0 ],
+					"source" : [ "obj-5", 6 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-12", 0 ],
+					"source" : [ "obj-5", 7 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-4", 0 ],
+					"source" : [ "obj-5", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-6", 0 ],
+					"source" : [ "obj-5", 1 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-7", 0 ],
+					"source" : [ "obj-5", 2 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-8", 0 ],
+					"source" : [ "obj-5", 3 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-9", 0 ],
+					"source" : [ "obj-5", 4 ]
+				}
+
+			}
+ ],
+		"autosave" : 0
+	}
+
+}

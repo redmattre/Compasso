@@ -1,0 +1,21 @@
+{
+	"filetype" : "C74Snapshot",
+	"version" : 2,
+	"minorversion" : 0,
+	"name" : "untitled",
+	"origin" : "fe060001-806e-11f1-8001-c2203eef32b7",
+	"type" : "rnbo",
+	"subtype" : "",
+	"embed" : 1,
+	"snapshot" : 	{
+		"__sps" : 		{
+			"spento" : [ 				{
+
+				}
+ ]
+		}
+,
+		"__presetid" : "fe060001-806e-11f1-8001-c2203eef32b7"
+	}
+
+}

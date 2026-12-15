@@ -1,0 +1,175 @@
+#include "GloboEditor.h"
+#include "GloboUIData.h"
+
+namespace
+{
+   #if defined (GLOBO_UI_DEV)
+    // Solo sviluppo: la pagina arriva da un server locale, cosi' si modifica
+    // l'interfaccia a plugin aperto senza ricompilare. Per esempio, dalla
+    // cartella user-interface:   python3 -m http.server 3000
+    const juce::String devServer = "http://localhost:3000/";
+   #endif
+
+    const char* mimeFor (const juce::String& extension)
+    {
+        static const std::pair<const char*, const char*> table[] = {
+            { "html", "text/html" },      { "htm",  "text/html" },
+            { "css",  "text/css" },       { "js",   "text/javascript" },
+            { "mjs",  "text/javascript" },{ "json", "application/json" },
+            { "svg",  "image/svg+xml" },  { "png",  "image/png" },
+            { "jpg",  "image/jpeg" },     { "jpeg", "image/jpeg" },
+            { "webp", "image/webp" },     { "gif",  "image/gif" },
+            { "ico",  "image/vnd.microsoft.icon" },
+            { "woff", "font/woff" },      { "woff2","font/woff2" },
+            { "ttf",  "font/ttf" },       { "otf",  "font/otf" },
+            { "wasm", "application/wasm" },{ "txt", "text/plain" },
+        };
+
+        for (const auto& row : table)
+            if (extension == row.first)
+                return row.second;
+
+        return "application/octet-stream";
+    }
+}
+
+bool GloboEditor::Browser::pageAboutToLoad (const juce::String& url)
+{
+    // la pagina e' una sola: niente navigazione verso l'esterno
+    if (url.startsWith (getResourceProviderRoot()))
+        return true;
+   #if defined (GLOBO_UI_DEV)
+    if (url.startsWith (devServer))
+        return true;
+   #endif
+    return false;
+}
+
+// quello che la pagina deve sapere per ripartire da dov'era
+juce::var GloboEditor::currentStateFor (GloboProcessor& p)
+{
+    juce::DynamicObject::Ptr data (new juce::DynamicObject());
+    data->setProperty ("state",  p.getUiState());                 // testo JSON, o vuoto
+    data->setProperty ("params", p.getParameterValuesAsJson());   // testo JSON
+    return juce::var (data.get());
+}
+
+GloboEditor::GloboEditor (GloboProcessor& p)
+    : juce::AudioProcessorEditor (&p)
+    , processor (p)
+    , uiZipStream (GloboUIData::globo_ui_zip, static_cast<size_t> (GloboUIData::globo_ui_zipSize), false)
+    , uiZip (&uiZipStream, false)
+    , browser (juce::WebBrowserComponent::Options{}
+                   .withBackend (juce::WebBrowserComponent::Options::Backend::webview2)
+                   .withWinWebView2Options (juce::WebBrowserComponent::Options::WinWebView2{}
+                       .withUserDataFolder (juce::File::getSpecialLocation (juce::File::tempDirectory)
+                                                .getChildFile ("GloboWebView")))
+                   .withNativeIntegrationEnabled()
+                   .withKeepPageLoadedWhenBrowserIsHidden()
+                   .withInitialisationData ("globo", currentStateFor (p))
+                   .withEventListener ("globoSend",  [this] (juce::var payload) { fromPage (payload); })
+                   .withEventListener ("globoState", [this] (juce::var text)    { processor.setUiState (text.toString()); })
+                   .withResourceProvider ([this] (const juce::String& url) { return getResource (url); }))
+{
+    addAndMakeVisible (browser);
+
+    processor.onPatcherMessage = [this] (const juce::String& tag, const juce::Array<juce::var>& values)
+    {
+        toPage (tag, values);
+    };
+
+    processor.onStateReplaced = [this]
+    {
+        browser.emitEventIfBrowserIsVisible ("globoRestore", currentStateFor (processor));
+    };
+
+    // La misura la ricorda il processore: si riapre grande com'era stata
+    // lasciata, non com'e' scritto qui. Va letta PRIMA di setSize, perche'
+    // setSize chiama resized(), che la riscrive.
+    const auto width  = processor.getEditorWidth();
+    const auto height = processor.getEditorHeight();
+    setResizable (true, true);
+    setResizeLimits (560, 400, 2600, 1800);
+    setSize (width, height);
+
+   #if defined (GLOBO_UI_DEV)
+    browser.goToURL (devServer);
+   #else
+    browser.goToURL (juce::WebBrowserComponent::getResourceProviderRoot());
+   #endif
+}
+
+GloboEditor::~GloboEditor()
+{
+    processor.onPatcherMessage = nullptr;
+    processor.onStateReplaced  = nullptr;
+}
+
+void GloboEditor::paint (juce::Graphics& g)
+{
+    g.fillAll (juce::Colours::white);
+}
+
+void GloboEditor::resized()
+{
+    browser.setBounds (getLocalBounds());
+    processor.setEditorSize (getWidth(), getHeight());
+}
+
+// pagina -> motore:  { name: "renderer/spread", args: [ 12.5 ] }
+void GloboEditor::fromPage (const juce::var& payload)
+{
+    const auto name = payload.getProperty ("name", {}).toString();
+    const auto args = payload.getProperty ("args", {});
+
+    if (name.isEmpty() || ! args.isArray() || args.size() < 1)
+        return;
+
+    const auto& first = args[0];
+    if (! (first.isDouble() || first.isInt() || first.isInt64() || first.isBool()))
+        return;
+
+    if (! processor.setParameterByName (name, static_cast<double> (first)))
+    {
+        // nome sconosciuto: lo dico alla pagina, che lo scrive nella console.
+        // E' il primo posto dove guardare dopo aver rinominato un parametro.
+        toPage ("__sconosciuto", { juce::var (name) });
+    }
+}
+
+// motore -> pagina:  { tag: "out66", args: [ ... ] }
+void GloboEditor::toPage (const juce::String& tag, const juce::Array<juce::var>& values)
+{
+    juce::DynamicObject::Ptr message (new juce::DynamicObject());
+    message->setProperty ("tag", tag);
+    message->setProperty ("args", juce::var (values));
+    browser.emitEventIfBrowserIsVisible ("globoIn", juce::var (message.get()));
+}
+
+std::optional<GloboEditor::Resource> GloboEditor::getResource (const juce::String& url)
+{
+    auto path = url.upToFirstOccurrenceOf ("?", false, false)
+                   .upToFirstOccurrenceOf ("#", false, false);
+    path = juce::URL::removeEscapeChars (path);
+    while (path.startsWithChar ('/'))
+        path = path.substring (1);
+    if (path.isEmpty())
+        path = "index.html";
+
+    const auto* entry = uiZip.getEntry (path);
+    if (entry == nullptr)
+        return std::nullopt;
+
+    std::unique_ptr<juce::InputStream> stream (uiZip.createStreamForEntry (*entry));
+    if (stream == nullptr)
+        return std::nullopt;
+
+    juce::MemoryBlock bytes;
+    stream->readIntoMemoryBlock (bytes);
+
+    Resource resource;
+    resource.data.resize (bytes.getSize());
+    std::memcpy (resource.data.data(), bytes.getData(), bytes.getSize());
+    resource.mimeType = mimeFor (path.fromLastOccurrenceOf (".", false, false).toLowerCase());
+    return resource;
+}

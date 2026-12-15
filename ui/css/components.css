@@ -1,0 +1,2086 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   IN-GLOBO  —  components.css
+   All reusable UI component styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── HEADER LEFT ZONE ───────────────────────────────────────────────────────
+   Sized to match .circle-section's own default width (var(--circle-w)) so
+   .transport-card can be centred over the circle column specifically —
+   not the whole header, which also spans the params column on the right.
+
+   La larghezza e' quella di PARTENZA della colonna del cerchio e basta:
+   il divisore fra cerchio e pannello parametri non la tocca (initResize
+   in app.js lo faceva, e spostava gli equilibri della barra a ogni
+   trascinamento). Qui l'unica cosa che conta e' la larghezza della
+   finestra. */
+.header-left {
+  position: relative;
+  /* `0 1` e non `0 0`: la base resta var(--circle-w), quindi finche' c'e'
+     spazio questa zona e' larga esattamente quanto la colonna del cerchio
+     e la transport card rimane centrata su di essa — l'equilibrio della
+     barra non cambia di un pixel. Ma con `0 0` la zona non cedeva MAI, e
+     sotto ai ~700px di finestra la somma 62% + header-right sfondava il
+     bordo destro: a cadere fuori era l'ultimo elemento, cioe' il tasto
+     delle impostazioni. Potendo stringersi, e' questa zona a dare spazio
+     (ne ha da vendere: la card ha i suoi margini automatici ai lati) e
+     tutto si raccoglie verso il centro invece di uscire dallo schermo. */
+  flex: 0 1 var(--circle-w);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  /* Il logo e' fuori dal flusso (vedi .brand-select qui sotto), quindi
+     stringendosi la card gli finiva SOTTO invece di fermarsi. Questo
+     padding gli riserva il posto. E' simmetrico apposta: il centro del
+     box non si sposta, quindi la card resta centrata esattamente dov'era
+     — e a finestra larga non tocca niente, perche' la card (24rem) sta
+     comunque lontanissima dai bordi. Con box-sizing: border-box la zona
+     resta larga var(--circle-w) e il logo, essendo assoluto, si misura
+     sul padding box: non si muove di un pixel. */
+  padding: 0 40px;   /* logo 26px + 2x4 del bottone + 4 di margine */
+}
+/* Pulled out of flow so it doesn't compete for space with the centred
+   transport card — stays pinned to the corner regardless. */
+.header-left .brand-select {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.header-left .transport-card {
+  margin: 0 auto;
+}
+
+/* ── BRAND LOGO + CREDITS (panel header, left of the arc buttons) ───────────── */
+.brand-select {
+  position: relative;
+  flex: 0 0 auto;
+  margin-right: 4px;
+  margin-left: 0;
+  padding-left: 0;
+  cursor: pointer;
+}
+.brand-btn {
+  display: flex;
+  align-items: center;
+  padding: 3px 4px;
+  border-radius: var(--r);
+  transition: background 0.12s;
+}
+.brand-btn:hover { background: var(--ink-fill); }
+
+.brand-logo {
+  height: 26px;
+  width: auto;
+  display: block;
+  filter: brightness(0);
+}
+
+/* Credits modal: centered card + blurred backdrop, animated in/out */
+.brand-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 25, 23, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, visibility 0s linear 0.18s;
+  z-index: 100;
+}
+.brand-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.18s ease;
+}
+
+.brand-menu {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  min-width: 220px;
+  padding: 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  box-shadow: 0 12px 40px rgba(26, 25, 23, 0.25);
+  z-index: 101;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(0.94);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+}
+.brand-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-backdrop, .brand-menu { transition: none; }
+}
+
+.brand-menu-title {
+  font-size: var(--sz-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.brand-menu-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: var(--sz-base);
+  padding: 3px 0;
+}
+.brand-menu-lbl { color: var(--text-3); }
+.brand-menu-val { color: var(--text); }
+
+/* ── SUBGROUP SELECTOR (top-right of the circle section) ───────────────────── */
+.subgroup-select {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.subgroup-letters {
+  font-size: var(--sz-xs);
+  color: var(--text-3);
+  letter-spacing: 0.03em;
+}
+.subgroup-btn {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.subgroup-btn .ico { width: 13px; height: 13px; }
+.subgroup-btn:hover { background: var(--ink-fill); }
+.subgroup-btn.open {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.subgroup-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 120px;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  box-shadow: 0 2px 8px rgba(26, 25, 23, 0.14);
+}
+.subgroup-menu[hidden] { display: none; }
+
+.subgroup-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  font-size: var(--sz-base);
+  color: var(--text);
+  text-align: left;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+.subgroup-item:hover { background: var(--ink-fill); }
+/* Single-select (only one subset drives the spat at a time) — same
+   highlight-only convention as .spat-choice.active/.rh-ease-choice.active,
+   no checkbox, since there's nothing to "check" once it's exclusive. */
+.subgroup-item.active {
+  background: var(--ink-fill);
+  font-weight: 600;
+}
+
+/* ── PAIR-MODE SELECTOR (top-left of the circle section, mirrors
+   .subgroup-select — mockup only, not wired to any real logic) ─────────────── */
+.pair-select {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pair-btn {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.pair-btn .ico { width: 13px; height: 13px; }
+.pair-btn:hover { background: var(--ink-fill); }
+.pair-btn.open {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.pair-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  box-shadow: 0 2px 8px rgba(26, 25, 23, 0.14);
+}
+.pair-menu[hidden] { display: none; }
+
+.pair-choice {
+  padding: 5px 8px;
+  font-size: var(--sz-base);
+  color: var(--text);
+  text-align: left;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+.pair-choice:hover { background: var(--ink-fill); }
+.pair-choice.active {
+  background: var(--ink-fill);
+  font-weight: 600;
+}
+
+/* ── CIRCLE VIEW CONTROLS (bottom corners of the circle graphic: iso toggle
+   bottom-right, speaker-illustration toggle bottom-left) ───────────────────── */
+.circle-view-controls,
+.circle-view-controls-left {
+  position: absolute;
+  /* Anchored to .circle-section (see the HTML comment) — same 8px margin
+     .subgroup-select has from the top. .readhead-bar (below the arc
+     buttons) is hidden now, so there's no fixed-height bar left to clear. */
+  bottom: 8px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+}
+.circle-view-controls      { right: 8px; }
+.circle-view-controls-left { left:  8px; }
+.circle-view-btn {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.circle-view-btn:hover { background: var(--ink-fill); }
+.circle-view-btn span {
+  font-size: var(--sz-sm);
+  letter-spacing: 0.02em;
+}
+/* Only used by #speaker-viz-toggle (the iso-toggle button reflects its
+   state via its "2D"/"3D" text instead) — the button chrome stays neutral
+   when active, just the icon itself (fill="currentColor") darkens. */
+.circle-view-btn.active {
+  color: var(--ink);
+}
+.circle-view-btn .ico { width: 14px; height: 14px; }
+/* Icon-only, so it stays an exact square instead of the text buttons'
+   min-width + horizontal padding (sized for "2D"/"3D", too wide here). */
+#speaker-viz-toggle { width: 26px; padding: 0; }
+
+/* Isometric view: drag the background (or an arc) to orbit around Z */
+#nav-circle-iso { cursor: grab; }
+body.circle-iso-rotating, body.circle-iso-rotating * { cursor: grabbing !important; user-select: none; }
+/* Flat view: sound object (position dot) hover / drag — overrides the arcs' own cursors */
+#nav-circle.dot-hover, #nav-circle.dot-hover * { cursor: grab !important; }
+body.dot-dragging, body.dot-dragging * { cursor: grabbing !important; user-select: none; }
+
+/* ── LOGO BUTTON ────────────────────────────────────────────────────────────── */
+.logo-btn {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  color: var(--ink);
+  border-radius: var(--r);
+  transition: background 0.12s, color 0.12s;
+}
+.logo-ico { width: 16px; height: 16px; display: block; }
+.logo-btn:hover    { background: var(--ink-fill); }
+.logo-btn.active-logo,
+.logo-btn.active   { background: var(--ink-fill); }
+
+/* ── INSTANCE BADGE (read-only, placed right in header) ───────────────────── */
+.instance-badge {
+  font-size: var(--sz-xs);
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  display: none;
+}
+
+/* Right-side group: ψ button + instance badge */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-left: 6px;
+}
+
+/* ── TAB BAR ────────────────────────────────────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Settings tabs, inline in the secondary-panel header — no separator line
+   of its own (the header already has one), roomier gap between entries */
+.settings-tabs-bar {
+  flex: 0 0 auto;
+  overflow: visible;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  /* padding: 7px 11px; */
+  font-size: var(--sz-base);
+  color: var(--text-2);
+  border-radius: var(--r);
+  white-space: nowrap;
+  transition: background 0.1s, color 0.1s;
+  flex-shrink: 0;
+}
+.tab:hover:not(:disabled) { background: var(--ink-fill); color: var(--text); }
+.tab.active {
+  background: var(--border);
+  /* color: #fff; */
+}
+
+/* ── TRANSPORT CARD (header) — play/pause, the paradigm dropdown, loop and
+   direction, deconstructed from the old params-footer + bottom-of-panel
+   dropdown and rebuilt as one bordered card: play on the left, paradigm
+   name centred (click for the same dropdown pattern used everywhere else
+   — .module-choice etc.), a mockup drag-number on the right (.transport-mock).
+   Replaces the old horizontal preset bar in this exact spot (that's now the
+   vertical .pattern-sidebar on the circle). ─────────────────────────────── */
+.transport-card {
+  /* margin-left: 1.5rem; */
+  flex: 0 1 24rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--white);
+}
+
+.transport-group-mini {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+/* ── PARADIGM SELECT (now inline in .transport-card, centred — a plain
+   label + text menu instead of unlabeled symbols) ────────────────────────── */
+.module-select {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+.module-btn {
+  max-width: 100%;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  /* Il max-width da solo limita la SCATOLA, non il testo: a finestra
+     molto stretta "Perimetro" usciva dalla card e si sovrapponeva al
+     tasto play. Cosi' invece viene tagliato con i puntini. */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--sz-md);
+  font-weight: 400;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.module-btn:hover { background: var(--ink-fill); }
+.module-btn.open  { background: var(--ink-fill); }
+
+/* Opens downward now that the card lives at the top of the window (used to
+   open upward, back when this dropdown sat at the bottom of the panel). */
+.module-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  box-shadow: 0 2px 8px rgba(26, 25, 23, 0.14);
+  z-index: 20;
+}
+.module-menu[hidden] { display: none; }
+
+.module-choice {
+  padding: 5px 8px;
+  font-size: var(--sz-base);
+  color: var(--text);
+  text-align: left;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+.module-choice:hover:not(:disabled) { background: var(--ink-fill); }
+.module-choice.active { background: var(--ink-fill); font-weight: 600; }
+.module-choice:disabled {
+  opacity: 0.28;
+  pointer-events: none;
+  font-style: italic;
+}
+
+/* ── SPREAD MACRO (header, beside the VBAP/DBAP algorithm button) — a
+   per-paradigm mockup value (see state.spread / window.SpreadAPI in
+   app.js). Styled identically to the readhead (testina) sliders —
+   .az-slider-track/.az-slider-thumb — same thin flat track, same flat-pill
+   thumb, no colour fill: a plain position indicator, not a progress bar.
+   No label/icon of its own — the feedback lives on the circle's own
+   position dot instead (see .position-dot below). ───────────────────── */
+.spread-select {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* Decay — small square drag-to-scrub number field, sits just left of the
+   spread track. Vertical drag (Shift = finer steps, like a Blender/Ableton
+   number field) scrubs a 0-5s value; double-click types a value in,
+   triple-click resets (see initDragNumber/initSpreadSelect in app.js).
+   Mockup value only for now — not wired to any DSP or visual effect. */
+.spread-decay {
+  flex: 0 0 auto;
+  margin-right: 1.5rem;
+  width: 4.2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--text-2);
+  background: rgba(128, 128, 128, 0.097);
+  /* border: 1px solid var(--border); */
+  border-radius: var(--r-sm);
+  cursor: ns-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* line-height:1 alone isn't enough to optically centre a monospace font's
+   glyphs — most have asymmetric ascent/descent around their own baseline,
+   so a flex-centred line box can still look off. Matching line-height to
+   the box's own height is the classic fix: it forces this line's leading
+   to fill the box symmetrically regardless of the font's own metrics. */
+#spread-decay-val,
+#sub-level-val { line-height: 2rem; }
+.spread-decay:hover,
+.spread-decay.dragging {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Livello del SUB — stessa scatola del Decay qui accanto (il comportamento
+   comune sta in .hdr-num, sotto): la differenza e' solo il margine, piu'
+   stretto perche' questa sta attaccata all'altra. */
+.sub-level {
+  flex: 0 0 auto;
+  margin-right: 0.4rem;
+  width: 4.2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 2rem;   /* stesso motivo di #spread-decay-val, vedi sopra */
+  color: var(--text-2);
+  background: rgba(128, 128, 128, 0.097);
+  border-radius: var(--r-sm);
+  cursor: ns-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sub-level:hover,
+.sub-level.dragging { color: var(--ink); }
+
+/* ── Scatole numeriche dell'intestazione (SUB, DECAY) ───────────────────
+   A riposo si legge il VALORE. Al passaggio del mouse la scatola dice
+   invece cosa e', perche' e' li' che te lo chiedi. Appena la tocchi —
+   trascinando o digitando — torna il numero, che e' proprio quello che
+   devi vedere mentre lo muovi.
+
+   L'etichetta e' un ::before e non uno span perche' cosi' compare e
+   sparisce da sola: il drag-number scrive solo dentro lo span del valore
+   e non deve sapere niente di tutto questo.
+
+   Sulle specificita', che qui decidono tutto: il valore si nasconde con
+   .hdr-num:hover > span (0,2,1) e riappare con .hdr-num.dragging > span,
+   che ha la STESSA specificita' — quindi vince perche' viene dopo. Per lo
+   stesso motivo le due regole che rispengono l'etichetta stanno in fondo.
+   Mentre digiti, lo span e' gia' nascosto da uno style inline messo da
+   initDragNumber, che batte qualsiasi foglio di stile. */
+.hdr-num > span            { display: inline; }
+.hdr-num::before           { display: none; letter-spacing: .08em; }
+.hdr-num:hover > span      { display: none; }
+.hdr-num:hover::before     { display: inline; }
+.hdr-num.dragging > span   { display: inline; }
+.hdr-num.dragging::before,
+.hdr-num:has(.drag-num-input)::before { display: none; }
+
+#sub-level::before    { content: 'SUB'; }
+#spread-decay::before { content: 'DECAY'; }
+
+/* Type-in field for editable drag-numbers (.spread-decay for now) — sits
+   inline in place of the value text, same box, no chrome of its own. */
+.drag-num-input {
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  font-family: inherit;
+  line-height: 2rem; /* matches .spread-decay's own height — see #spread-decay-val */
+  color: inherit;
+  text-align: center;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.spread-track {
+  position: relative;
+  width: 6rem;
+  height: .25rem;
+  background: var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+/* Generous invisible hit area — same trick as .az-slider-track/
+   .dslider-track::before: the visible track stays thin, but grabbing it
+   shouldn't need pixel-precise aim. */
+.spread-track::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+}
+.spread-thumb {
+  position: absolute;
+  top: 50%;
+  width: .5rem;
+  height: .25rem;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+/* The moving sound-object dot, both flat (circle.js) and isometric
+   (circle-iso.js) views — blurs and grows in place as Spread rises,
+   instead of a decorative stand-in dot in the header. --spread-blur/
+   --spread-scale are set on the root element by render() in
+   initSpreadSelect (app.js), so both views pick them up automatically
+   without either needing to know Spread exists. transform-box/-origin
+   keep the scale centred on the dot itself (an SVG circle) rather than
+   the top-left of the SVG's own viewport, which is the default origin
+   for a shape with no surrounding layout box. */
+.position-dot {
+  /* url(#globo-blur) quando lo Spread e' sopra zero, none altrimenti: vedi
+     il <filter> in index.html e initSpreadSelect in app.js. Non piu'
+     blur(): WebKit non lo applica alle forme dentro un SVG. */
+  filter: var(--spread-filter, none);
+  transform: scale(var(--spread-scale, 1));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ── GS TOGGLE (global / stray) ─────────────────────────────────────────────── */
+.gs-toggle {
+  display: flex;
+  margin-left: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.gs-btn {
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: var(--sz-xs);
+  color: var(--text-2);
+  background: transparent;
+  transition: background 0.1s, color 0.1s;
+}
+.gs-btn + .gs-btn { border-left: 1px solid var(--border-strong); }
+.gs-btn:hover:not(.active) { background: var(--ink-fill); color: var(--text); }
+.gs-btn.active {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ── HEIGHT MODE TOGGLE (semisfera / sfera) ─────────────────────────────────── */
+.mode-toggle {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* margin-bottom: 1rem; */
+  color: var(--ink);
+  background: var(--white);
+  /* border: 1px solid var(--border-strong); */
+  border: none;
+  border-radius: var(--r);
+  background-color: transparent;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+/* .mode-toggle:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+} */
+.mode-toggle .ico { display: none; width: 18px; height: 18px; }
+.mode-toggle[data-mode="hemisphere"] .ico-hemi   { display: block; }
+.mode-toggle[data-mode="sphere"]     .ico-sphere { display: block; }
+
+.height-lbl {
+  font-family: var(--font-mono);
+  font-size: var(--sz-xs);
+  color: var(--text-3);
+  line-height: 1;
+}
+/* Invisible duplicates inside .el-slider-col — reserve the exact same
+   vertical space as .height-track's real "90°"/"0°" labels, so the
+   el-slider-track lines up with .height-range without needing a guessed
+   margin. */
+.el-slider-col .height-lbl {
+  visibility: hidden;
+}
+.height-val {
+  font-size: var(--sz-xs);
+  color: var(--accent);
+  width: 46px;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-align: center;
+  line-height: 1;
+}
+
+/* ── HEIGHT RANGE (dual-handle vertical slider, elevation min/max) ───────────── */
+.height-range {
+  position: relative;
+  flex: 1;
+  width: 2px;
+  min-height: 60px;
+  background: var(--border-strong);
+}
+.height-fill {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: var(--thumb-color, var(--ink));
+}
+.height-thumb {
+  position: absolute;
+  left: 50%;
+  width: 15px;
+  height: 4px;
+  background: var(--thumb-color, var(--ink));
+  transform: translate(-50%, -50%);
+  cursor: ns-resize;
+  transition: background 0.1s;
+}
+.height-thumb:hover { background: #000; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CUSTOM RANGE SLIDERS  —  architectural fader (thin track + black tick thumb)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.param-slider::-webkit-slider-runnable-track,
+.rh-force-slider::-webkit-slider-runnable-track { height: 2px; background: var(--border-strong); border-radius: 0; }
+.param-slider::-moz-range-track,
+.rh-force-slider::-moz-range-track { height: 2px; background: var(--border-strong); border-radius: 0; }
+
+.param-slider::-webkit-slider-thumb,
+.rh-force-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  /* Same 4×10 thumb as .dslider-thumb (the double/exp-slider's custom
+     track) so every slider type in module-params reads at the same
+     visual weight — this used to be 15px tall (margin-top -6.5px to
+     centre it on the 2px track) while .dslider-thumb was already 10px,
+     which is what made some sliders look "longer" than others. */
+  width: 4px; height: 10px; margin-top: -4px;
+  background: var(--ink); border: none; border-radius: 0;
+  transition: background 0.1s;
+}
+.param-slider::-moz-range-thumb,
+.rh-force-slider::-moz-range-thumb {
+  width: 4px; height: 10px; background: var(--ink); border: none; border-radius: 0;
+}
+.param-slider:hover::-webkit-slider-thumb,
+.rh-force-slider:hover::-webkit-slider-thumb { background: #000; }
+.param-slider:hover::-moz-range-thumb,
+.rh-force-slider:hover::-moz-range-thumb { background: #000; }
+.param-slider:focus, .rh-force-slider:focus { outline: none; }
+
+/* ── AZIMUTH SLIDER (readhead A) — standalone bar above the arc on/off
+   buttons, same thin-track-with-thumb look as .pattern-morph-track. ───────── */
+.az-slider-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--pad-x);
+}
+/* Shorter than the full row, but its centre still lands exactly on the
+   circle's own centre (not the row's): centring this fixed-width track
+   together with the .height-control-ghost sibling — same width the ghost
+   already offsets .arc-btn-bar's own centred content by — cancels out to
+   the same centre point regardless of how wide the track itself is. */
+.az-slider-track {
+  flex: 0 0 auto;
+  width: 50%;
+  min-width: 80px;
+  max-width: 240px;
+  position: relative;
+  height: .25rem;
+  background: var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+/* Generous invisible hit area — the visible track stays this thin on
+   purpose, but grabbing it shouldn't require pixel-precise aim. A ::before
+   still counts as part of .az-slider-track for click/mousedown purposes
+   (events on it target the real element), so the existing drag handler
+   needs no changes. Only expands the thickness (vertical); the length
+   (horizontal, which the drag math actually reads) is untouched. */
+.az-slider-track::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+}
+.az-slider-thumb {
+  position: absolute;
+  top: 50%;
+  width: .5rem;
+  height: .25rem;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+/* ── ELEVATION SLIDER (readhead H) — standalone vertical bar, a sibling of
+   .height-control itself (see .el-slider-col in main.css), same look as the
+   azimuth one above just rotated. Same flex:1-in-a-column sizing
+   .height-range itself uses, so the two end up the same length. */
+.el-slider-track {
+  position: relative;
+  flex: 1;
+  width: .25rem;
+  min-height: 60px;
+  background: var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+/* Same generous invisible hit area as .az-slider-track::before, rotated:
+   expands the thickness (horizontal) only, leaving the length (vertical,
+   which the drag math reads) untouched. */
+.el-slider-track::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 0;
+  bottom: 0;
+}
+.el-slider-thumb {
+  position: absolute;
+  left: 50%;
+  width: .25rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+/* ── READHEAD BAR (ease/intensity controls) — parked, see the HTML comment
+   above #readhead-bar. Kept fully live under the hood, just not shown. ──── */
+.rh-dots {
+  position: relative;
+  height: 4px;
+  pointer-events: none;
+}
+.rh-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.rh-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  /* margin-left: 14px; */
+}
+
+.rh-ease-select { position: relative; }
+.rh-ease-btn {
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.rh-ease-btn:hover { background: var(--ink-fill); }
+.rh-ease-btn.open  { background: var(--ink-fill); border-color: var(--accent); }
+
+/* Closed button shows only the active curve as a small icon (text stays
+   in the dropdown, where there's room for it) — same show/hide-by-attribute
+   pattern as .mode-toggle's hemisphere/sphere icons. */
+.rh-ease-btn .ico { display: none; width: 9px; height: 9px; }
+.rh-ease-btn[data-ease="in"]     .ico-ease-in     { display: block; }
+.rh-ease-btn[data-ease="out"]    .ico-ease-out    { display: block; }
+.rh-ease-btn[data-ease="double"] .ico-ease-double { display: block; }
+.rh-ease-btn[data-ease="random"] .ico-ease-random { display: block; }
+
+.rh-ease-menu {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  box-shadow: 0 2px 8px rgba(26, 25, 23, 0.14);
+  z-index: 20;
+}
+.rh-ease-menu[hidden] { display: none; }
+
+.rh-ease-choice {
+  font-family: var(--font-mono);
+  padding: 5px 8px;
+  font-size: var(--sz-xs);
+  color: var(--text);
+  text-align: left;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+.rh-ease-choice:hover  { background: var(--ink-fill); }
+.rh-ease-choice.active { background: var(--ink-fill); font-weight: 600; }
+
+.rh-force-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 56px;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rh-force-val {
+  font-size: var(--sz-xs);
+  color: var(--text-2);
+  min-width: 28px;
+}
+
+.rh-rand-btn {
+  font-size: 11px;
+  color: var(--text-3);
+  padding: 1px 2px;
+  border-radius: var(--r-sm);
+  transition: color 0.1s, background 0.1s;
+}
+.rh-rand-btn:hover { color: var(--accent); background: var(--accent-fill); }
+/* ── HANDLE EDITOR popup (double-click precise value entry) ──────────────────── */
+#circle-handle-editor {
+  position: fixed;
+  z-index: 2000;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.14);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 148px;
+}
+.che-label {
+  font-size: var(--sz-xs);
+  color: var(--text-3);
+  white-space: nowrap;
+  user-select: none;
+}
+.che-input {
+  font-family: var(--font-mono);
+  font-size: var(--sz-base);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  padding: 3px 6px;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  -moz-appearance: textfield;
+}
+.che-input::-webkit-inner-spin-button,
+.che-input::-webkit-outer-spin-button { opacity: 0.4; }
+.che-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-fill); }
+
+/* Standalone numeric setting inline in a param-row (e.g. Audio's
+   Direct Smooth) — same look as .che-input, fixed compact width */
+.param-numbox { width: 70px; flex: 0 0 70px; text-align: center; }
+/* ── SPAT SELECTOR (header, left of settings button) ───────────────────────── */
+.spat-select { position: relative; }
+.spat-btn {
+  height: 28px;
+  width: 5rem;
+  padding: 0 8px;
+  font-size: var(--sz-base);
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.spat-btn:hover { background: var(--ink-fill); }
+.spat-btn.open  { background: var(--ink-fill); }
+
+.spat-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  box-shadow: 0 2px 8px rgba(26, 25, 23, 0.14);
+  z-index: 20;
+}
+.spat-menu[hidden] { display: none; }
+
+.spat-choice {
+  padding: 5px 8px;
+  font-size: var(--sz-base);
+  color: var(--text);
+  text-align: left;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+.spat-choice:hover  { background: var(--ink-fill); }
+.spat-choice.active { background: var(--ink-fill); font-weight: 600; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODULE PARAMETER PANELS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.empty-hint {
+  font-size: var(--sz-base);
+  color: var(--text-3);
+  font-style: italic;
+  padding: 4px 0;
+}
+
+/* Aleatorio: per-zone probability weights — one compact numeric cell per
+   zone slot, tinted with the zone's own colour (greyed via .disabled-ui when
+   that zone is off) */
+.zone-weights {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 10px;
+}
+@container (min-width: 300px) {
+  .zone-weights { grid-template-columns: repeat(4, 1fr); }
+}
+.zw-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  transition: opacity 0.12s;
+}
+.zw-idx {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+  font-size: 9px;
+  font-weight: bold;
+  color: #fff;
+  background: var(--arc-color);
+  border-radius: 50%;
+}
+.zw-input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 3px;
+  font-size: var(--sz-xs);
+  text-align: center;
+  border-color: var(--arc-color);
+}
+/* Label above the grid, which then gets the panel's full width */
+.module-params .param-row.zw-row { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.zw-row .zone-weights { flex: none; }
+.module-params .param-row.zw-row .param-name { width: auto; text-align: left; }
+.module-params .zw-row .zw-head { width: 100%; }
+/* Collapsible header (click the label) */
+.module-params .zw-row .zw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.zw-head:hover { color: var(--ink); }
+.zw-state { margin-left: auto; margin-right: 6px; font-size: var(--sz-xs); color: var(--text-3); }
+.zw-state[hidden] { display: none; }
+.zw-chevron {
+  width: 0;
+  height: 0;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 4px solid currentColor;
+  transition: transform 0.12s;
+}
+.zw-row.collapsed .zw-chevron { transform: rotate(90deg); }
+.zw-row.collapsed .zone-weights { display: none; }
+/* Draggable number: vertical scrub cursor, kept for the whole drag */
+.zw-input { cursor: ns-resize; }
+.zw-input:focus { cursor: text; }
+body.zw-dragging, body.zw-dragging * { cursor: ns-resize !important; user-select: none; }
+/* Cells are too narrow for the native spinner — type or use arrow keys / wheel */
+.zw-input { -webkit-appearance: none; appearance: none; }
+.zw-input::-webkit-inner-spin-button,
+.zw-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; display: none; }
+
+/* Diretto mode: readhead / spat / transport don't apply — no movement to control */
+.disabled-ui {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.param-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.param-name {
+  /* font-size: var(--sz-base); */
+  font-size: x-large;
+  color: var(--text-2);
+  min-width: 88px;
+  flex-shrink: 0;
+  /* color: red; */
+}
+
+.param-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.param-value {
+  font-family: var(--font-mono);
+  font-size: var(--sz-xs);
+  color: var(--text-2);
+  min-width: 32px;
+  text-align: right;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── PARADIGM PARAMS layout (module-params + the persistent Speed row
+   above it) — smaller label, freeing more width for the control itself,
+   and a touch of breathing room that scales gently with the window size
+   (clamped so it never gets cramped or comically wide). Scoped here
+   rather than on the base .param-row/.param-name so the Audio/
+   Rig tabs in the secondary panel, which reuse those same base classes,
+   are unaffected. ─────────────────────────────────────────────────────── */
+/* Every row (sliders, double slider, toggles, speed) shares one grid, so
+   all the paradigms read the same. The params card can get very narrow, so
+   by default the label sits on its own line above the control (never cut
+   off), with the value to the right of the control; once the card is wide
+   enough the label moves inline in a fixed left column. */
+.params-section { container-type: inline-size; }
+
+.module-params .param-row,
+.params-speed-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  column-gap: 8px;
+  row-gap: 4px;
+  align-items: center;
+  min-height: 16px;
+}
+.module-params .param-row { margin-bottom: clamp(8px, 1.2vh, 14px); }
+
+.module-params .param-name,
+.params-speed-row .param-name {
+  grid-column: 1 / -1;
+  font-size: 10px;
+  width: auto;
+  min-width: 0;
+  line-height: 1.2;
+  white-space: normal;
+}
+/* Control: first column, taking all the room */
+.module-params .param-row > :nth-child(2),
+.params-speed-row > :nth-child(2) { grid-column: 1; min-width: 0; }
+.module-params .param-slider { width: 100%; }
+/* Fixed width, same for every row type, so the control next to it is
+   always the same length whichever row it is; wide enough for the widest
+   value ("40 – 120 ms") and never clipped. */
+.module-params .param-value,
+.params-speed-row .param-value {
+  grid-column: 2;
+  font-size: 10px;
+  width: 64px;
+  min-width: 0;
+  overflow: visible;
+  white-space: nowrap;
+  text-align: right;
+}
+/* Toggles have no value column: the segmented control spans the whole row */
+.module-params .param-row > .mtoggle { grid-column: 1 / -1; }
+
+@container (min-width: 380px) {
+  .module-params .param-row,
+  .params-speed-row {
+    grid-template-columns: 92px minmax(0, 1fr) 64px;
+    row-gap: 0;
+  }
+  .module-params .param-name,
+  .params-speed-row .param-name { grid-column: 1; }
+  .module-params .param-row > :nth-child(2),
+  .params-speed-row > :nth-child(2) { grid-column: 2; }
+  .module-params .param-value,
+  .params-speed-row .param-value { grid-column: 3; }
+  .module-params .param-row > .mtoggle { grid-column: 2 / -1; }
+}
+
+/* A param-row whose label is too long to sit on one line next to its
+   control */
+.param-row.wrap { align-items: flex-start; }
+.param-row.wrap .param-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.3;
+}
+
+/* Standalone on/off toggle — same look as .gs-btn / .spat-btn */
+.bool-toggle {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  font-size: var(--sz-xs);
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+.bool-toggle:hover { background: var(--ink-fill); }
+.bool-toggle.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+/* ── TOGGLE / MULTITOGGLE ──────────────────────────────────────────────────────
+   Segmented control with the option names written in the segments (see
+   toggleRow in modules.js): a soft track with the active option as a dark
+   pill, instead of a row of long empty boxes. Fills the rest of the row. */
+.mtoggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  height: 22px;
+  box-sizing: border-box;
+  background: var(--ink-fill);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.mtoggle-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  color: var(--text-2);
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--r) - 1px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s, color 0.1s;
+}
+.mtoggle-seg:hover:not(.active) { background: rgba(26, 25, 23, 0.07); color: var(--text); }
+.mtoggle-seg.active { background: var(--ink); color: #fff; }
+
+/* ── SVG HANDLES (circle) ──────────────────────────────────────────────────── */
+.svg-handle { cursor: grab; }
+.svg-handle:active { cursor: grabbing; }
+
+/* Trim handle hover: enlarged via JS (r attribute) + CSS filter */
+.trim-handle { cursor: ew-resize; }
+.trim-handle:hover .trim-dot-el {
+  r: 5.5;
+  filter: drop-shadow(0 0 2px var(--accent));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECONDARY PANEL COMPONENTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── SPAT TYPE LIST (Audio tab) ─────────────────────────────────────────────── */
+.spat-list { display: flex; flex-direction: column; gap: 3px; }
+.spat-item {
+  padding: 6px 10px;
+  font-size: var(--sz-base);
+  border-radius: var(--r);
+  cursor: pointer;
+  color: var(--text-2);
+  transition: background 0.1s, color 0.1s;
+  border: 1px solid transparent;
+}
+.spat-item:hover  { background: var(--ink-fill); }
+.spat-item.active {
+  background: var(--ink-fill);
+  color: var(--ink);
+  border-color: var(--border-strong);
+  font-weight: 600;
+}
+
+/* ── SPEAKER LIST (Rig tab) ─────────────────────────────────────────────────── */
+.speaker-list { display: flex; flex-direction: column; }
+.speaker-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--sz-base);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.speaker-item:last-child { border-bottom: none; }
+.speaker-item:hover    { background: var(--ink-fill); }
+.speaker-item.selected { background: var(--ink-fill); }
+.speaker-item.dragging { opacity: 0.4; }
+
+/* Grip handle — grabbing anywhere else on the row would fight with the
+   scrub inputs, the membership checkbox, and click-to-select. */
+.rig-drag-handle {
+  flex-shrink: 0;
+  width: 14px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  cursor: grab;
+}
+.rig-drag-handle:hover { color: var(--text-2); }
+.rig-drag-handle .ico { width: 12px; height: 12px; }
+.rig-drag-spacer { width: 14px; flex: 0 0 14px; }
+body.rig-reordering, body.rig-reordering * { cursor: grabbing !important; user-select: none; }
+
+/* Column header row above the list — same fixed widths as the rows, so the
+   per-row inline numboxes line up under their label */
+.rig-list-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 2px 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2px;
+}
+.rig-col-lbl {
+  width: 42px;
+  flex: 0 0 42px;
+  font-size: var(--sz-xs);
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+.rig-tag-lbl { width: 20px; flex: 0 0 20px; font-size: var(--sz-xs); color: var(--text-3); text-transform: uppercase; letter-spacing: 0.03em; text-align: center; }
+
+.speaker-num {
+  width: 18px;
+  flex: 0 0 18px;
+  font-size: var(--sz-xs);
+  color: var(--text-3);
+  cursor: pointer;
+}
+.speaker-name {
+  flex: 1 1 34px;
+  min-width: 0;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: text;
+}
+.speaker-name-input {
+  flex: 1 1 34px;
+  min-width: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  padding: 1px 3px;
+}
+
+/* Inline position numboxes — all equally sized (Az/El/Dist/X/Y/Z), draggable
+   (vertical scrub) as well as directly typeable */
+.rig-input {
+  width: 42px;
+  flex: 0 0 42px;
+  font-size: var(--sz-sm);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 3px 4px;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.rig-input::-webkit-inner-spin-button,
+.rig-input::-webkit-outer-spin-button { opacity: 0; }
+.rig-input:focus { outline: none; border-color: var(--border-strong); background: var(--white); }
+.rig-scrub { cursor: ns-resize; }
+body.rig-scrubbing, body.rig-scrubbing * { cursor: ns-resize !important; user-select: none; }
+
+/* Per-speaker subset tag — one of the 16 fixed letters (A-P), never more
+   than one at a time, so this is a plain button (click opens the picker,
+   see .rig-tag-picker), not a checkbox. Letters only, no color: color is
+   already spoken for by the zone/arc palette elsewhere in the app, and
+   reusing it here for an unrelated grouping would just be confusing. */
+.rig-tag {
+  width: 20px;
+  height: 16px;
+  flex-shrink: 0;
+  font-size: var(--sz-xs);
+  color: var(--text-2);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  transition: background 0.1s, border-color 0.1s;
+}
+.rig-tag:hover { background: var(--ink-fill); border-color: var(--text-3); }
+
+/* Popup opened by clicking a row's tag — compact letter grid (16 items
+   would make a tall vertical list like the app's other dropdowns), same
+   floating-panel chrome as .rh-ease-menu/.spat-menu. Targeted by #id, not
+   .class — the element in rig.js only ever gets an id (same convention as
+   circle.js's #circle-handle-editor popup). */
+#rig-tag-picker {
+  position: fixed;
+  z-index: 2000;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 5px;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+}
+.rig-tag-choice {
+  width: 24px;
+  height: 24px;
+  font-size: var(--sz-xs);
+  color: var(--text-2);
+  background: transparent;
+  border-radius: var(--r-sm);
+  transition: background 0.1s, color 0.1s;
+}
+.rig-tag-choice:hover { background: var(--ink-fill); }
+.rig-tag-choice.active {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ── RIG TAB — left column: iso viz on top, active-subset list below ─────────── */
+.settings-left.rig-left {
+  flex: 0 0 260px; /* overridden inline once the vertical divider is dragged, see rig.js */
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.settings-right.rig-right { flex: 1; min-width: 0; }
+
+/* Viz gets ~2/3 of the column, the subset list ~1/3 — plain CSS flex-grow
+   ratio, so there's no layout jump waiting for JS to measure anything on
+   first paint; dragging .panel-resize-handle-h switches the list panel
+   over to a fixed pixel height instead (see bindVResize in rig.js). */
+.rig-viz-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3px horizontal divider between the viz and the subset list — same
+   look/behavior as .panel-resize-handle, just the perpendicular axis. */
+.panel-resize-handle-h {
+  height: 3px;
+  width: 100%;
+  flex-shrink: 0;
+  cursor: row-resize;
+  background: var(--border);
+  transition: background 0.15s;
+  position: relative;
+  z-index: 2;
+}
+.panel-resize-handle-h:hover,
+.panel-resize-handle-h.dragging { background: var(--ink); }
+
+.rig-subset-panel {
+  flex: 0 0 60px; /* collapsed to its minimum by default — drag the divider up for more room */
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  background: var(--white); /* was transparent — let the viz/whatever's behind show through the gaps */
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 4px 4px;
+}
+.rig-subset-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 2px;
+  border-bottom: 1px solid var(--border);
+}
+.rig-subset-row:last-child { border-bottom: none; }
+.rig-subset-letter {
+  flex: 0 0 16px;
+  width: 16px;
+  font-size: var(--sz-xs);
+  font-weight: 700;
+  color: var(--text-2);
+  text-align: center;
+}
+.rig-subset-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--sz-base);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rig-subset-name-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  padding: 1px 3px;
+}
+.rig-subset-edit {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  border-radius: var(--r-sm);
+  transition: background 0.1s, color 0.1s;
+}
+.rig-subset-edit .ico { width: 12px; height: 12px; }
+.rig-subset-edit:hover { background: var(--ink-fill); color: var(--text-2); }
+
+/* ── AUDIO TAB — same column spacing as the Rig tab, smaller type scale
+   Scoped to
+   .audio-left/.audio-right so Rig is unaffected. ─────────────────────────── */
+.settings-left.audio-left  { flex: 0 0 260px; }
+.settings-right.audio-right { flex: 1; min-width: 0; }
+.audio-left .spat-item { font-size: var(--sz-sm); padding: 5px 8px; }
+.audio-right .param-name { font-size: var(--sz-sm); }
+.audio-right .param-value { font-size: var(--sz-xs); }
+.audio-right .gs-btn { font-size: 8px; }
+
+/* Isometric placement preview */
+.rig-viz {
+  width: 100%;
+  /* border: 1px solid var(--border); */
+  border-radius: var(--r-md);
+  background: var(--white);
+  padding: 8px;
+  max-width: 80vh;
+}
+.rig-viz svg { cursor: grab; }
+body.rig-viz-rotating, body.rig-viz-rotating * { cursor: grabbing !important; user-select: none; }
+.rig-dot, .rig-dot-label { cursor: pointer; }
+.rig-dot-label {
+  font-size: 7px;
+  fill: var(--text-2);
+  text-anchor: middle;
+  user-select: none;
+}
+
+/* Shared "+" / delete toolbar (speaker list) */
+.rig-toolbar {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0;
+}
+.rig-tool-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.rig-tool-btn .ico { width: 13px; height: 13px; }
+.rig-tool-btn:hover:not(:disabled) { background: var(--ink-fill); }
+.rig-tool-btn:disabled { opacity: 0.3; pointer-events: none; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Arc button bar + Pattern presets bar
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Arc button bar (own row below the circle) ────────────────────────────── */
+.arc-btn-bar-wrap {
+  /* flex: 0 0 32px; */
+  display: flex;
+  align-items: center;
+  padding: 0 var(--pad-x);
+  /* border-top: 1px solid var(--border); */
+  margin-bottom: 1.15rem;
+  margin-top: .5rem;
+  background: var(--surface);
+  max-height: fit-content;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.14s ease, visibility 0s linear 0s;
+}
+/* Collapsing this via display:none would remove it from .circle-section's
+   flex column, letting .circle-area (flex:1) grow to fill the freed height
+   and shove .az-slider-wrap down with it. visibility:hidden keeps the row's
+   height reserved instead, so nothing above/below it shifts — only the
+   colour boxes themselves disappear. display:flex re-asserted because
+   [hidden] alone would still lose to the plain display:flex rule above at
+   equal specificity (same gotcha as .circle-svg[hidden] elsewhere). Opacity
+   does the actual fade; visibility's own transition is delayed until the
+   fade-out finishes so it doesn't just snap away — same show/hide-with-a-
+   fade recipe as .arc-btn-bar-wrap[hidden] and .pattern-sidebar[hidden]. */
+.arc-btn-bar-wrap[hidden] {
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.14s ease, visibility 0s linear 0.14s;
+}
+
+.arc-btn-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 4px;
+  overflow: visible;
+}
+
+/* Invisible — mirrors .height-control's footprint (mode-toggle width + its
+   margin-right) so the centered patches line up with the circle itself,
+   not with the full width of the row. */
+.height-control-ghost {
+  flex: 0 0 auto;
+  width: 2rem;
+  margin-right: .7rem;
+  visibility: hidden;
+}
+
+/* Invisible — mirrors .pattern-sidebar's own footprint on the left (see
+   .circle-area's padding-left) so centred content (the arc buttons, the
+   azimuth slider) lines up with the circle's actual (now more centred)
+   position instead of the row's full width. Half of .circle-area's
+   padding-left, since centring within a row that has extra space on ONE
+   side only shifts the centre by half that extra space. */
+.pattern-sidebar-ghost {
+  flex: 0 0 auto;
+  width: 22px;
+  visibility: hidden;
+}
+
+.arc-btn {
+  width: 18px;
+  height: 16px;
+  border: 1.5px solid var(--arc-color, var(--border));
+  border-radius: var(--r-sm, 3px);
+  background: transparent;
+  color: var(--arc-color, var(--text-3));
+  font-size: 8px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0.38;
+  transition: opacity 0.1s, box-shadow 0.1s;
+  line-height: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arc-btn.active {
+  background: var(--arc-color, var(--accent));
+  color: #fff;
+  opacity: 1;
+}
+
+.arc-btn:not(.active):hover { opacity: 0.8; }
+.arc-btn.active:hover       { opacity: 0.85; }
+
+/* Ring indicator for the currently selected arc */
+.arc-btn.selected {
+  box-shadow: 0 0 0 2px var(--text);
+  opacity: 1;
+}
+
+/* ── Pattern presets ("mega slider") — floats over the circle's left edge,
+   between #pair-btn (above) and #speaker-viz-toggle (below), in the same
+   left:8px column. Same widget as before (16 numbered slots + a morph
+   track to blend between them), just rotated 90°: the slot row is now a
+   slot column, and the morph track sits beside it instead of underneath
+   it. Collapses via #pattern-sidebar-tab (see .edge-tab below). ─────────── */
+.pattern-sidebar {
+  position: absolute;
+  left: 8px;
+  top: 42px;    /* clears #pair-btn (26px + 8px inset + 8px gap) */
+  bottom: 42px; /* clears #speaker-viz-toggle, same footprint */
+  width: 32px;
+  z-index: 5;
+  display: flex;
+  flex-direction: row;
+  gap: 3px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.14s ease, visibility 0s linear 0s;
+}
+/* Same fade recipe as .arc-btn-bar-wrap[hidden]: opacity does the fade,
+   visibility's transition is delayed until the fade-out finishes so the
+   sidebar doesn't just snap away, display:flex re-asserted since it's
+   absolutely positioned anyway and doesn't need display:none to avoid
+   reserving layout space. */
+.pattern-sidebar[hidden] {
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.14s ease, visibility 0s linear 0.14s;
+}
+
+.pattern-bar-v {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+/* Individual slot marker */
+.pslot {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-family: var(--font-mono);
+  color: var(--text-3);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  transition: background 0.07s, color 0.07s;
+  position: relative;
+  z-index: 0;
+}
+.pslot:first-child { border-top: 1px solid var(--border); }
+
+/* Slot has saved arc data */
+.pslot.filled { color: var(--text-2); background: var(--bg); }
+
+/* The slot at the current (rounded) pattern position */
+.pslot.active {
+  color: var(--ink);
+  background: var(--border-strong);
+  font-weight: 700;
+}
+
+/* One of the two slots being morphed between */
+.pslot.morphing {
+  color: var(--ink);
+  background: rgba(26, 25, 23, 0.045);
+  opacity: 0.7;
+}
+
+/* Shift-dragging a slot to reorder it: the slot being picked up dims and
+   gets a dashed outline, the slot it would land on turns solid black */
+.pslot.reorder-source {
+  opacity: 0.35;
+  outline: 1.5px dashed var(--border-strong);
+  outline-offset: -1.5px;
+}
+.pslot.reorder-target {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+body.reordering-preset, body.reordering-preset * { cursor: grabbing !important; user-select: none; }
+
+/* Morph track — thin bar beside the slot column; drag the darker thumb
+   inside it to blend continuously between existing presets. */
+.pattern-morph-track-v {
+  position: relative;
+  flex: 0 0 auto;
+  width: .25rem;
+  height: 100%;
+  background: var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pattern-morph-thumb-v {
+  position: absolute;
+  left: 50%;
+  width: .25rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+/* ── EDGE TABS — collapse/expand the mega slider (left) and the arc colour
+   boxes (bottom). Plain grey triangle poking out from the edge — no button
+   chrome (no box/border/background), drawn with the CSS border-triangle
+   trick on ::before so there's no icon markup to keep in sync. The button
+   itself is a slightly bigger, invisible hit-area around the small visible
+   triangle, so it stays easy to click without looking bulky. ────────────── */
+.edge-tab {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.edge-tab::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  transition: border-color 0.12s, transform 0.12s;
+}
+.edge-tab-left {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 22px;
+}
+.edge-tab-left::before {
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 6px solid var(--border-strong);
+}
+.edge-tab-left:hover::before { border-right-color: var(--text-2); }
+/* Flips to point the other way once the sidebar is collapsed — always
+   points in the direction that would reveal more. */
+.edge-tab-left.collapsed::before { transform: scaleX(-1); }
+.edge-tab-bottom {
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 10px;
+}
+/* Points down (toward its own edge), same convention as .edge-tab-left
+   pointing left (toward its own edge) — flips up once collapsed. */
+.edge-tab-bottom::before {
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--border-strong);
+}
+.edge-tab-bottom:hover::before { border-top-color: var(--text-2); }
+.edge-tab-bottom.collapsed::before { transform: scaleY(-1); }
+
+/* ── DOUBLE SLIDER (dual-handle min/max range) ─────────────────────────────────
+   Shared by the persistent Speed row and any per-paradigm double-slider
+   param (see doubleSliderRow in modules.js). Speed's own exponential-curve/
+   merge/lock behaviour (initSpeedRange in app.js) only ever touches these
+   elements by id, never by class, so the same look is free to be reused
+   as-is for plain linear double sliders elsewhere. */
+.dslider-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 2px;
+  background: var(--border-strong);
+  cursor: pointer;
+}
+/* Generous invisible hit area — the visible track is only 2px tall, far
+   thinner than a comfortable click/double-click target. A ::before still
+   counts as part of .dslider-track for event purposes (its target resolves
+   to the real element), so drag/dblclick anywhere in this taller zone
+   works exactly like clicking the thin line itself, not just wherever a
+   thumb happens to be sitting. */
+.dslider-track::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+}
+.dslider-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--ink);
+}
+.dslider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 10px;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  transition: background 0.1s;
+}
+.dslider-thumb:hover { background: #000; }
+.dslider-thumb.locked { display: none; }
+.dslider-val [hidden] { display: none; }
+/* Double-click merges min/max into one value (Speed only — see toggleMerge
+   in app.js) — only the redundant second thumb hides; the value on the
+   right keeps showing the (now-shared) number on both sides of the dash. */
+.dslider-thumb.merged-hidden { display: none; }
+
+/* Value pair to the right of the track: two numbers with a dash between —
+   same slot every other row type shows its own single value in. Also a
+   flex container itself (for the centred dash + gap), so justify-content
+   does the right-alignment here — .param-value's own text-align has no
+   effect once its display switches to flex. */
+.dslider-val {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 3px;
+}
+.dslider-sep { color: var(--text-3); }
+
+/* Unit-of-measure suffix, tight against whatever value it follows (single
+   slider or double-slider pair) — see sliderRow/doubleSliderRow in
+   modules.js and the Speed row in index.html. Static text for most
+   params; Speed's own copy (#speed-unit) is the one exception that
+   updates live between "ms"/"s" (see initSpeedRange in app.js). */
+.unit-suffix {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-3);
+  margin-left: 1px;
+  flex-shrink: 0;
+}
+
+/* ── TRANSPORT MOCK NUMBER (in .transport-group-mini) — a borderless,
+   backgroundless drag-to-scrub number, sized to sit inside the slimmer
+   .transport-card without adding its own box chrome. Pure UI mockup, not
+   wired to any parameter yet (see initTransportMockNumber in app.js). ─── */
+.transport-mock {
+  width: 30px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: var(--text-2);
+  background: transparent;
+  border: none;
+  cursor: ns-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.transport-mock:hover,
+.transport-mock.dragging {
+  color: var(--ink);
+}
+/* See the comment on #spread-decay-val — same fix, matched to this box's
+   own 18px height. */
+#transport-mock-val { line-height: 18px; }
+
+.transport-toggle {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  transition: background 0.12s, color 0.12s, transform 0.08s;
+}
+.transport-toggle:hover   { /*background: var(--accent);*/ border-color: var(--accent); }
+.transport-toggle:active  { transform: scale(0.94); }
+.transport-toggle .ico { display: none; width: 10px; height: 10px; }
+.transport-toggle[data-state="paused"]  .ico-play  { display: block; }
+.transport-toggle[data-state="playing"] .ico-pause { display: block; }
+
+/* Collapsible Elevation LFO group */
+.module-params .lfo-group { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+.lfo-head {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; background: none; border: 0; padding: 0;
+  font-family: inherit; font-size: inherit; color: var(--text-2, inherit); cursor: pointer;
+}
+.lfo-head:hover { color: var(--ink); }
+.lfo-group.collapsed .zw-chevron { transform: rotate(90deg); }
+.lfo-group.collapsed .lfo-body { display: none; }
+.lfo-body, .lfo-controls { display: flex; flex-direction: column; gap: 6px; }
+.lfo-controls.disabled { opacity: 0.35; pointer-events: none; }

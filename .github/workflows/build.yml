@@ -1,0 +1,68 @@
+# Compila il plugin per Mac e per Windows a ogni push su main.
+# Il risultato si scarica dalla pagina della singola esecuzione, in fondo,
+# alla voce "Artifacts": uno zip per sistema, con dentro Globo.vst3.
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:        # anche a mano, dal bottone "Run workflow"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false      # se Windows fallisce, Mac finisce lo stesso (e viceversa)
+      matrix:
+        include:
+          - os: macos-latest
+            nome: mac
+          - os: windows-latest
+            nome: windows
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- Windows: la finestra web ha bisogno del pacchetto WebView2 -------
+      - uses: nuget/setup-nuget@v2
+        if: runner.os == 'Windows'
+      - name: WebView2
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          nuget install Microsoft.Web.WebView2 -OutputDirectory "$env:RUNNER_TEMP\webview2"
+          "WEBVIEW2_DIR=$env:RUNNER_TEMP\webview2" >> $env:GITHUB_ENV
+
+      # --- configurazione ---------------------------------------------------
+      - name: Configura (Mac, Intel + Apple Silicon)
+        if: runner.os == 'macOS'
+        run: cmake -S plugin -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64"
+
+      - name: Configura (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: cmake -S plugin -B build "-DJUCE_WEBVIEW2_PACKAGE_LOCATION=$env:WEBVIEW2_DIR"
+
+      # --- compilazione -----------------------------------------------------
+      - name: Compila
+        run: cmake --build build --config Release --parallel
+
+      # --- pacchetto --------------------------------------------------------
+      - name: Firma e impacchetta (Mac)
+        if: runner.os == 'macOS'
+        run: |
+          codesign --force --deep --sign - build/GloboPlugin_artefacts/Release/VST3/Globo.vst3
+          ditto -c -k --keepParent build/GloboPlugin_artefacts/Release/VST3/Globo.vst3 Globo-mac.zip
+
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
+        with:
+          name: Globo-mac
+          path: Globo-mac.zip
+
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: Globo-windows
+          path: build/GloboPlugin_artefacts/Release/VST3/

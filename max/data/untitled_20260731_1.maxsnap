@@ -1,0 +1,44 @@
+{
+	"filetype" : "C74Snapshot",
+	"version" : 2,
+	"minorversion" : 0,
+	"name" : "untitled",
+	"origin" : "ce485f27-86a8-11f1-9f27-c2203eef32b7",
+	"type" : "rnbo",
+	"subtype" : "",
+	"embed" : 1,
+	"snapshot" : 	{
+		"__sps" : 		{
+			"scalatura" : 			{
+
+			}
+,
+			"p_obj-4" : 			{
+				"perimetralElevation" : 				{
+					"value" : 0.0
+				}
+,
+				"direction" : 				{
+					"value" : 0.0
+				}
+,
+				"velMax" : 				{
+					"value" : 200.0
+				}
+,
+				"active" : 				{
+					"value" : 0.0
+				}
+
+			}
+,
+			"scalatura[1]" : 			{
+
+			}
+
+		}
+,
+		"__presetid" : "ce485f27-86a8-11f1-9f27-c2203eef32b7"
+	}
+
+}

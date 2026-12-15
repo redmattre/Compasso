@@ -1,0 +1,26 @@
+{
+	"filetype" : "C74Snapshot",
+	"version" : 2,
+	"minorversion" : 0,
+	"name" : "lfo_1.rnbopat",
+	"origin" : "lfo_1.rnbopat",
+	"type" : "rnbo",
+	"subtype" : "",
+	"embed" : 0,
+	"snapshot" : 	{
+		"lfoWave" : 		{
+			"value" : 0.0
+		}
+,
+		"lfoFrequency" : 		{
+			"value" : 5.0
+		}
+,
+		"lfoDepth" : 		{
+			"value" : 0.167
+		}
+,
+		"__presetid" : "lfo_1.rnbopat"
+	}
+
+}
