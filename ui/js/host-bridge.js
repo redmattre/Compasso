@@ -83,12 +83,29 @@
       juce.backend.addEventListener('globoShared', function (m) { if (m) cb(m.group, m.payload); });
     },
 
+    /* --- salvare un file --------------------------------------------------
+       Dentro la finestra web di un plugin un "download" non va da nessuna
+       parte. Il file lo scrive quindi il plugin, dopo aver aperto la sua
+       finestra "Salva con nome". E' un servizio generico: un nome proposto
+       e un testo. La risposta arriva a cb: { ok, name } oppure { ok: false }. */
+    saveFile: function (nome, testo, cb) {
+      attesaSalvataggio = cb || null;
+      juce.backend.emitEvent('globoSaveFile', { name: String(nome), text: String(testo) });
+    },
+
     /* --- la scheda Network ------------------------------------------------ */
     syncInfo: function () { return sincronia; },
     setSync:  function (cfg) {
       juce.backend.emitEvent('globoSyncSet', { enabled: !!cfg.enabled, basePort: cfg.basePort | 0 });
     }
   };
+
+  var attesaSalvataggio = null;
+  juce.backend.addEventListener('globoFileSaved', function (r) {
+    var cb = attesaSalvataggio;
+    attesaSalvataggio = null;
+    if (cb) cb(r || { ok: false });
+  });
 
   var sincronia = iniziale.sync || null;
   juce.backend.addEventListener('globoSyncInfo', function (info) {

@@ -121,6 +121,171 @@ Due sole funzioni, le stesse in Max e nel plugin:
 
 In Max le fornisce jweb. Nel plugin le ricrea `ui/js/host-bridge.js`.
 
+## Aggiungere un parametro
+
+Un parametro nuovo ha due capi: il motore (RNBO) e l'interfaccia. Verso la
+DAW si collega da solo; verso l'interfaccia serve una riga scritta a mano.
+Il C++ non si tocca mai.
+
+### 1. Nel patcher RNBO
+
+Aggiungi l'oggetto `param`, con valore iniziale, minimo e massimo:
+
+```
+param jitter 0. @min 0. @max 1.
+```
+
+Poi riesporta in `export/` (vedi *Il lavoro di tutti i giorni*).
+
+Da questo momento, senza fare altro:
+
+- il plugin lo conosce, perché l'elenco dei parametri lo legge dall'export;
+- la DAW lo vede come parametro automabile;
+- il suo valore viene salvato nel progetto della DAW.
+
+**Il nome completo.** Un parametro dentro un subpatcher prende davanti il
+nome del subpatcher: `jitter` dentro `[p aleatorio]` si chiama
+`aleatorio/jitter`. Vale anche per i `gen~` con un nome e per i subpatcher
+annidati (`perimetro/lfo/lfoDepth`). Per non sbagliare, il nome esatto si
+legge nell'export: cerca `"paramId"` in `export/description.json`.
+
+### 2. Il controllo nell'interfaccia
+
+Dipende da dove lo vuoi.
+
+**In un pannello di paradigma** (`ui/js/modules.js`). Ogni paradigma ha la
+sua funzione, `renderPerimetro`, `renderAleatorio`…, che elenca i controlli.
+Si aggiunge una riga usando i mattoni già pronti:
+
+```js
+${sliderRow('a-jitter', 'Jitter', 0, 100, 0, '%', 'testo del tooltip')}
+```
+
+Gli argomenti sono: identificativo, etichetta, minimo, massimo, valore
+iniziale, unità. L'identificativo lo scegli tu e deve essere unico nella
+pagina; per convenzione comincia con l'iniziale del paradigma. Gli altri
+mattoni sono `toggleRow` (scelta fra opzioni), `doubleSliderRow` (minimo e
+massimo) ed `expSliderRow`.
+
+**Nel pannello Audio delle impostazioni** (`ui/js/app.js`). Si aggiunge una
+voce all'elenco `AUDIO_PARAMS`, nel gruppo giusto (`vbap`, `ambisonics`,
+`generali`):
+
+```js
+{ type: 'slider', id: 'au-jitter', name: 'Jitter', min: 0, max: 100, step: 1, val: 0, unit: '%' },
+```
+
+I tipi sono `slider`, `numbox` (un numero da digitare) e `toggle`.
+
+### 3. La riga che lo manda al motore
+
+È l'unico collegamento fra i due capi, ed è **per nome**. Sta in
+`ui/js/max-bridge.js`.
+
+Per un controllo di un **pannello di paradigma**, dentro `pushAll`, nel
+blocco di quel paradigma (`if (nome === 'aleatorio') { … }`):
+
+```js
+const jt = rng('a-jitter');
+if (jt !== null) MaxBridge.send('aleatorio/jitter', jt / 100);   // % -> 0..1
+```
+
+Per una voce del **pannello Audio**, dentro `parametriAudio`:
+
+```js
+const jt = rng('au-jitter');
+if (jt !== null) out['aleatorio/jitter'] = jt / 100;
+```
+
+`rng('id')` legge uno slider o un numero; `seg('id')` legge un toggle e
+restituisce la chiave dell'opzione scelta. Tutti e due restituiscono `null`
+se il controllo non esiste, per questo c'è il controllo `!== null`.
+
+Il valore va mandato **nelle unità del parametro RNBO**, non fra 0 e 1: se
+lo slider è in percentuale e il parametro va da 0 a 1, la conversione si fa
+in questa riga, come nell'esempio.
+
+Non serve nient'altro perché il valore viaggi: `pushAll` gira a ogni
+fotogramma e manda solo ciò che è cambiato.
+
+### 4. Cosa succede da solo, e cosa no
+
+| dove hai messo il controllo | si salva e si riapre com'era | entra nei preset | si sincronizza fra le istanze |
+|---|---|---|---|
+| pannello di paradigma | sì | sì | no (è di ogni istanza) |
+| pannello Audio | sì | no | sì, se la scheda Audio è su global |
+| un controllo fatto a mano, con una variabile tua | **no**: va aggiunto alla sessione | no | no |
+
+Per l'ultimo caso le istruzioni sono in testa a `ui/js/session.js`.
+
+### 5. Controllare che funzioni
+
+Ricompila, apri il plugin e muovi il controllo. Se non succede niente, quasi
+sempre è il nome: quello scritto in `MaxBridge.send(...)` non corrisponde a
+nessun `paramId` dell'export. In quel caso la pagina scrive nella console
+`il motore non ha un parametro chiamato "..."` (per vedere la console, vedi
+*Se qualcosa non torna*).
+
+Lo stesso controllo funziona anche in Max, senza altre modifiche: lì la
+riga `MaxBridge.send` arriva all'oggetto `rnbo~` attraverso il jweb.
+
+## Caricare e salvare l'impianto su file
+
+Nella scheda Rig, in fondo all'elenco degli altoparlanti, ci sono **Save** e
+**Load**.
+
+### Load
+
+Sostituisce tutto l'impianto con quello letto da un file. Il formato è il
+JSON dei plugin IEM (quello che salva AllRADecoder): bastano la sezione
+`LoudspeakerLayout` e, per ogni altoparlante, `Azimuth`, `Elevation`,
+`Radius`, `Channel` e `IsImaginary`.
+
+Cosa viene convertito:
+
+- **Azimuth**: IEM lo misura in senso antiorario, l'interfaccia in senso
+  orario. Il segno viene cambiato, quindi un altoparlante a sinistra resta a
+  sinistra.
+- **Channel**: decide l'ordine. La posizione nell'elenco è l'uscita audio
+  (il primo esce dall'uscita 1), quindi gli altoparlanti vengono messi in
+  ordine di canale e numerati da 1. Se nel file i canali hanno dei buchi, i
+  buchi spariscono, e il messaggio accanto al bottone lo dice.
+- **Radius**: è in metri, come la distanza nell'interfaccia, e passa così
+  com'è (fino a 50 m, che è il massimo). Nei file di IEM `"Radius": 1`
+  spesso vuol dire "non specificato": qui si legge comunque come un metro.
+- **Altoparlanti immaginari**: vengono saltati. Servono al decoder di IEM;
+  qui il renderer se li crea da solo.
+
+Nomi e gruppi non sono nel formato IEM: con un file di IEM gli altoparlanti
+caricati si chiamano `SPK01`, `SPK02`… e stanno tutti nel gruppo A (con un
+file salvato da qui invece tornano, vedi sotto). `Gain` non viene letto. Se
+la scheda Rig è su global, l'impianto caricato arriva a tutte le istanze.
+
+### Save
+
+Apre la finestra "Salva con nome" e scrive l'impianto che c'è in quel
+momento, nello stesso formato che Load legge (azimuth di nuovo antiorario,
+`Channel` = posto nell'elenco, `Radius` in metri). Il file si apre anche con
+i plugin IEM.
+
+In più ci sono tre cose che il formato IEM non prevede, per ritrovare
+l'impianto identico quando lo ricarichi qui: `Name` e `Groups` su ogni
+altoparlante, e i nomi dati ai subset nel blocco `Smov2` in fondo al file.
+Sono campi aggiunti da noi: Load li rilegge se ci sono, e se mancano o sono
+scritti male li ignora.
+
+Chi apre la finestra di dialogo dipende da dove gira l'interfaccia:
+
+- **nel plugin** la apre il plugin (`saveFileFromPage` in
+  `plugin/src/GloboEditor.cpp`): dalla finestra web di un plugin un download
+  non arriverebbe da nessuna parte
+- **in Chrome o Edge** la apre il browser
+- **negli altri browser** il file finisce nella cartella dei download, con
+  il nome `smov2-layout.json`
+
+Il codice è in `ui/js/rig.js` (`parseLayout`, `loadLayout`, `buildLayout`,
+`saveLayout`).
+
 ## Chiudere e riaprire la finestra del plugin
 
 La finestra di un plugin viene distrutta quando la chiudi e ricostruita

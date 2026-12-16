@@ -71,6 +71,7 @@ GloboEditor::GloboEditor (GloboProcessor& p)
                    .withInitialisationData ("globo", currentStateFor (p))
                    .withEventListener ("globoSend",  [this] (juce::var payload) { fromPage (payload); })
                    .withEventListener ("globoState", [this] (juce::var text)    { processor.setUiState (text.toString()); })
+                   .withEventListener ("globoSaveFile", [this] (juce::var m) { saveFileFromPage (m); })
                    .withEventListener ("globoShare", [this] (juce::var m)
                    {
                        processor.shareGroup (m.getProperty ("group", {}).toString(),
@@ -167,6 +168,50 @@ void GloboEditor::fromPage (const juce::var& payload)
         // E' il primo posto dove guardare dopo aver rinominato un parametro.
         toPage ("__sconosciuto", { juce::var (name) });
     }
+}
+
+// La pagina chiede di salvare un testo in un file scelto dall'utente.
+void GloboEditor::saveFileFromPage (const juce::var& request)
+{
+    const auto suggested = request.getProperty ("name", "file.json").toString();
+    const auto text      = request.getProperty ("text", {}).toString();
+    const auto extension = suggested.fromLastOccurrenceOf (".", false, false);
+
+    const auto reply = [this] (bool ok, const juce::String& name)
+    {
+        juce::DynamicObject::Ptr message (new juce::DynamicObject());
+        message->setProperty ("ok", ok);
+        message->setProperty ("name", name);
+        browser.emitEventIfBrowserIsVisible ("globoFileSaved", juce::var (message.get()));
+    };
+
+    fileChooser = std::make_unique<juce::FileChooser> (
+        "Save",
+        juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile (suggested),
+        extension.isNotEmpty() ? "*." + extension : juce::String ("*"));
+
+    juce::Component::SafePointer<GloboEditor> safeThis (this);
+
+    fileChooser->launchAsync (juce::FileBrowserComponent::saveMode
+                                | juce::FileBrowserComponent::canSelectFiles
+                                | juce::FileBrowserComponent::warnAboutOverwriting,
+                              [safeThis, reply, text, extension] (const juce::FileChooser& chooser)
+    {
+        if (safeThis == nullptr)
+            return;                                       // la finestra del plugin e' stata chiusa
+
+        auto file = chooser.getResult();
+        if (file == juce::File())
+        {
+            reply (false, {});                            // annullato
+            return;
+        }
+
+        if (file.getFileExtension().isEmpty() && extension.isNotEmpty())
+            file = file.withFileExtension (extension);
+
+        reply (file.replaceWithText (text), file.getFileName());
+    });
 }
 
 // motore -> pagina:  { tag: "out66", args: [ ... ] }

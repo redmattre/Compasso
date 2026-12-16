@@ -575,15 +575,13 @@
      CONVENZIONI, le uniche due conversioni necessarie:
        azimuth  la UI lo tiene 0..359 orario da fronte, il parametro della
                 cassa e' +/-180 (la UI stessa mostra +/-180: azToDisplay)
-       distanza la UI la tiene adimensionale 0..2 con 1 = distanza di
-                riferimento, e la riferisce a 1.5 m -> la mando in metri.
+       distanza la UI la tiene gia' in metri (0..50): passa cosi' com'e'.
                 Nessun algoritmo del renderer la legge (li' la distanza
                 che conta e' quella della SORGENTE, in4/in8), quindi e'
                 per ora solo documentazione del rig.
        elevazione  -90..+90 da una parte e dall'altra: nessuna conversione.
      ======================================================================= */
   const MAX_SPK = 64;          // spk0..spk63: ora spk_parameters le dichiara tutte
-  const METRI_RIF = 1.5;       // BASE_DISTANCE_M del rig
   let avvisoCasse = false;
 
   /** 'a'..'p' -> maschera di 16 bit. 'a' e' il bit 0, cioe' il gruppo 1. */
@@ -612,7 +610,7 @@
       const az = ((s.az % 360) + 360) % 360;
       out['spk_parameters/spk' + i + '_az'] = az > 180 ? az - 360 : az;
       out['spk_parameters/spk' + i + '_el'] = num(s.el, 0);
-      out['spk_parameters/spk' + i + '_d']  = num(s.dist, 1) * METRI_RIF;
+      out['spk_parameters/spk' + i + '_d']  = num(s.dist, 1);     // gia' in metri
       out['subset_params/grp_spk' + i]      = maschera(s.subsetTags);
     }
     return out;

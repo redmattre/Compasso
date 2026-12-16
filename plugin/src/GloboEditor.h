@@ -24,7 +24,14 @@
 
         initialisationData.globo  { state, params }   alla nascita
         "globoState"    testo                         la pagina salva
-        "globoRestore"  { state, params }             la DAW ha caricato altro */
+        "globoRestore"  { state, params }             la DAW ha caricato altro
+
+    E un servizio che la pagina da sola non puo' farsi: scrivere un file dove
+    vuole l'utente. La pagina manda un nome proposto e un testo, qui si apre
+    "Salva con nome" e si scrive. Cosa ci sia nel testo non riguarda il C++.
+
+        "globoSaveFile"   { name, text }              la pagina chiede
+        "globoFileSaved"  { ok, name }                com'e' andata */
 class GloboEditor : public juce::AudioProcessorEditor
 {
 public:
@@ -40,6 +47,7 @@ private:
     void fromPage (const juce::var& payload);
     void toPage (const juce::String& tag, const juce::Array<juce::var>& values);
     static juce::var currentStateFor (GloboProcessor&);
+    void saveFileFromPage (const juce::var& request);
     std::optional<Resource> getResource (const juce::String& url);
 
     struct Browser : juce::WebBrowserComponent
@@ -55,6 +63,9 @@ private:
     juce::ZipFile uiZip;
 
     Browser browser;
+
+    // la finestra "Salva con nome": deve restare viva finche' e' aperta
+    std::unique_ptr<juce::FileChooser> fileChooser;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (GloboEditor)
 };

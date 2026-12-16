@@ -8,11 +8,17 @@
   'use strict';
 
   /* ── Coordinate conversion ─────────────────────────────────────────────── */
-  // "Distance" is unitless, 0-2, where 1 = the rig's base/reference distance.
-  var BASE_DISTANCE_M = 1.5;
+  /* La distanza e' in METRI, come X, Y e Z. Fino a dicembre 2026 era un
+     numero senza unita' da 0 a 2, dove 1 voleva dire 1.5 m: nella stessa
+     tabella Dist e X/Y/Z parlavano due lingue diverse, e un file di layout
+     con "Radius": 1 si leggeva 0.67. Gli impianti salvati prima di allora
+     hanno le distanze nella scala vecchia e vengono letti come metri (un
+     1.00 che valeva 1.5 m ora vale 1 m): il motore la distanza per ora non
+     la usa, quindi non cambia niente nel suono. */
+  var MAX_DISTANCE_M = 50;
 
   function polarToCartesian(az, el, dist) {
-    var r = dist * BASE_DISTANCE_M;
+    var r = dist;
     var azRad = az * Math.PI / 180;
     var elRad = el * Math.PI / 180;
     return {
@@ -29,7 +35,7 @@
     return {
       az:   (az + 360) % 360,
       el:   el,
-      dist: r / BASE_DISTANCE_M,
+      dist: r,
     };
   }
 
@@ -125,11 +131,25 @@
            '" stroke="' + stroke + '" stroke-width="' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
   }
 
-  /** Floor grid + outer boundary, clipped to the max usable radius (dist=2). */
-  function renderFloorGrid(CX, CY, SCALE) {
+  /* Quanto e' grande il disegno dell'anteprima, in metri. Non e' fisso:
+     segue l'altoparlante piu' lontano, arrotondando per eccesso a una misura
+     "tonda", cosi' un impianto da 1 m e uno da 20 m riempiono entrambi il
+     riquadro. Il margine del 25% e il minimo di 2 m tengono l'impianto di
+     default (tutto a 1 m) a meta' griglia, com'era prima. */
+  var VIZ_STEPS = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 65];
+  var VIZ_RADIUS_PX = 102;     // quanto e' largo il cerchio della griglia nel riquadro
+
+  function vizExtent() {
+    var farthest = speakers.reduce(function (m, sp) { return Math.max(m, sp.dist || 0); }, 0);
+    var want = farthest * 1.25;
+    for (var i = 0; i < VIZ_STEPS.length; i++) if (VIZ_STEPS[i] >= want) return VIZ_STEPS[i];
+    return VIZ_STEPS[VIZ_STEPS.length - 1];
+  }
+
+  /** Floor grid + outer boundary, clipped to the extent of the preview. */
+  function renderFloorGrid(CX, CY, SCALE, MAXR) {
     var s = '';
-    var MAXR = 2 * BASE_DISTANCE_M;
-    var STEP = BASE_DISTANCE_M;
+    var STEP = MAXR / 2;
     var lines = [-MAXR, -STEP, 0, STEP, MAXR];
 
     lines.forEach(function (g) {
@@ -156,8 +176,8 @@
   }
 
   /** Small colored X/Y/Z gizmo at the world origin, for orientation. */
-  function renderGizmo(CX, CY, SCALE) {
-    var GIZMO_LEN = 0.6;
+  function renderGizmo(CX, CY, SCALE, MAXR) {
+    var GIZMO_LEN = MAXR * 0.2;      // un quinto della griglia: stessa misura a schermo a ogni scala
     var colors = axisColors();
     var axes = [
       { end: [GIZMO_LEN, 0, 0], color: colors.x, label: 'X' },
@@ -177,7 +197,8 @@
   }
 
   function renderVizContent() {
-    var CX = 100, CY = 128, SCALE = 34;
+    var MAXR = vizExtent();
+    var CX = 100, CY = 128, SCALE = VIZ_RADIUS_PX / MAXR;      // pixel per metro
     var s = '';
     // Invisible full-canvas background — an SVG <g>/<svg> has no paint of
     // its own, so without this, clicking anywhere that isn't directly on a
@@ -186,8 +207,8 @@
     // makes empty space count as painted for hit-testing purposes, same
     // trick used for the sector hit-areas on the main panning circle.
     s += '<rect x="0" y="0" width="200" height="200" fill="transparent"/>';
-    s += renderFloorGrid(CX, CY, SCALE);
-    s += renderGizmo(CX, CY, SCALE);
+    s += renderFloorGrid(CX, CY, SCALE, MAXR);
+    s += renderGizmo(CX, CY, SCALE, MAXR);
 
     var withProj = speakers.map(function (sp) {
       var c = polarToCartesian(sp.az, sp.el, sp.dist);
@@ -429,6 +450,14 @@
       '<div class="rig-toolbar">' +
         '<button class="rig-tool-btn" id="rig-add-speaker" title="Aggiungi altoparlante">' + icoPlus() + '</button>' +
         '<button class="rig-tool-btn" id="rig-del-speaker" title="Elimina altoparlante selezionato"' + (selectedSpeakerId == null ? ' disabled' : '') + '>' + icoTrash() + '</button>' +
+        // Dall'altro lato della riga: carica TUTTO l'impianto da un file
+        // (vedi "Caricare l'impianto da un file", piu' sotto).
+        '<span class="rig-load-status mono" id="rig-load-status">' + loadStatus + '</span>' +
+        '<button class="rig-tool-btn rig-tool-text mono" id="rig-save-layout" ' +
+          'title="Salva gli altoparlanti in un file di layout (formato JSON dei plugin IEM)">Save</button>' +
+        '<button class="rig-tool-btn rig-tool-text mono" id="rig-load-layout" ' +
+          'title="Carica gli altoparlanti da un file di layout (formato JSON dei plugin IEM). Sostituisce l\'impianto attuale.">Load</button>' +
+        '<input type="file" id="rig-load-file" accept=".json,application/json" hidden>' +
       '</div>'
     );
   }
@@ -610,6 +639,203 @@
     notifySubgroupUsageChanged();
   }
 
+  /* ── Caricare l'impianto da un file ─────────────────────────────────────
+     Il formato e' quello dei plugin IEM (AllRADecoder, e gli altri della
+     suite): un JSON con dentro
+
+         "LoudspeakerLayout": { "Loudspeakers": [
+             { "Azimuth": -45, "Elevation": 0, "Radius": 1,
+               "IsImaginary": false, "Channel": 2, "Gain": 1 }, ... ] }
+
+     Quattro conversioni, tutte qui dentro:
+
+       Azimuth    IEM lo misura in senso ANTIORARIO (+90 = sinistra), questa
+                  interfaccia in senso orario (90 = destra): si cambia segno.
+       Channel    decide l'ordine. Qui la posizione nella lista E' l'uscita
+                  (la prima cassa esce dall'uscita 1), quindi le casse si
+                  mettono in ordine di canale e si numerano da 1. Se nel
+                  file i canali hanno dei buchi, i buchi spariscono: lo
+                  dice il messaggio accanto al bottone.
+       Radius     e' in metri, come la distanza qui: passa cosi' com'e'.
+                  Nei file di IEM "Radius": 1 spesso vuol dire "non
+                  specificato"; qui si legge comunque come un metro.
+       IsImaginary  le casse immaginarie servono al decoder di IEM per
+                  chiudere la sfera. Qui non servono (il renderer se le
+                  crea da solo) e vengono saltate.
+
+     Il Gain non viene letto: qui non esiste un guadagno per cassa.
+
+     parseLayout non tocca niente: legge il testo e restituisce le casse,
+     oppure un errore. E' loadLayout a sostituire l'impianto. */
+  var MAX_SPEAKERS = 64;         // quante ne dichiara il patcher RNBO
+  var loadStatus = '';           // il messaggio accanto al bottone Load
+
+  function parseLayout(text) {
+    var data;
+    try { data = JSON.parse(text); }
+    catch (e) { return { error: 'Il file non e\' un JSON valido' }; }
+
+    var list = data && data.LoudspeakerLayout && data.LoudspeakerLayout.Loudspeakers;
+    if (!Array.isArray(list) && data && Array.isArray(data.Loudspeakers)) list = data.Loudspeakers;
+    if (!Array.isArray(list)) return { error: 'Nel file non c\'e\' un elenco di altoparlanti (LoudspeakerLayout)' };
+
+    var real = [], imaginary = 0, invalid = 0;
+    list.forEach(function (l, i) {
+      if (!l || typeof l !== 'object') { invalid++; return; }
+      if (l.IsImaginary === true) { imaginary++; return; }
+      var az = Number(l.Azimuth), el = Number(l.Elevation);
+      if (!isFinite(az) || !isFinite(el)) { invalid++; return; }
+      var radius  = Number(l.Radius);
+      var channel = Number(l.Channel);
+      real.push({
+        name:   (typeof l.Name === 'string' && l.Name.trim()) ? l.Name.trim() : null,
+        groups: Array.isArray(l.Groups) ? l.Groups.filter(function (g) { return /^[a-p]$/.test(g); }) : null,
+        az: az, el: el,
+        radius:  (isFinite(radius) && radius > 0) ? radius : 1,
+        channel: isFinite(channel) ? channel : i + 1,
+        order: i
+      });
+    });
+    if (!real.length) return { error: 'Nel file non ci sono altoparlanti reali' };
+
+    real.sort(function (a, b) { return (a.channel - b.channel) || (a.order - b.order); });
+
+    var gaps = real.some(function (l, i) { return l.channel !== i + 1; });
+    var dropped = Math.max(0, real.length - MAX_SPEAKERS);
+    if (dropped) real = real.slice(0, MAX_SPEAKERS);
+
+    var clamped = real.filter(function (l) { return l.radius > MAX_DISTANCE_M; }).length;
+
+    var result = real.map(function (l, i) {
+      return {
+        id: i + 1,
+        name: l.name || ('SPK' + String(i + 1).padStart(2, '0')),
+        az: normAz360(-l.az),
+        el: Math.max(-90, Math.min(90, l.el)),
+        dist: Math.min(MAX_DISTANCE_M, l.radius),
+        subsetTags: (l.groups && l.groups.length) ? l.groups : ['a']
+      };
+    });
+
+    // i nomi dati ai subset: solo nei file salvati da qui
+    var subsetNames = (data.Smov2 && data.Smov2.SubsetNames && typeof data.Smov2.SubsetNames === 'object')
+      ? data.Smov2.SubsetNames : null;
+
+    return { speakers: result, subsetNames: subsetNames, imaginary: imaginary, invalid: invalid,
+             gaps: gaps, dropped: dropped, clamped: clamped };
+  }
+
+  function loadLayout(text, fileName) {
+    var parsed = parseLayout(text);
+    if (parsed.error) {
+      loadStatus = parsed.error;
+      refreshRight();
+      return parsed;
+    }
+
+    speakers          = parsed.speakers;
+    nextSpeakerId     = speakers.length + 1;
+    selectedSpeakerId = speakers[0].id;
+    if (parsed.subsetNames) {
+      subsets.forEach(function (su) {
+        var saved = parsed.subsetNames[su.id];
+        if (typeof saved === 'string' && saved.trim()) su.name = saved.trim();
+      });
+    }
+
+    var notes = [speakers.length + ' altoparlanti' + (fileName ? ' da ' + fileName : '')];
+    if (parsed.imaginary) notes.push(parsed.imaginary + ' immaginari saltati');
+    if (parsed.gaps)      notes.push('canali rinumerati da 1');
+    if (parsed.clamped)   notes.push(parsed.clamped + ' oltre i ' + MAX_DISTANCE_M + ' m, portati a ' + MAX_DISTANCE_M);
+    if (parsed.dropped)   notes.push(parsed.dropped + ' oltre il ' + MAX_SPEAKERS + '° ignorati');
+    if (parsed.invalid)   notes.push(parsed.invalid + ' voci illeggibili');
+    loadStatus = notes.join(' · ');
+
+    notifySubgroupUsageChanged();
+    refreshRight();
+    return parsed;
+  }
+
+  /* ── Salvare l'impianto in un file ───────────────────────────────────────
+     Lo stesso formato che Load legge, cioe' quello dei plugin IEM, con le
+     conversioni al contrario: azimuth di nuovo antiorario, canale = posto
+     nell'elenco, raggio in metri.
+
+     In piu', tre cose che il formato IEM non prevede e che qui servono per
+     ritrovare l'impianto identico: il nome di ogni altoparlante ("Name"),
+     i suoi gruppi ("Groups") e i nomi dati ai subset (nel blocco "Smov2").
+     Chi non le conosce le ignora; Load, qui sopra, le rilegge.
+
+     DOVE va a finire il file lo chiede una finestra di dialogo, e chi la
+     apre dipende da dove gira la pagina:
+       - nel plugin la apre il plugin (GloboHost.saveFile): dentro la sua
+         finestra web un download non arriva da nessuna parte
+       - in un browser basato su Chrome c'e' showSaveFilePicker
+       - altrimenti resta il download normale, nella cartella dei download */
+  function buildLayout() {
+    var subsetNames = {};
+    subsets.forEach(function (su) { subsetNames[su.id] = su.name; });
+    return {
+      Name: 'Smov2 loudspeaker layout',
+      Description: 'Loudspeaker layout saved from Smov2. Readable by the IEM plug-ins (LoudspeakerLayout).',
+      LoudspeakerLayout: {
+        Name: 'Smov2 loudspeaker layout',
+        Loudspeakers: speakers.map(function (sp, i) {
+          var az = -azToDisplay(sp.az);              // antiorario, fra -180 e 180
+          return {
+            Azimuth:     az === 0 ? 0 : az,          // niente "-0" nel file
+            Elevation:   sp.el,
+            Radius:      sp.dist,
+            IsImaginary: false,
+            Channel:     i + 1,
+            Gain:        1.0,
+            Name:        sp.name,
+            Groups:      sp.subsetTags.slice()
+          };
+        })
+      },
+      Smov2: { SubsetNames: subsetNames }
+    };
+  }
+
+  function saveLayout() {
+    var text = JSON.stringify(buildLayout(), null, 2);
+    var name = 'smov2-layout.json';
+    function done(ok, where) {
+      loadStatus = ok ? ('Salvato' + (where ? ' in ' + where : '')) : (where || 'Salvataggio annullato');
+      refreshRight();
+    }
+
+    var host = window.GloboHost;
+    if (host && host.saveFile) {
+      host.saveFile(name, text, function (r) {
+        if (r && r.ok)        done(true, r.name);
+        else if (r && r.name) done(false, 'Non riesco a scrivere ' + r.name);   // scelto, ma non scrivibile
+        else                  done(false);                                       // annullato
+      });
+      return;
+    }
+
+    if (typeof window.showSaveFilePicker === 'function') {
+      window.showSaveFilePicker({
+        suggestedName: name,
+        types: [{ description: 'Loudspeaker layout', accept: { 'application/json': ['.json'] } }]
+      }).then(function (handle) {
+        return handle.createWritable().then(function (w) {
+          return w.write(text).then(function () { return w.close(); });
+        }).then(function () { done(true, handle.name); });
+      }).catch(function () { done(false); });
+      return;
+    }
+
+    var a = document.createElement('a');
+    var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    a.href = url;  a.download = name;
+    document.body.appendChild(a);  a.click();  a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    done(true, 'cartella dei download');
+  }
+
   /* ── Inline field editing: polar <-> cartesian, never touches the field
      currently being typed into (or its own group), only the other trio ─── */
   function fieldEl(id, field) {
@@ -640,7 +866,7 @@
         setRowField(id, 'az', azToDisplay(sp.az).toFixed(0)); // reformat (e.g. a typed 200 snaps to -160)
       }
       else if (field === 'el') sp.el   = Math.max(-90, Math.min(90, val));
-      else                     sp.dist = Math.max(0, Math.min(2, val));
+      else                     sp.dist = Math.max(0, Math.min(MAX_DISTANCE_M, val));
       var c = polarToCartesian(sp.az, sp.el, sp.dist);
       setRowField(id, 'x', c.x.toFixed(2));
       setRowField(id, 'y', c.y.toFixed(2));
@@ -652,7 +878,7 @@
       var polar = cartesianToPolar(x, y, z);
       sp.az   = polar.az;
       sp.el   = Math.max(-90, Math.min(90, polar.el));
-      sp.dist = Math.max(0, Math.min(2, polar.dist));
+      sp.dist = Math.max(0, Math.min(MAX_DISTANCE_M, polar.dist));
       setRowField(id, 'az',   azToDisplay(sp.az).toFixed(0));
       setRowField(id, 'el',   sp.el.toFixed(0));
       setRowField(id, 'dist', sp.dist.toFixed(2));
@@ -663,7 +889,7 @@
 
   /* ── Drag-to-scrub: click focuses + selects text (punch in values),
      dragging vertically past a small threshold scrubs the value ─────────── */
-  var FIELD_RANGE = { az: null, el: [-90, 90], dist: [0, 2] }; // az wraps instead of clamping
+  var FIELD_RANGE = { az: null, el: [-90, 90], dist: [0, MAX_DISTANCE_M] }; // az wraps instead of clamping
 
   function makeScrubbable(input) {
     input.addEventListener('mousedown', function (e) {
@@ -880,6 +1106,24 @@
     }
     document.getElementById('rig-add-speaker')?.addEventListener('click', addSpeaker);
     document.getElementById('rig-del-speaker')?.addEventListener('click', deleteSelectedSpeaker);
+
+    document.getElementById('rig-save-layout')?.addEventListener('click', saveLayout);
+
+    // Load: il bottone apre la finestra di scelta del file, che e' quella
+    // di un normale <input type="file"> tenuto nascosto.
+    var loadBtn  = document.getElementById('rig-load-layout');
+    var loadFile = document.getElementById('rig-load-file');
+    if (loadBtn && loadFile) {
+      loadBtn.addEventListener('click', function () { loadFile.value = ''; loadFile.click(); });
+      loadFile.addEventListener('change', function () {
+        var file = loadFile.files && loadFile.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload  = function () { loadLayout(String(reader.result), file.name); };
+        reader.onerror = function () { loadStatus = 'Non riesco a leggere il file'; refreshRight(); };
+        reader.readAsText(file);
+      });
+    }
   }
 
   function bind() {
@@ -901,8 +1145,15 @@
    *  live reference: callers only ever read this right before drawing, so
    *  there's no staleness risk. */
   function getSpeakerPositions() {
+    /* `rel` e' la distanza in rapporto all'altoparlante piu' lontano (0..1):
+       serve ai disegni attorno al cerchio, che non hanno una scala in metri
+       e spostano l'icona in dentro o in fuori in proporzione. Con tutti
+       gli altoparlanti alla stessa distanza vale 1 per tutti. */
+    var farthest = speakers.reduce(function (m, sp) { return Math.max(m, sp.dist || 0); }, 0);
     return speakers.map(function (sp) {
-      return { id: sp.id, name: sp.name, az: sp.az, el: sp.el, dist: sp.dist, subsetTags: sp.subsetTags.slice() };
+      return { id: sp.id, name: sp.name, az: sp.az, el: sp.el, dist: sp.dist,
+               rel: farthest > 0 ? sp.dist / farthest : 1,
+               subsetTags: sp.subsetTags.slice() };
     });
   }
   /** Only the tags at least one speaker is actually using — the panning
@@ -932,7 +1183,7 @@
         return {
           id: sp.id, name: String(sp.name),
           az: Number(sp.az) || 0, el: Number(sp.el) || 0,
-          dist: (typeof sp.dist === 'number') ? sp.dist : 1,
+          dist: (typeof sp.dist === 'number') ? Math.max(0, Math.min(MAX_DISTANCE_M, sp.dist)) : 1,
           subsetTags: Array.isArray(sp.subsetTags) ? sp.subsetTags.slice() : ['a'],
         };
       });
@@ -972,6 +1223,8 @@
 
   window.RigAPI = {
     getShared: getShared, setShared: setShared,
+    parseLayout: parseLayout, loadLayout: loadLayout,
+    buildLayout: buildLayout, saveLayout: saveLayout,
     render: render, bind: bind,
     getSpeakers: getSpeakers, getSpeakerPositions: getSpeakerPositions,
     getUsedSubsets: getUsedSubsets,

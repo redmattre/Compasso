@@ -541,9 +541,10 @@
      speakers here too would just misrepresent them as being at ear level.
      Those still show up in the isometric view (see circle-iso.js), which
      can actually place them at their real height.
-     Distance also pushes the icon further from (or closer to) the circle —
-     dist=1 (the rig's reference distance) sits at the original offset, a
-     farther/closer speaker's icon moves out/in proportionally. */
+     Distance also pushes the icon closer to the circle: the farthest
+     speaker of the rig sits at the original offset, nearer ones move in
+     proportionally (sp.rel, see getSpeakerPositions in rig.js — the
+     distance itself is in metres and has no scale in this drawing). */
   var SPK_HW_NEAR = 3.25, SPK_HW_FAR = 1.6, SPK_BASE_OFFSET = 6, SPK_HALF_SPAN = 3;
   function speakerIconPoints(azimuthDeg, dist) {
     var rad  = toRad(azimuthDeg);
@@ -575,7 +576,7 @@
     speakers.forEach(function (sp) {
       if (sp.el < 0 || sp.el > 5) return; // perimeter only — see comment above
       if (selected && !sp.subsetTags.some(function (t) { return selected.indexOf(t) !== -1; })) return;
-      var pts = speakerIconPoints(sp.az, sp.dist);
+      var pts = speakerIconPoints(sp.az, typeof sp.rel === 'number' ? sp.rel : 1);
       svg.appendChild(el('polygon', {
         points: pts.map(function (p) { return p.x.toFixed(2) + ',' + p.y.toFixed(2); }).join(' '),
         fill: '#000', 'fill-opacity': '0.3', 'pointer-events': 'none',

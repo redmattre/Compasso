@@ -1667,6 +1667,28 @@ body.rig-viz-rotating, body.rig-viz-rotating * { cursor: grabbing !important; us
 .rig-tool-btn .ico { width: 13px; height: 13px; }
 .rig-tool-btn:hover:not(:disabled) { background: var(--ink-fill); }
 .rig-tool-btn:disabled { opacity: 0.3; pointer-events: none; }
+/* Load: stesso bottone, ma con una scritta invece di un'icona, e spinto
+   all'altro capo della riga rispetto a "+" e cestino. Il messaggio che lo
+   precede prende lo spazio in mezzo e, se e' lungo, si tronca. */
+.rig-tool-btn.rig-tool-text {
+  width: auto;
+  padding: 0 8px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: .04em;
+}
+.rig-load-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: center;
+  padding: 0 8px;
+  font-size: 10px;
+  color: var(--text-3);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    Arc button bar + Pattern presets bar

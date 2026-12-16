@@ -318,7 +318,8 @@
     // real sphere radius (see SPK_SURFACE_OFFSET) — near/far straddle that
     // centre rather than starting there, so the real position sits at the
     // icon's centre, not at one of its faces.
-    var centerR = FLOOR_R + SPK_SURFACE_OFFSET * sp.dist;
+    // sp.rel: distanza in rapporto all'altoparlante piu' lontano (rig.js)
+    var centerR = FLOOR_R + SPK_SURFACE_OFFSET * (typeof sp.rel === 'number' ? sp.rel : 1);
     var pNear = polarToCartesian(azR, sp.el, centerR - SPK_HALF_LEN);
     var pFar  = polarToCartesian(azR, sp.el, centerR + SPK_HALF_LEN);
     function base(p, amt) { return { x: p.x + tx * amt, y: p.y + ty * amt, z: p.z }; }
