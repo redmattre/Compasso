@@ -215,10 +215,12 @@
       { type: 'slider', id: 'au-focus', name: 'Focus', min: 0, max: 100, step: 1, val: 50, unit: '%' },
     ],
     ambisonics: [
-      /* 7 e non 3: Spread parte da 0, e Spread 0 significa ordine 7 (vedi
-         il blocco hoaord in max-bridge.js). I due controlli scrivono sulla
-         stessa destinazione, quindi devono partire d'accordo. */
-      { type: 'slider', id: 'au-order',  name: 'Order',  min: 1, max: 7, step: 1, val: 7, unit: '' },
+      /* L'ordine PIU' ALTO a cui si arriva in uscita ambiX, intero. Lo
+         Spread scende da qui fino a 0 in modo continuo: Spread 0 = questo
+         ordine, Spread 100 = ordine 0 (vedi il blocco hoaord in
+         max-bridge.js). Col decoder interno non conta: li' il tetto e'
+         sempre 7. */
+      { type: 'slider', id: 'au-order',  name: 'Max Order',  min: 1, max: 7, step: 1, val: 7, unit: '' },
       { type: 'toggle', id: 'au-output', name: 'Output', val: 'decoder', options: [
         { key: 'decoder', label: 'Decoder' },
         { key: 'bformat', label: 'ambiX' },
@@ -247,6 +249,17 @@
         { key: 'off', label: 'Off' },
         { key: 'on',  label: 'On' },
       ] },
+    ],
+  };
+
+  /* Testo di spiegazione sotto i controlli di una sotto-scheda. Un
+     paragrafo per voce. Sta fuori da AUDIO_PARAMS perche' non e' un
+     valore: non va salvato, ne' mandato alle altre istanze. */
+  const AUDIO_NOTES = {
+    ambisonics: [
+      'ambiX signal: ACN order, SN3D normalization.',
+      'Max Order defines the highest order achievable via the spread control.',
+      'If you use the internal decoder you always have 7th order ambisonics and the floating order control of the spread is automatically compensated in volume.',
     ],
   };
 
@@ -291,6 +304,7 @@
   }
 
   function renderAudioParams(key) {
+    const note = (AUDIO_NOTES[key] || []).map(t => `<p class="param-note">${t}</p>`).join('');
     return (AUDIO_PARAMS[key] || []).map(p => {
       if (p.type === 'numbox') {
         return `
@@ -317,7 +331,7 @@
           <input type="range" class="param-slider" id="${p.id}" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.val}" data-unit="${p.unit}">
           <span class="param-value mono" id="${p.id}-val">${Number(p.val).toFixed((String(p.step).split('.')[1] || '').length)}${p.unit}</span>
         </div>`;
-    }).join('');
+    }).join('') + note;
   }
 
   function renderAudio() {
@@ -1666,30 +1680,11 @@
       return { get: () => mod[key], set: v => { mod[key] = v; } };
     }
 
-    // The feedback lives on the circle's own position dot instead of a
-    // decorative stand-in here: --spread-blur/--spread-scale are root-level
-    // CSS custom properties that .position-dot (circle.js's flat view and
-    // circle-iso.js's isometric view, both share the class) reads via
-    // filter:blur(...)/transform:scale(...), so neither of those files
-    // needs to know Spread exists at all. Unaffected by the decay box
-    // beside it — that's a separate mockup value, not wired to this.
-    const BLUR_MAX  = 2;   // px, crisp at 0 up to a light haze at 100
-    const SCALE_MAX = 1.4; // a bit bigger at 100, not a dramatic blow-up
-
+    // Sul cerchio lo spread si vede come larghezza dell'impronta: la
+    // disegna max-bridge.js (mostraViz) con footprint.js, leggendo il valore
+    // da SpreadAPI.getValue(). Qui si muove solo il cursore.
     function render() {
-      const v = cell().get();
-      thumb.style.left = v + '%';
-      const t = v / 100;
-      document.documentElement.style.setProperty('--spread-blur', (t * BLUR_MAX).toFixed(2) + 'px');
-      /* La sfocatura vera la fa il filtro SVG #globo-blur (index.html): qui
-         gli si scrive l'intensita', nelle unita' del disegno. A zero il
-         filtro viene proprio tolto, non lasciato a intensita' nulla: un
-         filtro acceso costa una passata fuori schermo anche se non sfoca. */
-      const sfoca = t * BLUR_MAX;
-      const fe = document.getElementById('globo-blur-fe');
-      if (fe) fe.setAttribute('stdDeviation', sfoca.toFixed(2));
-      document.documentElement.style.setProperty('--spread-filter', sfoca > 0.01 ? 'url(#globo-blur)' : 'none');
-      document.documentElement.style.setProperty('--spread-scale', (1 + t * (SCALE_MAX - 1)).toFixed(3));
+      thumb.style.left = cell().get() + '%';
     }
 
     function posFromEvent(e) {

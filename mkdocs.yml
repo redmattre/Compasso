@@ -1,0 +1,170 @@
+# ============================================================================
+#  Il sito del manuale (GitHub Pages)
+#
+#  Pagine:      docs/en/  (inglese)   e   docs/it/  (italiano), stessi nomi
+#  Immagini:    docs/assets/          (in comune fra le due lingue)
+#  Pubblicato:  .github/workflows/docs.yml, a ogni push su main
+#  Provarlo sul proprio computer:
+#      pip install -r docs-tools/requirements.txt
+#      mkdocs serve          -> http://127.0.0.1:8000
+#
+#  IL NOME DEL PRODOTTO si cambia qui sotto, in `extra`, e basta: nelle
+#  pagine compare come {{ product }} (e il nome del plugin nella DAW come
+#  {{ plugin }}). Lo sostituisce docs-tools/product.py a ogni build.
+# ============================================================================
+
+extra:
+  product: &product smov2          # il nome del progetto, nel testo e nel titolo del sito
+  plugin: Globo                    # il nome con cui il plugin compare nella DAW (Globo.vst3)
+  repo: &repo https://github.com/redmattre/smov2
+  social:
+    - icon: fontawesome/brands/github
+      link: *repo
+
+site_name: *product
+site_url: https://redmattre.github.io/smov2/
+repo_url: *repo
+repo_name: redmattre/smov2
+edit_uri: edit/main/docs/
+copyright: Developed with Tempo Reale
+
+docs_dir: docs
+# link e ancore rotte fermano la build (con --strict, come fa la pubblicazione)
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+hooks:
+  - docs-tools/product.py
+
+theme:
+  name: material
+  language: en
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - assets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - def_list
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: it
+          name: Italiano
+          build: true
+          copyright: Sviluppato con Tempo Reale
+          theme:
+            language: it
+          nav_translations:
+            Home: Home
+            Getting started: Primi passi
+            Installation: Installazione
+            Your first session: La prima sessione
+            Concepts: Concetti
+            How it works: Come funziona
+            Zones and readheads: Zone e testine
+            Rendering, Spread and Decay: Rendering, Spread e Decay
+            Interface: Interfaccia
+            The main window: La finestra principale
+            Top bar: Barra superiore
+            The circle: Il cerchio
+            Movement panel: Pannello del movimento
+            Presets: Preset
+            "Settings: Rig": "Impostazioni: Rig"
+            "Settings: Audio": "Impostazioni: Audio"
+            "Settings: Network": "Impostazioni: Network"
+            Workflows: Procedure
+            Setting up a rig: Configurare l'impianto
+            Rotations with Perimetro: Rotazioni con Perimetro
+            Random movement with Aleatorio: Movimento casuale con Aleatorio
+            Ambisonic output for an external decoder: Uscita ambisonica per un decoder esterno
+            Several instances: Più istanze
+            Presets and morphing: Preset e morph
+            Reference: Riferimento
+            Parameter list: Elenco dei parametri
+            Known issues: Problemi noti
+            Glossary: Glossario
+            Feedback and contributing: Segnalazioni e contributi
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: getting-started/installation.md
+      - Your first session: getting-started/first-session.md
+  - Concepts:
+      - How it works: concepts/how-it-works.md
+      - Zones and readheads: concepts/zones.md
+      - Rendering, Spread and Decay: concepts/rendering.md
+  - Interface:
+      - The main window: interface/main-window.md
+      - Top bar: interface/top-bar.md
+      - The circle: interface/circle.md
+      - Movement panel: interface/movement-panel.md
+      - Presets: interface/presets.md
+      - "Settings: Rig": interface/settings-rig.md
+      - "Settings: Audio": interface/settings-audio.md
+      - "Settings: Network": interface/settings-network.md
+  - Workflows:
+      - Setting up a rig: workflows/rig.md
+      - Rotations with Perimetro: workflows/perimetro.md
+      - Random movement with Aleatorio: workflows/aleatorio.md
+      - Ambisonic output for an external decoder: workflows/ambisonic.md
+      - Several instances: workflows/instances.md
+      - Presets and morphing: workflows/presets.md
+  - Reference:
+      - Parameter list: reference/parameters.md
+      - Known issues: reference/known-issues.md
+      - Glossary: reference/glossary.md
+  - Feedback and contributing: feedback.md

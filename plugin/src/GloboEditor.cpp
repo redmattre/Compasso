@@ -72,6 +72,7 @@ GloboEditor::GloboEditor (GloboProcessor& p)
                    .withEventListener ("globoSend",  [this] (juce::var payload) { fromPage (payload); })
                    .withEventListener ("globoState", [this] (juce::var text)    { processor.setUiState (text.toString()); })
                    .withEventListener ("globoSaveFile", [this] (juce::var m) { saveFileFromPage (m); })
+                   .withEventListener ("globoPageReady", [this] (juce::var) { processor.resendSharedGroups(); })
                    .withEventListener ("globoShare", [this] (juce::var m)
                    {
                        processor.shareGroup (m.getProperty ("group", {}).toString(),

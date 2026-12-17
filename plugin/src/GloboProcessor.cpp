@@ -201,6 +201,32 @@ void GloboProcessor::applyGroupToEngine (const juce::String& payloadJson)
     }
 }
 
+/*  La pagina si e' appena caricata e chiede i gruppi condivisi.
+
+    Non basta averglieli dati alla creazione della finestra: un'istanza appena
+    aggiunta al progetto riceve i gruppi dalle altre pochi istanti dopo essere
+    nata, quando la sua finestra esiste gia' ma la pagina si sta ancora
+    caricando, e quell'avviso andava perso.
+
+    Li si riscrive anche nel motore: partendo, la pagina ci ha appena mandato
+    il suo stato iniziale, che per un'istanza nuova e' quello di default.     */
+void GloboProcessor::resendSharedGroups()
+{
+    for (const auto& name : sync.getGroupNames())
+    {
+        if (name == "network")
+            continue;
+
+        const auto payload = sync.get (name).payload;
+        applyGroupToEngine (payload);
+        if (onSharedGroup)
+            onSharedGroup (name, payload);
+    }
+
+    if (onSyncInfoChanged)
+        onSyncInfoChanged();
+}
+
 juce::String GloboProcessor::getSharedGroupsAsJson() const
 {
     nlohmann::json all = nlohmann::json::object();

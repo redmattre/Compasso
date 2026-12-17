@@ -101,14 +101,12 @@
           }
         ],
         "setTestine": {},
-        "setTestine[1]": {},
-        "setTestine[2]": {},
         "spk_parameters": {
           "spk0_az": {
             "value": 0
           },
           "spk0_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk0_el": {
             "value": 0
@@ -117,7 +115,7 @@
             "value": 180
           },
           "spk10_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk10_el": {
             "value": 45
@@ -126,7 +124,7 @@
             "value": 0
           },
           "spk11_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk11_el": {
             "value": 90
@@ -207,7 +205,7 @@
             "value": 45
           },
           "spk1_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk1_el": {
             "value": 0
@@ -306,7 +304,7 @@
             "value": 90
           },
           "spk2_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk2_el": {
             "value": 0
@@ -374,38 +372,281 @@
           "spk36_el": {
             "value": 90
           },
+          "spk37_az": {
+            "value": 0
+          },
+          "spk37_d": {
+            "value": 0
+          },
+          "spk37_el": {
+            "value": 0
+          },
+          "spk38_az": {
+            "value": 0
+          },
+          "spk38_d": {
+            "value": 0
+          },
+          "spk38_el": {
+            "value": 0
+          },
+          "spk39_az": {
+            "value": 0
+          },
+          "spk39_d": {
+            "value": 0
+          },
+          "spk39_el": {
+            "value": 0
+          },
           "spk3_az": {
             "value": 135
           },
           "spk3_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk3_el": {
+            "value": 0
+          },
+          "spk40_az": {
+            "value": 0
+          },
+          "spk40_d": {
+            "value": 0
+          },
+          "spk40_el": {
+            "value": 0
+          },
+          "spk41_az": {
+            "value": 0
+          },
+          "spk41_d": {
+            "value": 0
+          },
+          "spk41_el": {
+            "value": 0
+          },
+          "spk42_az": {
+            "value": 0
+          },
+          "spk42_d": {
+            "value": 0
+          },
+          "spk42_el": {
+            "value": 0
+          },
+          "spk43_az": {
+            "value": 0
+          },
+          "spk43_d": {
+            "value": 0
+          },
+          "spk43_el": {
+            "value": 0
+          },
+          "spk44_az": {
+            "value": 0
+          },
+          "spk44_d": {
+            "value": 0
+          },
+          "spk44_el": {
+            "value": 0
+          },
+          "spk45_az": {
+            "value": 0
+          },
+          "spk45_d": {
+            "value": 0
+          },
+          "spk45_el": {
+            "value": 0
+          },
+          "spk46_az": {
+            "value": 0
+          },
+          "spk46_d": {
+            "value": 0
+          },
+          "spk46_el": {
+            "value": 0
+          },
+          "spk47_az": {
+            "value": 0
+          },
+          "spk47_d": {
+            "value": 0
+          },
+          "spk47_el": {
+            "value": 0
+          },
+          "spk48_az": {
+            "value": 0
+          },
+          "spk48_d": {
+            "value": 0
+          },
+          "spk48_el": {
+            "value": 0
+          },
+          "spk49_az": {
+            "value": 0
+          },
+          "spk49_d": {
+            "value": 0
+          },
+          "spk49_el": {
             "value": 0
           },
           "spk4_az": {
             "value": 180
           },
           "spk4_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk4_el": {
+            "value": 0
+          },
+          "spk50_az": {
+            "value": 0
+          },
+          "spk50_d": {
+            "value": 0
+          },
+          "spk50_el": {
+            "value": 0
+          },
+          "spk51_az": {
+            "value": 0
+          },
+          "spk51_d": {
+            "value": 0
+          },
+          "spk51_el": {
+            "value": 0
+          },
+          "spk52_az": {
+            "value": 0
+          },
+          "spk52_d": {
+            "value": 0
+          },
+          "spk52_el": {
+            "value": 0
+          },
+          "spk53_az": {
+            "value": 0
+          },
+          "spk53_d": {
+            "value": 0
+          },
+          "spk53_el": {
+            "value": 0
+          },
+          "spk54_az": {
+            "value": 0
+          },
+          "spk54_d": {
+            "value": 0
+          },
+          "spk54_el": {
+            "value": 0
+          },
+          "spk55_az": {
+            "value": 0
+          },
+          "spk55_d": {
+            "value": 0
+          },
+          "spk55_el": {
+            "value": 0
+          },
+          "spk56_az": {
+            "value": 0
+          },
+          "spk56_d": {
+            "value": 0
+          },
+          "spk56_el": {
+            "value": 0
+          },
+          "spk57_az": {
+            "value": 0
+          },
+          "spk57_d": {
+            "value": 0
+          },
+          "spk57_el": {
+            "value": 0
+          },
+          "spk58_az": {
+            "value": 0
+          },
+          "spk58_d": {
+            "value": 0
+          },
+          "spk58_el": {
+            "value": 0
+          },
+          "spk59_az": {
+            "value": 0
+          },
+          "spk59_d": {
+            "value": 0
+          },
+          "spk59_el": {
             "value": 0
           },
           "spk5_az": {
             "value": -135
           },
           "spk5_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk5_el": {
+            "value": 0
+          },
+          "spk60_az": {
+            "value": 0
+          },
+          "spk60_d": {
+            "value": 0
+          },
+          "spk60_el": {
+            "value": 0
+          },
+          "spk61_az": {
+            "value": 0
+          },
+          "spk61_d": {
+            "value": 0
+          },
+          "spk61_el": {
+            "value": 0
+          },
+          "spk62_az": {
+            "value": 0
+          },
+          "spk62_d": {
+            "value": 0
+          },
+          "spk62_el": {
+            "value": 0
+          },
+          "spk63_az": {
+            "value": 0
+          },
+          "spk63_d": {
+            "value": 0
+          },
+          "spk63_el": {
             "value": 0
           },
           "spk6_az": {
             "value": -90
           },
           "spk6_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk6_el": {
             "value": 0
@@ -414,7 +655,7 @@
             "value": -45
           },
           "spk7_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk7_el": {
             "value": 0
@@ -423,7 +664,7 @@
             "value": 0
           },
           "spk8_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk8_el": {
             "value": 45
@@ -432,17 +673,21 @@
             "value": 90
           },
           "spk9_d": {
-            "value": 1.5
+            "value": 1
           },
           "spk9_el": {
             "value": 45
           }
         },
         "sub": {
-          "sub_send": {
+          "sub_chan": {
             "value": 0
+          },
+          "sub_send": {
+            "value": 1
           }
         },
+        "suboff": {},
         "subset_manager": {},
         "subset_params": {
           "grp_spk0": {
@@ -538,14 +783,95 @@
           "grp_spk36": {
             "value": 0
           },
+          "grp_spk37": {
+            "value": 0
+          },
+          "grp_spk38": {
+            "value": 0
+          },
+          "grp_spk39": {
+            "value": 0
+          },
           "grp_spk4": {
             "value": 1
+          },
+          "grp_spk40": {
+            "value": 0
+          },
+          "grp_spk41": {
+            "value": 0
+          },
+          "grp_spk42": {
+            "value": 0
+          },
+          "grp_spk43": {
+            "value": 0
+          },
+          "grp_spk44": {
+            "value": 0
+          },
+          "grp_spk45": {
+            "value": 0
+          },
+          "grp_spk46": {
+            "value": 0
+          },
+          "grp_spk47": {
+            "value": 0
+          },
+          "grp_spk48": {
+            "value": 0
+          },
+          "grp_spk49": {
+            "value": 0
           },
           "grp_spk5": {
             "value": 1
           },
+          "grp_spk50": {
+            "value": 0
+          },
+          "grp_spk51": {
+            "value": 0
+          },
+          "grp_spk52": {
+            "value": 0
+          },
+          "grp_spk53": {
+            "value": 0
+          },
+          "grp_spk54": {
+            "value": 0
+          },
+          "grp_spk55": {
+            "value": 0
+          },
+          "grp_spk56": {
+            "value": 0
+          },
+          "grp_spk57": {
+            "value": 0
+          },
+          "grp_spk58": {
+            "value": 0
+          },
+          "grp_spk59": {
+            "value": 0
+          },
           "grp_spk6": {
             "value": 1
+          },
+          "grp_spk60": {
+            "value": 0
+          },
+          "grp_spk61": {
+            "value": 0
+          },
+          "grp_spk62": {
+            "value": 0
+          },
+          "grp_spk63": {
+            "value": 0
           },
           "grp_spk7": {
             "value": 1
@@ -611,9 +937,6 @@
           },
           "testinaH": {
             "value": 0
-          },
-          "testinaState": {
-            "value": 1
           }
         },
         "traversa": [
@@ -682,7 +1005,7 @@
         "value": 0
       },
       "test_zones/thrdeg": {
-        "value": 90
+        "value": 30
       },
       "test_zones/tilt": {
         "value": 0

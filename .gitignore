@@ -2,6 +2,9 @@
 build/
 plugin/build/
 
+# il sito del manuale costruito in locale (mkdocs build)
+site/
+
 # sistema
 .DS_Store
 Thumbs.db

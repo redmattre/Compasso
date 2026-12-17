@@ -108,6 +108,7 @@ public:
     /** { "gruppo": "testo del gruppo", ... } con i gruppi condivisi che
         questa istanza ha in memoria. Per la pagina che nasce. */
     juce::String getSharedGroupsAsJson() const;
+    void resendSharedGroups();                 // la pagina e' pronta: glieli si riconsegna
 
     /** Acceso/spento, porte, quante altre istanze si vedono. Per la scheda Network. */
     juce::var getSyncInfo() const;

@@ -644,23 +644,21 @@ body.dot-dragging, body.dot-dragging * { cursor: grabbing !important; user-selec
   box-shadow: 0 0 0 2px var(--white);
 }
 
-/* The moving sound-object dot, both flat (circle.js) and isometric
-   (circle-iso.js) views — blurs and grows in place as Spread rises,
-   instead of a decorative stand-in dot in the header. --spread-blur/
-   --spread-scale are set on the root element by render() in
-   initSpreadSelect (app.js), so both views pick them up automatically
-   without either needing to know Spread exists. transform-box/-origin
-   keep the scale centred on the dot itself (an SVG circle) rather than
-   the top-left of the SVG's own viewport, which is the default origin
-   for a shape with no surrounding layout box. */
+/* In uscita ambiX i controlli del sub sono bloccati: grigi e non toccabili
+   (lo decide bloccaSub in max-bridge.js, che mette `sub-bloccato` sulla
+   radice). Chi chiude davvero il sub e' il motore. */
+.sub-bloccato #sub-level,
+.sub-bloccato #au-sub-chan {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Il pallino dell'oggetto, in pianta (circle.js) e in 3D (circle-iso.js).
+   Quanto si vede lo decide max-bridge.js scrivendo --pallino-op sulla
+   radice: 0 quando comanda il motore (che disegna i suoi punti) o quando il
+   pallino e' spento del tutto e resta solo l'impronta (vedi footprint.js). */
 .position-dot {
-  /* url(#globo-blur) quando lo Spread e' sopra zero, none altrimenti: vedi
-     il <filter> in index.html e initSpreadSelect in app.js. Non piu'
-     blur(): WebKit non lo applica alle forme dentro un SVG. */
-  filter: var(--spread-filter, none);
-  transform: scale(var(--spread-scale, 1));
-  transform-box: fill-box;
-  transform-origin: center;
+  opacity: var(--pallino-op, 1);
 }
 
 /* ── GS TOGGLE (global / stray) ─────────────────────────────────────────────── */
@@ -1177,6 +1175,16 @@ body.zw-dragging, body.zw-dragging * { cursor: ns-resize !important; user-select
   flex-shrink: 0;
   /* color: red; */
 }
+
+/* Testo di spiegazione sotto i controlli di una sotto-scheda (Audio). */
+.param-note {
+  margin: 4px 0 0;
+  max-width: 60ch;
+  font-size: var(--sz-xs);      /* come i valori accanto ai controlli */
+  line-height: 1.4;
+  color: var(--text-3);
+}
+.param-note:first-of-type { margin-top: 12px; }
 
 .param-slider {
   -webkit-appearance: none;

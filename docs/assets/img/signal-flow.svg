@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Inter, Helvetica, Arial, sans-serif">
+  <title>Signal and control flow</title>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#56534E"/></marker>
+    <style>
+      .box  { fill: #FFFFFF; stroke: #ACAAA4; stroke-width: 1.2; }
+      .hot  { fill: #E7ECF7; stroke: #2B4C9B; stroke-width: 1.2; }
+      .t    { font-size: 15px; fill: #1A1917; font-weight: 600; text-anchor: middle; }
+      .s    { font-size: 12px; fill: #56534E; text-anchor: middle; }
+      .l    { fill: none; stroke: #56534E; stroke-width: 1.4; marker-end: url(#f); }
+      .ctl  { fill: none; stroke: #918D87; stroke-width: 1.2; stroke-dasharray: 4 3; marker-end: url(#f); }
+      .lab  { font-size: 11px; fill: #918D87; }
+    </style>
+  </defs>
+
+  <!-- controllo -->
+  <rect class="box" x="10" y="30" width="170" height="74" rx="6"/>
+  <text class="t" x="95" y="60">Movement</text>
+  <text class="s" x="95" y="80">Perimetro · Aleatorio</text>
+  <text class="s" x="95" y="96">or the readheads (paused)</text>
+
+  <rect class="box" x="230" y="30" width="170" height="74" rx="6"/>
+  <text class="t" x="315" y="60">Zones</text>
+  <text class="s" x="315" y="80">where the sound may go</text>
+  <text class="s" x="315" y="96">jumps → transfer</text>
+
+  <!-- audio -->
+  <rect class="box" x="10" y="196" width="170" height="74" rx="6"/>
+  <text class="t" x="95" y="226">Plugin input</text>
+  <text class="s" x="95" y="246">stereo (L, R)</text>
+
+  <rect class="box" x="230" y="196" width="170" height="74" rx="6"/>
+  <text class="t" x="315" y="226">Two voices, A and B</text>
+  <text class="s" x="315" y="246">crossfade on every transfer</text>
+
+  <rect class="hot" x="460" y="112" width="200" height="86" rx="6"/>
+  <text class="t" x="560" y="144">Renderer</text>
+  <text class="s" x="560" y="164">VBAP · Ambisonic decoder</text>
+  <text class="s" x="560" y="180">· ambiX output</text>
+
+  <rect class="box" x="720" y="112" width="220" height="86" rx="6"/>
+  <text class="t" x="830" y="144">Outputs 1–64</text>
+  <text class="s" x="830" y="164">one per speaker,</text>
+  <text class="s" x="830" y="180">or 64 ambiX channels</text>
+
+  <!-- frecce -->
+  <path class="ctl" d="M180 67 L228 67"/>
+  <path class="ctl" d="M400 67 L560 67 L560 110"/>
+  <text class="lab" x="410" y="58">position of A and B</text>
+  <path class="ctl" d="M315 104 L315 194"/>
+  <text class="lab" x="322" y="155">which voice is live</text>
+  <path class="l" d="M180 233 L228 233"/>
+  <path class="l" d="M400 233 L560 233 L560 200"/>
+  <path class="l" d="M660 155 L718 155"/>
+  <text class="lab" x="410" y="226">audio of A and B</text>
+
+  <text class="lab" x="720" y="230">Spread, Decay, stereo mode,</text>
+  <text class="lab" x="720" y="246">speaker rig and subset</text>
+  <path class="ctl" d="M716 236 L640 236 L640 200"/>
+</svg>

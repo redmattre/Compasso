@@ -1,0 +1,67 @@
+name: Bug report
+description: Something does not work as it should / Qualcosa non funziona come dovrebbe
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Please check the **Known issues** page of the manual and the open issues first.
+        You can write in English or in Italian. / Grazie! Puoi scrivere in inglese o in italiano.
+  - type: input
+    id: build
+    attributes:
+      label: Build number
+      description: Click the logo at the top left of the plugin window. / Clicca il logo in alto a sinistra.
+      placeholder: "0.3.8"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System and DAW
+      description: Operating system and version, DAW and version.
+      placeholder: "macOS 15.2, REAPER 7.28"
+    validations:
+      required: true
+  - type: dropdown
+    id: algorithm
+    attributes:
+      label: Algorithm
+      options:
+        - VBAP
+        - AMBI, Output Decoder
+        - AMBI, Output ambiX
+        - Not relevant / Non rilevante
+    validations:
+      required: true
+  - type: dropdown
+    id: movement
+    attributes:
+      label: Movement type
+      options:
+        - Perimetro
+        - Aleatorio
+        - Paused, moving by hand / In pausa, a mano
+        - Not relevant / Non rilevante
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, step by step? / Cosa hai fatto, passo per passo?
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, a short screen recording, the rig file (Rig tab → Save), the number of speakers… Drag files here.

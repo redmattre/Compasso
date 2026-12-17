@@ -1,0 +1,26 @@
+name: Feature request
+description: An idea or something you miss / Un'idea o qualcosa che manca
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the situation first, then your idea. You can write in English or in Italian.
+        Descrivi prima la situazione, poi la tua idea. Puoi scrivere in inglese o in italiano.
+  - type: textarea
+    id: situation
+    attributes:
+      label: The situation
+      description: What are you trying to do (musically or technically)? What makes it difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could the plugin help? Any example from other tools is welcome.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Sketches, references, recordings…

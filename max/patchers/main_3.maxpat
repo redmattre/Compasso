@@ -10,10 +10,39 @@
 		}
 ,
 		"classnamespace" : "box",
-		"rect" : [ 134.0, 122.0, 720.0, 722.0 ],
+		"rect" : [ 183.0, 109.0, 954.0, 708.0 ],
 		"openinpresentation" : 1,
 		"gridsize" : [ 15.0, 15.0 ],
 		"boxes" : [ 			{
+				"box" : 				{
+					"id" : "obj-15",
+					"maxclass" : "message",
+					"numinlets" : 2,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 371.0, 19.0, 42.0, 22.0 ],
+					"presentation" : 1,
+					"presentation_rect" : [ 685.0, 75.0, 42.0, 22.0 ],
+					"text" : "reload"
+				}
+
+			}
+, 			{
+				"box" : 				{
+					"id" : "obj-13",
+					"linecount" : 3,
+					"maxclass" : "message",
+					"numinlets" : 2,
+					"numoutlets" : 1,
+					"outlettype" : [ "" ],
+					"patching_rect" : [ 743.0, 532.0, 50.0, 49.0 ],
+					"presentation" : 1,
+					"presentation_rect" : [ 174.0, 500.0, 291.0, 22.0 ],
+					"text" : "testine/testinaH 0"
+				}
+
+			}
+, 			{
 				"box" : 				{
 					"id" : "obj-39",
 					"maxclass" : "newobj",
@@ -2690,84 +2719,6 @@
 					"presentation" : 1,
 					"presentation_rect" : [ 528.0, 72.5, 85.0, 22.0 ],
 					"rnboattrcache" : 					{
-						"test_zones/z7elmin" : 						{
-							"label" : "test_zones/z7elmin",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/tag2_on" : 						{
-							"label" : "tag2_on",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk32_az" : 						{
-							"label" : "spk32_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk1_el" : 						{
-							"label" : "spk1_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"testine/testinaA" : 						{
-							"label" : "testinaA",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk38_el" : 						{
-							"label" : "spk38_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk8_d" : 						{
-							"label" : "spk8_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk7_az" : 						{
-							"label" : "spk7_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk27_el" : 						{
-							"label" : "spk27_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk31" : 						{
-							"label" : "grp_spk31",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk16_el" : 						{
-							"label" : "spk16_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk37_el" : 						{
-							"label" : "spk37_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk39_el" : 						{
-							"label" : "spk39_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk10_az" : 						{
 							"label" : "spk10_az",
 							"isEnum" : 0,
@@ -2786,14 +2737,20 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk15_az" : 						{
-							"label" : "spk15_az",
+						"spk_parameters/spk9_d" : 						{
+							"label" : "spk9_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk8_az" : 						{
-							"label" : "spk8_az",
+						"spk_parameters/spk26_el" : 						{
+							"label" : "spk26_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk5_az" : 						{
+							"label" : "spk5_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -2810,38 +2767,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk36_d" : 						{
-							"label" : "spk36_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk14_el" : 						{
 							"label" : "spk14_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk49_az" : 						{
-							"label" : "spk49_az",
+						"spk_parameters/spk51_el" : 						{
+							"label" : "spk51_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk57_d" : 						{
-							"label" : "spk57_d",
+						"spk_parameters/spk10_d" : 						{
+							"label" : "spk10_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z5wgt" : 						{
-							"label" : "test_zones/z5wgt",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk21_d" : 						{
-							"label" : "spk21_d",
+						"spk_parameters/spk54_d" : 						{
+							"label" : "spk54_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -2864,6 +2809,18 @@
 							"parsestring" : ""
 						}
 ,
+						"spk_parameters/spk29_az" : 						{
+							"label" : "spk29_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"perimetro/lfo/lfoFrequency" : 						{
+							"label" : "lfoFrequency",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"test_zones/z4max" : 						{
 							"label" : "test_zones/z4max",
 							"isEnum" : 0,
@@ -2882,14 +2839,20 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk42" : 						{
-							"label" : "grp_spk42",
+						"subset_params/grp_spk10" : 						{
+							"label" : "grp_spk10",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk51_az" : 						{
-							"label" : "spk51_az",
+						"spk_parameters/spk63_az" : 						{
+							"label" : "spk63_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk60" : 						{
+							"label" : "grp_spk60",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -2906,26 +2869,20 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk16_az" : 						{
-							"label" : "spk16_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"sub/sub_chan" : 						{
-							"label" : "sub_chan",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk53_el" : 						{
 							"label" : "spk53_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk56_el" : 						{
-							"label" : "spk56_el",
+						"subset_params/grp_spk47" : 						{
+							"label" : "grp_spk47",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk50_az" : 						{
+							"label" : "spk50_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -2942,20 +2899,8 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk33_az" : 						{
-							"label" : "spk33_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"test_zones/z6elmin" : 						{
 							"label" : "test_zones/z6elmin",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk58" : 						{
-							"label" : "grp_spk58",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -2966,14 +2911,20 @@
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z4elmax" : 						{
-							"label" : "test_zones/z4elmax",
+						"subset_params/grp_spk7" : 						{
+							"label" : "grp_spk7",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk13_d" : 						{
-							"label" : "spk13_d",
+						"test_zones/z5elmax" : 						{
+							"label" : "test_zones/z5elmax",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z4elmax" : 						{
+							"label" : "test_zones/z4elmax",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -2990,32 +2941,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk43_el" : 						{
-							"label" : "spk43_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk44_el" : 						{
-							"label" : "spk44_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk49_d" : 						{
 							"label" : "spk49_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk19_d" : 						{
-							"label" : "spk19_d",
+						"subset_params/grp_spk21" : 						{
+							"label" : "grp_spk21",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk30" : 						{
-							"label" : "grp_spk30",
+						"subset_params/grp_spk55" : 						{
+							"label" : "grp_spk55",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk19_d" : 						{
+							"label" : "spk19_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3032,14 +2977,20 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk19" : 						{
-							"label" : "grp_spk19",
+						"aleatorio/velMin" : 						{
+							"label" : "velMin",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"aleatorio/velMin" : 						{
-							"label" : "velMin",
+						"spk_parameters/spk54_az" : 						{
+							"label" : "spk54_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk11" : 						{
+							"label" : "grp_spk11",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3062,44 +3013,32 @@
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z5min" : 						{
-							"label" : "test_zones/z5min",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"subset_params/grp_spk5" : 						{
 							"label" : "grp_spk5",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk53" : 						{
-							"label" : "grp_spk53",
+						"test_zones/z2elmax" : 						{
+							"label" : "test_zones/z2elmax",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk41_az" : 						{
-							"label" : "spk41_az",
+						"spk_parameters/spk10_el" : 						{
+							"label" : "spk10_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk4_d" : 						{
+							"label" : "spk4_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"spk_parameters/spk24_el" : 						{
 							"label" : "spk24_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk25_az" : 						{
-							"label" : "spk25_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk4_el" : 						{
-							"label" : "spk4_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3122,6 +3061,18 @@
 							"parsestring" : ""
 						}
 ,
+						"spk_parameters/spk47_el" : 						{
+							"label" : "spk47_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk13" : 						{
+							"label" : "grp_spk13",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"subset_params/tag11_on" : 						{
 							"label" : "tag11_on",
 							"isEnum" : 0,
@@ -3134,44 +3085,32 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk31_el" : 						{
-							"label" : "spk31_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk3_az" : 						{
 							"label" : "spk3_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk9_d" : 						{
-							"label" : "spk9_d",
+						"spk_parameters/spk58_az" : 						{
+							"label" : "spk58_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk51_el" : 						{
-							"label" : "spk51_el",
+						"spk_parameters/spk46_el" : 						{
+							"label" : "spk46_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk61_el" : 						{
-							"label" : "spk61_el",
+						"spk_parameters/spk28_az" : 						{
+							"label" : "spk28_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"spk_parameters/spk1_az" : 						{
 							"label" : "spk1_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/tag13_on" : 						{
-							"label" : "tag13_on",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3188,8 +3127,20 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk60_el" : 						{
-							"label" : "spk60_el",
+						"spk_parameters/spk43_d" : 						{
+							"label" : "spk43_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk20" : 						{
+							"label" : "grp_spk20",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk59_az" : 						{
+							"label" : "spk59_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3200,32 +3151,32 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk27" : 						{
-							"label" : "grp_spk27",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"test_zones/z6min" : 						{
 							"label" : "test_zones/z6min",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk10" : 						{
-							"label" : "grp_spk10",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk44" : 						{
-							"label" : "grp_spk44",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk42_d" : 						{
 							"label" : "spk42_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk8" : 						{
+							"label" : "grp_spk8",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk39_d" : 						{
+							"label" : "spk39_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z4elmin" : 						{
+							"label" : "test_zones/z4elmin",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3242,26 +3193,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk28_el" : 						{
-							"label" : "spk28_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"renderer/spread" : 						{
 							"label" : "renderer/spread",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk14" : 						{
-							"label" : "grp_spk14",
+						"subset_params/grp_spk1" : 						{
+							"label" : "grp_spk1",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/tag6_on" : 						{
-							"label" : "tag6_on",
+						"spk_parameters/spk31_az" : 						{
+							"label" : "spk31_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk53_d" : 						{
+							"label" : "spk53_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3278,14 +3229,26 @@
 							"parsestring" : ""
 						}
 ,
-						"perimetro/lfo/lfoWave" : 						{
-							"label" : "lfoWave",
+						"spk_parameters/spk39_az" : 						{
+							"label" : "spk39_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk39_az" : 						{
-							"label" : "spk39_az",
+						"spk_parameters/spk7_d" : 						{
+							"label" : "spk7_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk0_az" : 						{
+							"label" : "spk0_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"perimetro/heightMod" : 						{
+							"label" : "heightMod",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3302,20 +3265,20 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk63" : 						{
-							"label" : "grp_spk63",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"subset_params/grp_spk46" : 						{
 							"label" : "grp_spk46",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk39" : 						{
-							"label" : "grp_spk39",
+						"subset_params/tag4_on" : 						{
+							"label" : "tag4_on",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/rndon" : 						{
+							"label" : "test_zones/rndon",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3332,38 +3295,26 @@
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z4wgt" : 						{
-							"label" : "test_zones/z4wgt",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk3_d" : 						{
-							"label" : "spk3_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"subset_params/grp_spk23" : 						{
 							"label" : "grp_spk23",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z2elmax" : 						{
-							"label" : "test_zones/z2elmax",
+						"perimetro/velMax" : 						{
+							"label" : "velMax",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z8max" : 						{
-							"label" : "test_zones/z8max",
+						"subset_params/grp_spk32" : 						{
+							"label" : "grp_spk32",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk35_el" : 						{
-							"label" : "spk35_el",
+						"spk_parameters/spk5_el" : 						{
+							"label" : "spk5_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3386,6 +3337,24 @@
 							"parsestring" : ""
 						}
 ,
+						"spk_parameters/spk4_az" : 						{
+							"label" : "spk4_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk23_el" : 						{
+							"label" : "spk23_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z1min" : 						{
+							"label" : "test_zones/z1min",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"test_zones/z8elmin" : 						{
 							"label" : "test_zones/z8elmin",
 							"isEnum" : 0,
@@ -3404,32 +3373,26 @@
 							"parsestring" : ""
 						}
 ,
-						"sub/sub_send" : 						{
-							"label" : "sub_send",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk42_el" : 						{
-							"label" : "spk42_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk47_d" : 						{
 							"label" : "spk47_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk32_el" : 						{
-							"label" : "spk32_el",
+						"spk_parameters/spk5_d" : 						{
+							"label" : "spk5_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/tag15_on" : 						{
-							"label" : "tag15_on",
+						"spk_parameters/spk40_el" : 						{
+							"label" : "spk40_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk32_el" : 						{
+							"label" : "spk32_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3446,26 +3409,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk18_el" : 						{
-							"label" : "spk18_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk46_d" : 						{
 							"label" : "spk46_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk58_az" : 						{
-							"label" : "spk58_az",
+						"subset_params/tag12_on" : 						{
+							"label" : "tag12_on",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk26_el" : 						{
-							"label" : "spk26_el",
+						"spk_parameters/spk55_az" : 						{
+							"label" : "spk55_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk34" : 						{
+							"label" : "grp_spk34",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3494,32 +3457,20 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk62_d" : 						{
-							"label" : "spk62_d",
+						"spk_parameters/spk31_d" : 						{
+							"label" : "spk31_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk8" : 						{
-							"label" : "grp_spk8",
+						"subset_params/grp_spk50" : 						{
+							"label" : "grp_spk50",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"spk_parameters/spk19_el" : 						{
 							"label" : "spk19_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"test_zones/z8wgt" : 						{
-							"label" : "test_zones/z8wgt",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk10_d" : 						{
-							"label" : "spk10_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3536,20 +3487,32 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk43_d" : 						{
-							"label" : "spk43_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk49_el" : 						{
 							"label" : "spk49_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk35_az" : 						{
-							"label" : "spk35_az",
+						"spk_parameters/spk18_az" : 						{
+							"label" : "spk18_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk25" : 						{
+							"label" : "grp_spk25",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z4min" : 						{
+							"label" : "test_zones/z4min",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk32_az" : 						{
+							"label" : "spk32_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3572,32 +3535,20 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk29_az" : 						{
-							"label" : "spk29_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk41_d" : 						{
 							"label" : "spk41_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk33_el" : 						{
-							"label" : "spk33_el",
+						"test_zones/z3max" : 						{
+							"label" : "test_zones/z3max",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk7_d" : 						{
-							"label" : "spk7_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk1" : 						{
-							"label" : "grp_spk1",
+						"subset_params/grp_spk31" : 						{
+							"label" : "grp_spk31",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3620,20 +3571,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk63_az" : 						{
-							"label" : "spk63_az",
+						"segmento/velMin" : 						{
+							"label" : "velMin",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z2min" : 						{
+							"label" : "test_zones/z2min",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk15_az" : 						{
+							"label" : "spk15_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"spk_parameters/spk20_d" : 						{
 							"label" : "spk20_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk33_d" : 						{
-							"label" : "spk33_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3650,32 +3607,26 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk47" : 						{
-							"label" : "grp_spk47",
+						"subset_params/grp_spk0" : 						{
+							"label" : "grp_spk0",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"perimetro/velMax" : 						{
-							"label" : "velMax",
+						"spk_parameters/spk20_az" : 						{
+							"label" : "spk20_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk36_d" : 						{
+							"label" : "spk36_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"spk_parameters/spk28_d" : 						{
 							"label" : "spk28_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk7" : 						{
-							"label" : "grp_spk7",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/tag14_on" : 						{
-							"label" : "tag14_on",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3692,26 +3643,26 @@
 							"parsestring" : ""
 						}
 ,
+						"spk_parameters/spk52_d" : 						{
+							"label" : "spk52_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z1wgt" : 						{
+							"label" : "test_zones/z1wgt",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z5wgt" : 						{
+							"label" : "test_zones/z5wgt",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"spk_parameters/spk22_d" : 						{
 							"label" : "spk22_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk21" : 						{
-							"label" : "grp_spk21",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk4_az" : 						{
-							"label" : "spk4_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk13_el" : 						{
-							"label" : "spk13_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3728,6 +3679,18 @@
 							"parsestring" : ""
 						}
 ,
+						"renderer/hoaord" : 						{
+							"label" : "renderer/hoaord",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk51_az" : 						{
+							"label" : "spk51_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"spk_parameters/spk30_el" : 						{
 							"label" : "spk30_el",
 							"isEnum" : 0,
@@ -3740,32 +3703,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk54_az" : 						{
-							"label" : "spk54_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk52_el" : 						{
-							"label" : "spk52_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk57_el" : 						{
 							"label" : "spk57_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/tag12_on" : 						{
-							"label" : "tag12_on",
+						"spk_parameters/spk26_az" : 						{
+							"label" : "spk26_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk10_el" : 						{
-							"label" : "spk10_el",
+						"test_zones/z1elmax" : 						{
+							"label" : "test_zones/z1elmax",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"sub/sub_chan" : 						{
+							"label" : "sub_chan",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3782,26 +3739,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk32_d" : 						{
-							"label" : "spk32_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"subset_params/tag3_on" : 						{
 							"label" : "tag3_on",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk30_d" : 						{
-							"label" : "spk30_d",
+						"spk_parameters/spk58_d" : 						{
+							"label" : "spk58_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z8elmax" : 						{
-							"label" : "test_zones/z8elmax",
+						"spk_parameters/spk33_az" : 						{
+							"label" : "spk33_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk30_d" : 						{
+							"label" : "spk30_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3824,8 +3781,14 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk47_el" : 						{
-							"label" : "spk47_el",
+						"spk_parameters/spk1_d" : 						{
+							"label" : "spk1_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk43_el" : 						{
+							"label" : "spk43_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3836,20 +3799,8 @@
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z6elmax" : 						{
-							"label" : "test_zones/z6elmax",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"subset_params/grp_spk29" : 						{
 							"label" : "grp_spk29",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk18_az" : 						{
-							"label" : "spk18_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3860,26 +3811,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk46_el" : 						{
-							"label" : "spk46_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk56_az" : 						{
 							"label" : "spk56_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"test_zones/thrdeg" : 						{
-							"label" : "test_zones/thrdeg",
+						"spk_parameters/spk20_el" : 						{
+							"label" : "spk20_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk20" : 						{
-							"label" : "grp_spk20",
+						"spk_parameters/spk0_d" : 						{
+							"label" : "spk0_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk19" : 						{
+							"label" : "grp_spk19",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3908,6 +3859,18 @@
 							"parsestring" : ""
 						}
 ,
+						"testine/testinaH" : 						{
+							"label" : "testinaH",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk41_az" : 						{
+							"label" : "spk41_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"renderer/spkDecay" : 						{
 							"label" : "renderer/spkDecay",
 							"isEnum" : 0,
@@ -3916,12 +3879,6 @@
 ,
 						"renderer/algo" : 						{
 							"label" : "renderer/algo",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"segmento/velMin" : 						{
-							"label" : "velMin",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3938,20 +3895,20 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk39_d" : 						{
-							"label" : "spk39_d",
+						"spk_parameters/spk19_az" : 						{
+							"label" : "spk19_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk63_d" : 						{
-							"label" : "spk63_d",
+						"test_zones/z5max" : 						{
+							"label" : "test_zones/z5max",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk25_d" : 						{
-							"label" : "spk25_d",
+						"spk_parameters/spk25_az" : 						{
+							"label" : "spk25_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -3968,12 +3925,6 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk31_az" : 						{
-							"label" : "spk31_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk3_el" : 						{
 							"label" : "spk3_el",
 							"isEnum" : 0,
@@ -3986,8 +3937,14 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk0" : 						{
-							"label" : "grp_spk0",
+						"spk_parameters/spk48_d" : 						{
+							"label" : "spk48_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk61_el" : 						{
+							"label" : "spk61_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4004,44 +3961,32 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk14_az" : 						{
-							"label" : "spk14_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk0_az" : 						{
-							"label" : "spk0_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"subset_params/grp_spk52" : 						{
 							"label" : "grp_spk52",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk52_d" : 						{
-							"label" : "spk52_d",
+						"subset_params/grp_spk35" : 						{
+							"label" : "grp_spk35",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk5_az" : 						{
-							"label" : "spk5_az",
+						"test_zones/sweepmode" : 						{
+							"label" : "test_zones/sweepmode",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk60_el" : 						{
+							"label" : "spk60_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"subset_params/grp_spk18" : 						{
 							"label" : "grp_spk18",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/tag4_on" : 						{
-							"label" : "tag4_on",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4058,6 +4003,24 @@
 							"parsestring" : ""
 						}
 ,
+						"spk_parameters/spk48_az" : 						{
+							"label" : "spk48_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk45_az" : 						{
+							"label" : "spk45_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk44" : 						{
+							"label" : "grp_spk44",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"renderer/stmode" : 						{
 							"label" : "renderer/stmode",
 							"isEnum" : 0,
@@ -4070,44 +4033,38 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk32" : 						{
-							"label" : "grp_spk32",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk17_el" : 						{
 							"label" : "spk17_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk26_az" : 						{
-							"label" : "spk26_az",
+						"subset_params/grp_spk61" : 						{
+							"label" : "grp_spk61",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk54_d" : 						{
-							"label" : "spk54_d",
+						"spk_parameters/spk6_d" : 						{
+							"label" : "spk6_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk38_el" : 						{
+							"label" : "spk38_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk14" : 						{
+							"label" : "grp_spk14",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"subset_params/tag9_on" : 						{
 							"label" : "tag9_on",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"perimetro/lfo/lfoFrequency" : 						{
-							"label" : "lfoFrequency",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk23_el" : 						{
-							"label" : "spk23_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4124,14 +4081,26 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/tag5_on" : 						{
-							"label" : "tag5_on",
+						"spk_parameters/spk41_el" : 						{
+							"label" : "spk41_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk5_d" : 						{
-							"label" : "spk5_d",
+						"spk_parameters/spk37_el" : 						{
+							"label" : "spk37_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"perimetro/lfo/lfoWave" : 						{
+							"label" : "lfoWave",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/tag5_on" : 						{
+							"label" : "tag5_on",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4148,8 +4117,20 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk60" : 						{
-							"label" : "grp_spk60",
+						"subset_params/grp_spk15" : 						{
+							"label" : "grp_spk15",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk8_az" : 						{
+							"label" : "spk8_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk39" : 						{
+							"label" : "grp_spk39",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4160,32 +4141,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk20_el" : 						{
-							"label" : "spk20_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"test_zones/lockspk" : 						{
 							"label" : "test_zones/lockspk",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk50_az" : 						{
-							"label" : "spk50_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk55_az" : 						{
-							"label" : "spk55_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk58_el" : 						{
 							"label" : "spk58_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk57_d" : 						{
+							"label" : "spk57_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk3_d" : 						{
+							"label" : "spk3_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4208,32 +4183,32 @@
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z5elmax" : 						{
-							"label" : "test_zones/z5elmax",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk31_d" : 						{
-							"label" : "spk31_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk59_el" : 						{
 							"label" : "spk59_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk36_el" : 						{
-							"label" : "spk36_el",
+						"spk_parameters/spk21_az" : 						{
+							"label" : "spk21_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk19_az" : 						{
-							"label" : "spk19_az",
+						"spk_parameters/spk21_d" : 						{
+							"label" : "spk21_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z8max" : 						{
+							"label" : "test_zones/z8max",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk36_el" : 						{
+							"label" : "spk36_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4250,32 +4225,20 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk25" : 						{
-							"label" : "grp_spk25",
+						"subset_params/grp_spk42" : 						{
+							"label" : "grp_spk42",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk55" : 						{
-							"label" : "grp_spk55",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk11" : 						{
-							"label" : "grp_spk11",
+						"spk_parameters/spk42_el" : 						{
+							"label" : "spk42_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"test_zones/z8min" : 						{
 							"label" : "test_zones/z8min",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"test_zones/z3max" : 						{
-							"label" : "test_zones/z3max",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4298,6 +4261,18 @@
 							"parsestring" : ""
 						}
 ,
+						"spk_parameters/spk56_el" : 						{
+							"label" : "spk56_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk18_el" : 						{
+							"label" : "spk18_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"subset_params/grp_spk3" : 						{
 							"label" : "grp_spk3",
 							"isEnum" : 0,
@@ -4306,18 +4281,6 @@
 ,
 						"renderer/sphmode" : 						{
 							"label" : "renderer/sphmode",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk35" : 						{
-							"label" : "grp_spk35",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"test_zones/z2min" : 						{
-							"label" : "test_zones/z2min",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4334,26 +4297,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk4_d" : 						{
-							"label" : "spk4_d",
+						"spk_parameters/spk61_d" : 						{
+							"label" : "spk61_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk20_az" : 						{
-							"label" : "spk20_az",
+						"subset_params/grp_spk58" : 						{
+							"label" : "grp_spk58",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk62_d" : 						{
+							"label" : "spk62_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"subset_params/grp_spk24" : 						{
 							"label" : "grp_spk24",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk13" : 						{
-							"label" : "grp_spk13",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4376,20 +4339,20 @@
 							"parsestring" : ""
 						}
 ,
+						"spk_parameters/spk44_el" : 						{
+							"label" : "spk44_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z8wgt" : 						{
+							"label" : "test_zones/z8wgt",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"spk_parameters/spk2_d" : 						{
 							"label" : "spk2_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk28_az" : 						{
-							"label" : "spk28_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"test_zones/z1wgt" : 						{
-							"label" : "test_zones/z1wgt",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4406,20 +4369,20 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk61" : 						{
-							"label" : "grp_spk61",
+						"subset_params/grp_spk45" : 						{
+							"label" : "grp_spk45",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk48_az" : 						{
-							"label" : "spk48_az",
+						"subset_params/grp_spk30" : 						{
+							"label" : "grp_spk30",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"renderer/hoaord" : 						{
-							"label" : "renderer/hoaord",
+						"spk_parameters/spk35_az" : 						{
+							"label" : "spk35_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4448,38 +4411,20 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk59_az" : 						{
-							"label" : "spk59_az",
+						"subset_params/grp_spk53" : 						{
+							"label" : "grp_spk53",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z4elmin" : 						{
-							"label" : "test_zones/z4elmin",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk15" : 						{
-							"label" : "grp_spk15",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"test_zones/z1elmax" : 						{
-							"label" : "test_zones/z1elmax",
+						"spk_parameters/spk33_el" : 						{
+							"label" : "spk33_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"interp/msTrasferimento" : 						{
 							"label" : "msTrasferimento",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk41_el" : 						{
-							"label" : "spk41_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4492,6 +4437,30 @@
 ,
 						"spk_parameters/spk63_el" : 						{
 							"label" : "spk63_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk28" : 						{
+							"label" : "grp_spk28",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk27_el" : 						{
+							"label" : "spk27_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk4_el" : 						{
+							"label" : "spk4_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk33_d" : 						{
+							"label" : "spk33_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4514,38 +4483,26 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk53_d" : 						{
-							"label" : "spk53_d",
+						"spk_parameters/spk8_d" : 						{
+							"label" : "spk8_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk58_d" : 						{
-							"label" : "spk58_d",
+						"spk_parameters/spk31_el" : 						{
+							"label" : "spk31_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/tag14_on" : 						{
+							"label" : "tag14_on",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"test_zones/z1elmin" : 						{
 							"label" : "test_zones/z1elmin",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk21_az" : 						{
-							"label" : "spk21_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"perimetro/heightMod" : 						{
-							"label" : "heightMod",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk1_d" : 						{
-							"label" : "spk1_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4562,20 +4519,20 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk0_d" : 						{
-							"label" : "spk0_d",
+						"subset_params/tag13_on" : 						{
+							"label" : "tag13_on",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk13_el" : 						{
+							"label" : "spk13_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
 						"spk_parameters/spk35_d" : 						{
 							"label" : "spk35_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"test_zones/rndon" : 						{
-							"label" : "test_zones/rndon",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4592,20 +4549,26 @@
 							"parsestring" : ""
 						}
 ,
+						"spk_parameters/spk49_az" : 						{
+							"label" : "spk49_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk27" : 						{
+							"label" : "grp_spk27",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk52_el" : 						{
+							"label" : "spk52_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"subset_params/tag10_on" : 						{
 							"label" : "tag10_on",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk5_el" : 						{
-							"label" : "spk5_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"testine/testinaH" : 						{
-							"label" : "testinaH",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4622,14 +4585,20 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk15_d" : 						{
-							"label" : "spk15_d",
+						"spk_parameters/spk28_el" : 						{
+							"label" : "spk28_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z5max" : 						{
-							"label" : "test_zones/z5max",
+						"spk_parameters/spk32_d" : 						{
+							"label" : "spk32_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk15_d" : 						{
+							"label" : "spk15_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4640,20 +4609,20 @@
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z1min" : 						{
-							"label" : "test_zones/z1min",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk55_el" : 						{
 							"label" : "spk55_el",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk61_d" : 						{
-							"label" : "spk61_d",
+						"subset_params/tag6_on" : 						{
+							"label" : "tag6_on",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z8elmax" : 						{
+							"label" : "test_zones/z8elmax",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4670,20 +4639,8 @@
 							"parsestring" : ""
 						}
 ,
-						"spk_parameters/spk40_el" : 						{
-							"label" : "spk40_el",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk45_d" : 						{
 							"label" : "spk45_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk48_d" : 						{
-							"label" : "spk48_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4694,26 +4651,26 @@
 							"parsestring" : ""
 						}
 ,
+						"spk_parameters/spk16_az" : 						{
+							"label" : "spk16_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/grp_spk63" : 						{
+							"label" : "grp_spk63",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z6elmax" : 						{
+							"label" : "test_zones/z6elmax",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"subset_params/grp_spk2" : 						{
 							"label" : "grp_spk2",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk34" : 						{
-							"label" : "grp_spk34",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"test_zones/sweepmode" : 						{
-							"label" : "test_zones/sweepmode",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"subset_params/grp_spk45" : 						{
-							"label" : "grp_spk45",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4736,6 +4693,18 @@
 							"parsestring" : ""
 						}
 ,
+						"test_zones/z4wgt" : 						{
+							"label" : "test_zones/z4wgt",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/thrdeg" : 						{
+							"label" : "test_zones/thrdeg",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
 						"segmento/heightDeviation" : 						{
 							"label" : "heightDeviation",
 							"isEnum" : 0,
@@ -4754,26 +4723,26 @@
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk50" : 						{
-							"label" : "grp_spk50",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk45_az" : 						{
-							"label" : "spk45_az",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"spk_parameters/spk47_az" : 						{
 							"label" : "spk47_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
 ,
-						"subset_params/grp_spk28" : 						{
-							"label" : "grp_spk28",
+						"spk_parameters/spk13_d" : 						{
+							"label" : "spk13_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk35_el" : 						{
+							"label" : "spk35_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk63_d" : 						{
+							"label" : "spk63_d",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -4790,18 +4759,6 @@
 							"parsestring" : ""
 						}
 ,
-						"test_zones/z4min" : 						{
-							"label" : "test_zones/z4min",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
-						"spk_parameters/spk6_d" : 						{
-							"label" : "spk6_d",
-							"isEnum" : 0,
-							"parsestring" : ""
-						}
-,
 						"subset_params/grp_spk54" : 						{
 							"label" : "grp_spk54",
 							"isEnum" : 0,
@@ -4810,6 +4767,78 @@
 ,
 						"spk_parameters/spk46_az" : 						{
 							"label" : "spk46_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z7elmin" : 						{
+							"label" : "test_zones/z7elmin",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/tag2_on" : 						{
+							"label" : "tag2_on",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk1_el" : 						{
+							"label" : "spk1_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"testine/testinaA" : 						{
+							"label" : "testinaA",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"sub/sub_send" : 						{
+							"label" : "sub_send",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk25_d" : 						{
+							"label" : "spk25_d",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk7_az" : 						{
+							"label" : "spk7_az",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk16_el" : 						{
+							"label" : "spk16_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk39_el" : 						{
+							"label" : "spk39_el",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"test_zones/z5min" : 						{
+							"label" : "test_zones/z5min",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"subset_params/tag15_on" : 						{
+							"label" : "tag15_on",
+							"isEnum" : 0,
+							"parsestring" : ""
+						}
+,
+						"spk_parameters/spk14_az" : 						{
+							"label" : "spk14_az",
 							"isEnum" : 0,
 							"parsestring" : ""
 						}
@@ -5369,7 +5398,7 @@
 									}
 ,
 									"spk4_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk17_el" : 									{
@@ -5389,7 +5418,7 @@
 									}
 ,
 									"spk0_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk24_az" : 									{
@@ -5465,11 +5494,11 @@
 									}
 ,
 									"spk2_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk3_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk27_az" : 									{
@@ -5481,7 +5510,7 @@
 									}
 ,
 									"spk6_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk49_d" : 									{
@@ -5525,7 +5554,7 @@
 									}
 ,
 									"spk11_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk4_el" : 									{
@@ -5537,7 +5566,7 @@
 									}
 ,
 									"spk5_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk5_el" : 									{
@@ -5553,7 +5582,7 @@
 									}
 ,
 									"spk10_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk6_el" : 									{
@@ -5581,7 +5610,7 @@
 									}
 ,
 									"spk8_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk63_el" : 									{
@@ -5629,7 +5658,7 @@
 									}
 ,
 									"spk9_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk29_el" : 									{
@@ -5669,7 +5698,7 @@
 									}
 ,
 									"spk7_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk55_el" : 									{
@@ -5813,7 +5842,7 @@
 									}
 ,
 									"spk1_d" : 									{
-										"value" : 1.5
+										"value" : 1.0
 									}
 ,
 									"spk51_el" : 									{
@@ -5868,79 +5897,7 @@
 
 								}
 ,
-								"precompute_vbap" : 								{
-
-								}
-,
-								"setTestine" : 								{
-
-								}
-,
-								"memoria_vbap" : 								{
-
-								}
-,
-								"perimetro" : [ 									{
-										"__sps" : 										{
-											"lfo" : [ 												{
-													"lfoDepth" : 													{
-														"value" : 0.5
-													}
-,
-													"lfoWave" : 													{
-														"value" : 0.0
-													}
-,
-													"lfoFrequency" : 													{
-														"value" : 1.0
-													}
-
-												}
- ],
-											"scalespeed" : 											{
-
-											}
-
-										}
-,
-										"velMax" : 										{
-											"value" : 1000.0
-										}
-,
-										"perimetralElevation" : 										{
-											"value" : 0.0
-										}
-,
-										"heightMod" : 										{
-											"value" : 0.0
-										}
-,
-										"direction" : 										{
-											"value" : 1.0
-										}
-,
-										"active" : 										{
-											"value" : 0.0
-										}
-
-									}
- ],
 								"memoria_spk" : 								{
-
-								}
-,
-								"dummy" : 								{
-
-								}
-,
-								"testine" : 								{
-									"testinaH" : 									{
-										"value" : 0.0
-									}
-,
-									"testinaA" : 									{
-										"value" : 0.0
-									}
 
 								}
 ,
@@ -6271,13 +6228,85 @@
 
 								}
 ,
+								"dummy" : 								{
+
+								}
+,
+								"testine" : 								{
+									"testinaH" : 									{
+										"value" : 0.0
+									}
+,
+									"testinaA" : 									{
+										"value" : 0.0
+									}
+
+								}
+,
+								"precompute_vbap" : 								{
+
+								}
+,
+								"perimetro" : [ 									{
+										"__sps" : 										{
+											"lfo" : [ 												{
+													"lfoDepth" : 													{
+														"value" : 0.5
+													}
+,
+													"lfoWave" : 													{
+														"value" : 0.0
+													}
+,
+													"lfoFrequency" : 													{
+														"value" : 1.0
+													}
+
+												}
+ ],
+											"scalespeed" : 											{
+
+											}
+
+										}
+,
+										"velMax" : 										{
+											"value" : 1000.0
+										}
+,
+										"perimetralElevation" : 										{
+											"value" : 0.0
+										}
+,
+										"heightMod" : 										{
+											"value" : 0.0
+										}
+,
+										"direction" : 										{
+											"value" : 1.0
+										}
+,
+										"active" : 										{
+											"value" : 0.0
+										}
+
+									}
+ ],
+								"setTestine" : 								{
+
+								}
+,
+								"memoria_vbap" : 								{
+
+								}
+,
 								"interp" : 								{
 									"factorTrasferimento" : 									{
 										"value" : 1.0
 									}
 ,
 									"msTrasferimento" : 									{
-										"value" : 100.0
+										"value" : 0.0
 									}
 
 								}
@@ -6290,6 +6319,10 @@
 									"sub_send" : 									{
 										"value" : 1.0
 									}
+
+								}
+,
+								"suboff" : 								{
 
 								}
 
@@ -6918,7 +6951,7 @@
 												}
 ,
 												"spk4_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk17_el" : 												{
@@ -6938,7 +6971,7 @@
 												}
 ,
 												"spk0_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk24_az" : 												{
@@ -7014,11 +7047,11 @@
 												}
 ,
 												"spk2_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk3_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk27_az" : 												{
@@ -7030,7 +7063,7 @@
 												}
 ,
 												"spk6_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk49_d" : 												{
@@ -7074,7 +7107,7 @@
 												}
 ,
 												"spk11_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk4_el" : 												{
@@ -7086,7 +7119,7 @@
 												}
 ,
 												"spk5_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk5_el" : 												{
@@ -7102,7 +7135,7 @@
 												}
 ,
 												"spk10_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk6_el" : 												{
@@ -7130,7 +7163,7 @@
 												}
 ,
 												"spk8_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk63_el" : 												{
@@ -7178,7 +7211,7 @@
 												}
 ,
 												"spk9_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk29_el" : 												{
@@ -7218,7 +7251,7 @@
 												}
 ,
 												"spk7_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk55_el" : 												{
@@ -7362,7 +7395,7 @@
 												}
 ,
 												"spk1_d" : 												{
-													"value" : 1.5
+													"value" : 1.0
 												}
 ,
 												"spk51_el" : 												{
@@ -7417,79 +7450,7 @@
 
 											}
 ,
-											"precompute_vbap" : 											{
-
-											}
-,
-											"setTestine" : 											{
-
-											}
-,
-											"memoria_vbap" : 											{
-
-											}
-,
-											"perimetro" : [ 												{
-													"__sps" : 													{
-														"lfo" : [ 															{
-																"lfoDepth" : 																{
-																	"value" : 0.5
-																}
-,
-																"lfoWave" : 																{
-																	"value" : 0.0
-																}
-,
-																"lfoFrequency" : 																{
-																	"value" : 1.0
-																}
-
-															}
- ],
-														"scalespeed" : 														{
-
-														}
-
-													}
-,
-													"velMax" : 													{
-														"value" : 1000.0
-													}
-,
-													"perimetralElevation" : 													{
-														"value" : 0.0
-													}
-,
-													"heightMod" : 													{
-														"value" : 0.0
-													}
-,
-													"direction" : 													{
-														"value" : 1.0
-													}
-,
-													"active" : 													{
-														"value" : 0.0
-													}
-
-												}
- ],
 											"memoria_spk" : 											{
-
-											}
-,
-											"dummy" : 											{
-
-											}
-,
-											"testine" : 											{
-												"testinaH" : 												{
-													"value" : 0.0
-												}
-,
-												"testinaA" : 												{
-													"value" : 0.0
-												}
 
 											}
 ,
@@ -7820,13 +7781,85 @@
 
 											}
 ,
+											"dummy" : 											{
+
+											}
+,
+											"testine" : 											{
+												"testinaH" : 												{
+													"value" : 0.0
+												}
+,
+												"testinaA" : 												{
+													"value" : 0.0
+												}
+
+											}
+,
+											"precompute_vbap" : 											{
+
+											}
+,
+											"perimetro" : [ 												{
+													"__sps" : 													{
+														"lfo" : [ 															{
+																"lfoDepth" : 																{
+																	"value" : 0.5
+																}
+,
+																"lfoWave" : 																{
+																	"value" : 0.0
+																}
+,
+																"lfoFrequency" : 																{
+																	"value" : 1.0
+																}
+
+															}
+ ],
+														"scalespeed" : 														{
+
+														}
+
+													}
+,
+													"velMax" : 													{
+														"value" : 1000.0
+													}
+,
+													"perimetralElevation" : 													{
+														"value" : 0.0
+													}
+,
+													"heightMod" : 													{
+														"value" : 0.0
+													}
+,
+													"direction" : 													{
+														"value" : 1.0
+													}
+,
+													"active" : 													{
+														"value" : 0.0
+													}
+
+												}
+ ],
+											"setTestine" : 											{
+
+											}
+,
+											"memoria_vbap" : 											{
+
+											}
+,
 											"interp" : 											{
 												"factorTrasferimento" : 												{
 													"value" : 1.0
 												}
 ,
 												"msTrasferimento" : 												{
-													"value" : 100.0
+													"value" : 0.0
 												}
 
 											}
@@ -7839,6 +7872,10 @@
 												"sub_send" : 												{
 													"value" : 1.0
 												}
+
+											}
+,
+											"suboff" : 											{
 
 											}
 
@@ -8154,6 +8191,13 @@
 , 			{
 				"patchline" : 				{
 					"destination" : [ "obj-320", 0 ],
+					"source" : [ "obj-15", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
+					"destination" : [ "obj-320", 0 ],
 					"source" : [ "obj-16", 0 ]
 				}
 
@@ -8283,7 +8327,16 @@
 			}
 , 			{
 				"patchline" : 				{
+					"destination" : [ "obj-13", 1 ],
+					"order" : 0,
+					"source" : [ "obj-35", 0 ]
+				}
+
+			}
+, 			{
+				"patchline" : 				{
 					"destination" : [ "obj-5", 0 ],
+					"order" : 1,
 					"source" : [ "obj-35", 0 ]
 				}
 
@@ -9151,6 +9204,16 @@
  ],
 		"parameters" : 		{
 			"obj-5" : [ "rnbo~", "rnbo~", 0 ],
+			"parameterbanks" : 			{
+				"0" : 				{
+					"index" : 0,
+					"name" : "",
+					"parameters" : [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+					"buttons" : [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+				}
+
+			}
+,
 			"inherited_shortname" : 1
 		}
 ,

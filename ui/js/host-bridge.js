@@ -82,6 +82,12 @@
     onShared:   function (cb) {
       juce.backend.addEventListener('globoShared', function (m) { if (m) cb(m.group, m.payload); });
     },
+    /* "Sono pronta": la pagina ha finito di partire e ascolta. Il plugin
+       risponde riconsegnando i gruppi condivisi che ha in quel momento.
+       Serve perche' quelli letti con loadShared sono una fotografia fatta
+       quando la finestra e' stata creata, e un gruppo arrivato mentre la
+       pagina si stava ancora caricando non lo sentiva nessuno. */
+    pronta:     function () { juce.backend.emitEvent('globoPageReady', {}); },
 
     /* --- salvare un file --------------------------------------------------
        Dentro la finestra web di un plugin un "download" non va da nessuna

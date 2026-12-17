@@ -479,12 +479,16 @@
    *  inside azimuthally — same convention circle-iso.js already uses for its
    *  own (3D) position dot. Falls back to the floor (elevation 0) when the
    *  dot isn't azimuthally inside any active arc. */
-  function positionDotPoint() {
+  function positionAzEl() {
     var cs = window.CircleState;
     var curArc = cs.arcs[dotArcIndex()];
     var hPct   = cs.heightReadPos || 0;
     var posEl  = curArc ? (curArc.heightMin + hPct * (curArc.heightMax - curArc.heightMin)) : 0;
-    return pt(cs.positionAngle, heightRadius(posEl));
+    return { az: cs.positionAngle, el: posEl };
+  }
+  function positionDotPoint() {
+    var p = positionAzEl();
+    return pt(p.az, heightRadius(p.el));
   }
 
   /* ── Trim-handle arrow ──────────────────────────────────────────────────── */
@@ -1275,6 +1279,9 @@
     // Position-only update (see updatePositionDot above) — used by every
     // caller that just moves the readhead along already-unchanged arcs.
     updatePositionDot: updatePositionDot,
+    // Dove sta l'oggetto, in gradi veri (azimuth, elevazione): lo usa
+    // max-bridge.js per disegnargli attorno l'impronta.
+    positionAzEl: positionAzEl,
     setModule: function (mod) { window.CircleState.module = mod; window.CircleAPI.draw(); },
     getState:  function () { return window.CircleState; },
     // Arc lifecycle — see the State comment above: there is no "created"

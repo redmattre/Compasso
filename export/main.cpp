@@ -75,17 +75,859 @@ namespace RNBO {
 class rnbomatic : public PatcherInterfaceImpl {
 public:
 
-class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_59()
+    RNBOSubpatcher_61()
     {
     }
     
-    ~RNBOSubpatcher_59()
+    ~RNBOSubpatcher_61()
+    {
+    }
+    
+    virtual rnbomatic* getPatcher() const {
+        return static_cast<rnbomatic *>(_parentPatcher);
+    }
+    
+    rnbomatic* getTopLevelPatcher() {
+        return this->getPatcher()->getTopLevelPatcher();
+    }
+    
+    void cancelClockEvents()
+    {
+        getEngine()->flushClockEvents(this, 1646922831, false);
+    }
+    
+    inline number safemod(number f, number m) {
+        if (m != 0) {
+            Int f_trunc = (Int)(trunc(f));
+            Int m_trunc = (Int)(trunc(m));
+    
+            if (f == f_trunc && m == m_trunc) {
+                f = f_trunc % m_trunc;
+            } else {
+                if (m < 0) {
+                    m = -m;
+                }
+    
+                if (f >= m) {
+                    if (f >= m * 2.0) {
+                        number d = f / m;
+                        Int i = (Int)(trunc(d));
+                        d = d - i;
+                        f = d * m;
+                    } else {
+                        f -= m;
+                    }
+                } else if (f <= -m) {
+                    if (f <= -m * 2.0) {
+                        number d = f / m;
+                        Int i = (Int)(trunc(d));
+                        d = d - i;
+                        f = d * m;
+                    } else {
+                        f += m;
+                    }
+                }
+            }
+        } else {
+            f = 0.0;
+        }
+    
+        return f;
+    }
+    
+    number wrap(number x, number low, number high) {
+        number lo;
+        number hi;
+    
+        if (low == high)
+            return low;
+    
+        if (low > high) {
+            hi = low;
+            lo = high;
+        } else {
+            lo = low;
+            hi = high;
+        }
+    
+        number range = hi - lo;
+    
+        if (x >= lo && x < hi)
+            return x;
+    
+        if (range <= 0.000000001)
+            return lo;
+    
+        long numWraps = (long)(trunc((x - lo) / range));
+        numWraps = numWraps - ((x < lo ? 1 : 0));
+        number result = x - range * numWraps;
+    
+        if (result >= hi)
+            return result - range;
+        else
+            return result;
+    }
+    
+    inline number linearinterp(number frac, number x, number y) {
+        return x + (y - x) * frac;
+    }
+    
+    inline number cubicinterp(number a, number w, number x, number y, number z) {
+        number a1 = 1. + a;
+        number aa = a * a1;
+        number b = 1. - a;
+        number b1 = 2. - a;
+        number bb = b * b1;
+        number fw = -.1666667 * bb * a;
+        number fx = .5 * bb * a1;
+        number fy = .5 * aa * b1;
+        number fz = -.1666667 * aa * b;
+        return w * fw + x * fx + y * fy + z * fz;
+    }
+    
+    inline number fastcubicinterp(number a, number w, number x, number y, number z) {
+        number a2 = a * a;
+        number f0 = z - y - w + x;
+        number f1 = w - x - f0;
+        number f2 = y - w;
+        number f3 = x;
+        return f0 * a * a2 + f1 * a2 + f2 * a + f3;
+    }
+    
+    inline number splineinterp(number a, number w, number x, number y, number z) {
+        number a2 = a * a;
+        number f0 = -0.5 * w + 1.5 * x - 1.5 * y + 0.5 * z;
+        number f1 = w - 2.5 * x + 2 * y - 0.5 * z;
+        number f2 = -0.5 * w + 0.5 * y;
+        return f0 * a * a2 + f1 * a2 + f2 * a + x;
+    }
+    
+    inline number spline6interp(number a, number y0, number y1, number y2, number y3, number y4, number y5) {
+        number ym2py2 = y0 + y4;
+        number ym1py1 = y1 + y3;
+        number y2mym2 = y4 - y0;
+        number y1mym1 = y3 - y1;
+        number sixthym1py1 = (number)1 / (number)6.0 * ym1py1;
+        number c0 = (number)1 / (number)120.0 * ym2py2 + (number)13 / (number)60.0 * ym1py1 + (number)11 / (number)20.0 * y2;
+        number c1 = (number)1 / (number)24.0 * y2mym2 + (number)5 / (number)12.0 * y1mym1;
+        number c2 = (number)1 / (number)12.0 * ym2py2 + sixthym1py1 - (number)1 / (number)2.0 * y2;
+        number c3 = (number)1 / (number)12.0 * y2mym2 - (number)1 / (number)6.0 * y1mym1;
+        number c4 = (number)1 / (number)24.0 * ym2py2 - sixthym1py1 + (number)1 / (number)4.0 * y2;
+        number c5 = (number)1 / (number)120.0 * (y5 - y0) + (number)1 / (number)24.0 * (y1 - y4) + (number)1 / (number)12.0 * (y3 - y2);
+        return ((((c5 * a + c4) * a + c3) * a + c2) * a + c1) * a + c0;
+    }
+    
+    inline number cosT8(number r) {
+        number t84 = 56.0;
+        number t83 = 1680.0;
+        number t82 = 20160.0;
+        number t81 = 2.4801587302e-05;
+        number t73 = 42.0;
+        number t72 = 840.0;
+        number t71 = 1.9841269841e-04;
+    
+        if (r < 0.785398163397448309615660845819875721 && r > -0.785398163397448309615660845819875721) {
+            number rr = r * r;
+            return 1.0 - rr * t81 * (t82 - rr * (t83 - rr * (t84 - rr)));
+        } else if (r > 0.0) {
+            r -= 1.57079632679489661923132169163975144;
+            number rr = r * r;
+            return -r * (1.0 - t71 * rr * (t72 - rr * (t73 - rr)));
+        } else {
+            r += 1.57079632679489661923132169163975144;
+            number rr = r * r;
+            return r * (1.0 - t71 * rr * (t72 - rr * (t73 - rr)));
+        }
+    }
+    
+    inline number cosineinterp(number frac, number x, number y) {
+        number a2 = (1.0 - this->cosT8(frac * 3.14159265358979323846)) / (number)2.0;
+        return x * (1.0 - a2) + y * a2;
+    }
+    
+    template <typename T> inline array<SampleValue, 1 + 1> peek_default(T& buffer, SampleValue sampleIndex, Index channelOffset) {
+        number bufferSize = buffer->getSize();
+        const Index bufferChannels = (const Index)(buffer->getChannels());
+        constexpr int ___N2 = 1 + 1;
+        array<SampleValue, ___N2> out = FIXEDSIZEARRAYINIT(1 + 1);
+    
+        if (bufferSize == 0 || (5 == 5 && (sampleIndex < 0 || sampleIndex >= bufferSize))) {
+            return out;
+        } else {
+            for (Index channel = 0; channel < 1; channel++) {
+                Index channelIndex = (Index)(channel + channelOffset);
+    
+                {
+                    if (channelIndex >= bufferChannels || channelIndex < 0) {
+                        out[(Index)channel] = 0;
+                        continue;
+                    }
+                }
+    
+                SampleValue bufferreadsample_result;
+    
+                {
+                    auto& __buffer = buffer;
+    
+                    if (sampleIndex < 0.0) {
+                        bufferreadsample_result = 0.0;
+                    }
+    
+                    SampleIndex truncIndex = (SampleIndex)(trunc(sampleIndex));
+    
+                    {
+                        bufferreadsample_result = __buffer->getSample(channelIndex, truncIndex);
+                    }
+                }
+    
+                out[(Index)channel] = bufferreadsample_result;
+            }
+    
+            out[1] = sampleIndex;
+            return out;
+        }
+    }
+    
+    number mstosamps(MillisecondTime ms) {
+        return ms * this->sr * 0.001;
+    }
+    
+    number samplerate() const {
+        return this->sr;
+    }
+    
+    Index vectorsize() const {
+        return this->vs;
+    }
+    
+    Index getNumMidiInputPorts() const {
+        return 0;
+    }
+    
+    void processMidiEvent(MillisecondTime , int , ConstByteArray , Index ) {}
+    
+    Index getNumMidiOutputPorts() const {
+        return 0;
+    }
+    
+    void process(
+        const SampleValue * const* inputs,
+        Index numInputs,
+        SampleValue * const* outputs,
+        Index numOutputs,
+        Index n
+    ) {
+        RNBO_UNUSED(numOutputs);
+        RNBO_UNUSED(outputs);
+        RNBO_UNUSED(numInputs);
+        RNBO_UNUSED(inputs);
+        this->vs = n;
+        this->updateTime(this->getEngine()->getCurrentTime());
+        this->ip_01_perform(this->signals[0], n);
+    
+        this->peek_tilde_01_perform(
+            this->signals[0],
+            this->peek_tilde_01_offset,
+            this->signals[1],
+            this->dummyBuffer,
+            n
+        );
+    
+        this->snapshot_01_perform(this->signals[1], n);
+        this->stackprotect_perform(n);
+        this->audioProcessSampleCount += this->vs;
+    }
+    
+    void prepareToProcess(number sampleRate, Index maxBlockSize, bool force) {
+        if (this->maxvs < maxBlockSize || !this->didAllocateSignals) {
+            Index i;
+    
+            for (i = 0; i < 2; i++) {
+                this->signals[i] = resizeSignal(this->signals[i], this->maxvs, maxBlockSize);
+            }
+    
+            this->ip_01_sigbuf = resizeSignal(this->ip_01_sigbuf, this->maxvs, maxBlockSize);
+            this->zeroBuffer = resizeSignal(this->zeroBuffer, this->maxvs, maxBlockSize);
+            this->dummyBuffer = resizeSignal(this->dummyBuffer, this->maxvs, maxBlockSize);
+            this->didAllocateSignals = true;
+        }
+    
+        const bool sampleRateChanged = sampleRate != this->sr;
+        const bool maxvsChanged = maxBlockSize != this->maxvs;
+        const bool forceDSPSetup = sampleRateChanged || maxvsChanged || force;
+    
+        if (sampleRateChanged || maxvsChanged) {
+            this->vs = maxBlockSize;
+            this->maxvs = maxBlockSize;
+            this->sr = sampleRate;
+            this->invsr = 1 / sampleRate;
+        }
+    
+        this->ip_01_dspsetup(forceDSPSetup);
+        this->data_01_dspsetup(forceDSPSetup);
+    
+        if (sampleRateChanged)
+            this->onSampleRateChanged(sampleRate);
+    }
+    
+    void setProbingTarget(MessageTag id) {
+        switch (id) {
+        default:
+            {
+            this->setProbingIndex(-1);
+            break;
+            }
+        }
+    }
+    
+    void setProbingIndex(ProbingIndex ) {}
+    
+    Index getProbingChannels(MessageTag outletId) const {
+        RNBO_UNUSED(outletId);
+        return 0;
+    }
+    
+    Index getIsMuted()  {
+        return this->isMuted;
+    }
+    
+    void setIsMuted(Index v)  {
+        this->isMuted = v;
+    }
+    
+    void onSampleRateChanged(double ) {}
+    
+    Index getPatcherSerial() const {
+        return 0;
+    }
+    
+    void getState(PatcherStateInterface& ) {}
+    
+    void setState() {}
+    
+    void getPreset(PatcherStateInterface& ) {}
+    
+    void setParameterValue(ParameterIndex , ParameterValue , MillisecondTime ) {}
+    
+    void processParameterEvent(ParameterIndex index, ParameterValue value, MillisecondTime time) {
+        this->setParameterValue(index, value, time);
+    }
+    
+    void processParameterBangEvent(ParameterIndex index, MillisecondTime time) {
+        this->setParameterValue(index, this->getParameterValue(index), time);
+    }
+    
+    void processNormalizedParameterEvent(ParameterIndex index, ParameterValue value, MillisecondTime time) {
+        this->setParameterValueNormalized(index, value, time);
+    }
+    
+    ParameterValue getParameterValue(ParameterIndex index)  {
+        switch (index) {
+        default:
+            {
+            return 0;
+            }
+        }
+    }
+    
+    ParameterIndex getNumSignalInParameters() const {
+        return 0;
+    }
+    
+    ParameterIndex getNumSignalOutParameters() const {
+        return 0;
+    }
+    
+    ParameterIndex getNumParameters() const {
+        return 0;
+    }
+    
+    ConstCharPointer getParameterName(ParameterIndex index) const {
+        switch (index) {
+        default:
+            {
+            return "bogus";
+            }
+        }
+    }
+    
+    ConstCharPointer getParameterId(ParameterIndex index) const {
+        switch (index) {
+        default:
+            {
+            return "bogus";
+            }
+        }
+    }
+    
+    void getParameterInfo(ParameterIndex , ParameterInfo * ) const {}
+    
+    void sendParameter(ParameterIndex index, bool ignoreValue) {
+        this->getPatcher()->sendParameter(index + this->parameterOffset, ignoreValue);
+    }
+    
+    void setParameterOffset(ParameterIndex offset) {
+        this->parameterOffset = offset;
+    }
+    
+    ParameterValue applyStepsToNormalizedParameterValue(ParameterValue normalizedValue, int steps) const {
+        if (steps == 1) {
+            if (normalizedValue > 0) {
+                normalizedValue = 1.;
+            }
+        } else {
+            ParameterValue oneStep = (number)1. / (steps - 1);
+            ParameterValue numberOfSteps = rnbo_fround(normalizedValue / oneStep * 1 / (number)1) * (number)1;
+            normalizedValue = numberOfSteps * oneStep;
+        }
+    
+        return normalizedValue;
+    }
+    
+    ParameterValue convertToNormalizedParameterValue(ParameterIndex index, ParameterValue value) const {
+        switch (index) {
+        default:
+            {
+            return value;
+            }
+        }
+    }
+    
+    ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, ParameterValue value) const {
+        value = (value < 0 ? 0 : (value > 1 ? 1 : value));
+    
+        switch (index) {
+        default:
+            {
+            return value;
+            }
+        }
+    }
+    
+    ParameterValue constrainParameterValue(ParameterIndex index, ParameterValue value) const {
+        switch (index) {
+        default:
+            {
+            return value;
+            }
+        }
+    }
+    
+    void scheduleParamInit(ParameterIndex index, Index order) {
+        this->getPatcher()->scheduleParamInit(index + this->parameterOffset, order);
+    }
+    
+    void processClockEvent(MillisecondTime time, ClockId index, bool hasValue, ParameterValue value) {
+        RNBO_UNUSED(hasValue);
+        this->updateTime(time);
+    
+        switch (index) {
+        case 1646922831:
+            {
+            this->snapshot_01_out_set(value);
+            break;
+            }
+        }
+    }
+    
+    void processOutletAtCurrentTime(EngineLink* , OutletIndex , ParameterValue ) {}
+    
+    void processOutletEvent(
+        EngineLink* sender,
+        OutletIndex index,
+        ParameterValue value,
+        MillisecondTime time
+    ) {
+        this->updateTime(time);
+        this->processOutletAtCurrentTime(sender, index, value);
+    }
+    
+    void processNumMessage(MessageTag , MessageTag , MillisecondTime , number ) {}
+    
+    void processListMessage(MessageTag , MessageTag , MillisecondTime , const list& ) {}
+    
+    void processBangMessage(MessageTag , MessageTag , MillisecondTime ) {}
+    
+    MessageTagInfo resolveTag(MessageTag tag) const {
+        switch (tag) {
+    
+        }
+    
+        return nullptr;
+    }
+    
+    DataRef* getDataRef(DataRefIndex index)  {
+        switch (index) {
+        default:
+            {
+            return nullptr;
+            }
+        }
+    }
+    
+    DataRefIndex getNumDataRefs() const {
+        return 0;
+    }
+    
+    void fillDataRef(DataRefIndex , DataRef& ) {}
+    
+    void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
+        this->updateTime(time);
+    
+        if (index == 0) {
+            this->peek_tilde_01_buffer = new Float32Buffer(this->getPatcher()->subflag);
+            this->data_01_buffer = new Float32Buffer(this->getPatcher()->subflag);
+            this->data_01_bufferUpdated();
+        }
+    }
+    
+    void initialize() {
+        this->assign_defaults();
+        this->setState();
+        this->peek_tilde_01_buffer = new Float32Buffer(this->getPatcher()->subflag);
+        this->data_01_buffer = new Float32Buffer(this->getPatcher()->subflag);
+    }
+    
+    protected:
+    
+    void snapshot_01_out_set(number v) {
+        this->snapshot_01_out = v;
+        this->expr_01_in1_set(v);
+    }
+    
+    number msToSamps(MillisecondTime ms, number sampleRate) {
+        return ms * sampleRate * 0.001;
+    }
+    
+    MillisecondTime sampsToMs(SampleIndex samps) {
+        return samps * (this->invsr * 1000);
+    }
+    
+    Index getMaxBlockSize() const {
+        return this->maxvs;
+    }
+    
+    number getSampleRate() const {
+        return this->sr;
+    }
+    
+    bool hasFixedVectorSize() const {
+        return false;
+    }
+    
+    Index getNumInputChannels() const {
+        return 0;
+    }
+    
+    Index getNumOutputChannels() const {
+        return 0;
+    }
+    
+    void initializeObjects() {
+        this->ip_01_init();
+        this->data_01_init();
+    }
+    
+    void sendOutlet(OutletIndex index, ParameterValue value) {
+        this->getEngine()->sendOutlet(this, index, value);
+    }
+    
+    void startup() {}
+    
+    void allocateDataRefs() {
+        this->data_01_buffer->requestSize(1, 1);
+        this->data_01_buffer->setSampleRate(this->sr);
+        this->peek_tilde_01_buffer = this->peek_tilde_01_buffer->allocateIfNeeded();
+        this->data_01_buffer = this->data_01_buffer->allocateIfNeeded();
+    }
+    
+    void send_01_input_number_set(number v) {
+        this->send_01_input_number = v;
+        this->getPatcher()->updateTime(this->_currentTime);
+        this->getPatcher()->p_09_source_suboff_number_set(v);
+    }
+    
+    void expr_01_out1_set(number v) {
+        this->expr_01_out1 = v;
+        this->send_01_input_number_set(this->expr_01_out1);
+    }
+    
+    void expr_01_in1_set(number in1) {
+        this->expr_01_in1 = in1;
+        this->expr_01_out1_set(this->expr_01_in1 == this->expr_01_in2);//#map:suboff/==_obj-25:1
+    }
+    
+    void ip_01_perform(SampleValue * out, Index n) {
+        auto __ip_01_lastValue = this->ip_01_lastValue;
+        auto __ip_01_lastIndex = this->ip_01_lastIndex;
+    
+        for (Index i = 0; i < n; i++) {
+            out[(Index)i] = ((SampleIndex)(i) >= __ip_01_lastIndex ? __ip_01_lastValue : this->ip_01_sigbuf[(Index)i]);
+        }
+    
+        __ip_01_lastIndex = 0;
+        this->ip_01_lastIndex = __ip_01_lastIndex;
+    }
+    
+    void peek_tilde_01_perform(
+        const Sample * index,
+        number offset,
+        SampleValue * out1,
+        SampleValue * outindex,
+        Index n
+    ) {
+        RNBO_UNUSED(out1);
+        RNBO_UNUSED(offset);
+        auto __peek_tilde_01_buffer = this->peek_tilde_01_buffer;
+        SampleArray<1> out = {out1};
+    
+        for (Index i = 0; i < n; i++) {
+            auto result = this->peek_default(__peek_tilde_01_buffer, index[(Index)i], 0);
+    
+            for (Index j = 0; j < 1; j++) {
+                out[(Index)j][(Index)i] = result[(Index)j];
+            }
+    
+            outindex[(Index)i] = result[1];
+        }
+    }
+    
+    void snapshot_01_perform(const SampleValue * input_signal, Index n) {
+        auto __snapshot_01_lastValue = this->snapshot_01_lastValue;
+        auto __snapshot_01_calc = this->snapshot_01_calc;
+        auto __snapshot_01_count = this->snapshot_01_count;
+        auto __snapshot_01_nextTime = this->snapshot_01_nextTime;
+        auto __snapshot_01_interval = this->snapshot_01_interval;
+        number timeInSamples = this->msToSamps(__snapshot_01_interval, this->sr);
+    
+        if (__snapshot_01_interval > 0) {
+            for (Index i = 0; i < n; i++) {
+                if (__snapshot_01_nextTime <= __snapshot_01_count + (SampleIndex)(i)) {
+                    {
+                        __snapshot_01_calc = input_signal[(Index)i];
+                    }
+    
+                    this->getEngine()->scheduleClockEventWithValue(
+                        this,
+                        1646922831,
+                        this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
+                        __snapshot_01_calc
+                    );;
+    
+                    __snapshot_01_calc = 0;
+                    __snapshot_01_nextTime += timeInSamples;
+                }
+            }
+    
+            __snapshot_01_count += this->vs;
+        }
+    
+        __snapshot_01_lastValue = input_signal[(Index)(n - 1)];
+        this->snapshot_01_nextTime = __snapshot_01_nextTime;
+        this->snapshot_01_count = __snapshot_01_count;
+        this->snapshot_01_calc = __snapshot_01_calc;
+        this->snapshot_01_lastValue = __snapshot_01_lastValue;
+    }
+    
+    void stackprotect_perform(Index n) {
+        RNBO_UNUSED(n);
+        auto __stackprotect_count = this->stackprotect_count;
+        __stackprotect_count = 0;
+        this->stackprotect_count = __stackprotect_count;
+    }
+    
+    void data_01_srout_set(number ) {}
+    
+    void data_01_chanout_set(number ) {}
+    
+    void data_01_sizeout_set(number v) {
+        this->data_01_sizeout = v;
+    }
+    
+    void ip_01_init() {
+        this->ip_01_lastValue = this->ip_01_value;
+    }
+    
+    void ip_01_dspsetup(bool force) {
+        if ((bool)(this->ip_01_setupDone) && (bool)(!(bool)(force)))
+            return;
+    
+        this->ip_01_lastIndex = 0;
+        this->ip_01_setupDone = true;
+    }
+    
+    void data_01_init() {
+        this->data_01_buffer->setWantsFill(true);
+    }
+    
+    Index data_01_evaluateSizeExpr(number samplerate, number vectorsize) {
+        RNBO_UNUSED(vectorsize);
+        RNBO_UNUSED(samplerate);
+        number size = 0;
+        return (Index)(size);
+    }
+    
+    void data_01_dspsetup(bool force) {
+        if ((bool)(this->data_01_setupDone) && (bool)(!(bool)(force)))
+            return;
+    
+        if (this->data_01_sizemode == 2) {
+            this->data_01_buffer = this->data_01_buffer->setSize((Index)(this->mstosamps(this->data_01_sizems)));
+            updateDataRef(this, this->data_01_buffer);
+        } else if (this->data_01_sizemode == 3) {
+            this->data_01_buffer = this->data_01_buffer->setSize(this->data_01_evaluateSizeExpr(this->samplerate(), this->vectorsize()));
+            updateDataRef(this, this->data_01_buffer);
+        }
+    
+        this->data_01_setupDone = true;
+    }
+    
+    void data_01_bufferUpdated() {
+        this->data_01_report();
+    }
+    
+    void data_01_report() {
+        this->data_01_srout_set(this->data_01_buffer->getSampleRate());
+        this->data_01_chanout_set(this->data_01_buffer->getChannels());
+        this->data_01_sizeout_set(this->data_01_buffer->getSize());
+    }
+    
+    bool stackprotect_check() {
+        this->stackprotect_count++;
+    
+        if (this->stackprotect_count > 128) {
+            console->log("STACK OVERFLOW DETECTED - stopped processing branch !");
+            return true;
+        }
+    
+        return false;
+    }
+    
+    void updateTime(MillisecondTime time) {
+        this->_currentTime = time;
+        this->sampleOffsetIntoNextAudioBuffer = (SampleIndex)(rnbo_fround(this->msToSamps(time - this->getEngine()->getCurrentTime(), this->sr)));
+    
+        if (this->sampleOffsetIntoNextAudioBuffer >= (SampleIndex)(this->vs))
+            this->sampleOffsetIntoNextAudioBuffer = (SampleIndex)(this->vs) - 1;
+    
+        if (this->sampleOffsetIntoNextAudioBuffer < 0)
+            this->sampleOffsetIntoNextAudioBuffer = 0;
+    }
+    
+    void assign_defaults()
+    {
+        peek_tilde_01_index = 0;
+        peek_tilde_01_offset = 0;
+        ip_01_value = 0;
+        ip_01_impulse = 0;
+        send_01_input_number = 0;
+        snapshot_01_interval = 100;
+        snapshot_01_out = 0;
+        expr_01_in1 = 0;
+        expr_01_in2 = 2;
+        expr_01_out1 = 0;
+        data_01_sizeout = 0;
+        data_01_size = 1;
+        data_01_sizems = 0;
+        data_01_normalize = 0.995;
+        data_01_channels = 1;
+        _currentTime = 0;
+        audioProcessSampleCount = 0;
+        sampleOffsetIntoNextAudioBuffer = 0;
+        zeroBuffer = nullptr;
+        dummyBuffer = nullptr;
+        signals[0] = nullptr;
+        signals[1] = nullptr;
+        didAllocateSignals = 0;
+        vs = 0;
+        maxvs = 0;
+        sr = 44100;
+        invsr = 0.00002267573696;
+        ip_01_lastIndex = 0;
+        ip_01_lastValue = 0;
+        ip_01_resetCount = 0;
+        ip_01_sigbuf = nullptr;
+        ip_01_setupDone = false;
+        snapshot_01_calc = 0;
+        snapshot_01_nextTime = 0;
+        snapshot_01_count = 0;
+        snapshot_01_lastValue = 0;
+        data_01_sizemode = 1;
+        data_01_setupDone = false;
+        stackprotect_count = 0;
+        _voiceIndex = 0;
+        _noteNumber = 0;
+        isMuted = 1;
+        parameterOffset = 0;
+    }
+    
+    // member variables
+    
+        number peek_tilde_01_index;
+        number peek_tilde_01_offset;
+        number ip_01_value;
+        number ip_01_impulse;
+        number send_01_input_number;
+        list send_01_input_list;
+        number snapshot_01_interval;
+        number snapshot_01_out;
+        number expr_01_in1;
+        number expr_01_in2;
+        number expr_01_out1;
+        number data_01_sizeout;
+        number data_01_size;
+        number data_01_sizems;
+        number data_01_normalize;
+        number data_01_channels;
+        MillisecondTime _currentTime;
+        UInt64 audioProcessSampleCount;
+        SampleIndex sampleOffsetIntoNextAudioBuffer;
+        signal zeroBuffer;
+        signal dummyBuffer;
+        SampleValue * signals[2];
+        bool didAllocateSignals;
+        Index vs;
+        Index maxvs;
+        number sr;
+        number invsr;
+        Float32BufferRef peek_tilde_01_buffer;
+        SampleIndex ip_01_lastIndex;
+        number ip_01_lastValue;
+        SampleIndex ip_01_resetCount;
+        signal ip_01_sigbuf;
+        bool ip_01_setupDone;
+        number snapshot_01_calc;
+        number snapshot_01_nextTime;
+        SampleIndex snapshot_01_count;
+        number snapshot_01_lastValue;
+        Float32BufferRef data_01_buffer;
+        Int data_01_sizemode;
+        bool data_01_setupDone;
+        number stackprotect_count;
+        Index _voiceIndex;
+        Int _noteNumber;
+        Index isMuted;
+        ParameterIndex parameterOffset;
+    
+};
+
+class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
+    
+    friend class rnbomatic;
+    
+    public:
+    
+    RNBOSubpatcher_62()
+    {
+    }
+    
+    ~RNBOSubpatcher_62()
     {
     }
     
@@ -188,7 +1030,7 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
         const SampleValue * in2 = (numInputs >= 2 && inputs[1] ? inputs[1] : this->zeroBuffer);
         this->dspexpr_02_perform(in1, this->dspexpr_02_in2, this->signals[0], n);
         this->dspexpr_03_perform(in2, this->dspexpr_03_in2, this->signals[1], n);
-        this->ip_01_perform(this->signals[2], n);
+        this->ip_02_perform(this->signals[2], n);
         this->signaladder_70_perform(this->signals[0], this->signals[1], this->signals[1], n);
         this->dspexpr_01_perform(this->signals[1], this->signals[2], this->signals[3], n);
     
@@ -274,7 +1116,7 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
                 this->signals[i] = resizeSignal(this->signals[i], this->maxvs, maxBlockSize);
             }
     
-            this->ip_01_sigbuf = resizeSignal(this->ip_01_sigbuf, this->maxvs, maxBlockSize);
+            this->ip_02_sigbuf = resizeSignal(this->ip_02_sigbuf, this->maxvs, maxBlockSize);
             this->zeroBuffer = resizeSignal(this->zeroBuffer, this->maxvs, maxBlockSize);
             this->dummyBuffer = resizeSignal(this->dummyBuffer, this->maxvs, maxBlockSize);
             this->didAllocateSignals = true;
@@ -291,7 +1133,7 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
             this->invsr = 1 / sampleRate;
         }
     
-        this->ip_01_dspsetup(forceDSPSetup);
+        this->ip_02_dspsetup(forceDSPSetup);
     
         if (sampleRateChanged)
             this->onSampleRateChanged(sampleRate);
@@ -631,7 +1473,7 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
             this->param_01_lastValue = this->param_01_value;
         }
     
-        this->ip_01_value_set(v);
+        this->ip_02_value_set(v);
     }
     
     void param_02_value_set(number v) {
@@ -644,7 +1486,7 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
             this->param_02_lastValue = this->param_02_value;
         }
     
-        this->signalgate_01_onoff_set(v);
+        this->intnum_01_input_number_set(v);
     }
     
     number msToSamps(MillisecondTime ms, number sampleRate) {
@@ -676,7 +1518,7 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
     }
     
     void initializeObjects() {
-        this->ip_01_init();
+        this->ip_02_init();
     }
     
     void sendOutlet(OutletIndex index, ParameterValue value) {
@@ -697,15 +1539,59 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
     
     void allocateDataRefs() {}
     
+    void signalgate_01_onoff_set(number v) {
+        this->signalgate_01_onoff = v;
+    }
+    
+    void intnum_01_out_set(number v) {
+        this->signalgate_01_onoff_set(v);
+    }
+    
+    void intnum_01_input_bang_bang() {
+        this->intnum_01_out_set(trunc(this->intnum_01_stored));
+    }
+    
+    void select_01_match1_bang() {
+        this->intnum_01_input_bang_bang();
+    }
+    
+    void trigger_01_out1_set(number v) {
+        this->signalgate_01_onoff_set(v);
+    }
+    
+    void trigger_01_input_bang_bang() {
+        this->trigger_01_out1_set(0);
+    }
+    
+    void select_01_match2_bang() {
+        this->trigger_01_input_bang_bang();
+    }
+    
+    void select_01_nomatch_number_set(number ) {}
+    
+    void select_01_input_number_set(number v) {
+        if (v == this->select_01_test1)
+            this->select_01_match1_bang();
+        else if (v == this->select_01_test2)
+            this->select_01_match2_bang();
+        else
+            this->select_01_nomatch_number_set(v);
+    }
+    
+    void receive_01_output_number_set(number v) {
+        this->receive_01_output_number = v;
+        this->select_01_input_number_set(v);
+    }
+    
     number param_01_value_constrain(number v) const {
         v = (v > 2 ? 2 : (v < 0 ? 0 : v));
         return v;
     }
     
-    void ip_01_value_set(number v) {
-        this->ip_01_value = v;
-        this->ip_01_fillSigBuf();
-        this->ip_01_lastValue = v;
+    void ip_02_value_set(number v) {
+        this->ip_02_value = v;
+        this->ip_02_fillSigBuf();
+        this->ip_02_lastValue = v;
     }
     
     number param_02_value_constrain(number v) const {
@@ -713,8 +1599,10 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
         return v;
     }
     
-    void signalgate_01_onoff_set(number v) {
-        this->signalgate_01_onoff = v;
+    void intnum_01_input_number_set(number v) {
+        this->intnum_01_input_number = v;
+        this->intnum_01_stored = v;
+        this->intnum_01_out_set(trunc(v));
     }
     
     void dspexpr_02_perform(const Sample * in1, number in2, SampleValue * out1, Index n) {
@@ -735,16 +1623,16 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
         }
     }
     
-    void ip_01_perform(SampleValue * out, Index n) {
-        auto __ip_01_lastValue = this->ip_01_lastValue;
-        auto __ip_01_lastIndex = this->ip_01_lastIndex;
+    void ip_02_perform(SampleValue * out, Index n) {
+        auto __ip_02_lastValue = this->ip_02_lastValue;
+        auto __ip_02_lastIndex = this->ip_02_lastIndex;
     
         for (Index i = 0; i < n; i++) {
-            out[(Index)i] = ((SampleIndex)(i) >= __ip_01_lastIndex ? __ip_01_lastValue : this->ip_01_sigbuf[(Index)i]);
+            out[(Index)i] = ((SampleIndex)(i) >= __ip_02_lastIndex ? __ip_02_lastValue : this->ip_02_sigbuf[(Index)i]);
         }
     
-        __ip_01_lastIndex = 0;
-        this->ip_01_lastIndex = __ip_01_lastIndex;
+        __ip_02_lastIndex = 0;
+        this->ip_02_lastIndex = __ip_02_lastIndex;
     }
     
     void signaladder_70_perform(
@@ -5076,36 +5964,36 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
         this->stackprotect_count = __stackprotect_count;
     }
     
-    void ip_01_init() {
-        this->ip_01_lastValue = this->ip_01_value;
+    void ip_02_init() {
+        this->ip_02_lastValue = this->ip_02_value;
     }
     
-    void ip_01_fillSigBuf() {
-        if ((bool)(this->ip_01_sigbuf)) {
+    void ip_02_fillSigBuf() {
+        if ((bool)(this->ip_02_sigbuf)) {
             SampleIndex k = (SampleIndex)(this->sampleOffsetIntoNextAudioBuffer);
     
             if (k >= (SampleIndex)(this->vs))
                 k = (SampleIndex)(this->vs) - 1;
     
-            for (SampleIndex i = (SampleIndex)(this->ip_01_lastIndex); i < k; i++) {
-                if (this->ip_01_resetCount > 0) {
-                    this->ip_01_sigbuf[(Index)i] = 1;
-                    this->ip_01_resetCount--;
+            for (SampleIndex i = (SampleIndex)(this->ip_02_lastIndex); i < k; i++) {
+                if (this->ip_02_resetCount > 0) {
+                    this->ip_02_sigbuf[(Index)i] = 1;
+                    this->ip_02_resetCount--;
                 } else {
-                    this->ip_01_sigbuf[(Index)i] = this->ip_01_lastValue;
+                    this->ip_02_sigbuf[(Index)i] = this->ip_02_lastValue;
                 }
             }
     
-            this->ip_01_lastIndex = k;
+            this->ip_02_lastIndex = k;
         }
     }
     
-    void ip_01_dspsetup(bool force) {
-        if ((bool)(this->ip_01_setupDone) && (bool)(!(bool)(force)))
+    void ip_02_dspsetup(bool force) {
+        if ((bool)(this->ip_02_setupDone) && (bool)(!(bool)(force)))
             return;
     
-        this->ip_01_lastIndex = 0;
-        this->ip_01_setupDone = true;
+        this->ip_02_lastIndex = 0;
+        this->ip_02_setupDone = true;
     }
     
     void param_01_getPresetValue(PatcherStateInterface& preset) {
@@ -5160,11 +6048,16 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
         dspexpr_02_in2 = 0.7;
         dspexpr_03_in1 = 0;
         dspexpr_03_in2 = 0.7;
-        ip_01_value = 0;
-        ip_01_impulse = 0;
+        ip_02_value = 0;
+        ip_02_impulse = 0;
         param_01_value = 1;
+        intnum_01_input_number = 0;
+        intnum_01_value = 0;
         param_02_value = 0;
         signalgate_01_onoff = 0;
+        select_01_test1 = 0;
+        select_01_test2 = 1;
+        receive_01_output_number = 0;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -5179,12 +6072,13 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
         maxvs = 0;
         sr = 44100;
         invsr = 0.00002267573696;
-        ip_01_lastIndex = 0;
-        ip_01_lastValue = 0;
-        ip_01_resetCount = 0;
-        ip_01_sigbuf = nullptr;
-        ip_01_setupDone = false;
+        ip_02_lastIndex = 0;
+        ip_02_lastValue = 0;
+        ip_02_resetCount = 0;
+        ip_02_sigbuf = nullptr;
+        ip_02_setupDone = false;
         param_01_lastValue = 0;
+        intnum_01_stored = 0;
         param_02_lastValue = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
@@ -5201,11 +6095,17 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
         number dspexpr_02_in2;
         number dspexpr_03_in1;
         number dspexpr_03_in2;
-        number ip_01_value;
-        number ip_01_impulse;
+        number ip_02_value;
+        number ip_02_impulse;
         number param_01_value;
+        number intnum_01_input_number;
+        number intnum_01_value;
         number param_02_value;
         number signalgate_01_onoff;
+        number select_01_test1;
+        number select_01_test2;
+        number receive_01_output_number;
+        list receive_01_output_list;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -5217,12 +6117,13 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
         Index maxvs;
         number sr;
         number invsr;
-        SampleIndex ip_01_lastIndex;
-        number ip_01_lastValue;
-        SampleIndex ip_01_resetCount;
-        signal ip_01_sigbuf;
-        bool ip_01_setupDone;
+        SampleIndex ip_02_lastIndex;
+        number ip_02_lastValue;
+        SampleIndex ip_02_resetCount;
+        signal ip_02_sigbuf;
+        bool ip_02_setupDone;
         number param_01_lastValue;
+        number intnum_01_stored;
         number param_02_lastValue;
         number stackprotect_count;
         Index _voiceIndex;
@@ -5232,17 +6133,17 @@ class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_60()
+    RNBOSubpatcher_63()
     {
     }
     
-    ~RNBOSubpatcher_60()
+    ~RNBOSubpatcher_63()
     {
     }
     
@@ -5750,7 +6651,7 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
             this->param_04_lastValue = this->param_04_value;
         }
     
-        this->trigger_01_input_number_set(v);
+        this->trigger_02_input_number_set(v);
     }
     
     number msToSamps(MillisecondTime ms, number sampleRate) {
@@ -5838,24 +6739,24 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         }
     }
     
-    void expr_01_out1_set(number v) {
-        this->expr_01_out1 = v;
-        this->mstosamps_02_ms_set(this->expr_01_out1);
+    void expr_02_out1_set(number v) {
+        this->expr_02_out1 = v;
+        this->mstosamps_02_ms_set(this->expr_02_out1);
     }
     
-    void expr_01_in1_set(number in1) {
-        this->expr_01_in1 = in1;
-        this->expr_01_out1_set(this->expr_01_in1 * this->expr_01_in2);//#map:interp/*_obj-64:1
+    void expr_02_in1_set(number in1) {
+        this->expr_02_in1 = in1;
+        this->expr_02_out1_set(this->expr_02_in1 * this->expr_02_in2);//#map:interp/*_obj-64:1
     }
     
-    void intnum_01_out_set(number v) {
-        this->expr_01_in1_set(v);
+    void intnum_02_out_set(number v) {
+        this->expr_02_in1_set(v);
     }
     
-    void intnum_01_input_number_set(number v) {
-        this->intnum_01_input_number = v;
-        this->intnum_01_stored = v;
-        this->intnum_01_out_set(trunc(v));
+    void intnum_02_input_number_set(number v) {
+        this->intnum_02_input_number = v;
+        this->intnum_02_stored = v;
+        this->intnum_02_out_set(trunc(v));
     }
     
     void rampsmooth_tilde_04_up_set(number v) {
@@ -5890,10 +6791,10 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         }
     }
     
-    void send_01_input_number_set(number v) {
-        this->send_01_input_number = v;
+    void send_02_input_number_set(number v) {
+        this->send_02_input_number = v;
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_10_source_trasferimentoviz_number_set(v);
+        this->getPatcher()->p_11_source_trasferimentoviz_number_set(v);
     }
     
     void param_03_value_set(number v) {
@@ -5906,13 +6807,13 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
             this->param_03_lastValue = this->param_03_value;
         }
     
-        this->intnum_01_input_number_set(v);
+        this->intnum_02_input_number_set(v);
         this->mstosamps_01_ms_set(v);
-        this->send_01_input_number_set(v);
+        this->send_02_input_number_set(v);
     }
     
-    void receive_01_output_number_set(number v) {
-        this->receive_01_output_number = v;
+    void receive_02_output_number_set(number v) {
+        this->receive_02_output_number = v;
         this->param_03_value_set(v);
     }
     
@@ -5921,25 +6822,25 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         return v;
     }
     
-    void expr_01_in2_set(number v) {
-        this->expr_01_in2 = v;
+    void expr_02_in2_set(number v) {
+        this->expr_02_in2 = v;
     }
     
-    void trigger_01_out2_set(number v) {
-        this->expr_01_in2_set(v);
+    void trigger_02_out2_set(number v) {
+        this->expr_02_in2_set(v);
     }
     
-    void intnum_01_input_bang_bang() {
-        this->intnum_01_out_set(trunc(this->intnum_01_stored));
+    void intnum_02_input_bang_bang() {
+        this->intnum_02_out_set(trunc(this->intnum_02_stored));
     }
     
-    void trigger_01_out1_bang() {
-        this->intnum_01_input_bang_bang();
+    void trigger_02_out1_bang() {
+        this->intnum_02_input_bang_bang();
     }
     
-    void trigger_01_input_number_set(number v) {
-        this->trigger_01_out2_set(trunc(v));
-        this->trigger_01_out1_bang();
+    void trigger_02_input_number_set(number v) {
+        this->trigger_02_out2_set(trunc(v));
+        this->trigger_02_out1_bang();
     }
     
     void rampsmooth_tilde_02_perform(const Sample * x, number up, number down, SampleValue * out1, Index n) {
@@ -6764,7 +7665,7 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         rampsmooth_tilde_01_x = 0;
         rampsmooth_tilde_01_up = 10000;
         rampsmooth_tilde_01_down = 10000;
-        send_01_input_number = 0;
+        send_02_input_number = 0;
         dspexpr_07_in1 = 0;
         dspexpr_07_in2 = 0;
         dspexpr_08_in1 = 0;
@@ -6772,7 +7673,7 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         rampsmooth_tilde_02_x = 0;
         rampsmooth_tilde_02_up = 10000;
         rampsmooth_tilde_02_down = 10000;
-        receive_01_output_number = 0;
+        receive_02_output_number = 0;
         mstosamps_01_ms = 0;
         param_03_value = 500;
         dspexpr_09_in1 = 0;
@@ -6784,12 +7685,12 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         dspexpr_12_in2 = 2;
         dspexpr_13_in1 = 0;
         dspexpr_13_in2 = 2;
-        intnum_01_input_number = 0;
-        intnum_01_value = 0;
+        intnum_02_input_number = 0;
+        intnum_02_value = 0;
         mstosamps_02_ms = 0;
-        expr_01_in1 = 0;
-        expr_01_in2 = 1;
-        expr_01_out1 = 0;
+        expr_02_in1 = 0;
+        expr_02_in2 = 1;
+        expr_02_out1 = 0;
         param_04_value = 1;
         dspexpr_14_in1 = 0;
         dspexpr_14_in2 = 1;
@@ -6848,7 +7749,7 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         scopetilde_01_mode = 0;
         scopetilde_01_setupDone = false;
         param_03_lastValue = 0;
-        intnum_01_stored = 0;
+        intnum_02_stored = 0;
         scopetilde_02_lastValue = 0;
         scopetilde_02_effectiveCount = 256;
         scopetilde_02_xsign = 1;
@@ -6896,8 +7797,8 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         number rampsmooth_tilde_01_x;
         number rampsmooth_tilde_01_up;
         number rampsmooth_tilde_01_down;
-        number send_01_input_number;
-        list send_01_input_list;
+        number send_02_input_number;
+        list send_02_input_list;
         number dspexpr_07_in1;
         number dspexpr_07_in2;
         number dspexpr_08_in1;
@@ -6905,8 +7806,8 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         number rampsmooth_tilde_02_x;
         number rampsmooth_tilde_02_up;
         number rampsmooth_tilde_02_down;
-        number receive_01_output_number;
-        list receive_01_output_list;
+        number receive_02_output_number;
+        list receive_02_output_list;
         number mstosamps_01_ms;
         number param_03_value;
         number dspexpr_09_in1;
@@ -6918,12 +7819,12 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         number dspexpr_12_in2;
         number dspexpr_13_in1;
         number dspexpr_13_in2;
-        number intnum_01_input_number;
-        number intnum_01_value;
+        number intnum_02_input_number;
+        number intnum_02_value;
         number mstosamps_02_ms;
-        number expr_01_in1;
-        number expr_01_in2;
-        number expr_01_out1;
+        number expr_02_in1;
+        number expr_02_in2;
+        number expr_02_out1;
         number param_04_value;
         number dspexpr_14_in1;
         number dspexpr_14_in2;
@@ -6981,7 +7882,7 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
         Int scopetilde_01_mode;
         bool scopetilde_01_setupDone;
         number param_03_lastValue;
-        number intnum_01_stored;
+        number intnum_02_stored;
         number scopetilde_02_lastValue;
         number scopetilde_02_effectiveCount;
         number scopetilde_02_xmonitorvalue;
@@ -7028,17 +7929,17 @@ class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_61()
+    RNBOSubpatcher_64()
     {
     }
     
-    ~RNBOSubpatcher_61()
+    ~RNBOSubpatcher_64()
     {
     }
     
@@ -7079,8 +7980,8 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
         this->updateTime(this->getEngine()->getCurrentTime());
         const SampleValue * in1 = (numInputs >= 1 && inputs[0] ? inputs[0] : this->zeroBuffer);
         const SampleValue * in2 = (numInputs >= 2 && inputs[1] ? inputs[1] : this->zeroBuffer);
-        this->snapshot_01_perform(in1, n);
-        this->snapshot_02_perform(in2, n);
+        this->snapshot_02_perform(in1, n);
+        this->snapshot_03_perform(in2, n);
         this->stackprotect_perform(n);
         this->audioProcessSampleCount += this->vs;
     }
@@ -7263,12 +8164,12 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
         switch (index) {
         case -1508480176:
             {
-            this->snapshot_01_out_set(value);
+            this->snapshot_02_out_set(value);
             break;
             }
         case 1646922831:
             {
-            this->snapshot_02_out_set(value);
+            this->snapshot_03_out_set(value);
             break;
             }
         }
@@ -7324,13 +8225,13 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
     
     protected:
     
-    void snapshot_01_out_set(number v) {
-        this->snapshot_01_out = v;
+    void snapshot_02_out_set(number v) {
+        this->snapshot_02_out = v;
         this->change_01_input_set(v);
     }
     
-    void snapshot_02_out_set(number v) {
-        this->snapshot_02_out = v;
+    void snapshot_03_out_set(number v) {
+        this->snapshot_03_out = v;
         this->change_02_input_set(v);
     }
     
@@ -7381,7 +8282,7 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
     
     void eventoutlet_01_in1_number_set(number v) {
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_11_out1_number_set(v);
+        this->getPatcher()->p_12_out1_number_set(v);
     }
     
     void change_01_out_set(number v) {
@@ -7416,7 +8317,7 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
     
     void eventoutlet_02_in1_number_set(number v) {
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_11_out2_number_set(v);
+        this->getPatcher()->p_12_out2_number_set(v);
     }
     
     void change_02_out_set(number v) {
@@ -7445,43 +8346,6 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
         }
     }
     
-    void snapshot_01_perform(const SampleValue * input_signal, Index n) {
-        auto __snapshot_01_lastValue = this->snapshot_01_lastValue;
-        auto __snapshot_01_calc = this->snapshot_01_calc;
-        auto __snapshot_01_count = this->snapshot_01_count;
-        auto __snapshot_01_nextTime = this->snapshot_01_nextTime;
-        auto __snapshot_01_interval = this->snapshot_01_interval;
-        number timeInSamples = this->msToSamps(__snapshot_01_interval, this->sr);
-    
-        if (__snapshot_01_interval > 0) {
-            for (Index i = 0; i < n; i++) {
-                if (__snapshot_01_nextTime <= __snapshot_01_count + (SampleIndex)(i)) {
-                    {
-                        __snapshot_01_calc = input_signal[(Index)i];
-                    }
-    
-                    this->getEngine()->scheduleClockEventWithValue(
-                        this,
-                        -1508480176,
-                        this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                        __snapshot_01_calc
-                    );;
-    
-                    __snapshot_01_calc = 0;
-                    __snapshot_01_nextTime += timeInSamples;
-                }
-            }
-    
-            __snapshot_01_count += this->vs;
-        }
-    
-        __snapshot_01_lastValue = input_signal[(Index)(n - 1)];
-        this->snapshot_01_nextTime = __snapshot_01_nextTime;
-        this->snapshot_01_count = __snapshot_01_count;
-        this->snapshot_01_calc = __snapshot_01_calc;
-        this->snapshot_01_lastValue = __snapshot_01_lastValue;
-    }
-    
     void snapshot_02_perform(const SampleValue * input_signal, Index n) {
         auto __snapshot_02_lastValue = this->snapshot_02_lastValue;
         auto __snapshot_02_calc = this->snapshot_02_calc;
@@ -7499,7 +8363,7 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
     
                     this->getEngine()->scheduleClockEventWithValue(
                         this,
-                        1646922831,
+                        -1508480176,
                         this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
                         __snapshot_02_calc
                     );;
@@ -7517,6 +8381,43 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
         this->snapshot_02_count = __snapshot_02_count;
         this->snapshot_02_calc = __snapshot_02_calc;
         this->snapshot_02_lastValue = __snapshot_02_lastValue;
+    }
+    
+    void snapshot_03_perform(const SampleValue * input_signal, Index n) {
+        auto __snapshot_03_lastValue = this->snapshot_03_lastValue;
+        auto __snapshot_03_calc = this->snapshot_03_calc;
+        auto __snapshot_03_count = this->snapshot_03_count;
+        auto __snapshot_03_nextTime = this->snapshot_03_nextTime;
+        auto __snapshot_03_interval = this->snapshot_03_interval;
+        number timeInSamples = this->msToSamps(__snapshot_03_interval, this->sr);
+    
+        if (__snapshot_03_interval > 0) {
+            for (Index i = 0; i < n; i++) {
+                if (__snapshot_03_nextTime <= __snapshot_03_count + (SampleIndex)(i)) {
+                    {
+                        __snapshot_03_calc = input_signal[(Index)i];
+                    }
+    
+                    this->getEngine()->scheduleClockEventWithValue(
+                        this,
+                        1646922831,
+                        this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
+                        __snapshot_03_calc
+                    );;
+    
+                    __snapshot_03_calc = 0;
+                    __snapshot_03_nextTime += timeInSamples;
+                }
+            }
+    
+            __snapshot_03_count += this->vs;
+        }
+    
+        __snapshot_03_lastValue = input_signal[(Index)(n - 1)];
+        this->snapshot_03_nextTime = __snapshot_03_nextTime;
+        this->snapshot_03_count = __snapshot_03_count;
+        this->snapshot_03_calc = __snapshot_03_calc;
+        this->snapshot_03_lastValue = __snapshot_03_lastValue;
     }
     
     void stackprotect_perform(Index n) {
@@ -7560,12 +8461,12 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
     {
         change_01_input = 0;
         change_01_out = 0;
-        snapshot_01_interval = 40;
-        snapshot_01_out = 0;
-        change_02_input = 0;
-        change_02_out = 0;
         snapshot_02_interval = 40;
         snapshot_02_out = 0;
+        change_02_input = 0;
+        change_02_out = 0;
+        snapshot_03_interval = 40;
+        snapshot_03_out = 0;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -7576,14 +8477,14 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
         maxvs = 0;
         sr = 44100;
         invsr = 0.00002267573696;
-        snapshot_01_calc = 0;
-        snapshot_01_nextTime = 0;
-        snapshot_01_count = 0;
-        snapshot_01_lastValue = 0;
         snapshot_02_calc = 0;
         snapshot_02_nextTime = 0;
         snapshot_02_count = 0;
         snapshot_02_lastValue = 0;
+        snapshot_03_calc = 0;
+        snapshot_03_nextTime = 0;
+        snapshot_03_count = 0;
+        snapshot_03_lastValue = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -7595,12 +8496,12 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
     
         number change_01_input;
         number change_01_out;
-        number snapshot_01_interval;
-        number snapshot_01_out;
-        number change_02_input;
-        number change_02_out;
         number snapshot_02_interval;
         number snapshot_02_out;
+        number change_02_input;
+        number change_02_out;
+        number snapshot_03_interval;
+        number snapshot_03_out;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -7612,15 +8513,15 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
         number sr;
         number invsr;
         number change_01_prev;
-        number snapshot_01_calc;
-        number snapshot_01_nextTime;
-        SampleIndex snapshot_01_count;
-        number snapshot_01_lastValue;
-        number change_02_prev;
         number snapshot_02_calc;
         number snapshot_02_nextTime;
         SampleIndex snapshot_02_count;
         number snapshot_02_lastValue;
+        number change_02_prev;
+        number snapshot_03_calc;
+        number snapshot_03_nextTime;
+        SampleIndex snapshot_03_count;
+        number snapshot_03_lastValue;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
@@ -7629,17 +8530,17 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_62()
+    RNBOSubpatcher_65()
     {
     }
     
-    ~RNBOSubpatcher_62()
+    ~RNBOSubpatcher_65()
     {
     }
     
@@ -7677,7 +8578,7 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         SampleValue * out1 = (numOutputs >= 1 && outputs[0] ? outputs[0] : this->dummyBuffer);
         SampleValue * out2 = (numOutputs >= 2 && outputs[1] ? outputs[1] : this->dummyBuffer);
         const SampleValue * in4 = (numInputs >= 1 && inputs[0] ? inputs[0] : this->zeroBuffer);
-        this->ip_02_perform(this->signals[0], n);
+        this->ip_03_perform(this->signals[0], n);
     
         this->gen_01_perform(
             this->signals[0],
@@ -7689,7 +8590,7 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         );
     
         this->selector_01_perform(in4, this->signals[1], out1, n);
-        this->ip_03_perform(this->signals[1], n);
+        this->ip_04_perform(this->signals[1], n);
     
         this->gen_02_perform(
             this->signals[1],
@@ -7713,8 +8614,8 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
                 this->signals[i] = resizeSignal(this->signals[i], this->maxvs, maxBlockSize);
             }
     
-            this->ip_02_sigbuf = resizeSignal(this->ip_02_sigbuf, this->maxvs, maxBlockSize);
             this->ip_03_sigbuf = resizeSignal(this->ip_03_sigbuf, this->maxvs, maxBlockSize);
+            this->ip_04_sigbuf = resizeSignal(this->ip_04_sigbuf, this->maxvs, maxBlockSize);
             this->zeroBuffer = resizeSignal(this->zeroBuffer, this->maxvs, maxBlockSize);
             this->dummyBuffer = resizeSignal(this->dummyBuffer, this->maxvs, maxBlockSize);
             this->didAllocateSignals = true;
@@ -7731,8 +8632,8 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
             this->invsr = 1 / sampleRate;
         }
     
-        this->ip_02_dspsetup(forceDSPSetup);
         this->ip_03_dspsetup(forceDSPSetup);
+        this->ip_04_dspsetup(forceDSPSetup);
     
         if (sampleRateChanged)
             this->onSampleRateChanged(sampleRate);
@@ -8117,12 +9018,12 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         this->gen_01_prevIn_init();
         this->gen_01_primed_init();
         this->change_03_init();
-        this->ip_02_init();
+        this->ip_03_init();
         this->gen_02_y_init();
         this->gen_02_prevIn_init();
         this->gen_02_primed_init();
         this->change_04_init();
-        this->ip_03_init();
+        this->ip_04_init();
     }
     
     void sendOutlet(OutletIndex index, ParameterValue value) {
@@ -8173,8 +9074,8 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         this->gen_02_thrdeg = v;
     }
     
-    void receive_02_output_number_set(number v) {
-        this->receive_02_output_number = v;
+    void receive_03_output_number_set(number v) {
+        this->receive_03_output_number = v;
         this->gen_01_thrdeg_set(v);
         this->gen_02_thrdeg_set(v);
     }
@@ -8203,13 +9104,13 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
     
     void eventoutlet_03_in1_number_set(number v) {
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_12_out3_number_set(v);
+        this->getPatcher()->p_13_out3_number_set(v);
     }
     
-    void ip_02_value_set(number v) {
-        this->ip_02_value = v;
-        this->ip_02_fillSigBuf();
-        this->ip_02_lastValue = v;
+    void ip_03_value_set(number v) {
+        this->ip_03_value = v;
+        this->ip_03_fillSigBuf();
+        this->ip_03_lastValue = v;
     }
     
     void param_05_value_set(number v) {
@@ -8223,7 +9124,7 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         }
     
         this->eventoutlet_03_in1_number_set(v);
-        this->ip_02_value_set(v);
+        this->ip_03_value_set(v);
     }
     
     void change_03_out_set(number v) {
@@ -8265,10 +9166,10 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         return v;
     }
     
-    void ip_03_value_set(number v) {
-        this->ip_03_value = v;
-        this->ip_03_fillSigBuf();
-        this->ip_03_lastValue = v;
+    void ip_04_value_set(number v) {
+        this->ip_04_value = v;
+        this->ip_04_fillSigBuf();
+        this->ip_04_lastValue = v;
     }
     
     void param_06_value_set(number v) {
@@ -8281,7 +9182,7 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
             this->param_06_lastValue = this->param_06_value;
         }
     
-        this->ip_03_value_set(v);
+        this->ip_04_value_set(v);
     }
     
     void change_04_out_set(number v) {
@@ -8356,16 +9257,16 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         }
     }
     
-    void ip_02_perform(SampleValue * out, Index n) {
-        auto __ip_02_lastValue = this->ip_02_lastValue;
-        auto __ip_02_lastIndex = this->ip_02_lastIndex;
+    void ip_03_perform(SampleValue * out, Index n) {
+        auto __ip_03_lastValue = this->ip_03_lastValue;
+        auto __ip_03_lastIndex = this->ip_03_lastIndex;
     
         for (Index i = 0; i < n; i++) {
-            out[(Index)i] = ((SampleIndex)(i) >= __ip_02_lastIndex ? __ip_02_lastValue : this->ip_02_sigbuf[(Index)i]);
+            out[(Index)i] = ((SampleIndex)(i) >= __ip_03_lastIndex ? __ip_03_lastValue : this->ip_03_sigbuf[(Index)i]);
         }
     
-        __ip_02_lastIndex = 0;
-        this->ip_02_lastIndex = __ip_02_lastIndex;
+        __ip_03_lastIndex = 0;
+        this->ip_03_lastIndex = __ip_03_lastIndex;
     }
     
     void gen_01_perform(
@@ -8420,16 +9321,16 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         }
     }
     
-    void ip_03_perform(SampleValue * out, Index n) {
-        auto __ip_03_lastValue = this->ip_03_lastValue;
-        auto __ip_03_lastIndex = this->ip_03_lastIndex;
+    void ip_04_perform(SampleValue * out, Index n) {
+        auto __ip_04_lastValue = this->ip_04_lastValue;
+        auto __ip_04_lastIndex = this->ip_04_lastIndex;
     
         for (Index i = 0; i < n; i++) {
-            out[(Index)i] = ((SampleIndex)(i) >= __ip_03_lastIndex ? __ip_03_lastValue : this->ip_03_sigbuf[(Index)i]);
+            out[(Index)i] = ((SampleIndex)(i) >= __ip_04_lastIndex ? __ip_04_lastValue : this->ip_04_sigbuf[(Index)i]);
         }
     
-        __ip_03_lastIndex = 0;
-        this->ip_03_lastIndex = __ip_03_lastIndex;
+        __ip_04_lastIndex = 0;
+        this->ip_04_lastIndex = __ip_04_lastIndex;
     }
     
     void gen_02_perform(
@@ -8543,36 +9444,36 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         this->change_03_prev = this->change_03_input;
     }
     
-    void ip_02_init() {
-        this->ip_02_lastValue = this->ip_02_value;
+    void ip_03_init() {
+        this->ip_03_lastValue = this->ip_03_value;
     }
     
-    void ip_02_fillSigBuf() {
-        if ((bool)(this->ip_02_sigbuf)) {
+    void ip_03_fillSigBuf() {
+        if ((bool)(this->ip_03_sigbuf)) {
             SampleIndex k = (SampleIndex)(this->sampleOffsetIntoNextAudioBuffer);
     
             if (k >= (SampleIndex)(this->vs))
                 k = (SampleIndex)(this->vs) - 1;
     
-            for (SampleIndex i = (SampleIndex)(this->ip_02_lastIndex); i < k; i++) {
-                if (this->ip_02_resetCount > 0) {
-                    this->ip_02_sigbuf[(Index)i] = 1;
-                    this->ip_02_resetCount--;
+            for (SampleIndex i = (SampleIndex)(this->ip_03_lastIndex); i < k; i++) {
+                if (this->ip_03_resetCount > 0) {
+                    this->ip_03_sigbuf[(Index)i] = 1;
+                    this->ip_03_resetCount--;
                 } else {
-                    this->ip_02_sigbuf[(Index)i] = this->ip_02_lastValue;
+                    this->ip_03_sigbuf[(Index)i] = this->ip_03_lastValue;
                 }
             }
     
-            this->ip_02_lastIndex = k;
+            this->ip_03_lastIndex = k;
         }
     }
     
-    void ip_02_dspsetup(bool force) {
-        if ((bool)(this->ip_02_setupDone) && (bool)(!(bool)(force)))
+    void ip_03_dspsetup(bool force) {
+        if ((bool)(this->ip_03_setupDone) && (bool)(!(bool)(force)))
             return;
     
-        this->ip_02_lastIndex = 0;
-        this->ip_02_setupDone = true;
+        this->ip_03_lastIndex = 0;
+        this->ip_03_setupDone = true;
     }
     
     void param_05_getPresetValue(PatcherStateInterface& preset) {
@@ -8638,36 +9539,36 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         this->change_04_prev = this->change_04_input;
     }
     
-    void ip_03_init() {
-        this->ip_03_lastValue = this->ip_03_value;
+    void ip_04_init() {
+        this->ip_04_lastValue = this->ip_04_value;
     }
     
-    void ip_03_fillSigBuf() {
-        if ((bool)(this->ip_03_sigbuf)) {
+    void ip_04_fillSigBuf() {
+        if ((bool)(this->ip_04_sigbuf)) {
             SampleIndex k = (SampleIndex)(this->sampleOffsetIntoNextAudioBuffer);
     
             if (k >= (SampleIndex)(this->vs))
                 k = (SampleIndex)(this->vs) - 1;
     
-            for (SampleIndex i = (SampleIndex)(this->ip_03_lastIndex); i < k; i++) {
-                if (this->ip_03_resetCount > 0) {
-                    this->ip_03_sigbuf[(Index)i] = 1;
-                    this->ip_03_resetCount--;
+            for (SampleIndex i = (SampleIndex)(this->ip_04_lastIndex); i < k; i++) {
+                if (this->ip_04_resetCount > 0) {
+                    this->ip_04_sigbuf[(Index)i] = 1;
+                    this->ip_04_resetCount--;
                 } else {
-                    this->ip_03_sigbuf[(Index)i] = this->ip_03_lastValue;
+                    this->ip_04_sigbuf[(Index)i] = this->ip_04_lastValue;
                 }
             }
     
-            this->ip_03_lastIndex = k;
+            this->ip_04_lastIndex = k;
         }
     }
     
-    void ip_03_dspsetup(bool force) {
-        if ((bool)(this->ip_03_setupDone) && (bool)(!(bool)(force)))
+    void ip_04_dspsetup(bool force) {
+        if ((bool)(this->ip_04_setupDone) && (bool)(!(bool)(force)))
             return;
     
-        this->ip_03_lastIndex = 0;
-        this->ip_03_setupDone = true;
+        this->ip_04_lastIndex = 0;
+        this->ip_04_setupDone = true;
     }
     
     void param_06_getPresetValue(PatcherStateInterface& preset) {
@@ -8712,8 +9613,8 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         gen_01_smooth = 30;
         change_03_input = 0;
         change_03_out = 0;
-        ip_02_value = 0;
-        ip_02_impulse = 0;
+        ip_03_value = 0;
+        ip_03_impulse = 0;
         param_05_value = 0;
         selector_02_onoff = 1;
         gen_02_in1 = 0;
@@ -8722,10 +9623,10 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         gen_02_smooth = 30;
         change_04_input = 0;
         change_04_out = 0;
-        ip_03_value = 0;
-        ip_03_impulse = 0;
+        ip_04_value = 0;
+        ip_04_impulse = 0;
         param_06_value = 0;
-        receive_02_output_number = 0;
+        receive_03_output_number = 0;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -8741,20 +9642,20 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         gen_01_y_value = 0;
         gen_01_prevIn_value = 0;
         gen_01_primed_value = 0;
-        ip_02_lastIndex = 0;
-        ip_02_lastValue = 0;
-        ip_02_resetCount = 0;
-        ip_02_sigbuf = nullptr;
-        ip_02_setupDone = false;
-        param_05_lastValue = 0;
-        gen_02_y_value = 0;
-        gen_02_prevIn_value = 0;
-        gen_02_primed_value = 0;
         ip_03_lastIndex = 0;
         ip_03_lastValue = 0;
         ip_03_resetCount = 0;
         ip_03_sigbuf = nullptr;
         ip_03_setupDone = false;
+        param_05_lastValue = 0;
+        gen_02_y_value = 0;
+        gen_02_prevIn_value = 0;
+        gen_02_primed_value = 0;
+        ip_04_lastIndex = 0;
+        ip_04_lastValue = 0;
+        ip_04_resetCount = 0;
+        ip_04_sigbuf = nullptr;
+        ip_04_setupDone = false;
         param_06_lastValue = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
@@ -8772,8 +9673,8 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         number gen_01_smooth;
         number change_03_input;
         number change_03_out;
-        number ip_02_value;
-        number ip_02_impulse;
+        number ip_03_value;
+        number ip_03_impulse;
         number param_05_value;
         number selector_02_onoff;
         number gen_02_in1;
@@ -8782,11 +9683,11 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         number gen_02_smooth;
         number change_04_input;
         number change_04_out;
-        number ip_03_value;
-        number ip_03_impulse;
+        number ip_04_value;
+        number ip_04_impulse;
         number param_06_value;
-        number receive_02_output_number;
-        list receive_02_output_list;
+        number receive_03_output_number;
+        list receive_03_output_list;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -8802,21 +9703,21 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         number gen_01_prevIn_value;
         number gen_01_primed_value;
         number change_03_prev;
-        SampleIndex ip_02_lastIndex;
-        number ip_02_lastValue;
-        SampleIndex ip_02_resetCount;
-        signal ip_02_sigbuf;
-        bool ip_02_setupDone;
-        number param_05_lastValue;
-        number gen_02_y_value;
-        number gen_02_prevIn_value;
-        number gen_02_primed_value;
-        number change_04_prev;
         SampleIndex ip_03_lastIndex;
         number ip_03_lastValue;
         SampleIndex ip_03_resetCount;
         signal ip_03_sigbuf;
         bool ip_03_setupDone;
+        number param_05_lastValue;
+        number gen_02_y_value;
+        number gen_02_prevIn_value;
+        number gen_02_primed_value;
+        number change_04_prev;
+        SampleIndex ip_04_lastIndex;
+        number ip_04_lastValue;
+        SampleIndex ip_04_resetCount;
+        signal ip_04_sigbuf;
+        bool ip_04_setupDone;
         number param_06_lastValue;
         number stackprotect_count;
         Index _voiceIndex;
@@ -8826,17 +9727,17 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_63()
+    RNBOSubpatcher_66()
     {
     }
     
-    ~RNBOSubpatcher_63()
+    ~RNBOSubpatcher_66()
     {
     }
     
@@ -8909,10 +9810,10 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
             this->invsr = 1 / sampleRate;
         }
     
-        this->data_01_dspsetup(forceDSPSetup);
         this->data_02_dspsetup(forceDSPSetup);
         this->data_03_dspsetup(forceDSPSetup);
         this->data_04_dspsetup(forceDSPSetup);
+        this->data_05_dspsetup(forceDSPSetup);
     
         if (sampleRateChanged)
             this->onSampleRateChanged(sampleRate);
@@ -9111,34 +10012,34 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
     void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
         this->updateTime(time);
     
-        if (index == 7) {
-            this->data_01_buffer = new Float32Buffer(this->getPatcher()->hoa_deg);
-            this->data_01_bufferUpdated();
-        }
-    
-        if (index == 6) {
-            this->data_02_buffer = new Float32Buffer(this->getPatcher()->hoa_w);
+        if (index == 8) {
+            this->data_02_buffer = new Float32Buffer(this->getPatcher()->hoa_deg);
             this->data_02_bufferUpdated();
         }
     
-        if (index == 5) {
-            this->data_03_buffer = new Float32Buffer(this->getPatcher()->allrad_mtx);
+        if (index == 7) {
+            this->data_03_buffer = new Float32Buffer(this->getPatcher()->hoa_w);
             this->data_03_bufferUpdated();
         }
     
-        if (index == 8) {
-            this->data_04_buffer = new Float32Buffer(this->getPatcher()->hoa_q);
+        if (index == 6) {
+            this->data_04_buffer = new Float32Buffer(this->getPatcher()->allrad_mtx);
             this->data_04_bufferUpdated();
+        }
+    
+        if (index == 9) {
+            this->data_05_buffer = new Float32Buffer(this->getPatcher()->hoa_q);
+            this->data_05_bufferUpdated();
         }
     }
     
     void initialize() {
         this->assign_defaults();
         this->setState();
-        this->data_01_buffer = new Float32Buffer(this->getPatcher()->hoa_deg);
-        this->data_02_buffer = new Float32Buffer(this->getPatcher()->hoa_w);
-        this->data_03_buffer = new Float32Buffer(this->getPatcher()->allrad_mtx);
-        this->data_04_buffer = new Float32Buffer(this->getPatcher()->hoa_q);
+        this->data_02_buffer = new Float32Buffer(this->getPatcher()->hoa_deg);
+        this->data_03_buffer = new Float32Buffer(this->getPatcher()->hoa_w);
+        this->data_04_buffer = new Float32Buffer(this->getPatcher()->allrad_mtx);
+        this->data_05_buffer = new Float32Buffer(this->getPatcher()->hoa_q);
     }
     
     protected:
@@ -9172,10 +10073,10 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
     }
     
     void initializeObjects() {
-        this->data_01_init();
         this->data_02_init();
         this->data_03_init();
         this->data_04_init();
+        this->data_05_init();
     }
     
     void sendOutlet(OutletIndex index, ParameterValue value) {
@@ -9185,18 +10086,18 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
     void startup() {}
     
     void allocateDataRefs() {
-        this->data_01_buffer->requestSize(64, 1);
-        this->data_01_buffer->setSampleRate(this->sr);
-        this->data_02_buffer->requestSize(8, 16);
+        this->data_02_buffer->requestSize(64, 1);
         this->data_02_buffer->setSampleRate(this->sr);
-        this->data_03_buffer->requestSize(64, 64);
+        this->data_03_buffer->requestSize(8, 16);
         this->data_03_buffer->setSampleRate(this->sr);
-        this->data_04_buffer->requestSize(64, 1);
+        this->data_04_buffer->requestSize(64, 64);
         this->data_04_buffer->setSampleRate(this->sr);
-        this->data_01_buffer = this->data_01_buffer->allocateIfNeeded();
+        this->data_05_buffer->requestSize(64, 1);
+        this->data_05_buffer->setSampleRate(this->sr);
         this->data_02_buffer = this->data_02_buffer->allocateIfNeeded();
         this->data_03_buffer = this->data_03_buffer->allocateIfNeeded();
         this->data_04_buffer = this->data_04_buffer->allocateIfNeeded();
+        this->data_05_buffer = this->data_05_buffer->allocateIfNeeded();
     }
     
     void stackprotect_perform(Index n) {
@@ -9204,14 +10105,6 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
         auto __stackprotect_count = this->stackprotect_count;
         __stackprotect_count = 0;
         this->stackprotect_count = __stackprotect_count;
-    }
-    
-    void data_01_srout_set(number ) {}
-    
-    void data_01_chanout_set(number ) {}
-    
-    void data_01_sizeout_set(number v) {
-        this->data_01_sizeout = v;
     }
     
     void data_02_srout_set(number ) {}
@@ -9238,40 +10131,12 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
         this->data_04_sizeout = v;
     }
     
-    void data_01_init() {
-        this->data_01_buffer->setWantsFill(true);
-    }
+    void data_05_srout_set(number ) {}
     
-    Index data_01_evaluateSizeExpr(number samplerate, number vectorsize) {
-        RNBO_UNUSED(vectorsize);
-        RNBO_UNUSED(samplerate);
-        number size = 0;
-        return (Index)(size);
-    }
+    void data_05_chanout_set(number ) {}
     
-    void data_01_dspsetup(bool force) {
-        if ((bool)(this->data_01_setupDone) && (bool)(!(bool)(force)))
-            return;
-    
-        if (this->data_01_sizemode == 2) {
-            this->data_01_buffer = this->data_01_buffer->setSize((Index)(this->mstosamps(this->data_01_sizems)));
-            updateDataRef(this, this->data_01_buffer);
-        } else if (this->data_01_sizemode == 3) {
-            this->data_01_buffer = this->data_01_buffer->setSize(this->data_01_evaluateSizeExpr(this->samplerate(), this->vectorsize()));
-            updateDataRef(this, this->data_01_buffer);
-        }
-    
-        this->data_01_setupDone = true;
-    }
-    
-    void data_01_bufferUpdated() {
-        this->data_01_report();
-    }
-    
-    void data_01_report() {
-        this->data_01_srout_set(this->data_01_buffer->getSampleRate());
-        this->data_01_chanout_set(this->data_01_buffer->getChannels());
-        this->data_01_sizeout_set(this->data_01_buffer->getSize());
+    void data_05_sizeout_set(number v) {
+        this->data_05_sizeout = v;
     }
     
     void data_02_init() {
@@ -9382,6 +10247,42 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
         this->data_04_sizeout_set(this->data_04_buffer->getSize());
     }
     
+    void data_05_init() {
+        this->data_05_buffer->setWantsFill(true);
+    }
+    
+    Index data_05_evaluateSizeExpr(number samplerate, number vectorsize) {
+        RNBO_UNUSED(vectorsize);
+        RNBO_UNUSED(samplerate);
+        number size = 0;
+        return (Index)(size);
+    }
+    
+    void data_05_dspsetup(bool force) {
+        if ((bool)(this->data_05_setupDone) && (bool)(!(bool)(force)))
+            return;
+    
+        if (this->data_05_sizemode == 2) {
+            this->data_05_buffer = this->data_05_buffer->setSize((Index)(this->mstosamps(this->data_05_sizems)));
+            updateDataRef(this, this->data_05_buffer);
+        } else if (this->data_05_sizemode == 3) {
+            this->data_05_buffer = this->data_05_buffer->setSize(this->data_05_evaluateSizeExpr(this->samplerate(), this->vectorsize()));
+            updateDataRef(this, this->data_05_buffer);
+        }
+    
+        this->data_05_setupDone = true;
+    }
+    
+    void data_05_bufferUpdated() {
+        this->data_05_report();
+    }
+    
+    void data_05_report() {
+        this->data_05_srout_set(this->data_05_buffer->getSampleRate());
+        this->data_05_chanout_set(this->data_05_buffer->getChannels());
+        this->data_05_sizeout_set(this->data_05_buffer->getSize());
+    }
+    
     bool stackprotect_check() {
         this->stackprotect_count++;
     
@@ -9406,26 +10307,26 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
     
     void assign_defaults()
     {
-        data_01_sizeout = 0;
-        data_01_size = 64;
-        data_01_sizems = 0;
-        data_01_normalize = 0.995;
-        data_01_channels = 1;
         data_02_sizeout = 0;
-        data_02_size = 8;
+        data_02_size = 64;
         data_02_sizems = 0;
         data_02_normalize = 0.995;
-        data_02_channels = 16;
+        data_02_channels = 1;
         data_03_sizeout = 0;
-        data_03_size = 64;
+        data_03_size = 8;
         data_03_sizems = 0;
         data_03_normalize = 0.995;
-        data_03_channels = 64;
+        data_03_channels = 16;
         data_04_sizeout = 0;
         data_04_size = 64;
         data_04_sizems = 0;
         data_04_normalize = 0.995;
-        data_04_channels = 1;
+        data_04_channels = 64;
+        data_05_sizeout = 0;
+        data_05_size = 64;
+        data_05_sizems = 0;
+        data_05_normalize = 0.995;
+        data_05_channels = 1;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -9436,14 +10337,14 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
         maxvs = 0;
         sr = 44100;
         invsr = 0.00002267573696;
-        data_01_sizemode = 1;
-        data_01_setupDone = false;
         data_02_sizemode = 1;
         data_02_setupDone = false;
         data_03_sizemode = 1;
         data_03_setupDone = false;
         data_04_sizemode = 1;
         data_04_setupDone = false;
+        data_05_sizemode = 1;
+        data_05_setupDone = false;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -9453,11 +10354,6 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
     
     // member variables
     
-        number data_01_sizeout;
-        number data_01_size;
-        number data_01_sizems;
-        number data_01_normalize;
-        number data_01_channels;
         number data_02_sizeout;
         number data_02_size;
         number data_02_sizems;
@@ -9473,6 +10369,11 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
         number data_04_sizems;
         number data_04_normalize;
         number data_04_channels;
+        number data_05_sizeout;
+        number data_05_size;
+        number data_05_sizems;
+        number data_05_normalize;
+        number data_05_channels;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -9483,9 +10384,6 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
         Index maxvs;
         number sr;
         number invsr;
-        Float32BufferRef data_01_buffer;
-        Int data_01_sizemode;
-        bool data_01_setupDone;
         Float32BufferRef data_02_buffer;
         Int data_02_sizemode;
         bool data_02_setupDone;
@@ -9495,6 +10393,9 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
         Float32BufferRef data_04_buffer;
         Int data_04_sizemode;
         bool data_04_setupDone;
+        Float32BufferRef data_05_buffer;
+        Int data_05_sizemode;
+        bool data_05_setupDone;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
@@ -9503,17 +10404,17 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_67 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_64()
+    RNBOSubpatcher_67()
     {
     }
     
-    ~RNBOSubpatcher_64()
+    ~RNBOSubpatcher_67()
     {
     }
     
@@ -9586,11 +10487,11 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
             this->invsr = 1 / sampleRate;
         }
     
-        this->data_05_dspsetup(forceDSPSetup);
         this->data_06_dspsetup(forceDSPSetup);
         this->data_07_dspsetup(forceDSPSetup);
         this->data_08_dspsetup(forceDSPSetup);
         this->data_09_dspsetup(forceDSPSetup);
+        this->data_10_dspsetup(forceDSPSetup);
     
         if (sampleRateChanged)
             this->onSampleRateChanged(sampleRate);
@@ -9789,40 +10690,40 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
     void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
         this->updateTime(time);
     
-        if (index == 4) {
-            this->data_05_buffer = new Float32Buffer(this->getPatcher()->vbap_meta);
-            this->data_05_bufferUpdated();
-        }
-    
-        if (index == 3) {
-            this->data_06_buffer = new Float32Buffer(this->getPatcher()->pair_inv);
+        if (index == 5) {
+            this->data_06_buffer = new Float32Buffer(this->getPatcher()->vbap_meta);
             this->data_06_bufferUpdated();
         }
     
-        if (index == 2) {
-            this->data_07_buffer = new Float32Buffer(this->getPatcher()->pair_idx);
+        if (index == 4) {
+            this->data_07_buffer = new Float32Buffer(this->getPatcher()->pair_inv);
             this->data_07_bufferUpdated();
         }
     
-        if (index == 1) {
-            this->data_08_buffer = new Float32Buffer(this->getPatcher()->tri_inv);
+        if (index == 3) {
+            this->data_08_buffer = new Float32Buffer(this->getPatcher()->pair_idx);
             this->data_08_bufferUpdated();
         }
     
-        if (index == 0) {
-            this->data_09_buffer = new Float32Buffer(this->getPatcher()->tri_idx);
+        if (index == 2) {
+            this->data_09_buffer = new Float32Buffer(this->getPatcher()->tri_inv);
             this->data_09_bufferUpdated();
+        }
+    
+        if (index == 1) {
+            this->data_10_buffer = new Float32Buffer(this->getPatcher()->tri_idx);
+            this->data_10_bufferUpdated();
         }
     }
     
     void initialize() {
         this->assign_defaults();
         this->setState();
-        this->data_05_buffer = new Float32Buffer(this->getPatcher()->vbap_meta);
-        this->data_06_buffer = new Float32Buffer(this->getPatcher()->pair_inv);
-        this->data_07_buffer = new Float32Buffer(this->getPatcher()->pair_idx);
-        this->data_08_buffer = new Float32Buffer(this->getPatcher()->tri_inv);
-        this->data_09_buffer = new Float32Buffer(this->getPatcher()->tri_idx);
+        this->data_06_buffer = new Float32Buffer(this->getPatcher()->vbap_meta);
+        this->data_07_buffer = new Float32Buffer(this->getPatcher()->pair_inv);
+        this->data_08_buffer = new Float32Buffer(this->getPatcher()->pair_idx);
+        this->data_09_buffer = new Float32Buffer(this->getPatcher()->tri_inv);
+        this->data_10_buffer = new Float32Buffer(this->getPatcher()->tri_idx);
     }
     
     protected:
@@ -9856,11 +10757,11 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
     }
     
     void initializeObjects() {
-        this->data_05_init();
         this->data_06_init();
         this->data_07_init();
         this->data_08_init();
         this->data_09_init();
+        this->data_10_init();
     }
     
     void sendOutlet(OutletIndex index, ParameterValue value) {
@@ -9870,21 +10771,21 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
     void startup() {}
     
     void allocateDataRefs() {
-        this->data_05_buffer->requestSize(4, 1);
-        this->data_05_buffer->setSampleRate(this->sr);
-        this->data_06_buffer->requestSize(64, 4);
+        this->data_06_buffer->requestSize(4, 1);
         this->data_06_buffer->setSampleRate(this->sr);
-        this->data_07_buffer->requestSize(64, 2);
+        this->data_07_buffer->requestSize(64, 4);
         this->data_07_buffer->setSampleRate(this->sr);
-        this->data_08_buffer->requestSize(256, 9);
+        this->data_08_buffer->requestSize(64, 2);
         this->data_08_buffer->setSampleRate(this->sr);
-        this->data_09_buffer->requestSize(256, 3);
+        this->data_09_buffer->requestSize(256, 9);
         this->data_09_buffer->setSampleRate(this->sr);
-        this->data_05_buffer = this->data_05_buffer->allocateIfNeeded();
+        this->data_10_buffer->requestSize(256, 3);
+        this->data_10_buffer->setSampleRate(this->sr);
         this->data_06_buffer = this->data_06_buffer->allocateIfNeeded();
         this->data_07_buffer = this->data_07_buffer->allocateIfNeeded();
         this->data_08_buffer = this->data_08_buffer->allocateIfNeeded();
         this->data_09_buffer = this->data_09_buffer->allocateIfNeeded();
+        this->data_10_buffer = this->data_10_buffer->allocateIfNeeded();
     }
     
     void stackprotect_perform(Index n) {
@@ -9892,14 +10793,6 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
         auto __stackprotect_count = this->stackprotect_count;
         __stackprotect_count = 0;
         this->stackprotect_count = __stackprotect_count;
-    }
-    
-    void data_05_srout_set(number ) {}
-    
-    void data_05_chanout_set(number ) {}
-    
-    void data_05_sizeout_set(number v) {
-        this->data_05_sizeout = v;
     }
     
     void data_06_srout_set(number ) {}
@@ -9934,40 +10827,12 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
         this->data_09_sizeout = v;
     }
     
-    void data_05_init() {
-        this->data_05_buffer->setWantsFill(true);
-    }
+    void data_10_srout_set(number ) {}
     
-    Index data_05_evaluateSizeExpr(number samplerate, number vectorsize) {
-        RNBO_UNUSED(vectorsize);
-        RNBO_UNUSED(samplerate);
-        number size = 0;
-        return (Index)(size);
-    }
+    void data_10_chanout_set(number ) {}
     
-    void data_05_dspsetup(bool force) {
-        if ((bool)(this->data_05_setupDone) && (bool)(!(bool)(force)))
-            return;
-    
-        if (this->data_05_sizemode == 2) {
-            this->data_05_buffer = this->data_05_buffer->setSize((Index)(this->mstosamps(this->data_05_sizems)));
-            updateDataRef(this, this->data_05_buffer);
-        } else if (this->data_05_sizemode == 3) {
-            this->data_05_buffer = this->data_05_buffer->setSize(this->data_05_evaluateSizeExpr(this->samplerate(), this->vectorsize()));
-            updateDataRef(this, this->data_05_buffer);
-        }
-    
-        this->data_05_setupDone = true;
-    }
-    
-    void data_05_bufferUpdated() {
-        this->data_05_report();
-    }
-    
-    void data_05_report() {
-        this->data_05_srout_set(this->data_05_buffer->getSampleRate());
-        this->data_05_chanout_set(this->data_05_buffer->getChannels());
-        this->data_05_sizeout_set(this->data_05_buffer->getSize());
+    void data_10_sizeout_set(number v) {
+        this->data_10_sizeout = v;
     }
     
     void data_06_init() {
@@ -10114,6 +10979,42 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
         this->data_09_sizeout_set(this->data_09_buffer->getSize());
     }
     
+    void data_10_init() {
+        this->data_10_buffer->setWantsFill(true);
+    }
+    
+    Index data_10_evaluateSizeExpr(number samplerate, number vectorsize) {
+        RNBO_UNUSED(vectorsize);
+        RNBO_UNUSED(samplerate);
+        number size = 0;
+        return (Index)(size);
+    }
+    
+    void data_10_dspsetup(bool force) {
+        if ((bool)(this->data_10_setupDone) && (bool)(!(bool)(force)))
+            return;
+    
+        if (this->data_10_sizemode == 2) {
+            this->data_10_buffer = this->data_10_buffer->setSize((Index)(this->mstosamps(this->data_10_sizems)));
+            updateDataRef(this, this->data_10_buffer);
+        } else if (this->data_10_sizemode == 3) {
+            this->data_10_buffer = this->data_10_buffer->setSize(this->data_10_evaluateSizeExpr(this->samplerate(), this->vectorsize()));
+            updateDataRef(this, this->data_10_buffer);
+        }
+    
+        this->data_10_setupDone = true;
+    }
+    
+    void data_10_bufferUpdated() {
+        this->data_10_report();
+    }
+    
+    void data_10_report() {
+        this->data_10_srout_set(this->data_10_buffer->getSampleRate());
+        this->data_10_chanout_set(this->data_10_buffer->getChannels());
+        this->data_10_sizeout_set(this->data_10_buffer->getSize());
+    }
+    
     bool stackprotect_check() {
         this->stackprotect_count++;
     
@@ -10138,31 +11039,31 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
     
     void assign_defaults()
     {
-        data_05_sizeout = 0;
-        data_05_size = 4;
-        data_05_sizems = 0;
-        data_05_normalize = 0.995;
-        data_05_channels = 1;
         data_06_sizeout = 0;
-        data_06_size = 64;
+        data_06_size = 4;
         data_06_sizems = 0;
         data_06_normalize = 0.995;
-        data_06_channels = 4;
+        data_06_channels = 1;
         data_07_sizeout = 0;
         data_07_size = 64;
         data_07_sizems = 0;
         data_07_normalize = 0.995;
-        data_07_channels = 2;
+        data_07_channels = 4;
         data_08_sizeout = 0;
-        data_08_size = 256;
+        data_08_size = 64;
         data_08_sizems = 0;
         data_08_normalize = 0.995;
-        data_08_channels = 9;
+        data_08_channels = 2;
         data_09_sizeout = 0;
         data_09_size = 256;
         data_09_sizems = 0;
         data_09_normalize = 0.995;
-        data_09_channels = 3;
+        data_09_channels = 9;
+        data_10_sizeout = 0;
+        data_10_size = 256;
+        data_10_sizems = 0;
+        data_10_normalize = 0.995;
+        data_10_channels = 3;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -10173,8 +11074,6 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
         maxvs = 0;
         sr = 44100;
         invsr = 0.00002267573696;
-        data_05_sizemode = 1;
-        data_05_setupDone = false;
         data_06_sizemode = 1;
         data_06_setupDone = false;
         data_07_sizemode = 1;
@@ -10183,6 +11082,8 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
         data_08_setupDone = false;
         data_09_sizemode = 1;
         data_09_setupDone = false;
+        data_10_sizemode = 1;
+        data_10_setupDone = false;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -10192,11 +11093,6 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
     
     // member variables
     
-        number data_05_sizeout;
-        number data_05_size;
-        number data_05_sizems;
-        number data_05_normalize;
-        number data_05_channels;
         number data_06_sizeout;
         number data_06_size;
         number data_06_sizems;
@@ -10217,6 +11113,11 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
         number data_09_sizems;
         number data_09_normalize;
         number data_09_channels;
+        number data_10_sizeout;
+        number data_10_size;
+        number data_10_sizems;
+        number data_10_normalize;
+        number data_10_channels;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -10227,9 +11128,6 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
         Index maxvs;
         number sr;
         number invsr;
-        Float32BufferRef data_05_buffer;
-        Int data_05_sizemode;
-        bool data_05_setupDone;
         Float32BufferRef data_06_buffer;
         Int data_06_sizemode;
         bool data_06_setupDone;
@@ -10242,6 +11140,9 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
         Float32BufferRef data_09_buffer;
         Int data_09_sizemode;
         bool data_09_setupDone;
+        Float32BufferRef data_10_buffer;
+        Int data_10_sizemode;
+        bool data_10_setupDone;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
@@ -10250,17 +11151,17 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_68 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_65()
+    RNBOSubpatcher_68()
     {
     }
     
-    ~RNBOSubpatcher_65()
+    ~RNBOSubpatcher_68()
     {
     }
     
@@ -10333,11 +11234,11 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
             this->invsr = 1 / sampleRate;
         }
     
-        this->data_10_dspsetup(forceDSPSetup);
         this->data_11_dspsetup(forceDSPSetup);
         this->data_12_dspsetup(forceDSPSetup);
         this->data_13_dspsetup(forceDSPSetup);
         this->data_14_dspsetup(forceDSPSetup);
+        this->data_15_dspsetup(forceDSPSetup);
     
         if (sampleRateChanged)
             this->onSampleRateChanged(sampleRate);
@@ -10536,40 +11437,40 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
     void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
         this->updateTime(time);
     
-        if (index == 28) {
-            this->data_10_buffer = new Float32Buffer(this->getPatcher()->subset_meta);
-            this->data_10_bufferUpdated();
-        }
-    
-        if (index == 27) {
-            this->data_11_buffer = new Float32Buffer(this->getPatcher()->active_idx);
+        if (index == 32) {
+            this->data_11_buffer = new Float32Buffer(this->getPatcher()->subset_meta);
             this->data_11_bufferUpdated();
         }
     
-        if (index == 34) {
-            this->data_12_buffer = new Float32Buffer(this->getPatcher()->spk_active);
+        if (index == 31) {
+            this->data_12_buffer = new Float32Buffer(this->getPatcher()->active_idx);
             this->data_12_bufferUpdated();
         }
     
-        if (index == 26) {
-            this->data_13_buffer = new Float32Buffer(this->getPatcher()->diffusori);
+        if (index == 38) {
+            this->data_13_buffer = new Float32Buffer(this->getPatcher()->spk_active);
             this->data_13_bufferUpdated();
         }
     
-        if (index == 9) {
-            this->data_14_buffer = new Float32Buffer(this->getPatcher()->spk_meta);
+        if (index == 30) {
+            this->data_14_buffer = new Float32Buffer(this->getPatcher()->diffusori);
             this->data_14_bufferUpdated();
+        }
+    
+        if (index == 10) {
+            this->data_15_buffer = new Float32Buffer(this->getPatcher()->spk_meta);
+            this->data_15_bufferUpdated();
         }
     }
     
     void initialize() {
         this->assign_defaults();
         this->setState();
-        this->data_10_buffer = new Float32Buffer(this->getPatcher()->subset_meta);
-        this->data_11_buffer = new Float32Buffer(this->getPatcher()->active_idx);
-        this->data_12_buffer = new Float32Buffer(this->getPatcher()->spk_active);
-        this->data_13_buffer = new Float32Buffer(this->getPatcher()->diffusori);
-        this->data_14_buffer = new Float32Buffer(this->getPatcher()->spk_meta);
+        this->data_11_buffer = new Float32Buffer(this->getPatcher()->subset_meta);
+        this->data_12_buffer = new Float32Buffer(this->getPatcher()->active_idx);
+        this->data_13_buffer = new Float32Buffer(this->getPatcher()->spk_active);
+        this->data_14_buffer = new Float32Buffer(this->getPatcher()->diffusori);
+        this->data_15_buffer = new Float32Buffer(this->getPatcher()->spk_meta);
     }
     
     protected:
@@ -10603,11 +11504,11 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
     }
     
     void initializeObjects() {
-        this->data_10_init();
         this->data_11_init();
         this->data_12_init();
         this->data_13_init();
         this->data_14_init();
+        this->data_15_init();
     }
     
     void sendOutlet(OutletIndex index, ParameterValue value) {
@@ -10617,21 +11518,21 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
     void startup() {}
     
     void allocateDataRefs() {
-        this->data_10_buffer->requestSize(4, 1);
-        this->data_10_buffer->setSampleRate(this->sr);
-        this->data_11_buffer->requestSize(64, 1);
+        this->data_11_buffer->requestSize(4, 1);
         this->data_11_buffer->setSampleRate(this->sr);
         this->data_12_buffer->requestSize(64, 1);
         this->data_12_buffer->setSampleRate(this->sr);
-        this->data_13_buffer->requestSize(64, 6);
+        this->data_13_buffer->requestSize(64, 1);
         this->data_13_buffer->setSampleRate(this->sr);
-        this->data_14_buffer->requestSize(8, 1);
+        this->data_14_buffer->requestSize(64, 6);
         this->data_14_buffer->setSampleRate(this->sr);
-        this->data_10_buffer = this->data_10_buffer->allocateIfNeeded();
+        this->data_15_buffer->requestSize(8, 1);
+        this->data_15_buffer->setSampleRate(this->sr);
         this->data_11_buffer = this->data_11_buffer->allocateIfNeeded();
         this->data_12_buffer = this->data_12_buffer->allocateIfNeeded();
         this->data_13_buffer = this->data_13_buffer->allocateIfNeeded();
         this->data_14_buffer = this->data_14_buffer->allocateIfNeeded();
+        this->data_15_buffer = this->data_15_buffer->allocateIfNeeded();
     }
     
     void stackprotect_perform(Index n) {
@@ -10639,14 +11540,6 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
         auto __stackprotect_count = this->stackprotect_count;
         __stackprotect_count = 0;
         this->stackprotect_count = __stackprotect_count;
-    }
-    
-    void data_10_srout_set(number ) {}
-    
-    void data_10_chanout_set(number ) {}
-    
-    void data_10_sizeout_set(number v) {
-        this->data_10_sizeout = v;
     }
     
     void data_11_srout_set(number ) {}
@@ -10681,40 +11574,12 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
         this->data_14_sizeout = v;
     }
     
-    void data_10_init() {
-        this->data_10_buffer->setWantsFill(true);
-    }
+    void data_15_srout_set(number ) {}
     
-    Index data_10_evaluateSizeExpr(number samplerate, number vectorsize) {
-        RNBO_UNUSED(vectorsize);
-        RNBO_UNUSED(samplerate);
-        number size = 0;
-        return (Index)(size);
-    }
+    void data_15_chanout_set(number ) {}
     
-    void data_10_dspsetup(bool force) {
-        if ((bool)(this->data_10_setupDone) && (bool)(!(bool)(force)))
-            return;
-    
-        if (this->data_10_sizemode == 2) {
-            this->data_10_buffer = this->data_10_buffer->setSize((Index)(this->mstosamps(this->data_10_sizems)));
-            updateDataRef(this, this->data_10_buffer);
-        } else if (this->data_10_sizemode == 3) {
-            this->data_10_buffer = this->data_10_buffer->setSize(this->data_10_evaluateSizeExpr(this->samplerate(), this->vectorsize()));
-            updateDataRef(this, this->data_10_buffer);
-        }
-    
-        this->data_10_setupDone = true;
-    }
-    
-    void data_10_bufferUpdated() {
-        this->data_10_report();
-    }
-    
-    void data_10_report() {
-        this->data_10_srout_set(this->data_10_buffer->getSampleRate());
-        this->data_10_chanout_set(this->data_10_buffer->getChannels());
-        this->data_10_sizeout_set(this->data_10_buffer->getSize());
+    void data_15_sizeout_set(number v) {
+        this->data_15_sizeout = v;
     }
     
     void data_11_init() {
@@ -10861,6 +11726,42 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
         this->data_14_sizeout_set(this->data_14_buffer->getSize());
     }
     
+    void data_15_init() {
+        this->data_15_buffer->setWantsFill(true);
+    }
+    
+    Index data_15_evaluateSizeExpr(number samplerate, number vectorsize) {
+        RNBO_UNUSED(vectorsize);
+        RNBO_UNUSED(samplerate);
+        number size = 0;
+        return (Index)(size);
+    }
+    
+    void data_15_dspsetup(bool force) {
+        if ((bool)(this->data_15_setupDone) && (bool)(!(bool)(force)))
+            return;
+    
+        if (this->data_15_sizemode == 2) {
+            this->data_15_buffer = this->data_15_buffer->setSize((Index)(this->mstosamps(this->data_15_sizems)));
+            updateDataRef(this, this->data_15_buffer);
+        } else if (this->data_15_sizemode == 3) {
+            this->data_15_buffer = this->data_15_buffer->setSize(this->data_15_evaluateSizeExpr(this->samplerate(), this->vectorsize()));
+            updateDataRef(this, this->data_15_buffer);
+        }
+    
+        this->data_15_setupDone = true;
+    }
+    
+    void data_15_bufferUpdated() {
+        this->data_15_report();
+    }
+    
+    void data_15_report() {
+        this->data_15_srout_set(this->data_15_buffer->getSampleRate());
+        this->data_15_chanout_set(this->data_15_buffer->getChannels());
+        this->data_15_sizeout_set(this->data_15_buffer->getSize());
+    }
+    
     bool stackprotect_check() {
         this->stackprotect_count++;
     
@@ -10885,13 +11786,8 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
     
     void assign_defaults()
     {
-        data_10_sizeout = 0;
-        data_10_size = 4;
-        data_10_sizems = 0;
-        data_10_normalize = 0.995;
-        data_10_channels = 1;
         data_11_sizeout = 0;
-        data_11_size = 64;
+        data_11_size = 4;
         data_11_sizems = 0;
         data_11_normalize = 0.995;
         data_11_channels = 1;
@@ -10904,12 +11800,17 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
         data_13_size = 64;
         data_13_sizems = 0;
         data_13_normalize = 0.995;
-        data_13_channels = 6;
+        data_13_channels = 1;
         data_14_sizeout = 0;
-        data_14_size = 8;
+        data_14_size = 64;
         data_14_sizems = 0;
         data_14_normalize = 0.995;
-        data_14_channels = 1;
+        data_14_channels = 6;
+        data_15_sizeout = 0;
+        data_15_size = 8;
+        data_15_sizems = 0;
+        data_15_normalize = 0.995;
+        data_15_channels = 1;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -10920,8 +11821,6 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
         maxvs = 0;
         sr = 44100;
         invsr = 0.00002267573696;
-        data_10_sizemode = 1;
-        data_10_setupDone = false;
         data_11_sizemode = 1;
         data_11_setupDone = false;
         data_12_sizemode = 1;
@@ -10930,6 +11829,8 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
         data_13_setupDone = false;
         data_14_sizemode = 1;
         data_14_setupDone = false;
+        data_15_sizemode = 1;
+        data_15_setupDone = false;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -10939,11 +11840,6 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
     
     // member variables
     
-        number data_10_sizeout;
-        number data_10_size;
-        number data_10_sizems;
-        number data_10_normalize;
-        number data_10_channels;
         number data_11_sizeout;
         number data_11_size;
         number data_11_sizems;
@@ -10964,6 +11860,11 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
         number data_14_sizems;
         number data_14_normalize;
         number data_14_channels;
+        number data_15_sizeout;
+        number data_15_size;
+        number data_15_sizems;
+        number data_15_normalize;
+        number data_15_channels;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -10974,9 +11875,6 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
         Index maxvs;
         number sr;
         number invsr;
-        Float32BufferRef data_10_buffer;
-        Int data_10_sizemode;
-        bool data_10_setupDone;
         Float32BufferRef data_11_buffer;
         Int data_11_sizemode;
         bool data_11_setupDone;
@@ -10989,6 +11887,9 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
         Float32BufferRef data_14_buffer;
         Int data_14_sizemode;
         bool data_14_setupDone;
+        Float32BufferRef data_15_buffer;
+        Int data_15_sizemode;
+        bool data_15_setupDone;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
@@ -10997,29 +11898,29 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    class RNBOSubpatcher_51 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_53 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_66;
+            friend class RNBOSubpatcher_69;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_51()
+            RNBOSubpatcher_53()
             {
             }
             
-            ~RNBOSubpatcher_51()
+            ~RNBOSubpatcher_53()
             {
             }
             
-            virtual RNBOSubpatcher_66* getPatcher() const {
-                return static_cast<RNBOSubpatcher_66 *>(_parentPatcher);
+            virtual RNBOSubpatcher_69* getPatcher() const {
+                return static_cast<RNBOSubpatcher_69 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -11337,12 +12238,12 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             
             void allocateDataRefs() {}
             
-            void expr_02_in2_set(number v) {
-                this->expr_02_in2 = v;
+            void expr_03_in2_set(number v) {
+                this->expr_03_in2 = v;
             }
             
-            void trigger_02_out2_set(number v) {
-                this->expr_02_in2_set(v);
+            void trigger_03_out2_set(number v) {
+                this->expr_03_in2_set(v);
             }
             
             void eventoutlet_04_in1_number_set(number v) {
@@ -11350,36 +12251,36 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 this->getPatcher()->p_01_out1_number_set(v);
             }
             
-            void expr_02_out1_set(number v) {
-                this->expr_02_out1 = v;
-                this->eventoutlet_04_in1_number_set(this->expr_02_out1);
+            void expr_03_out1_set(number v) {
+                this->expr_03_out1 = v;
+                this->eventoutlet_04_in1_number_set(this->expr_03_out1);
             }
             
-            void expr_02_in1_set(number in1) {
-                this->expr_02_in1 = in1;
-                this->expr_02_out1_set(this->expr_02_in1 * this->expr_02_in2);//#map:perimetro/scalespeed/*_obj-3:1
+            void expr_03_in1_set(number in1) {
+                this->expr_03_in1 = in1;
+                this->expr_03_out1_set(this->expr_03_in1 * this->expr_03_in2);//#map:perimetro/scalespeed/*_obj-3:1
             }
             
             void floatnum_01_out_set(number v) {
-                this->expr_02_in1_set(v);
+                this->expr_03_in1_set(v);
             }
             
             void floatnum_01_input_bang_bang() {
                 this->floatnum_01_out_set(this->floatnum_01_stored);
             }
             
-            void trigger_02_out1_bang() {
+            void trigger_03_out1_bang() {
                 this->floatnum_01_input_bang_bang();
             }
             
-            void trigger_02_input_number_set(number v) {
-                this->trigger_02_out2_set(v);
-                this->trigger_02_out1_bang();
+            void trigger_03_input_number_set(number v) {
+                this->trigger_03_out2_set(v);
+                this->trigger_03_out1_bang();
             }
             
-            void receive_03_output_number_set(number v) {
-                this->receive_03_output_number = v;
-                this->trigger_02_input_number_set(v);
+            void receive_04_output_number_set(number v) {
+                this->receive_04_output_number = v;
+                this->trigger_03_input_number_set(v);
             }
             
             void floatnum_01_input_number_set(number v) {
@@ -11425,10 +12326,10 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             {
                 floatnum_01_input_number = 0;
                 floatnum_01_value = 0;
-                receive_03_output_number = 0;
-                expr_02_in1 = 0;
-                expr_02_in2 = 1;
-                expr_02_out1 = 0;
+                receive_04_output_number = 0;
+                expr_03_in1 = 0;
+                expr_03_in2 = 1;
+                expr_03_out1 = 0;
                 _currentTime = 0;
                 audioProcessSampleCount = 0;
                 sampleOffsetIntoNextAudioBuffer = 0;
@@ -11451,11 +12352,11 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             
                 number floatnum_01_input_number;
                 number floatnum_01_value;
-                number receive_03_output_number;
-                list receive_03_output_list;
-                number expr_02_in1;
-                number expr_02_in2;
-                number expr_02_out1;
+                number receive_04_output_number;
+                list receive_04_output_list;
+                number expr_03_in1;
+                number expr_03_in2;
+                number expr_03_out1;
                 MillisecondTime _currentTime;
                 UInt64 audioProcessSampleCount;
                 SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -11475,23 +12376,23 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             
     };
     
-    class RNBOSubpatcher_52 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_54 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_66;
+            friend class RNBOSubpatcher_69;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_52()
+            RNBOSubpatcher_54()
             {
             }
             
-            ~RNBOSubpatcher_52()
+            ~RNBOSubpatcher_54()
             {
             }
             
-            virtual RNBOSubpatcher_66* getPatcher() const {
-                return static_cast<RNBOSubpatcher_66 *>(_parentPatcher);
+            virtual RNBOSubpatcher_69* getPatcher() const {
+                return static_cast<RNBOSubpatcher_69 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -11574,7 +12475,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 if (this->getIsMuted())
                     return;
             
-                this->ip_04_perform(this->signals[0], n);
+                this->ip_05_perform(this->signals[0], n);
                 this->phasor_02_perform(this->signals[0], this->signals[1], n);
             
                 this->cycle_tilde_01_perform(
@@ -11605,7 +12506,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                     n
                 );
             
-                this->ip_05_perform(this->signals[5], n);
+                this->ip_06_perform(this->signals[5], n);
                 this->dspexpr_24_perform(this->signals[3], this->signals[5], this->signals[0], n);
                 this->signaladder_74_perform(this->signals[0], out1, out1, n);
                 this->stackprotect_perform(n);
@@ -11620,12 +12521,12 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                         this->signals[i] = resizeSignal(this->signals[i], this->maxvs, maxBlockSize);
                     }
             
-                    this->ip_04_sigbuf = resizeSignal(this->ip_04_sigbuf, this->maxvs, maxBlockSize);
+                    this->ip_05_sigbuf = resizeSignal(this->ip_05_sigbuf, this->maxvs, maxBlockSize);
                     this->phasor_01_sigbuf = resizeSignal(this->phasor_01_sigbuf, this->maxvs, maxBlockSize);
                     this->phasor_02_sigbuf = resizeSignal(this->phasor_02_sigbuf, this->maxvs, maxBlockSize);
                     this->phasor_03_sigbuf = resizeSignal(this->phasor_03_sigbuf, this->maxvs, maxBlockSize);
                     this->phasor_04_sigbuf = resizeSignal(this->phasor_04_sigbuf, this->maxvs, maxBlockSize);
-                    this->ip_05_sigbuf = resizeSignal(this->ip_05_sigbuf, this->maxvs, maxBlockSize);
+                    this->ip_06_sigbuf = resizeSignal(this->ip_06_sigbuf, this->maxvs, maxBlockSize);
                     this->zeroBuffer = resizeSignal(this->zeroBuffer, this->maxvs, maxBlockSize);
                     this->dummyBuffer = resizeSignal(this->dummyBuffer, this->maxvs, maxBlockSize);
                     this->didAllocateSignals = true;
@@ -11642,13 +12543,13 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                     this->invsr = 1 / sampleRate;
                 }
             
-                this->ip_04_dspsetup(forceDSPSetup);
+                this->ip_05_dspsetup(forceDSPSetup);
                 this->phasor_02_dspsetup(forceDSPSetup);
                 this->cycle_tilde_01_dspsetup(forceDSPSetup);
                 this->phasor_01_dspsetup(forceDSPSetup);
                 this->phasor_04_dspsetup(forceDSPSetup);
                 this->phasor_03_dspsetup(forceDSPSetup);
-                this->ip_05_dspsetup(forceDSPSetup);
+                this->ip_06_dspsetup(forceDSPSetup);
             
                 if (sampleRateChanged)
                     this->onSampleRateChanged(sampleRate);
@@ -12130,7 +13031,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
                 this->updateTime(time);
             
-                if (index == 35) {
+                if (index == 39) {
                     this->cycle_tilde_01_buffer = new Float64Buffer(this->getPatcher()->getPatcher()->RNBODefaultSinus);
                     this->cycle_tilde_01_bufferUpdated();
                 }
@@ -12154,7 +13055,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                     this->param_07_lastValue = this->param_07_value;
                 }
             
-                this->ip_04_value_set(v);
+                this->ip_05_value_set(v);
             }
             
             void param_08_value_set(number v) {
@@ -12167,7 +13068,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                     this->param_08_lastValue = this->param_08_value;
                 }
             
-                this->expr_04_in1_set(v);
+                this->expr_05_in1_set(v);
             }
             
             void param_09_value_set(number v) {
@@ -12180,20 +13081,20 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                     this->param_09_lastValue = this->param_09_value;
                 }
             
-                this->ip_05_value_set(v);
+                this->ip_06_value_set(v);
             }
             
             void eventinlet_05_out1_bang_bang() {
-                this->expr_03_in1_bang();
+                this->expr_04_in1_bang();
             }
             
             void eventinlet_05_out1_list_set(const list& v) {
                 {
                     if (v->length > 1)
-                        this->expr_03_in2_set(v[1]);
+                        this->expr_04_in2_set(v[1]);
             
                     number converted = (v->length > 0 ? v[0] : 0);
-                    this->expr_03_in1_set(converted);
+                    this->expr_04_in1_set(converted);
                 }
             }
             
@@ -12234,8 +13135,8 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             }
             
             void initializeObjects() {
-                this->ip_04_init();
                 this->ip_05_init();
+                this->ip_06_init();
             }
             
             void sendOutlet(OutletIndex index, ParameterValue value) {
@@ -12296,7 +13197,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 this->voice_01_muteout_set({this->voice(), v});
             }
             
-            void trigger_03_out2_set(number v) {
+            void trigger_04_out2_set(number v) {
                 this->voice_01_mute_number_set(v);
             }
             
@@ -12309,27 +13210,27 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 this->voice_01_voicenumber_set(this->voice());
             }
             
-            void trigger_03_out1_bang() {
+            void trigger_04_out1_bang() {
                 this->voice_01_voicebang_bang();
             }
             
-            void trigger_03_input_number_set(number v) {
-                this->trigger_03_out2_set(trunc(v));
-                this->trigger_03_out1_bang();
+            void trigger_04_input_number_set(number v) {
+                this->trigger_04_out2_set(trunc(v));
+                this->trigger_04_out1_bang();
             }
             
-            void expr_03_out1_set(number v) {
-                this->expr_03_out1 = v;
-                this->trigger_03_input_number_set(this->expr_03_out1);
+            void expr_04_out1_set(number v) {
+                this->expr_04_out1 = v;
+                this->trigger_04_input_number_set(this->expr_04_out1);
             }
             
-            void expr_03_in1_set(number in1) {
-                this->expr_03_in1 = in1;
-                this->expr_03_out1_set(this->expr_03_in2 - this->expr_03_in1);//#map:perimetro/lfo/!-_obj-1:1
+            void expr_04_in1_set(number in1) {
+                this->expr_04_in1 = in1;
+                this->expr_04_out1_set(this->expr_04_in2 - this->expr_04_in1);//#map:perimetro/lfo/!-_obj-1:1
             }
             
             void eventinlet_05_out1_number_set(number v) {
-                this->expr_03_in1_set(v);
+                this->expr_04_in1_set(v);
             }
             
             number param_07_value_constrain(number v) const {
@@ -12337,10 +13238,10 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 return v;
             }
             
-            void ip_04_value_set(number v) {
-                this->ip_04_value = v;
-                this->ip_04_fillSigBuf();
-                this->ip_04_lastValue = v;
+            void ip_05_value_set(number v) {
+                this->ip_05_value = v;
+                this->ip_05_fillSigBuf();
+                this->ip_05_lastValue = v;
             }
             
             number param_08_value_constrain(number v) const {
@@ -12360,14 +13261,14 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 this->selector_03_onoff = v;
             }
             
-            void expr_04_out1_set(number v) {
-                this->expr_04_out1 = v;
-                this->selector_03_onoff_set(this->expr_04_out1);
+            void expr_05_out1_set(number v) {
+                this->expr_05_out1 = v;
+                this->selector_03_onoff_set(this->expr_05_out1);
             }
             
-            void expr_04_in1_set(number in1) {
-                this->expr_04_in1 = in1;
-                this->expr_04_out1_set(this->expr_04_in1 + this->expr_04_in2);//#map:perimetro/lfo/+_obj-18:1
+            void expr_05_in1_set(number in1) {
+                this->expr_05_in1 = in1;
+                this->expr_05_out1_set(this->expr_05_in1 + this->expr_05_in2);//#map:perimetro/lfo/+_obj-18:1
             }
             
             number param_09_value_constrain(number v) const {
@@ -12375,18 +13276,18 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 return v;
             }
             
-            void ip_05_value_set(number v) {
-                this->ip_05_value = v;
-                this->ip_05_fillSigBuf();
-                this->ip_05_lastValue = v;
+            void ip_06_value_set(number v) {
+                this->ip_06_value = v;
+                this->ip_06_fillSigBuf();
+                this->ip_06_lastValue = v;
             }
             
-            void expr_03_in1_bang() {
-                this->expr_03_out1_set(this->expr_03_in2 - this->expr_03_in1);//#map:perimetro/lfo/!-_obj-1:1
+            void expr_04_in1_bang() {
+                this->expr_04_out1_set(this->expr_04_in2 - this->expr_04_in1);//#map:perimetro/lfo/!-_obj-1:1
             }
             
-            void expr_03_in2_set(number v) {
-                this->expr_03_in2 = v;
+            void expr_04_in2_set(number v) {
+                this->expr_04_in2 = v;
             }
             
             void loadmess_01_message_bang() {
@@ -12400,16 +13301,16 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             
             void midiouthelper_midiout_set(number ) {}
             
-            void ip_04_perform(SampleValue * out, Index n) {
-                auto __ip_04_lastValue = this->ip_04_lastValue;
-                auto __ip_04_lastIndex = this->ip_04_lastIndex;
+            void ip_05_perform(SampleValue * out, Index n) {
+                auto __ip_05_lastValue = this->ip_05_lastValue;
+                auto __ip_05_lastIndex = this->ip_05_lastIndex;
             
                 for (Index i = 0; i < n; i++) {
-                    out[(Index)i] = ((SampleIndex)(i) >= __ip_04_lastIndex ? __ip_04_lastValue : this->ip_04_sigbuf[(Index)i]);
+                    out[(Index)i] = ((SampleIndex)(i) >= __ip_05_lastIndex ? __ip_05_lastValue : this->ip_05_sigbuf[(Index)i]);
                 }
             
-                __ip_04_lastIndex = 0;
-                this->ip_04_lastIndex = __ip_04_lastIndex;
+                __ip_05_lastIndex = 0;
+                this->ip_05_lastIndex = __ip_05_lastIndex;
             }
             
             void phasor_02_perform(const Sample * freq, SampleValue * out, Index n) {
@@ -12566,16 +13467,16 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 }
             }
             
-            void ip_05_perform(SampleValue * out, Index n) {
-                auto __ip_05_lastValue = this->ip_05_lastValue;
-                auto __ip_05_lastIndex = this->ip_05_lastIndex;
+            void ip_06_perform(SampleValue * out, Index n) {
+                auto __ip_06_lastValue = this->ip_06_lastValue;
+                auto __ip_06_lastIndex = this->ip_06_lastIndex;
             
                 for (Index i = 0; i < n; i++) {
-                    out[(Index)i] = ((SampleIndex)(i) >= __ip_05_lastIndex ? __ip_05_lastValue : this->ip_05_sigbuf[(Index)i]);
+                    out[(Index)i] = ((SampleIndex)(i) >= __ip_06_lastIndex ? __ip_06_lastValue : this->ip_06_sigbuf[(Index)i]);
                 }
             
-                __ip_05_lastIndex = 0;
-                this->ip_05_lastIndex = __ip_05_lastIndex;
+                __ip_06_lastIndex = 0;
+                this->ip_06_lastIndex = __ip_06_lastIndex;
             }
             
             void dspexpr_24_perform(const Sample * in1, const Sample * in2, SampleValue * out1, Index n) {
@@ -12632,36 +13533,36 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 this->param_07_value_set(preset["value"]);
             }
             
-            void ip_04_init() {
-                this->ip_04_lastValue = this->ip_04_value;
+            void ip_05_init() {
+                this->ip_05_lastValue = this->ip_05_value;
             }
             
-            void ip_04_fillSigBuf() {
-                if ((bool)(this->ip_04_sigbuf)) {
+            void ip_05_fillSigBuf() {
+                if ((bool)(this->ip_05_sigbuf)) {
                     SampleIndex k = (SampleIndex)(this->sampleOffsetIntoNextAudioBuffer);
             
                     if (k >= (SampleIndex)(this->vs))
                         k = (SampleIndex)(this->vs) - 1;
             
-                    for (SampleIndex i = (SampleIndex)(this->ip_04_lastIndex); i < k; i++) {
-                        if (this->ip_04_resetCount > 0) {
-                            this->ip_04_sigbuf[(Index)i] = 1;
-                            this->ip_04_resetCount--;
+                    for (SampleIndex i = (SampleIndex)(this->ip_05_lastIndex); i < k; i++) {
+                        if (this->ip_05_resetCount > 0) {
+                            this->ip_05_sigbuf[(Index)i] = 1;
+                            this->ip_05_resetCount--;
                         } else {
-                            this->ip_04_sigbuf[(Index)i] = this->ip_04_lastValue;
+                            this->ip_05_sigbuf[(Index)i] = this->ip_05_lastValue;
                         }
                     }
             
-                    this->ip_04_lastIndex = k;
+                    this->ip_05_lastIndex = k;
                 }
             }
             
-            void ip_04_dspsetup(bool force) {
-                if ((bool)(this->ip_04_setupDone) && (bool)(!(bool)(force)))
+            void ip_05_dspsetup(bool force) {
+                if ((bool)(this->ip_05_setupDone) && (bool)(!(bool)(force)))
                     return;
             
-                this->ip_04_lastIndex = 0;
-                this->ip_04_setupDone = true;
+                this->ip_05_lastIndex = 0;
+                this->ip_05_setupDone = true;
             }
             
             number cycle_tilde_01_ph_next(number freq, number reset) {
@@ -12847,36 +13748,36 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 this->phasor_04_ph_dspsetup();
             }
             
-            void ip_05_init() {
-                this->ip_05_lastValue = this->ip_05_value;
+            void ip_06_init() {
+                this->ip_06_lastValue = this->ip_06_value;
             }
             
-            void ip_05_fillSigBuf() {
-                if ((bool)(this->ip_05_sigbuf)) {
+            void ip_06_fillSigBuf() {
+                if ((bool)(this->ip_06_sigbuf)) {
                     SampleIndex k = (SampleIndex)(this->sampleOffsetIntoNextAudioBuffer);
             
                     if (k >= (SampleIndex)(this->vs))
                         k = (SampleIndex)(this->vs) - 1;
             
-                    for (SampleIndex i = (SampleIndex)(this->ip_05_lastIndex); i < k; i++) {
-                        if (this->ip_05_resetCount > 0) {
-                            this->ip_05_sigbuf[(Index)i] = 1;
-                            this->ip_05_resetCount--;
+                    for (SampleIndex i = (SampleIndex)(this->ip_06_lastIndex); i < k; i++) {
+                        if (this->ip_06_resetCount > 0) {
+                            this->ip_06_sigbuf[(Index)i] = 1;
+                            this->ip_06_resetCount--;
                         } else {
-                            this->ip_05_sigbuf[(Index)i] = this->ip_05_lastValue;
+                            this->ip_06_sigbuf[(Index)i] = this->ip_06_lastValue;
                         }
                     }
             
-                    this->ip_05_lastIndex = k;
+                    this->ip_06_lastIndex = k;
                 }
             }
             
-            void ip_05_dspsetup(bool force) {
-                if ((bool)(this->ip_05_setupDone) && (bool)(!(bool)(force)))
+            void ip_06_dspsetup(bool force) {
+                if ((bool)(this->ip_06_setupDone) && (bool)(!(bool)(force)))
                     return;
             
-                this->ip_05_lastIndex = 0;
-                this->ip_05_setupDone = true;
+                this->ip_06_lastIndex = 0;
+                this->ip_06_setupDone = true;
             }
             
             void param_09_getPresetValue(PatcherStateInterface& preset) {
@@ -12919,20 +13820,20 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             void assign_defaults()
             {
                 voice_01_mute_number = 0;
-                expr_03_in1 = 0;
-                expr_03_in2 = 1;
-                expr_03_out1 = 0;
+                expr_04_in1 = 0;
+                expr_04_in2 = 1;
+                expr_04_out1 = 0;
                 toggle_01_value_number = 0;
                 toggle_01_value_number_setter(toggle_01_value_number);
                 param_07_value = 0.5;
                 loadmess_01_message = { 1 };
-                ip_04_value = 0;
-                ip_04_impulse = 0;
+                ip_05_value = 0;
+                ip_05_impulse = 0;
                 dspexpr_24_in1 = 0;
                 dspexpr_24_in2 = 0;
-                expr_04_in1 = 0;
-                expr_04_in2 = 1;
-                expr_04_out1 = 0;
+                expr_05_in1 = 0;
+                expr_05_in2 = 1;
+                expr_05_out1 = 0;
                 selector_03_onoff = 1;
                 dspexpr_25_in1 = 0;
                 dspexpr_25_in2 = 2;
@@ -12951,8 +13852,8 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 dspexpr_28_in1 = 0;
                 dspexpr_28_in2 = 0.5;
                 phasor_04_freq = 0;
-                ip_05_value = 0;
-                ip_05_impulse = 0;
+                ip_06_value = 0;
+                ip_06_impulse = 0;
                 param_09_value = 1;
                 _currentTime = 0;
                 audioProcessSampleCount = 0;
@@ -12972,11 +13873,11 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 invsr = 0.00002267573696;
                 toggle_01_lastValue = 0;
                 param_07_lastValue = 0;
-                ip_04_lastIndex = 0;
-                ip_04_lastValue = 0;
-                ip_04_resetCount = 0;
-                ip_04_sigbuf = nullptr;
-                ip_04_setupDone = false;
+                ip_05_lastIndex = 0;
+                ip_05_lastValue = 0;
+                ip_05_resetCount = 0;
+                ip_05_sigbuf = nullptr;
+                ip_05_setupDone = false;
                 cycle_tilde_01_wrap = 0;
                 cycle_tilde_01_ph_currentPhase = 0;
                 cycle_tilde_01_ph_conv = 0;
@@ -13006,11 +13907,11 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 phasor_04_ph_currentPhase = 0;
                 phasor_04_ph_conv = 0;
                 phasor_04_setupDone = false;
-                ip_05_lastIndex = 0;
-                ip_05_lastValue = 0;
-                ip_05_resetCount = 0;
-                ip_05_sigbuf = nullptr;
-                ip_05_setupDone = false;
+                ip_06_lastIndex = 0;
+                ip_06_lastValue = 0;
+                ip_06_resetCount = 0;
+                ip_06_sigbuf = nullptr;
+                ip_06_setupDone = false;
                 param_09_lastValue = 0;
                 stackprotect_count = 0;
                 _voiceIndex = 0;
@@ -13022,19 +13923,19 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             // member variables
             
                 number voice_01_mute_number;
-                number expr_03_in1;
-                number expr_03_in2;
-                number expr_03_out1;
-                number toggle_01_value_number;
-                number param_07_value;
-                list loadmess_01_message;
-                number ip_04_value;
-                number ip_04_impulse;
-                number dspexpr_24_in1;
-                number dspexpr_24_in2;
                 number expr_04_in1;
                 number expr_04_in2;
                 number expr_04_out1;
+                number toggle_01_value_number;
+                number param_07_value;
+                list loadmess_01_message;
+                number ip_05_value;
+                number ip_05_impulse;
+                number dspexpr_24_in1;
+                number dspexpr_24_in2;
+                number expr_05_in1;
+                number expr_05_in2;
+                number expr_05_out1;
                 number selector_03_onoff;
                 number dspexpr_25_in1;
                 number dspexpr_25_in2;
@@ -13053,8 +13954,8 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 number dspexpr_28_in1;
                 number dspexpr_28_in2;
                 number phasor_04_freq;
-                number ip_05_value;
-                number ip_05_impulse;
+                number ip_06_value;
+                number ip_06_impulse;
                 number param_09_value;
                 MillisecondTime _currentTime;
                 UInt64 audioProcessSampleCount;
@@ -13069,11 +13970,11 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 number invsr;
                 number toggle_01_lastValue;
                 number param_07_lastValue;
-                SampleIndex ip_04_lastIndex;
-                number ip_04_lastValue;
-                SampleIndex ip_04_resetCount;
-                signal ip_04_sigbuf;
-                bool ip_04_setupDone;
+                SampleIndex ip_05_lastIndex;
+                number ip_05_lastValue;
+                SampleIndex ip_05_resetCount;
+                signal ip_05_sigbuf;
+                bool ip_05_setupDone;
                 Float64BufferRef cycle_tilde_01_buffer;
                 long cycle_tilde_01_wrap;
                 uint32_t cycle_tilde_01_phasei;
@@ -13106,11 +14007,11 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
                 number phasor_04_ph_currentPhase;
                 number phasor_04_ph_conv;
                 bool phasor_04_setupDone;
-                SampleIndex ip_05_lastIndex;
-                number ip_05_lastValue;
-                SampleIndex ip_05_resetCount;
-                signal ip_05_sigbuf;
-                bool ip_05_setupDone;
+                SampleIndex ip_06_lastIndex;
+                number ip_06_lastValue;
+                SampleIndex ip_06_resetCount;
+                signal ip_06_sigbuf;
+                bool ip_06_setupDone;
                 number param_09_lastValue;
                 number stackprotect_count;
                 Index _voiceIndex;
@@ -13120,11 +14021,11 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             
     };
     
-    RNBOSubpatcher_66()
+    RNBOSubpatcher_69()
     {
     }
     
-    ~RNBOSubpatcher_66()
+    ~RNBOSubpatcher_69()
     {
         delete this->p_01;
         for (int i = 0; i < 1; i++) {
@@ -13189,7 +14090,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         this->p_01_perform(n);
         this->phasor_05_perform(this->phasor_05_freq, this->signals[0], n);
         this->signaladder_71_perform(this->signals[0], out1, out1, n);
-        this->ip_06_perform(this->signals[0], n);
+        this->ip_07_perform(this->signals[0], n);
     
         this->rampsmooth_tilde_05_perform(
             this->signals[0],
@@ -13210,7 +14111,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         );
     
         this->signaladder_72_perform(this->signals[2], out2, out2, n);
-        this->ip_07_perform(this->signals[2], n);
+        this->ip_08_perform(this->signals[2], n);
         this->signaladder_73_perform(this->signals[2], out3, out3, n);
         this->stackprotect_perform(n);
         this->audioProcessSampleCount += this->vs;
@@ -13225,8 +14126,8 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             }
     
             this->phasor_05_sigbuf = resizeSignal(this->phasor_05_sigbuf, this->maxvs, maxBlockSize);
-            this->ip_06_sigbuf = resizeSignal(this->ip_06_sigbuf, this->maxvs, maxBlockSize);
             this->ip_07_sigbuf = resizeSignal(this->ip_07_sigbuf, this->maxvs, maxBlockSize);
+            this->ip_08_sigbuf = resizeSignal(this->ip_08_sigbuf, this->maxvs, maxBlockSize);
             this->zeroBuffer = resizeSignal(this->zeroBuffer, this->maxvs, maxBlockSize);
             this->dummyBuffer = resizeSignal(this->dummyBuffer, this->maxvs, maxBlockSize);
             this->didAllocateSignals = true;
@@ -13244,9 +14145,9 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         }
     
         this->phasor_05_dspsetup(forceDSPSetup);
-        this->ip_06_dspsetup(forceDSPSetup);
-        this->rampsmooth_tilde_05_dspsetup(forceDSPSetup);
         this->ip_07_dspsetup(forceDSPSetup);
+        this->rampsmooth_tilde_05_dspsetup(forceDSPSetup);
+        this->ip_08_dspsetup(forceDSPSetup);
         this->p_01->prepareToProcess(sampleRate, maxBlockSize, force);
     
         for (Index i = 0; i < 1; i++) {
@@ -13301,13 +14202,13 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
     void getState(PatcherStateInterface& ) {}
     
     void setState() {
-        this->p_01 = new RNBOSubpatcher_51();
+        this->p_01 = new RNBOSubpatcher_53();
         this->p_01->setEngineAndPatcher(this->getEngine(), this);
         this->p_01->initialize();
         this->p_01->setParameterOffset(this->getParameterOffset(this->p_01));
     
         for (Index i = 0; i < 1; i++) {
-            this->p_02[(Index)i] = new RNBOSubpatcher_52();
+            this->p_02[(Index)i] = new RNBOSubpatcher_54();
             this->p_02[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
             this->p_02[(Index)i]->initialize();
             this->p_02[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_02[0]));
@@ -14068,7 +14969,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         }
     
         this->p_02_in1_number_set(v);
-        this->trigger_04_input_number_set(v);
+        this->trigger_05_input_number_set(v);
     }
     
     void param_11_value_set(number v) {
@@ -14081,7 +14982,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             this->param_11_lastValue = this->param_11_value;
         }
     
-        this->expr_07_in1_set(v);
+        this->expr_08_in1_set(v);
     }
     
     void param_12_value_set(number v) {
@@ -14094,7 +14995,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             this->param_12_lastValue = this->param_12_value;
         }
     
-        this->expr_08_in1_set(v);
+        this->expr_09_in1_set(v);
     }
     
     void param_13_value_set(number v) {
@@ -14107,7 +15008,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             this->param_13_lastValue = this->param_13_value;
         }
     
-        this->ip_06_value_set(v);
+        this->ip_07_value_set(v);
     }
     
     void param_14_value_set(number v) {
@@ -14120,7 +15021,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
             this->param_14_lastValue = this->param_14_value;
         }
     
-        this->select_01_input_number_set(v);
+        this->select_02_input_number_set(v);
     }
     
     void toggle_02_valin_set(number v) {
@@ -14168,8 +15069,8 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
     }
     
     void initializeObjects() {
-        this->ip_06_init();
         this->ip_07_init();
+        this->ip_08_init();
         this->p_01->initializeObjects();
     
         for (Index i = 0; i < 1; i++) {
@@ -14225,18 +15126,18 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         this->phasor_05_freq = v;
     }
     
-    void expr_06_out1_set(number v) {
-        this->expr_06_out1 = v;
-        this->phasor_05_freq_set(this->expr_06_out1);
+    void expr_07_out1_set(number v) {
+        this->expr_07_out1 = v;
+        this->phasor_05_freq_set(this->expr_07_out1);
     }
     
-    void expr_06_in1_set(number in1) {
-        this->expr_06_in1 = in1;
-        this->expr_06_out1_set(this->expr_06_in1 * this->expr_06_in2);//#map:perimetro/*_obj-26:1
+    void expr_07_in1_set(number in1) {
+        this->expr_07_in1 = in1;
+        this->expr_07_out1_set(this->expr_07_in1 * this->expr_07_in2);//#map:perimetro/*_obj-26:1
     }
     
     void floatnum_02_out_set(number v) {
-        this->expr_06_in1_set(v);
+        this->expr_07_in1_set(v);
     }
     
     void floatnum_02_input_number_set(number v) {
@@ -14251,7 +15152,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
     
     void p_01_target_scalespeed_number_set(number v) {
         this->p_01->updateTime(this->_currentTime);
-        this->p_01->receive_03_output_number_set(v);
+        this->p_01->receive_04_output_number_set(v);
     }
     
     number param_10_value_constrain(number v) const {
@@ -14328,14 +15229,14 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         }
     }
     
-    void send_02_input_number_set(number v) {
-        this->send_02_input_number = v;
+    void send_03_input_number_set(number v) {
+        this->send_03_input_number = v;
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_16_source_perimOnOff_number_set(v);
+        this->getPatcher()->p_17_source_perimOnOff_number_set(v);
     }
     
-    void trigger_04_out2_set(number v) {
-        this->send_02_input_number_set(v);
+    void trigger_05_out2_set(number v) {
+        this->send_03_input_number_set(v);
     }
     
     void toggle_02_output_set(number ) {}
@@ -14361,7 +15262,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
     
     void voice_02_muteout_set(const list& v) {
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_16_mute_set(v);
+        this->getPatcher()->p_17_mute_set(v);
     }
     
     void voice_02_mute_number_set(number v) {
@@ -14369,7 +15270,7 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         this->voice_02_muteout_set({this->voice(), v});
     }
     
-    void trigger_05_out2_set(number v) {
+    void trigger_06_out2_set(number v) {
         this->voice_02_mute_number_set(v);
     }
     
@@ -14382,32 +15283,32 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         this->voice_02_voicenumber_set(this->voice());
     }
     
-    void trigger_05_out1_bang() {
+    void trigger_06_out1_bang() {
         this->voice_02_voicebang_bang();
+    }
+    
+    void trigger_06_input_number_set(number v) {
+        this->trigger_06_out2_set(trunc(v));
+        this->trigger_06_out1_bang();
+    }
+    
+    void expr_06_out1_set(number v) {
+        this->expr_06_out1 = v;
+        this->trigger_06_input_number_set(this->expr_06_out1);
+    }
+    
+    void expr_06_in1_set(number in1) {
+        this->expr_06_in1 = in1;
+        this->expr_06_out1_set(this->expr_06_in2 - this->expr_06_in1);//#map:perimetro/!-_obj-6:1
+    }
+    
+    void trigger_05_out1_set(number v) {
+        this->expr_06_in1_set(v);
     }
     
     void trigger_05_input_number_set(number v) {
         this->trigger_05_out2_set(trunc(v));
-        this->trigger_05_out1_bang();
-    }
-    
-    void expr_05_out1_set(number v) {
-        this->expr_05_out1 = v;
-        this->trigger_05_input_number_set(this->expr_05_out1);
-    }
-    
-    void expr_05_in1_set(number in1) {
-        this->expr_05_in1 = in1;
-        this->expr_05_out1_set(this->expr_05_in2 - this->expr_05_in1);//#map:perimetro/!-_obj-6:1
-    }
-    
-    void trigger_04_out1_set(number v) {
-        this->expr_05_in1_set(v);
-    }
-    
-    void trigger_04_input_number_set(number v) {
-        this->trigger_04_out2_set(trunc(v));
-        this->trigger_04_out1_set(trunc(v));
+        this->trigger_05_out1_set(trunc(v));
     }
     
     number param_11_value_constrain(number v) const {
@@ -14420,14 +15321,14 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         this->p_01->eventinlet_04_out1_number_set(v);
     }
     
-    void expr_07_out1_set(number v) {
-        this->expr_07_out1 = v;
-        this->p_01_in1_number_set(this->expr_07_out1);
+    void expr_08_out1_set(number v) {
+        this->expr_08_out1 = v;
+        this->p_01_in1_number_set(this->expr_08_out1);
     }
     
-    void expr_07_in1_set(number in1) {
-        this->expr_07_in1 = in1;
-        this->expr_07_out1_set((this->expr_07_in1 == 0. ? 0. : this->expr_07_in2 / this->expr_07_in1));//#map:perimetro/!/_obj-8:1
+    void expr_08_in1_set(number in1) {
+        this->expr_08_in1 = in1;
+        this->expr_08_out1_set((this->expr_08_in1 == 0. ? 0. : this->expr_08_in2 / this->expr_08_in1));//#map:perimetro/!/_obj-8:1
     }
     
     number param_12_value_constrain(number v) const {
@@ -14447,14 +15348,14 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         this->selector_04_onoff = v;
     }
     
-    void expr_08_out1_set(number v) {
-        this->expr_08_out1 = v;
-        this->selector_04_onoff_set(this->expr_08_out1);
+    void expr_09_out1_set(number v) {
+        this->expr_09_out1 = v;
+        this->selector_04_onoff_set(this->expr_09_out1);
     }
     
-    void expr_08_in1_set(number in1) {
-        this->expr_08_in1 = in1;
-        this->expr_08_out1_set(this->expr_08_in1 + this->expr_08_in2);//#map:perimetro/+_obj-35:1
+    void expr_09_in1_set(number in1) {
+        this->expr_09_in1 = in1;
+        this->expr_09_out1_set(this->expr_09_in1 + this->expr_09_in2);//#map:perimetro/+_obj-35:1
     }
     
     number param_13_value_constrain(number v) const {
@@ -14462,10 +15363,10 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         return v;
     }
     
-    void ip_06_value_set(number v) {
-        this->ip_06_value = v;
-        this->ip_06_fillSigBuf();
-        this->ip_06_lastValue = v;
+    void ip_07_value_set(number v) {
+        this->ip_07_value = v;
+        this->ip_07_fillSigBuf();
+        this->ip_07_lastValue = v;
     }
     
     number param_14_value_constrain(number v) const {
@@ -14481,41 +15382,16 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         return v;
     }
     
-    void expr_06_in2_set(number v) {
-        this->expr_06_in2 = v;
+    void expr_07_in2_set(number v) {
+        this->expr_07_in2 = v;
     }
     
-    void trigger_06_out2_set(number v) {
-        this->expr_06_in2_set(v);
+    void trigger_07_out2_set(number v) {
+        this->expr_07_in2_set(v);
     }
     
     void floatnum_02_input_bang_bang() {
         this->floatnum_02_out_set(this->floatnum_02_stored);
-    }
-    
-    void trigger_06_out1_bang() {
-        this->floatnum_02_input_bang_bang();
-    }
-    
-    void trigger_06_input_number_set(number v) {
-        this->trigger_06_out2_set(trunc(v));
-        this->trigger_06_out1_bang();
-    }
-    
-    void floatnum_03_out_set(number v) {
-        this->trigger_06_input_number_set(v);
-    }
-    
-    void floatnum_03_input_bang_bang() {
-        this->floatnum_03_out_set(this->floatnum_03_stored);
-    }
-    
-    void select_01_match1_bang() {
-        this->floatnum_03_input_bang_bang();
-    }
-    
-    void trigger_07_out2_set(number v) {
-        this->expr_06_in2_set(v);
     }
     
     void trigger_07_out1_bang() {
@@ -14527,27 +15403,52 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         this->trigger_07_out1_bang();
     }
     
-    void floatnum_04_out_set(number v) {
+    void floatnum_03_out_set(number v) {
         this->trigger_07_input_number_set(v);
+    }
+    
+    void floatnum_03_input_bang_bang() {
+        this->floatnum_03_out_set(this->floatnum_03_stored);
+    }
+    
+    void select_02_match1_bang() {
+        this->floatnum_03_input_bang_bang();
+    }
+    
+    void trigger_08_out2_set(number v) {
+        this->expr_07_in2_set(v);
+    }
+    
+    void trigger_08_out1_bang() {
+        this->floatnum_02_input_bang_bang();
+    }
+    
+    void trigger_08_input_number_set(number v) {
+        this->trigger_08_out2_set(trunc(v));
+        this->trigger_08_out1_bang();
+    }
+    
+    void floatnum_04_out_set(number v) {
+        this->trigger_08_input_number_set(v);
     }
     
     void floatnum_04_input_bang_bang() {
         this->floatnum_04_out_set(this->floatnum_04_stored);
     }
     
-    void select_01_match2_bang() {
+    void select_02_match2_bang() {
         this->floatnum_04_input_bang_bang();
     }
     
-    void select_01_nomatch_number_set(number ) {}
+    void select_02_nomatch_number_set(number ) {}
     
-    void select_01_input_number_set(number v) {
-        if (v == this->select_01_test1)
-            this->select_01_match1_bang();
-        else if (v == this->select_01_test2)
-            this->select_01_match2_bang();
+    void select_02_input_number_set(number v) {
+        if (v == this->select_02_test1)
+            this->select_02_match1_bang();
+        else if (v == this->select_02_test2)
+            this->select_02_match2_bang();
         else
-            this->select_01_nomatch_number_set(v);
+            this->select_02_nomatch_number_set(v);
     }
     
     void loadmess_02_message_bang() {
@@ -14608,16 +15509,16 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         }
     }
     
-    void ip_06_perform(SampleValue * out, Index n) {
-        auto __ip_06_lastValue = this->ip_06_lastValue;
-        auto __ip_06_lastIndex = this->ip_06_lastIndex;
+    void ip_07_perform(SampleValue * out, Index n) {
+        auto __ip_07_lastValue = this->ip_07_lastValue;
+        auto __ip_07_lastIndex = this->ip_07_lastIndex;
     
         for (Index i = 0; i < n; i++) {
-            out[(Index)i] = ((SampleIndex)(i) >= __ip_06_lastIndex ? __ip_06_lastValue : this->ip_06_sigbuf[(Index)i]);
+            out[(Index)i] = ((SampleIndex)(i) >= __ip_07_lastIndex ? __ip_07_lastValue : this->ip_07_sigbuf[(Index)i]);
         }
     
-        __ip_06_lastIndex = 0;
-        this->ip_06_lastIndex = __ip_06_lastIndex;
+        __ip_07_lastIndex = 0;
+        this->ip_07_lastIndex = __ip_07_lastIndex;
     }
     
     void rampsmooth_tilde_05_perform(const Sample * x, number up, number down, SampleValue * out1, Index n) {
@@ -14706,16 +15607,16 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         }
     }
     
-    void ip_07_perform(SampleValue * out, Index n) {
-        auto __ip_07_lastValue = this->ip_07_lastValue;
-        auto __ip_07_lastIndex = this->ip_07_lastIndex;
+    void ip_08_perform(SampleValue * out, Index n) {
+        auto __ip_08_lastValue = this->ip_08_lastValue;
+        auto __ip_08_lastIndex = this->ip_08_lastIndex;
     
         for (Index i = 0; i < n; i++) {
-            out[(Index)i] = ((SampleIndex)(i) >= __ip_07_lastIndex ? __ip_07_lastValue : this->ip_07_sigbuf[(Index)i]);
+            out[(Index)i] = ((SampleIndex)(i) >= __ip_08_lastIndex ? __ip_08_lastValue : this->ip_08_sigbuf[(Index)i]);
         }
     
-        __ip_07_lastIndex = 0;
-        this->ip_07_lastIndex = __ip_07_lastIndex;
+        __ip_08_lastIndex = 0;
+        this->ip_08_lastIndex = __ip_08_lastIndex;
     }
     
     void signaladder_73_perform(
@@ -14846,36 +15747,36 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         this->rampsmooth_tilde_05_d_dspsetup();
     }
     
-    void ip_06_init() {
-        this->ip_06_lastValue = this->ip_06_value;
+    void ip_07_init() {
+        this->ip_07_lastValue = this->ip_07_value;
     }
     
-    void ip_06_fillSigBuf() {
-        if ((bool)(this->ip_06_sigbuf)) {
+    void ip_07_fillSigBuf() {
+        if ((bool)(this->ip_07_sigbuf)) {
             SampleIndex k = (SampleIndex)(this->sampleOffsetIntoNextAudioBuffer);
     
             if (k >= (SampleIndex)(this->vs))
                 k = (SampleIndex)(this->vs) - 1;
     
-            for (SampleIndex i = (SampleIndex)(this->ip_06_lastIndex); i < k; i++) {
-                if (this->ip_06_resetCount > 0) {
-                    this->ip_06_sigbuf[(Index)i] = 1;
-                    this->ip_06_resetCount--;
+            for (SampleIndex i = (SampleIndex)(this->ip_07_lastIndex); i < k; i++) {
+                if (this->ip_07_resetCount > 0) {
+                    this->ip_07_sigbuf[(Index)i] = 1;
+                    this->ip_07_resetCount--;
                 } else {
-                    this->ip_06_sigbuf[(Index)i] = this->ip_06_lastValue;
+                    this->ip_07_sigbuf[(Index)i] = this->ip_07_lastValue;
                 }
             }
     
-            this->ip_06_lastIndex = k;
+            this->ip_07_lastIndex = k;
         }
     }
     
-    void ip_06_dspsetup(bool force) {
-        if ((bool)(this->ip_06_setupDone) && (bool)(!(bool)(force)))
+    void ip_07_dspsetup(bool force) {
+        if ((bool)(this->ip_07_setupDone) && (bool)(!(bool)(force)))
             return;
     
-        this->ip_06_lastIndex = 0;
-        this->ip_06_setupDone = true;
+        this->ip_07_lastIndex = 0;
+        this->ip_07_setupDone = true;
     }
     
     void param_13_getPresetValue(PatcherStateInterface& preset) {
@@ -14913,16 +15814,16 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         }
     }
     
-    void ip_07_init() {
-        this->ip_07_lastValue = this->ip_07_value;
+    void ip_08_init() {
+        this->ip_08_lastValue = this->ip_08_value;
     }
     
-    void ip_07_dspsetup(bool force) {
-        if ((bool)(this->ip_07_setupDone) && (bool)(!(bool)(force)))
+    void ip_08_dspsetup(bool force) {
+        if ((bool)(this->ip_08_setupDone) && (bool)(!(bool)(force)))
             return;
     
-        this->ip_07_lastIndex = 0;
-        this->ip_07_setupDone = true;
+        this->ip_08_lastIndex = 0;
+        this->ip_08_setupDone = true;
     }
     
     void midiouthelper_sendMidi(number v) {
@@ -14954,47 +15855,47 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
     void assign_defaults()
     {
         voice_02_mute_number = 0;
-        expr_05_in1 = 0;
-        expr_05_in2 = 1;
-        expr_05_out1 = 0;
-        param_10_value = 0;
-        toggle_02_value_number = 0;
-        toggle_02_value_number_setter(toggle_02_value_number);
-        send_02_input_number = 0;
-        p_01_target = 0;
         expr_06_in1 = 0;
         expr_06_in2 = 1;
         expr_06_out1 = 0;
+        param_10_value = 0;
+        toggle_02_value_number = 0;
+        toggle_02_value_number_setter(toggle_02_value_number);
+        send_03_input_number = 0;
+        p_01_target = 0;
+        expr_07_in1 = 0;
+        expr_07_in2 = 1;
+        expr_07_out1 = 0;
         floatnum_02_input_number = 0;
         floatnum_02_value = 0;
-        expr_07_in1 = 0;
-        expr_07_in2 = 1000;
-        expr_07_out1 = 0;
+        expr_08_in1 = 0;
+        expr_08_in2 = 1000;
+        expr_08_out1 = 0;
         phasor_05_freq = 0;
         param_11_value = 200;
         loadmess_02_message = { 1 };
         loadmess_03_message = { 0 };
-        expr_08_in1 = 0;
-        expr_08_in2 = 1;
-        expr_08_out1 = 0;
+        expr_09_in1 = 0;
+        expr_09_in2 = 1;
+        expr_09_out1 = 0;
         selector_04_onoff = 1;
         param_12_value = 0;
         rampsmooth_tilde_05_x = 0;
         rampsmooth_tilde_05_up = 100;
         rampsmooth_tilde_05_down = 0;
-        ip_06_value = 0;
-        ip_06_impulse = 0;
+        ip_07_value = 0;
+        ip_07_impulse = 0;
         param_13_value = 0;
         floatnum_03_input_number = 0;
         floatnum_03_value = 0;
-        select_01_test1 = 0;
-        select_01_test2 = 1;
+        select_02_test1 = 0;
+        select_02_test2 = 1;
         param_14_value = 0;
         p_02_target = 0;
         floatnum_04_input_number = 0;
         floatnum_04_value = 0;
-        ip_07_value = 1;
-        ip_07_impulse = 0;
+        ip_08_value = 1;
+        ip_08_impulse = 0;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -15024,20 +15925,20 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         rampsmooth_tilde_05_increment = 0;
         rampsmooth_tilde_05_d_prev = 0;
         rampsmooth_tilde_05_setupDone = false;
-        ip_06_lastIndex = 0;
-        ip_06_lastValue = 0;
-        ip_06_resetCount = 0;
-        ip_06_sigbuf = nullptr;
-        ip_06_setupDone = false;
-        param_13_lastValue = 0;
-        floatnum_03_stored = 1;
-        param_14_lastValue = 0;
-        floatnum_04_stored = -1;
         ip_07_lastIndex = 0;
         ip_07_lastValue = 0;
         ip_07_resetCount = 0;
         ip_07_sigbuf = nullptr;
         ip_07_setupDone = false;
+        param_13_lastValue = 0;
+        floatnum_03_stored = 1;
+        param_14_lastValue = 0;
+        floatnum_04_stored = -1;
+        ip_08_lastIndex = 0;
+        ip_08_lastValue = 0;
+        ip_08_resetCount = 0;
+        ip_08_sigbuf = nullptr;
+        ip_08_setupDone = false;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -15048,47 +15949,47 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
     // member variables
     
         number voice_02_mute_number;
-        number expr_05_in1;
-        number expr_05_in2;
-        number expr_05_out1;
-        number param_10_value;
-        number toggle_02_value_number;
-        number send_02_input_number;
-        list send_02_input_list;
-        number p_01_target;
         number expr_06_in1;
         number expr_06_in2;
         number expr_06_out1;
-        number floatnum_02_input_number;
-        number floatnum_02_value;
+        number param_10_value;
+        number toggle_02_value_number;
+        number send_03_input_number;
+        list send_03_input_list;
+        number p_01_target;
         number expr_07_in1;
         number expr_07_in2;
         number expr_07_out1;
+        number floatnum_02_input_number;
+        number floatnum_02_value;
+        number expr_08_in1;
+        number expr_08_in2;
+        number expr_08_out1;
         number phasor_05_freq;
         number param_11_value;
         list loadmess_02_message;
         list loadmess_03_message;
-        number expr_08_in1;
-        number expr_08_in2;
-        number expr_08_out1;
+        number expr_09_in1;
+        number expr_09_in2;
+        number expr_09_out1;
         number selector_04_onoff;
         number param_12_value;
         number rampsmooth_tilde_05_x;
         number rampsmooth_tilde_05_up;
         number rampsmooth_tilde_05_down;
-        number ip_06_value;
-        number ip_06_impulse;
+        number ip_07_value;
+        number ip_07_impulse;
         number param_13_value;
         number floatnum_03_input_number;
         number floatnum_03_value;
-        number select_01_test1;
-        number select_01_test2;
+        number select_02_test1;
+        number select_02_test2;
         number param_14_value;
         number p_02_target;
         number floatnum_04_input_number;
         number floatnum_04_value;
-        number ip_07_value;
-        number ip_07_impulse;
+        number ip_08_value;
+        number ip_08_impulse;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -15116,41 +16017,41 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
         number rampsmooth_tilde_05_increment;
         number rampsmooth_tilde_05_d_prev;
         bool rampsmooth_tilde_05_setupDone;
-        SampleIndex ip_06_lastIndex;
-        number ip_06_lastValue;
-        SampleIndex ip_06_resetCount;
-        signal ip_06_sigbuf;
-        bool ip_06_setupDone;
-        number param_13_lastValue;
-        number floatnum_03_stored;
-        number param_14_lastValue;
-        number floatnum_04_stored;
         SampleIndex ip_07_lastIndex;
         number ip_07_lastValue;
         SampleIndex ip_07_resetCount;
         signal ip_07_sigbuf;
         bool ip_07_setupDone;
+        number param_13_lastValue;
+        number floatnum_03_stored;
+        number param_14_lastValue;
+        number floatnum_04_stored;
+        SampleIndex ip_08_lastIndex;
+        number ip_08_lastValue;
+        SampleIndex ip_08_resetCount;
+        signal ip_08_sigbuf;
+        bool ip_08_setupDone;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
         Index isMuted;
         ParameterIndex parameterOffset;
-        RNBOSubpatcher_51* p_01;
-        RNBOSubpatcher_52* p_02[1];
+        RNBOSubpatcher_53* p_01;
+        RNBOSubpatcher_54* p_02[1];
     
 };
 
-class RNBOSubpatcher_67 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_67()
+    RNBOSubpatcher_70()
     {
     }
     
-    ~RNBOSubpatcher_67()
+    ~RNBOSubpatcher_70()
     {
     }
     
@@ -15522,17 +16423,17 @@ class RNBOSubpatcher_67 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_68 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_68()
+    RNBOSubpatcher_71()
     {
     }
     
-    ~RNBOSubpatcher_68()
+    ~RNBOSubpatcher_71()
     {
     }
     
@@ -20693,7 +21594,7 @@ class RNBOSubpatcher_68 : public PatcherInterfaceImpl {
     
     void eventoutlet_05_in1_list_set(const list& v) {
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_18_out1_list_set((list)v);
+        this->getPatcher()->p_19_out1_list_set((list)v);
     }
     
     void pak_01_out_set(const list& v) {
@@ -36171,17 +37072,17 @@ class RNBOSubpatcher_68 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_72 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_69()
+    RNBOSubpatcher_72()
     {
     }
     
-    ~RNBOSubpatcher_69()
+    ~RNBOSubpatcher_72()
     {
     }
     
@@ -36554,15 +37455,15 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
         this->updateTime(time);
     
-        if (index == 34) {
+        if (index == 38) {
             this->codebox_01_spk_active = new Float32Buffer(this->getPatcher()->spk_active);
         }
     
-        if (index == 27) {
+        if (index == 31) {
             this->codebox_01_active_idx = new Float32Buffer(this->getPatcher()->active_idx);
         }
     
-        if (index == 28) {
+        if (index == 32) {
             this->codebox_01_subset_meta = new Float32Buffer(this->getPatcher()->subset_meta);
         }
     }
@@ -38491,7 +39392,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     
     void eventoutlet_06_in1_number_set(number v) {
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_19_out1_number_set(v);
+        this->getPatcher()->p_20_out1_number_set(v);
     }
     
     void codebox_01_out1_set(number v) {
@@ -39501,17 +40402,17 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_73 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_70()
+    RNBOSubpatcher_73()
     {
     }
     
-    ~RNBOSubpatcher_70()
+    ~RNBOSubpatcher_73()
     {
     }
     
@@ -40004,55 +40905,55 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
     void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
         this->updateTime(time);
     
-        if (index == 26) {
+        if (index == 30) {
             this->codebox_02_diffusori = new Float32Buffer(this->getPatcher()->diffusori);
         }
     
-        if (index == 27) {
+        if (index == 31) {
             this->codebox_02_active_idx = new Float32Buffer(this->getPatcher()->active_idx);
         }
     
-        if (index == 28) {
+        if (index == 32) {
             this->codebox_02_subset_meta = new Float32Buffer(this->getPatcher()->subset_meta);
         }
     
-        if (index == 0) {
+        if (index == 1) {
             this->codebox_02_tri_idx = new Float32Buffer(this->getPatcher()->tri_idx);
         }
     
-        if (index == 1) {
+        if (index == 2) {
             this->codebox_02_tri_inv = new Float32Buffer(this->getPatcher()->tri_inv);
         }
     
-        if (index == 2) {
+        if (index == 3) {
             this->codebox_02_pair_idx = new Float32Buffer(this->getPatcher()->pair_idx);
         }
     
-        if (index == 3) {
+        if (index == 4) {
             this->codebox_02_pair_inv = new Float32Buffer(this->getPatcher()->pair_inv);
         }
     
-        if (index == 4) {
+        if (index == 5) {
             this->codebox_02_vbap_meta = new Float32Buffer(this->getPatcher()->vbap_meta);
         }
     
-        if (index == 5) {
+        if (index == 6) {
             this->codebox_02_allrad_mtx = new Float32Buffer(this->getPatcher()->allrad_mtx);
         }
     
-        if (index == 6) {
+        if (index == 7) {
             this->codebox_02_hoa_w = new Float32Buffer(this->getPatcher()->hoa_w);
         }
     
-        if (index == 7) {
+        if (index == 8) {
             this->codebox_02_hoa_deg = new Float32Buffer(this->getPatcher()->hoa_deg);
         }
     
-        if (index == 8) {
+        if (index == 9) {
             this->codebox_02_hoa_q = new Float32Buffer(this->getPatcher()->hoa_q);
         }
     
-        if (index == 9) {
+        if (index == 10) {
             this->codebox_02_spk_meta = new Float32Buffer(this->getPatcher()->spk_meta);
         }
     }
@@ -40885,29 +41786,29 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    class RNBOSubpatcher_53 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_55 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_71;
+            friend class RNBOSubpatcher_74;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_53()
+            RNBOSubpatcher_55()
             {
             }
             
-            ~RNBOSubpatcher_53()
+            ~RNBOSubpatcher_55()
             {
             }
             
-            virtual RNBOSubpatcher_71* getPatcher() const {
-                return static_cast<RNBOSubpatcher_71 *>(_parentPatcher);
+            virtual RNBOSubpatcher_74* getPatcher() const {
+                return static_cast<RNBOSubpatcher_74 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -41216,13 +42117,13 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             protected:
             
             void eventinlet_09_out1_number_set(number v) {
-                this->intnum_02_input_number_set(v);
+                this->intnum_03_input_number_set(v);
             }
             
             void eventinlet_09_out1_list_set(const list& v) {
                 {
                     number converted = (v->length > 0 ? v[0] : 0);
-                    this->intnum_02_input_number_set(converted);
+                    this->intnum_03_input_number_set(converted);
                 }
             }
             
@@ -41275,9 +42176,9 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             
             void allocateDataRefs() {}
             
-            void intnum_02_value_set(number v) {
-                this->intnum_02_value = v;
-                this->intnum_02_stored = v;
+            void intnum_03_value_set(number v) {
+                this->intnum_03_value = v;
+                this->intnum_03_stored = v;
             }
             
             void eventoutlet_07_in1_number_set(number v) {
@@ -41286,7 +42187,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             }
             
             void floatnum_05_out_set(number v) {
-                this->intnum_02_value_set(v);
+                this->intnum_03_value_set(v);
                 this->eventoutlet_07_in1_number_set(v);
             }
             
@@ -41298,55 +42199,55 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
                 this->floatnum_05_input_bang_bang();
             }
             
-            void trigger_08_out2_set(number v) {
-                this->intnum_02_value_set(v);
+            void trigger_09_out2_set(number v) {
+                this->intnum_03_value_set(v);
             }
             
-            void trigger_08_out1_set(number v) {
+            void trigger_09_out1_set(number v) {
                 this->eventoutlet_07_in1_number_set(v);
             }
             
-            void trigger_08_input_number_set(number v) {
-                this->trigger_08_out2_set(trunc(v));
-                this->trigger_08_out1_set(trunc(v));
-            }
-            
-            void expr_09_out1_set(number v) {
-                this->expr_09_out1 = v;
-                this->trigger_08_input_number_set(this->expr_09_out1);
-            }
-            
-            void expr_09_in1_set(number in1) {
-                this->expr_09_in1 = in1;
-                this->expr_09_out1_set(this->safemod(this->expr_09_in1, this->expr_09_in2));//#map:aleatorio/inc/%_obj-12:1
+            void trigger_09_input_number_set(number v) {
+                this->trigger_09_out2_set(trunc(v));
+                this->trigger_09_out1_set(trunc(v));
             }
             
             void expr_10_out1_set(number v) {
                 this->expr_10_out1 = v;
-                this->expr_09_in1_set(this->expr_10_out1);
+                this->trigger_09_input_number_set(this->expr_10_out1);
             }
             
             void expr_10_in1_set(number in1) {
                 this->expr_10_in1 = in1;
-                this->expr_10_out1_set(this->expr_10_in1 + this->expr_10_in2);//#map:aleatorio/inc/+_obj-5:1
+                this->expr_10_out1_set(this->safemod(this->expr_10_in1, this->expr_10_in2));//#map:aleatorio/inc/%_obj-12:1
             }
             
-            void intnum_02_out_set(number v) {
-                this->expr_10_in1_set(v);
+            void expr_11_out1_set(number v) {
+                this->expr_11_out1 = v;
+                this->expr_10_in1_set(this->expr_11_out1);
             }
             
-            void intnum_02_input_bang_bang() {
-                this->intnum_02_out_set(trunc(this->intnum_02_stored));
+            void expr_11_in1_set(number in1) {
+                this->expr_11_in1 = in1;
+                this->expr_11_out1_set(this->expr_11_in1 + this->expr_11_in2);//#map:aleatorio/inc/+_obj-5:1
+            }
+            
+            void intnum_03_out_set(number v) {
+                this->expr_11_in1_set(v);
+            }
+            
+            void intnum_03_input_bang_bang() {
+                this->intnum_03_out_set(trunc(this->intnum_03_stored));
             }
             
             void eventinlet_09_out1_bang_bang() {
-                this->intnum_02_input_bang_bang();
+                this->intnum_03_input_bang_bang();
             }
             
-            void intnum_02_input_number_set(number v) {
-                this->intnum_02_input_number = v;
-                this->intnum_02_stored = v;
-                this->intnum_02_out_set(trunc(v));
+            void intnum_03_input_number_set(number v) {
+                this->intnum_03_input_number = v;
+                this->intnum_03_stored = v;
+                this->intnum_03_out_set(trunc(v));
             }
             
             void floatnum_05_input_number_set(number v) {
@@ -41386,14 +42287,14 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             
             void assign_defaults()
             {
-                expr_09_in1 = 0;
-                expr_09_in2 = 2;
-                expr_09_out1 = 0;
                 expr_10_in1 = 0;
-                expr_10_in2 = 1;
+                expr_10_in2 = 2;
                 expr_10_out1 = 0;
-                intnum_02_input_number = 0;
-                intnum_02_value = 0;
+                expr_11_in1 = 0;
+                expr_11_in2 = 1;
+                expr_11_out1 = 0;
+                intnum_03_input_number = 0;
+                intnum_03_value = 0;
                 floatnum_05_input_number = 0;
                 floatnum_05_value = 0;
                 _currentTime = 0;
@@ -41406,7 +42307,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
                 maxvs = 0;
                 sr = 44100;
                 invsr = 0.00002267573696;
-                intnum_02_stored = 0;
+                intnum_03_stored = 0;
                 floatnum_05_stored = 0;
                 stackprotect_count = 0;
                 _voiceIndex = 0;
@@ -41417,14 +42318,14 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             
             // member variables
             
-                number expr_09_in1;
-                number expr_09_in2;
-                number expr_09_out1;
                 number expr_10_in1;
                 number expr_10_in2;
                 number expr_10_out1;
-                number intnum_02_input_number;
-                number intnum_02_value;
+                number expr_11_in1;
+                number expr_11_in2;
+                number expr_11_out1;
+                number intnum_03_input_number;
+                number intnum_03_value;
                 number floatnum_05_input_number;
                 number floatnum_05_value;
                 MillisecondTime _currentTime;
@@ -41437,7 +42338,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
                 Index maxvs;
                 number sr;
                 number invsr;
-                number intnum_02_stored;
+                number intnum_03_stored;
                 number floatnum_05_stored;
                 number stackprotect_count;
                 Index _voiceIndex;
@@ -41447,23 +42348,23 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             
     };
     
-    class RNBOSubpatcher_54 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_56 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_71;
+            friend class RNBOSubpatcher_74;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_54()
+            RNBOSubpatcher_56()
             {
             }
             
-            ~RNBOSubpatcher_54()
+            ~RNBOSubpatcher_56()
             {
             }
             
-            virtual RNBOSubpatcher_71* getPatcher() const {
-                return static_cast<RNBOSubpatcher_71 *>(_parentPatcher);
+            virtual RNBOSubpatcher_74* getPatcher() const {
+                return static_cast<RNBOSubpatcher_74 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -41781,12 +42682,12 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             
             void allocateDataRefs() {}
             
-            void expr_11_in2_set(number v) {
-                this->expr_11_in2 = v;
+            void expr_12_in2_set(number v) {
+                this->expr_12_in2 = v;
             }
             
-            void trigger_09_out2_set(number v) {
-                this->expr_11_in2_set(v);
+            void trigger_10_out2_set(number v) {
+                this->expr_12_in2_set(v);
             }
             
             void eventoutlet_08_in1_number_set(number v) {
@@ -41794,39 +42695,39 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
                 this->getPatcher()->p_04_out1_number_set(v);
             }
             
-            void expr_11_out1_set(number v) {
-                this->expr_11_out1 = v;
-                this->eventoutlet_08_in1_number_set(this->expr_11_out1);
+            void expr_12_out1_set(number v) {
+                this->expr_12_out1 = v;
+                this->eventoutlet_08_in1_number_set(this->expr_12_out1);
             }
             
-            void expr_11_in1_set(number in1) {
-                this->expr_11_in1 = in1;
+            void expr_12_in1_set(number in1) {
+                this->expr_12_in1 = in1;
             
-                this->expr_11_out1_set(
-                    (this->expr_11_in2 == 0 ? 0 : (this->expr_11_in2 == 0. ? 0. : this->expr_11_in1 / this->expr_11_in2))
+                this->expr_12_out1_set(
+                    (this->expr_12_in2 == 0 ? 0 : (this->expr_12_in2 == 0. ? 0. : this->expr_12_in1 / this->expr_12_in2))
                 );//#map:aleatorio/scalespeed[1]//_obj-3:1
             }
             
             void floatnum_06_out_set(number v) {
-                this->expr_11_in1_set(v);
+                this->expr_12_in1_set(v);
             }
             
             void floatnum_06_input_bang_bang() {
                 this->floatnum_06_out_set(this->floatnum_06_stored);
             }
             
-            void trigger_09_out1_bang() {
+            void trigger_10_out1_bang() {
                 this->floatnum_06_input_bang_bang();
             }
             
-            void trigger_09_input_number_set(number v) {
-                this->trigger_09_out2_set(v);
-                this->trigger_09_out1_bang();
+            void trigger_10_input_number_set(number v) {
+                this->trigger_10_out2_set(v);
+                this->trigger_10_out1_bang();
             }
             
-            void receive_04_output_number_set(number v) {
-                this->receive_04_output_number = v;
-                this->trigger_09_input_number_set(v);
+            void receive_05_output_number_set(number v) {
+                this->receive_05_output_number = v;
+                this->trigger_10_input_number_set(v);
             }
             
             void floatnum_06_input_number_set(number v) {
@@ -41872,10 +42773,10 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             {
                 floatnum_06_input_number = 0;
                 floatnum_06_value = 0;
-                receive_04_output_number = 0;
-                expr_11_in1 = 0;
-                expr_11_in2 = 1;
-                expr_11_out1 = 0;
+                receive_05_output_number = 0;
+                expr_12_in1 = 0;
+                expr_12_in2 = 1;
+                expr_12_out1 = 0;
                 _currentTime = 0;
                 audioProcessSampleCount = 0;
                 sampleOffsetIntoNextAudioBuffer = 0;
@@ -41898,11 +42799,11 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             
                 number floatnum_06_input_number;
                 number floatnum_06_value;
-                number receive_04_output_number;
-                list receive_04_output_list;
-                number expr_11_in1;
-                number expr_11_in2;
-                number expr_11_out1;
+                number receive_05_output_number;
+                list receive_05_output_list;
+                number expr_12_in1;
+                number expr_12_in2;
+                number expr_12_out1;
                 MillisecondTime _currentTime;
                 UInt64 audioProcessSampleCount;
                 SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -41922,23 +42823,23 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             
     };
     
-    class RNBOSubpatcher_55 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_57 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_71;
+            friend class RNBOSubpatcher_74;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_55()
+            RNBOSubpatcher_57()
             {
             }
             
-            ~RNBOSubpatcher_55()
+            ~RNBOSubpatcher_57()
             {
             }
             
-            virtual RNBOSubpatcher_71* getPatcher() const {
-                return static_cast<RNBOSubpatcher_71 *>(_parentPatcher);
+            virtual RNBOSubpatcher_74* getPatcher() const {
+                return static_cast<RNBOSubpatcher_74 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -42256,12 +43157,12 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             
             void allocateDataRefs() {}
             
-            void expr_12_in2_set(number v) {
-                this->expr_12_in2 = v;
+            void expr_13_in2_set(number v) {
+                this->expr_13_in2 = v;
             }
             
-            void trigger_10_out2_set(number v) {
-                this->expr_12_in2_set(v);
+            void trigger_11_out2_set(number v) {
+                this->expr_13_in2_set(v);
             }
             
             void eventoutlet_09_in1_number_set(number v) {
@@ -42269,39 +43170,39 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
                 this->getPatcher()->p_05_out1_number_set(v);
             }
             
-            void expr_12_out1_set(number v) {
-                this->expr_12_out1 = v;
-                this->eventoutlet_09_in1_number_set(this->expr_12_out1);
+            void expr_13_out1_set(number v) {
+                this->expr_13_out1 = v;
+                this->eventoutlet_09_in1_number_set(this->expr_13_out1);
             }
             
-            void expr_12_in1_set(number in1) {
-                this->expr_12_in1 = in1;
+            void expr_13_in1_set(number in1) {
+                this->expr_13_in1 = in1;
             
-                this->expr_12_out1_set(
-                    (this->expr_12_in2 == 0 ? 0 : (this->expr_12_in2 == 0. ? 0. : this->expr_12_in1 / this->expr_12_in2))
+                this->expr_13_out1_set(
+                    (this->expr_13_in2 == 0 ? 0 : (this->expr_13_in2 == 0. ? 0. : this->expr_13_in1 / this->expr_13_in2))
                 );//#map:aleatorio/scalespeed//_obj-3:1
             }
             
             void floatnum_07_out_set(number v) {
-                this->expr_12_in1_set(v);
+                this->expr_13_in1_set(v);
             }
             
             void floatnum_07_input_bang_bang() {
                 this->floatnum_07_out_set(this->floatnum_07_stored);
             }
             
-            void trigger_10_out1_bang() {
+            void trigger_11_out1_bang() {
                 this->floatnum_07_input_bang_bang();
             }
             
-            void trigger_10_input_number_set(number v) {
-                this->trigger_10_out2_set(v);
-                this->trigger_10_out1_bang();
+            void trigger_11_input_number_set(number v) {
+                this->trigger_11_out2_set(v);
+                this->trigger_11_out1_bang();
             }
             
-            void receive_05_output_number_set(number v) {
-                this->receive_05_output_number = v;
-                this->trigger_10_input_number_set(v);
+            void receive_06_output_number_set(number v) {
+                this->receive_06_output_number = v;
+                this->trigger_11_input_number_set(v);
             }
             
             void floatnum_07_input_number_set(number v) {
@@ -42347,10 +43248,10 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             {
                 floatnum_07_input_number = 0;
                 floatnum_07_value = 0;
-                receive_05_output_number = 0;
-                expr_12_in1 = 0;
-                expr_12_in2 = 1;
-                expr_12_out1 = 0;
+                receive_06_output_number = 0;
+                expr_13_in1 = 0;
+                expr_13_in2 = 1;
+                expr_13_out1 = 0;
                 _currentTime = 0;
                 audioProcessSampleCount = 0;
                 sampleOffsetIntoNextAudioBuffer = 0;
@@ -42373,11 +43274,11 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             
                 number floatnum_07_input_number;
                 number floatnum_07_value;
-                number receive_05_output_number;
-                list receive_05_output_list;
-                number expr_12_in1;
-                number expr_12_in2;
-                number expr_12_out1;
+                number receive_06_output_number;
+                list receive_06_output_list;
+                number expr_13_in1;
+                number expr_13_in2;
+                number expr_13_out1;
                 MillisecondTime _currentTime;
                 UInt64 audioProcessSampleCount;
                 SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -42397,11 +43298,11 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             
     };
     
-    RNBOSubpatcher_71()
+    RNBOSubpatcher_74()
     {
     }
     
-    ~RNBOSubpatcher_71()
+    ~RNBOSubpatcher_74()
     {
         delete this->p_03;
         delete this->p_04;
@@ -42498,16 +43399,16 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         if (this->getIsMuted())
             return;
     
-        this->ip_08_perform(this->signals[0], n);
+        this->ip_09_perform(this->signals[0], n);
         this->signaladder_75_perform(this->signals[0], out1, out1, n);
         this->p_03_perform(n);
         this->p_04_perform(n);
-        this->ip_09_perform(this->signals[0], n);
+        this->ip_10_perform(this->signals[0], n);
         this->signaladder_76_perform(this->signals[0], out2, out2, n);
         this->click_01_perform(this->signals[0], n);
         this->signaladder_77_perform(this->signals[0], out3, out3, n);
         this->p_05_perform(n);
-        this->ip_10_perform(this->signals[0], n);
+        this->ip_11_perform(this->signals[0], n);
         this->signaladder_78_perform(this->signals[0], out4, out4, n);
         this->stackprotect_perform(n);
         this->audioProcessSampleCount += this->vs;
@@ -42521,10 +43422,10 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
                 this->signals[i] = resizeSignal(this->signals[i], this->maxvs, maxBlockSize);
             }
     
-            this->ip_08_sigbuf = resizeSignal(this->ip_08_sigbuf, this->maxvs, maxBlockSize);
             this->ip_09_sigbuf = resizeSignal(this->ip_09_sigbuf, this->maxvs, maxBlockSize);
-            this->click_01_buf = resizeSignal(this->click_01_buf, this->maxvs, maxBlockSize);
             this->ip_10_sigbuf = resizeSignal(this->ip_10_sigbuf, this->maxvs, maxBlockSize);
+            this->click_01_buf = resizeSignal(this->click_01_buf, this->maxvs, maxBlockSize);
+            this->ip_11_sigbuf = resizeSignal(this->ip_11_sigbuf, this->maxvs, maxBlockSize);
             this->zeroBuffer = resizeSignal(this->zeroBuffer, this->maxvs, maxBlockSize);
             this->dummyBuffer = resizeSignal(this->dummyBuffer, this->maxvs, maxBlockSize);
             this->didAllocateSignals = true;
@@ -42541,9 +43442,9 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             this->invsr = 1 / sampleRate;
         }
     
-        this->ip_08_dspsetup(forceDSPSetup);
         this->ip_09_dspsetup(forceDSPSetup);
         this->ip_10_dspsetup(forceDSPSetup);
+        this->ip_11_dspsetup(forceDSPSetup);
         this->p_03->prepareToProcess(sampleRate, maxBlockSize, force);
         this->p_04->prepareToProcess(sampleRate, maxBlockSize, force);
         this->p_05->prepareToProcess(sampleRate, maxBlockSize, force);
@@ -42637,15 +43538,15 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     void getState(PatcherStateInterface& ) {}
     
     void setState() {
-        this->p_03 = new RNBOSubpatcher_53();
+        this->p_03 = new RNBOSubpatcher_55();
         this->p_03->setEngineAndPatcher(this->getEngine(), this);
         this->p_03->initialize();
         this->p_03->setParameterOffset(this->getParameterOffset(this->p_03));
-        this->p_04 = new RNBOSubpatcher_54();
+        this->p_04 = new RNBOSubpatcher_56();
         this->p_04->setEngineAndPatcher(this->getEngine(), this);
         this->p_04->initialize();
         this->p_04->setParameterOffset(this->getParameterOffset(this->p_04));
-        this->p_05 = new RNBOSubpatcher_55();
+        this->p_05 = new RNBOSubpatcher_57();
         this->p_05->setEngineAndPatcher(this->getEngine(), this);
         this->p_05->initialize();
         this->p_05->setParameterOffset(this->getParameterOffset(this->p_05));
@@ -43310,9 +44211,9 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         }
     
         this->metro_01_on_set(v);
-        this->send_04_input_number_set(v);
-        this->select_02_input_number_set(v);
-        this->expr_13_in1_set(v);
+        this->send_05_input_number_set(v);
+        this->select_03_input_number_set(v);
+        this->expr_14_in1_set(v);
     }
     
     void param_96_value_set(number v) {
@@ -43351,7 +44252,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
             this->param_98_lastValue = this->param_98_value;
         }
     
-        this->expr_14_in2_set(v);
+        this->expr_15_in2_set(v);
     }
     
     void toggle_03_valin_set(number v) {
@@ -43402,11 +44303,11 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
     void initializeObjects() {
         this->random_01_nz_init();
-        this->ip_08_init();
+        this->ip_09_init();
         this->random_02_nz_init();
         this->random_03_nz_init();
-        this->ip_09_init();
         this->ip_10_init();
+        this->ip_11_init();
         this->p_03->initializeObjects();
         this->p_04->initializeObjects();
         this->p_05->initializeObjects();
@@ -43458,7 +44359,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
     void p_04_target_scalespeed_number_set(number v) {
         this->p_04->updateTime(this->_currentTime);
-        this->p_04->receive_04_output_number_set(v);
+        this->p_04->receive_05_output_number_set(v);
     }
     
     void scale_01_outhigh_set(number v) {
@@ -43471,7 +44372,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
     void p_05_target_scalespeed_number_set(number v) {
         this->p_05->updateTime(this->_currentTime);
-        this->p_05->receive_05_output_number_set(v);
+        this->p_05->receive_06_output_number_set(v);
     }
     
     number param_95_value_constrain(number v) const {
@@ -43498,10 +44399,24 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         }
     }
     
-    void send_04_input_number_set(number v) {
-        this->send_04_input_number = v;
+    void send_05_input_number_set(number v) {
+        this->send_05_input_number = v;
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_21_source_aleaOnOff_number_set(v);
+        this->getPatcher()->p_22_source_aleaOnOff_number_set(v);
+    }
+    
+    void ip_10_value_set(number v) {
+        this->ip_10_value = v;
+        this->ip_10_fillSigBuf();
+        this->ip_10_lastValue = v;
+    }
+    
+    void random_03_result_set(number v) {
+        this->ip_10_value_set(v);
+    }
+    
+    void random_03_trigger_bang() {
+        this->random_03_result_set(rnbo_abs(this->random_03_nz_next()) * this->random_03_limit);
     }
     
     void ip_09_value_set(number v) {
@@ -43510,51 +44425,37 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->ip_09_lastValue = v;
     }
     
-    void random_03_result_set(number v) {
-        this->ip_09_value_set(v);
-    }
-    
-    void random_03_trigger_bang() {
-        this->random_03_result_set(rnbo_abs(this->random_03_nz_next()) * this->random_03_limit);
-    }
-    
-    void ip_08_value_set(number v) {
-        this->ip_08_value = v;
-        this->ip_08_fillSigBuf();
-        this->ip_08_lastValue = v;
-    }
-    
     void random_01_result_set(number v) {
-        this->ip_08_value_set(v);
+        this->ip_09_value_set(v);
     }
     
     void random_01_trigger_bang() {
         this->random_01_result_set(rnbo_abs(this->random_01_nz_next()) * this->random_01_limit);
     }
     
-    void select_03_match1_bang() {
+    void select_04_match1_bang() {
         this->random_03_trigger_bang();
         this->random_01_trigger_bang();
     }
     
-    void select_03_match2_bang() {
+    void select_04_match2_bang() {
         this->random_03_trigger_bang();
         this->random_01_trigger_bang();
     }
     
-    void select_03_nomatch_number_set(number ) {}
+    void select_04_nomatch_number_set(number ) {}
     
-    void select_03_input_number_set(number v) {
-        if (v == this->select_03_test1)
-            this->select_03_match1_bang();
-        else if (v == this->select_03_test2)
-            this->select_03_match2_bang();
+    void select_04_input_number_set(number v) {
+        if (v == this->select_04_test1)
+            this->select_04_match1_bang();
+        else if (v == this->select_04_test2)
+            this->select_04_match2_bang();
         else
-            this->select_03_nomatch_number_set(v);
+            this->select_04_nomatch_number_set(v);
     }
     
     void p_03_out1_number_set(number v) {
-        this->select_03_input_number_set(v);
+        this->select_04_input_number_set(v);
     }
     
     void p_03_in2_bang_bang() {
@@ -43562,25 +44463,25 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->p_03->eventinlet_10_out1_bang_bang();
     }
     
-    void receive_06_output_bang_bang() {
+    void receive_07_output_bang_bang() {
         this->p_03_in2_bang_bang();
     }
     
-    void send_03_input_bang_bang() {
-        this->receive_06_output_bang_bang();
+    void send_04_input_bang_bang() {
+        this->receive_07_output_bang_bang();
     }
     
-    void select_02_match1_bang() {
-        this->send_03_input_bang_bang();
+    void select_03_match1_bang() {
+        this->send_04_input_bang_bang();
     }
     
-    void select_02_nomatch_number_set(number ) {}
+    void select_03_nomatch_number_set(number ) {}
     
-    void select_02_input_number_set(number v) {
-        if (v == this->select_02_test1)
-            this->select_02_match1_bang();
+    void select_03_input_number_set(number v) {
+        if (v == this->select_03_test1)
+            this->select_03_match1_bang();
         else
-            this->select_02_nomatch_number_set(v);
+            this->select_03_nomatch_number_set(v);
     }
     
     void toggle_03_output_set(number ) {}
@@ -43606,7 +44507,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
     void voice_03_muteout_set(const list& v) {
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_21_mute_set(v);
+        this->getPatcher()->p_22_mute_set(v);
     }
     
     void voice_03_mute_number_set(number v) {
@@ -43614,7 +44515,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->voice_03_muteout_set({this->voice(), v});
     }
     
-    void trigger_11_out2_set(number v) {
+    void trigger_12_out2_set(number v) {
         this->voice_03_mute_number_set(v);
     }
     
@@ -43627,23 +44528,23 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->voice_03_voicenumber_set(this->voice());
     }
     
-    void trigger_11_out1_bang() {
+    void trigger_12_out1_bang() {
         this->voice_03_voicebang_bang();
     }
     
-    void trigger_11_input_number_set(number v) {
-        this->trigger_11_out2_set(trunc(v));
-        this->trigger_11_out1_bang();
+    void trigger_12_input_number_set(number v) {
+        this->trigger_12_out2_set(trunc(v));
+        this->trigger_12_out1_bang();
     }
     
-    void expr_13_out1_set(number v) {
-        this->expr_13_out1 = v;
-        this->trigger_11_input_number_set(this->expr_13_out1);
+    void expr_14_out1_set(number v) {
+        this->expr_14_out1 = v;
+        this->trigger_12_input_number_set(this->expr_14_out1);
     }
     
-    void expr_13_in1_set(number in1) {
-        this->expr_13_in1 = in1;
-        this->expr_13_out1_set(this->expr_13_in2 - this->expr_13_in1);//#map:aleatorio/!-_obj-6:1
+    void expr_14_in1_set(number in1) {
+        this->expr_14_in1 = in1;
+        this->expr_14_out1_set(this->expr_14_in2 - this->expr_14_in1);//#map:aleatorio/!-_obj-6:1
     }
     
     number param_96_value_constrain(number v) const {
@@ -43671,8 +44572,8 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         return v;
     }
     
-    void expr_14_in2_set(number v) {
-        this->expr_14_in2 = v;
+    void expr_15_in2_set(number v) {
+        this->expr_15_in2 = v;
     }
     
     void click_01_click_number_set(number v) {
@@ -43688,20 +44589,20 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->click_01_click_number_set(1);
     }
     
-    void send_05_input_number_set(number v) {
-        this->send_05_input_number = v;
+    void send_06_input_number_set(number v) {
+        this->send_06_input_number = v;
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_21_source_msTrasferimento_number_set(v);
+        this->getPatcher()->p_22_source_msTrasferimento_number_set(v);
     }
     
-    void expr_14_out1_set(number v) {
-        this->expr_14_out1 = v;
-        this->send_05_input_number_set(this->expr_14_out1);
+    void expr_15_out1_set(number v) {
+        this->expr_15_out1 = v;
+        this->send_06_input_number_set(this->expr_15_out1);
     }
     
-    void expr_14_in1_set(number in1) {
-        this->expr_14_in1 = in1;
-        this->expr_14_out1_set(this->expr_14_in1 * this->expr_14_in2);//#map:aleatorio/*_obj-12:1
+    void expr_15_in1_set(number in1) {
+        this->expr_15_in1 = in1;
+        this->expr_15_out1_set(this->expr_15_in1 * this->expr_15_in2);//#map:aleatorio/*_obj-12:1
     }
     
     void metro_01_interval_set(number v) {
@@ -43714,10 +44615,10 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
         {
             if (v->length > 1)
-                this->expr_14_in2_set(v[1]);
+                this->expr_15_in2_set(v[1]);
     
             number converted = (v->length > 0 ? v[0] : 0);
-            this->expr_14_in1_set(converted);
+            this->expr_15_in1_set(converted);
         }
     
         {
@@ -43755,7 +44656,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->random_02_result_set(rnbo_abs(this->random_02_nz_next()) * this->random_02_limit);
     }
     
-    void trigger_12_out3_bang() {
+    void trigger_13_out3_bang() {
         this->random_02_trigger_bang();
     }
     
@@ -43764,35 +44665,35 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->p_03->eventinlet_09_out1_bang_bang();
     }
     
-    void trigger_12_out2_bang() {
+    void trigger_13_out2_bang() {
         this->p_03_in1_bang_bang();
     }
     
-    void trigger_12_out1_bang() {}
+    void trigger_13_out1_bang() {}
     
-    void trigger_12_input_bang_bang() {
-        this->trigger_12_out3_bang();
-        this->trigger_12_out2_bang();
-        this->trigger_12_out1_bang();
+    void trigger_13_input_bang_bang() {
+        this->trigger_13_out3_bang();
+        this->trigger_13_out2_bang();
+        this->trigger_13_out1_bang();
     }
     
     void metro_01_tickout_bang() {
         this->click_01_click_bang_bang();
-        this->trigger_12_input_bang_bang();
+        this->trigger_13_input_bang_bang();
     }
     
     void midiouthelper_midiout_set(number ) {}
     
-    void ip_08_perform(SampleValue * out, Index n) {
-        auto __ip_08_lastValue = this->ip_08_lastValue;
-        auto __ip_08_lastIndex = this->ip_08_lastIndex;
+    void ip_09_perform(SampleValue * out, Index n) {
+        auto __ip_09_lastValue = this->ip_09_lastValue;
+        auto __ip_09_lastIndex = this->ip_09_lastIndex;
     
         for (Index i = 0; i < n; i++) {
-            out[(Index)i] = ((SampleIndex)(i) >= __ip_08_lastIndex ? __ip_08_lastValue : this->ip_08_sigbuf[(Index)i]);
+            out[(Index)i] = ((SampleIndex)(i) >= __ip_09_lastIndex ? __ip_09_lastValue : this->ip_09_sigbuf[(Index)i]);
         }
     
-        __ip_08_lastIndex = 0;
-        this->ip_08_lastIndex = __ip_08_lastIndex;
+        __ip_09_lastIndex = 0;
+        this->ip_09_lastIndex = __ip_09_lastIndex;
     }
     
     void signaladder_75_perform(
@@ -43818,16 +44719,16 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->p_04->process(nullptr, 0, nullptr, 0, n);
     }
     
-    void ip_09_perform(SampleValue * out, Index n) {
-        auto __ip_09_lastValue = this->ip_09_lastValue;
-        auto __ip_09_lastIndex = this->ip_09_lastIndex;
+    void ip_10_perform(SampleValue * out, Index n) {
+        auto __ip_10_lastValue = this->ip_10_lastValue;
+        auto __ip_10_lastIndex = this->ip_10_lastIndex;
     
         for (Index i = 0; i < n; i++) {
-            out[(Index)i] = ((SampleIndex)(i) >= __ip_09_lastIndex ? __ip_09_lastValue : this->ip_09_sigbuf[(Index)i]);
+            out[(Index)i] = ((SampleIndex)(i) >= __ip_10_lastIndex ? __ip_10_lastValue : this->ip_10_sigbuf[(Index)i]);
         }
     
-        __ip_09_lastIndex = 0;
-        this->ip_09_lastIndex = __ip_09_lastIndex;
+        __ip_10_lastIndex = 0;
+        this->ip_10_lastIndex = __ip_10_lastIndex;
     }
     
     void signaladder_76_perform(
@@ -43876,16 +44777,16 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->p_05->process(nullptr, 0, nullptr, 0, n);
     }
     
-    void ip_10_perform(SampleValue * out, Index n) {
-        auto __ip_10_lastValue = this->ip_10_lastValue;
-        auto __ip_10_lastIndex = this->ip_10_lastIndex;
+    void ip_11_perform(SampleValue * out, Index n) {
+        auto __ip_11_lastValue = this->ip_11_lastValue;
+        auto __ip_11_lastIndex = this->ip_11_lastIndex;
     
         for (Index i = 0; i < n; i++) {
-            out[(Index)i] = ((SampleIndex)(i) >= __ip_10_lastIndex ? __ip_10_lastValue : this->ip_10_sigbuf[(Index)i]);
+            out[(Index)i] = ((SampleIndex)(i) >= __ip_11_lastIndex ? __ip_11_lastValue : this->ip_11_sigbuf[(Index)i]);
         }
     
-        __ip_10_lastIndex = 0;
-        this->ip_10_lastIndex = __ip_10_lastIndex;
+        __ip_11_lastIndex = 0;
+        this->ip_11_lastIndex = __ip_11_lastIndex;
     }
     
     void signaladder_78_perform(
@@ -43961,36 +44862,36 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         return xoshiro_next(this->random_01_nz_state);
     }
     
-    void ip_08_init() {
-        this->ip_08_lastValue = this->ip_08_value;
+    void ip_09_init() {
+        this->ip_09_lastValue = this->ip_09_value;
     }
     
-    void ip_08_fillSigBuf() {
-        if ((bool)(this->ip_08_sigbuf)) {
+    void ip_09_fillSigBuf() {
+        if ((bool)(this->ip_09_sigbuf)) {
             SampleIndex k = (SampleIndex)(this->sampleOffsetIntoNextAudioBuffer);
     
             if (k >= (SampleIndex)(this->vs))
                 k = (SampleIndex)(this->vs) - 1;
     
-            for (SampleIndex i = (SampleIndex)(this->ip_08_lastIndex); i < k; i++) {
-                if (this->ip_08_resetCount > 0) {
-                    this->ip_08_sigbuf[(Index)i] = 1;
-                    this->ip_08_resetCount--;
+            for (SampleIndex i = (SampleIndex)(this->ip_09_lastIndex); i < k; i++) {
+                if (this->ip_09_resetCount > 0) {
+                    this->ip_09_sigbuf[(Index)i] = 1;
+                    this->ip_09_resetCount--;
                 } else {
-                    this->ip_08_sigbuf[(Index)i] = this->ip_08_lastValue;
+                    this->ip_09_sigbuf[(Index)i] = this->ip_09_lastValue;
                 }
             }
     
-            this->ip_08_lastIndex = k;
+            this->ip_09_lastIndex = k;
         }
     }
     
-    void ip_08_dspsetup(bool force) {
-        if ((bool)(this->ip_08_setupDone) && (bool)(!(bool)(force)))
+    void ip_09_dspsetup(bool force) {
+        if ((bool)(this->ip_09_setupDone) && (bool)(!(bool)(force)))
             return;
     
-        this->ip_08_lastIndex = 0;
-        this->ip_08_setupDone = true;
+        this->ip_09_lastIndex = 0;
+        this->ip_09_setupDone = true;
     }
     
     void param_95_getPresetValue(PatcherStateInterface& preset) {
@@ -44057,36 +44958,36 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         return xoshiro_next(this->random_03_nz_state);
     }
     
-    void ip_09_init() {
-        this->ip_09_lastValue = this->ip_09_value;
+    void ip_10_init() {
+        this->ip_10_lastValue = this->ip_10_value;
     }
     
-    void ip_09_fillSigBuf() {
-        if ((bool)(this->ip_09_sigbuf)) {
+    void ip_10_fillSigBuf() {
+        if ((bool)(this->ip_10_sigbuf)) {
             SampleIndex k = (SampleIndex)(this->sampleOffsetIntoNextAudioBuffer);
     
             if (k >= (SampleIndex)(this->vs))
                 k = (SampleIndex)(this->vs) - 1;
     
-            for (SampleIndex i = (SampleIndex)(this->ip_09_lastIndex); i < k; i++) {
-                if (this->ip_09_resetCount > 0) {
-                    this->ip_09_sigbuf[(Index)i] = 1;
-                    this->ip_09_resetCount--;
+            for (SampleIndex i = (SampleIndex)(this->ip_10_lastIndex); i < k; i++) {
+                if (this->ip_10_resetCount > 0) {
+                    this->ip_10_sigbuf[(Index)i] = 1;
+                    this->ip_10_resetCount--;
                 } else {
-                    this->ip_09_sigbuf[(Index)i] = this->ip_09_lastValue;
+                    this->ip_10_sigbuf[(Index)i] = this->ip_10_lastValue;
                 }
             }
     
-            this->ip_09_lastIndex = k;
+            this->ip_10_lastIndex = k;
         }
     }
     
-    void ip_09_dspsetup(bool force) {
-        if ((bool)(this->ip_09_setupDone) && (bool)(!(bool)(force)))
+    void ip_10_dspsetup(bool force) {
+        if ((bool)(this->ip_10_setupDone) && (bool)(!(bool)(force)))
             return;
     
-        this->ip_09_lastIndex = 0;
-        this->ip_09_setupDone = true;
+        this->ip_10_lastIndex = 0;
+        this->ip_10_setupDone = true;
     }
     
     void param_97_getPresetValue(PatcherStateInterface& preset) {
@@ -44100,16 +45001,16 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->param_97_value_set(preset["value"]);
     }
     
-    void ip_10_init() {
-        this->ip_10_lastValue = this->ip_10_value;
+    void ip_11_init() {
+        this->ip_11_lastValue = this->ip_11_value;
     }
     
-    void ip_10_dspsetup(bool force) {
-        if ((bool)(this->ip_10_setupDone) && (bool)(!(bool)(force)))
+    void ip_11_dspsetup(bool force) {
+        if ((bool)(this->ip_11_setupDone) && (bool)(!(bool)(force)))
             return;
     
-        this->ip_10_lastIndex = 0;
-        this->ip_10_setupDone = true;
+        this->ip_11_lastIndex = 0;
+        this->ip_11_setupDone = true;
     }
     
     void param_98_getPresetValue(PatcherStateInterface& preset) {
@@ -44152,27 +45053,27 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     void assign_defaults()
     {
         voice_03_mute_number = 0;
-        expr_13_in1 = 0;
-        expr_13_in2 = 1;
-        expr_13_out1 = 0;
+        expr_14_in1 = 0;
+        expr_14_in2 = 1;
+        expr_14_out1 = 0;
         toggle_03_value_number = 0;
         toggle_03_value_number_setter(toggle_03_value_number);
-        send_03_input_number = 0;
-        select_02_test1 = 0;
         send_04_input_number = 0;
+        select_03_test1 = 0;
+        send_05_input_number = 0;
         random_01_limit = 1;
         random_01_limit_setter(random_01_limit);
         random_01_seed = 0;
-        ip_08_value = 0;
-        ip_08_impulse = 0;
-        select_03_test1 = 0;
-        select_03_test2 = 1;
+        ip_09_value = 0;
+        ip_09_impulse = 0;
+        select_04_test1 = 0;
+        select_04_test2 = 1;
         p_03_target = 0;
         param_95_value = 0;
         metro_01_on = 0;
         metro_01_interval = 500;
         metro_01_interval_setter(metro_01_interval);
-        receive_06_output_number = 0;
+        receive_07_output_number = 0;
         scale_01_inlow = 0;
         scale_01_inhigh = 1;
         scale_01_outlow = 0;
@@ -44186,16 +45087,16 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         random_03_limit = 1;
         random_03_limit_setter(random_03_limit);
         random_03_seed = 0;
-        ip_09_value = 0;
-        ip_09_impulse = 0;
+        ip_10_value = 0;
+        ip_10_impulse = 0;
         p_05_target = 0;
         param_97_value = 200;
-        ip_10_value = 1;
-        ip_10_impulse = 0;
-        expr_14_in1 = 0;
-        expr_14_in2 = 1;
-        expr_14_out1 = 0;
-        send_05_input_number = 0;
+        ip_11_value = 1;
+        ip_11_impulse = 0;
+        expr_15_in1 = 0;
+        expr_15_in2 = 1;
+        expr_15_out1 = 0;
+        send_06_input_number = 0;
         param_98_value = 0.5;
         _currentTime = 0;
         audioProcessSampleCount = 0;
@@ -44209,28 +45110,28 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         sr = 44100;
         invsr = 0.00002267573696;
         toggle_03_lastValue = 0;
-        ip_08_lastIndex = 0;
-        ip_08_lastValue = 0;
-        ip_08_resetCount = 0;
-        ip_08_sigbuf = nullptr;
-        ip_08_setupDone = false;
-        param_95_lastValue = 0;
-        metro_01_last = -1;
-        metro_01_next = -1;
-        param_96_lastValue = 0;
         ip_09_lastIndex = 0;
         ip_09_lastValue = 0;
         ip_09_resetCount = 0;
         ip_09_sigbuf = nullptr;
         ip_09_setupDone = false;
-        click_01_lastclick = -1;
-        click_01_buf = nullptr;
-        param_97_lastValue = 0;
+        param_95_lastValue = 0;
+        metro_01_last = -1;
+        metro_01_next = -1;
+        param_96_lastValue = 0;
         ip_10_lastIndex = 0;
         ip_10_lastValue = 0;
         ip_10_resetCount = 0;
         ip_10_sigbuf = nullptr;
         ip_10_setupDone = false;
+        click_01_lastclick = -1;
+        click_01_buf = nullptr;
+        param_97_lastValue = 0;
+        ip_11_lastIndex = 0;
+        ip_11_lastValue = 0;
+        ip_11_resetCount = 0;
+        ip_11_sigbuf = nullptr;
+        ip_11_setupDone = false;
         param_98_lastValue = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
@@ -44242,27 +45143,27 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     // member variables
     
         number voice_03_mute_number;
-        number expr_13_in1;
-        number expr_13_in2;
-        number expr_13_out1;
+        number expr_14_in1;
+        number expr_14_in2;
+        number expr_14_out1;
         number toggle_03_value_number;
-        number send_03_input_number;
-        list send_03_input_list;
-        number select_02_test1;
         number send_04_input_number;
         list send_04_input_list;
+        number select_03_test1;
+        number send_05_input_number;
+        list send_05_input_list;
         number random_01_limit;
         number random_01_seed;
-        number ip_08_value;
-        number ip_08_impulse;
-        number select_03_test1;
-        number select_03_test2;
+        number ip_09_value;
+        number ip_09_impulse;
+        number select_04_test1;
+        number select_04_test2;
         number p_03_target;
         number param_95_value;
         number metro_01_on;
         number metro_01_interval;
-        number receive_06_output_number;
-        list receive_06_output_list;
+        number receive_07_output_number;
+        list receive_07_output_list;
         list scale_01_input;
         number scale_01_inlow;
         number scale_01_inhigh;
@@ -44276,17 +45177,17 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         number param_96_value;
         number random_03_limit;
         number random_03_seed;
-        number ip_09_value;
-        number ip_09_impulse;
-        number p_05_target;
-        number param_97_value;
         number ip_10_value;
         number ip_10_impulse;
-        number expr_14_in1;
-        number expr_14_in2;
-        number expr_14_out1;
-        number send_05_input_number;
-        list send_05_input_list;
+        number p_05_target;
+        number param_97_value;
+        number ip_11_value;
+        number ip_11_impulse;
+        number expr_15_in1;
+        number expr_15_in2;
+        number expr_15_out1;
+        number send_06_input_number;
+        list send_06_input_list;
         number param_98_value;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
@@ -44301,53 +45202,53 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         number invsr;
         number toggle_03_lastValue;
         UInt random_01_nz_state[4] = { };
-        SampleIndex ip_08_lastIndex;
-        number ip_08_lastValue;
-        SampleIndex ip_08_resetCount;
-        signal ip_08_sigbuf;
-        bool ip_08_setupDone;
+        SampleIndex ip_09_lastIndex;
+        number ip_09_lastValue;
+        SampleIndex ip_09_resetCount;
+        signal ip_09_sigbuf;
+        bool ip_09_setupDone;
         number param_95_lastValue;
         MillisecondTime metro_01_last;
         MillisecondTime metro_01_next;
         UInt random_02_nz_state[4] = { };
         number param_96_lastValue;
         UInt random_03_nz_state[4] = { };
-        SampleIndex ip_09_lastIndex;
-        number ip_09_lastValue;
-        SampleIndex ip_09_resetCount;
-        signal ip_09_sigbuf;
-        bool ip_09_setupDone;
-        SampleIndex click_01_lastclick;
-        signal click_01_buf;
-        number param_97_lastValue;
         SampleIndex ip_10_lastIndex;
         number ip_10_lastValue;
         SampleIndex ip_10_resetCount;
         signal ip_10_sigbuf;
         bool ip_10_setupDone;
+        SampleIndex click_01_lastclick;
+        signal click_01_buf;
+        number param_97_lastValue;
+        SampleIndex ip_11_lastIndex;
+        number ip_11_lastValue;
+        SampleIndex ip_11_resetCount;
+        signal ip_11_sigbuf;
+        bool ip_11_setupDone;
         number param_98_lastValue;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
         Index isMuted;
         ParameterIndex parameterOffset;
-        RNBOSubpatcher_53* p_03;
-        RNBOSubpatcher_54* p_04;
-        RNBOSubpatcher_55* p_05;
+        RNBOSubpatcher_55* p_03;
+        RNBOSubpatcher_56* p_04;
+        RNBOSubpatcher_57* p_05;
     
 };
 
-class RNBOSubpatcher_72 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_75 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_72()
+    RNBOSubpatcher_75()
     {
     }
     
-    ~RNBOSubpatcher_72()
+    ~RNBOSubpatcher_75()
     {
     }
     
@@ -44716,7 +45617,7 @@ class RNBOSubpatcher_72 : public PatcherInterfaceImpl {
     void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
         this->updateTime(time);
     
-        if (index == 26) {
+        if (index == 30) {
             this->codebox_03_diffusori = new Float32Buffer(this->getPatcher()->diffusori);
         }
     }
@@ -51982,17 +52883,17 @@ class RNBOSubpatcher_72 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_73 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_73()
+    RNBOSubpatcher_76()
     {
     }
     
-    ~RNBOSubpatcher_73()
+    ~RNBOSubpatcher_76()
     {
     }
     
@@ -63850,7 +64751,7 @@ class RNBOSubpatcher_73 : public PatcherInterfaceImpl {
     
     void eventoutlet_10_in1_list_set(const list& v) {
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_23_out1_list_set((list)v);
+        this->getPatcher()->p_24_out1_list_set((list)v);
     }
     
     void pak_02_out_set(const list& v) {
@@ -143600,29 +144501,29 @@ class RNBOSubpatcher_73 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    class RNBOSubpatcher_56 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_58 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_74;
+            friend class RNBOSubpatcher_77;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_56()
+            RNBOSubpatcher_58()
             {
             }
             
-            ~RNBOSubpatcher_56()
+            ~RNBOSubpatcher_58()
             {
             }
             
-            virtual RNBOSubpatcher_74* getPatcher() const {
-                return static_cast<RNBOSubpatcher_74 *>(_parentPatcher);
+            virtual RNBOSubpatcher_77* getPatcher() const {
+                return static_cast<RNBOSubpatcher_77 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -143950,19 +144851,19 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 this->getPatcher()->p_06_out1_number_set(v);
             }
             
-            void expr_15_out1_set(number v) {
-                this->expr_15_out1 = v;
-                this->floatnum_08_value_set(this->expr_15_out1);
-                this->eventoutlet_11_in1_number_set(this->expr_15_out1);
+            void expr_16_out1_set(number v) {
+                this->expr_16_out1 = v;
+                this->floatnum_08_value_set(this->expr_16_out1);
+                this->eventoutlet_11_in1_number_set(this->expr_16_out1);
             }
             
-            void expr_15_in1_set(number in1) {
-                this->expr_15_in1 = in1;
-                this->expr_15_out1_set(this->expr_15_in1 * this->expr_15_in2);//#map:segmento/flip/*_obj-59:1
+            void expr_16_in1_set(number in1) {
+                this->expr_16_in1 = in1;
+                this->expr_16_out1_set(this->expr_16_in1 * this->expr_16_in2);//#map:segmento/flip/*_obj-59:1
             }
             
             void floatnum_08_out_set(number v) {
-                this->expr_15_in1_set(v);
+                this->expr_16_in1_set(v);
             }
             
             void floatnum_08_input_bang_bang() {
@@ -144010,9 +144911,9 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
             void assign_defaults()
             {
-                expr_15_in1 = 0;
-                expr_15_in2 = -1;
-                expr_15_out1 = 0;
+                expr_16_in1 = 0;
+                expr_16_in2 = -1;
+                expr_16_out1 = 0;
                 floatnum_08_input_number = 0;
                 floatnum_08_value = 0;
                 _currentTime = 0;
@@ -144035,9 +144936,9 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
             // member variables
             
-                number expr_15_in1;
-                number expr_15_in2;
-                number expr_15_out1;
+                number expr_16_in1;
+                number expr_16_in2;
+                number expr_16_out1;
                 number floatnum_08_input_number;
                 number floatnum_08_value;
                 MillisecondTime _currentTime;
@@ -144059,23 +144960,23 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
     };
     
-    class RNBOSubpatcher_57 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_74;
+            friend class RNBOSubpatcher_77;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_57()
+            RNBOSubpatcher_59()
             {
             }
             
-            ~RNBOSubpatcher_57()
+            ~RNBOSubpatcher_59()
             {
             }
             
-            virtual RNBOSubpatcher_74* getPatcher() const {
-                return static_cast<RNBOSubpatcher_74 *>(_parentPatcher);
+            virtual RNBOSubpatcher_77* getPatcher() const {
+                return static_cast<RNBOSubpatcher_77 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -144393,12 +145294,12 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
             void allocateDataRefs() {}
             
-            void expr_16_in2_set(number v) {
-                this->expr_16_in2 = v;
+            void expr_17_in2_set(number v) {
+                this->expr_17_in2 = v;
             }
             
-            void trigger_13_out2_set(number v) {
-                this->expr_16_in2_set(v);
+            void trigger_14_out2_set(number v) {
+                this->expr_17_in2_set(v);
             }
             
             void eventoutlet_12_in1_number_set(number v) {
@@ -144406,36 +145307,36 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 this->getPatcher()->p_07_out1_number_set(v);
             }
             
-            void expr_16_out1_set(number v) {
-                this->expr_16_out1 = v;
-                this->eventoutlet_12_in1_number_set(this->expr_16_out1);
+            void expr_17_out1_set(number v) {
+                this->expr_17_out1 = v;
+                this->eventoutlet_12_in1_number_set(this->expr_17_out1);
             }
             
-            void expr_16_in1_set(number in1) {
-                this->expr_16_in1 = in1;
-                this->expr_16_out1_set(this->expr_16_in1 * this->expr_16_in2);//#map:segmento/scalespeed[1]/*_obj-3:1
+            void expr_17_in1_set(number in1) {
+                this->expr_17_in1 = in1;
+                this->expr_17_out1_set(this->expr_17_in1 * this->expr_17_in2);//#map:segmento/scalespeed[1]/*_obj-3:1
             }
             
             void floatnum_09_out_set(number v) {
-                this->expr_16_in1_set(v);
+                this->expr_17_in1_set(v);
             }
             
             void floatnum_09_input_bang_bang() {
                 this->floatnum_09_out_set(this->floatnum_09_stored);
             }
             
-            void trigger_13_out1_bang() {
+            void trigger_14_out1_bang() {
                 this->floatnum_09_input_bang_bang();
             }
             
-            void trigger_13_input_number_set(number v) {
-                this->trigger_13_out2_set(v);
-                this->trigger_13_out1_bang();
+            void trigger_14_input_number_set(number v) {
+                this->trigger_14_out2_set(v);
+                this->trigger_14_out1_bang();
             }
             
-            void receive_07_output_number_set(number v) {
-                this->receive_07_output_number = v;
-                this->trigger_13_input_number_set(v);
+            void receive_08_output_number_set(number v) {
+                this->receive_08_output_number = v;
+                this->trigger_14_input_number_set(v);
             }
             
             void floatnum_09_input_number_set(number v) {
@@ -144481,10 +145382,10 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             {
                 floatnum_09_input_number = 0;
                 floatnum_09_value = 0;
-                receive_07_output_number = 0;
-                expr_16_in1 = 0;
-                expr_16_in2 = 1;
-                expr_16_out1 = 0;
+                receive_08_output_number = 0;
+                expr_17_in1 = 0;
+                expr_17_in2 = 1;
+                expr_17_out1 = 0;
                 _currentTime = 0;
                 audioProcessSampleCount = 0;
                 sampleOffsetIntoNextAudioBuffer = 0;
@@ -144507,11 +145408,11 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
                 number floatnum_09_input_number;
                 number floatnum_09_value;
-                number receive_07_output_number;
-                list receive_07_output_list;
-                number expr_16_in1;
-                number expr_16_in2;
-                number expr_16_out1;
+                number receive_08_output_number;
+                list receive_08_output_list;
+                number expr_17_in1;
+                number expr_17_in2;
+                number expr_17_out1;
                 MillisecondTime _currentTime;
                 UInt64 audioProcessSampleCount;
                 SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -144531,23 +145432,23 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
     };
     
-    class RNBOSubpatcher_58 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_74;
+            friend class RNBOSubpatcher_77;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_58()
+            RNBOSubpatcher_60()
             {
             }
             
-            ~RNBOSubpatcher_58()
+            ~RNBOSubpatcher_60()
             {
             }
             
-            virtual RNBOSubpatcher_74* getPatcher() const {
-                return static_cast<RNBOSubpatcher_74 *>(_parentPatcher);
+            virtual RNBOSubpatcher_77* getPatcher() const {
+                return static_cast<RNBOSubpatcher_77 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -144865,12 +145766,12 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
             void allocateDataRefs() {}
             
-            void expr_17_in2_set(number v) {
-                this->expr_17_in2 = v;
+            void expr_18_in2_set(number v) {
+                this->expr_18_in2 = v;
             }
             
-            void trigger_14_out2_set(number v) {
-                this->expr_17_in2_set(v);
+            void trigger_15_out2_set(number v) {
+                this->expr_18_in2_set(v);
             }
             
             void eventoutlet_13_in1_number_set(number v) {
@@ -144878,36 +145779,36 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 this->getPatcher()->p_08_out1_number_set(v);
             }
             
-            void expr_17_out1_set(number v) {
-                this->expr_17_out1 = v;
-                this->eventoutlet_13_in1_number_set(this->expr_17_out1);
+            void expr_18_out1_set(number v) {
+                this->expr_18_out1 = v;
+                this->eventoutlet_13_in1_number_set(this->expr_18_out1);
             }
             
-            void expr_17_in1_set(number in1) {
-                this->expr_17_in1 = in1;
-                this->expr_17_out1_set(this->expr_17_in1 * this->expr_17_in2);//#map:segmento/scalespeed/*_obj-3:1
+            void expr_18_in1_set(number in1) {
+                this->expr_18_in1 = in1;
+                this->expr_18_out1_set(this->expr_18_in1 * this->expr_18_in2);//#map:segmento/scalespeed/*_obj-3:1
             }
             
             void floatnum_10_out_set(number v) {
-                this->expr_17_in1_set(v);
+                this->expr_18_in1_set(v);
             }
             
             void floatnum_10_input_bang_bang() {
                 this->floatnum_10_out_set(this->floatnum_10_stored);
             }
             
-            void trigger_14_out1_bang() {
+            void trigger_15_out1_bang() {
                 this->floatnum_10_input_bang_bang();
             }
             
-            void trigger_14_input_number_set(number v) {
-                this->trigger_14_out2_set(v);
-                this->trigger_14_out1_bang();
+            void trigger_15_input_number_set(number v) {
+                this->trigger_15_out2_set(v);
+                this->trigger_15_out1_bang();
             }
             
-            void receive_08_output_number_set(number v) {
-                this->receive_08_output_number = v;
-                this->trigger_14_input_number_set(v);
+            void receive_09_output_number_set(number v) {
+                this->receive_09_output_number = v;
+                this->trigger_15_input_number_set(v);
             }
             
             void floatnum_10_input_number_set(number v) {
@@ -144953,10 +145854,10 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             {
                 floatnum_10_input_number = 0;
                 floatnum_10_value = 0;
-                receive_08_output_number = 0;
-                expr_17_in1 = 0;
-                expr_17_in2 = 1;
-                expr_17_out1 = 0;
+                receive_09_output_number = 0;
+                expr_18_in1 = 0;
+                expr_18_in2 = 1;
+                expr_18_out1 = 0;
                 _currentTime = 0;
                 audioProcessSampleCount = 0;
                 sampleOffsetIntoNextAudioBuffer = 0;
@@ -144979,11 +145880,11 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
                 number floatnum_10_input_number;
                 number floatnum_10_value;
-                number receive_08_output_number;
-                list receive_08_output_list;
-                number expr_17_in1;
-                number expr_17_in2;
-                number expr_17_out1;
+                number receive_09_output_number;
+                list receive_09_output_list;
+                number expr_18_in1;
+                number expr_18_in2;
+                number expr_18_out1;
                 MillisecondTime _currentTime;
                 UInt64 audioProcessSampleCount;
                 SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -145003,11 +145904,11 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
     };
     
-    RNBOSubpatcher_74()
+    RNBOSubpatcher_77()
     {
     }
     
-    ~RNBOSubpatcher_74()
+    ~RNBOSubpatcher_77()
     {
         delete this->p_06;
         delete this->p_07;
@@ -145122,7 +146023,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->signaladder_79_perform(this->signals[1], out1, out1, n);
         this->linetilde_02_perform(this->signals[1], n);
         this->signaladder_80_perform(this->signals[1], out2, out2, n);
-        this->ip_11_perform(this->signals[1], n);
+        this->ip_12_perform(this->signals[1], n);
         this->signaladder_81_perform(this->signals[1], out3, out3, n);
         this->p_07_perform(n);
         this->p_08_perform(n);
@@ -145138,7 +146039,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 this->signals[i] = resizeSignal(this->signals[i], this->maxvs, maxBlockSize);
             }
     
-            this->ip_11_sigbuf = resizeSignal(this->ip_11_sigbuf, this->maxvs, maxBlockSize);
+            this->ip_12_sigbuf = resizeSignal(this->ip_12_sigbuf, this->maxvs, maxBlockSize);
             this->zeroBuffer = resizeSignal(this->zeroBuffer, this->maxvs, maxBlockSize);
             this->dummyBuffer = resizeSignal(this->dummyBuffer, this->maxvs, maxBlockSize);
             this->didAllocateSignals = true;
@@ -145155,7 +146056,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             this->invsr = 1 / sampleRate;
         }
     
-        this->ip_11_dspsetup(forceDSPSetup);
+        this->ip_12_dspsetup(forceDSPSetup);
         this->p_06->prepareToProcess(sampleRate, maxBlockSize, force);
         this->p_07->prepareToProcess(sampleRate, maxBlockSize, force);
         this->p_08->prepareToProcess(sampleRate, maxBlockSize, force);
@@ -145212,15 +146113,15 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     void getState(PatcherStateInterface& ) {}
     
     void setState() {
-        this->p_06 = new RNBOSubpatcher_56();
+        this->p_06 = new RNBOSubpatcher_58();
         this->p_06->setEngineAndPatcher(this->getEngine(), this);
         this->p_06->initialize();
         this->p_06->setParameterOffset(this->getParameterOffset(this->p_06));
-        this->p_07 = new RNBOSubpatcher_57();
+        this->p_07 = new RNBOSubpatcher_59();
         this->p_07->setEngineAndPatcher(this->getEngine(), this);
         this->p_07->initialize();
         this->p_07->setParameterOffset(this->getParameterOffset(this->p_07));
-        this->p_08 = new RNBOSubpatcher_58();
+        this->p_08 = new RNBOSubpatcher_60();
         this->p_08->setEngineAndPatcher(this->getEngine(), this);
         this->p_08->initialize();
         this->p_08->setParameterOffset(this->getParameterOffset(this->p_08));
@@ -146012,8 +146913,8 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         }
     
         this->gate_01_onoff_set(v);
-        this->select_04_input_number_set(v);
-        this->expr_18_in1_set(v);
+        this->select_05_input_number_set(v);
+        this->expr_19_in1_set(v);
     }
     
     void param_292_value_set(number v) {
@@ -146126,7 +147027,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     void initializeObjects() {
         this->random_04_nz_init();
         this->random_05_nz_init();
-        this->ip_11_init();
+        this->ip_12_init();
         this->p_06->initializeObjects();
         this->p_07->initializeObjects();
         this->p_08->initializeObjects();
@@ -146183,7 +147084,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     
     void p_07_target_scalespeed_number_set(number v) {
         this->p_07->updateTime(this->_currentTime);
-        this->p_07->receive_07_output_number_set(v);
+        this->p_07->receive_08_output_number_set(v);
     }
     
     void scale_04_outhigh_set(number v) {
@@ -146196,7 +147097,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     
     void p_08_target_scalespeed_number_set(number v) {
         this->p_08->updateTime(this->_currentTime);
-        this->p_08->receive_08_output_number_set(v);
+        this->p_08->receive_09_output_number_set(v);
     }
     
     number param_291_value_constrain(number v) const {
@@ -146298,12 +147199,12 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->pack_02_out_set(array);
     }
     
-    void expr_22_in2_set(number v) {
-        this->expr_22_in2 = v;
+    void expr_23_in2_set(number v) {
+        this->expr_23_in2 = v;
     }
     
     void floatnum_12_out_set(number v) {
-        this->expr_22_in2_set(v);
+        this->expr_23_in2_set(v);
     }
     
     void floatnum_12_input_number_set(number v) {
@@ -146312,28 +147213,18 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->floatnum_12_out_set(v);
     }
     
-    void expr_21_out1_set(number v) {
-        this->expr_21_out1 = v;
-        this->pack_02_in1_set(this->expr_21_out1);
-        this->floatnum_12_input_number_set(this->expr_21_out1);
-    }
-    
-    void expr_21_in1_set(number in1) {
-        this->expr_21_in1 = in1;
-    
-        this->expr_21_out1_set(
-            (this->expr_21_in1 > this->expr_21_in3 ? this->expr_21_in3 : (this->expr_21_in1 < this->expr_21_in2 ? this->expr_21_in2 : this->expr_21_in1))
-        );//#map:segmento/clip_obj-2:1
-    }
-    
     void expr_22_out1_set(number v) {
         this->expr_22_out1 = v;
-        this->expr_21_in1_set(this->expr_22_out1);
+        this->pack_02_in1_set(this->expr_22_out1);
+        this->floatnum_12_input_number_set(this->expr_22_out1);
     }
     
     void expr_22_in1_set(number in1) {
         this->expr_22_in1 = in1;
-        this->expr_22_out1_set(this->expr_22_in1 + this->expr_22_in2);//#map:segmento/+_obj-73:1
+    
+        this->expr_22_out1_set(
+            (this->expr_22_in1 > this->expr_22_in3 ? this->expr_22_in3 : (this->expr_22_in1 < this->expr_22_in2 ? this->expr_22_in2 : this->expr_22_in1))
+        );//#map:segmento/clip_obj-2:1
     }
     
     void expr_23_out1_set(number v) {
@@ -146343,11 +147234,21 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     
     void expr_23_in1_set(number in1) {
         this->expr_23_in1 = in1;
-        this->expr_23_out1_set(this->expr_23_in1 * this->expr_23_in2);//#map:segmento/*_obj-74:1
+        this->expr_23_out1_set(this->expr_23_in1 + this->expr_23_in2);//#map:segmento/+_obj-73:1
     }
     
-    void expr_23_in2_set(number v) {
-        this->expr_23_in2 = v;
+    void expr_24_out1_set(number v) {
+        this->expr_24_out1 = v;
+        this->expr_23_in1_set(this->expr_24_out1);
+    }
+    
+    void expr_24_in1_set(number in1) {
+        this->expr_24_in1 = in1;
+        this->expr_24_out1_set(this->expr_24_in1 * this->expr_24_in2);//#map:segmento/*_obj-74:1
+    }
+    
+    void expr_24_in2_set(number v) {
+        this->expr_24_in2 = v;
     }
     
     void scale_03_out_set(const list& v) {
@@ -146355,10 +147256,10 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     
         {
             if (v->length > 1)
-                this->expr_23_in2_set(v[1]);
+                this->expr_24_in2_set(v[1]);
     
             number converted = (v->length > 0 ? v[0] : 0);
-            this->expr_23_in1_set(converted);
+            this->expr_24_in1_set(converted);
         }
     }
     
@@ -146391,13 +147292,13 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->random_05_result_set(rnbo_abs(this->random_05_nz_next()) * this->random_05_limit);
     }
     
-    void expr_20_in2_set(number v) {
-        this->expr_20_in2 = v;
+    void expr_21_in2_set(number v) {
+        this->expr_21_in2 = v;
     }
     
     void p_06_out1_number_set(number v) {
-        this->expr_23_in2_set(v);
-        this->expr_20_in2_set(v);
+        this->expr_24_in2_set(v);
+        this->expr_21_in2_set(v);
     }
     
     void p_06_in1_bang_bang() {
@@ -146445,8 +147346,8 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->scale_04_out_set(tmp);
     }
     
-    void expr_19_in2_set(number v) {
-        this->expr_19_in2 = v;
+    void expr_20_in2_set(number v) {
+        this->expr_20_in2 = v;
     }
     
     void linetilde_01_time_set(number v) {
@@ -146532,7 +147433,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     }
     
     void floatnum_11_out_set(number v) {
-        this->expr_19_in2_set(v);
+        this->expr_20_in2_set(v);
         this->pack_01_in1_set(v);
     }
     
@@ -146542,24 +147443,24 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->floatnum_11_out_set(v);
     }
     
-    void expr_19_out1_set(number v) {
-        this->expr_19_out1 = v;
-        this->floatnum_11_input_number_set(this->expr_19_out1);
-    }
-    
-    void expr_19_in1_set(number in1) {
-        this->expr_19_in1 = in1;
-        this->expr_19_out1_set(this->expr_19_in1 + this->expr_19_in2);//#map:segmento/+_obj-68:1
-    }
-    
     void expr_20_out1_set(number v) {
         this->expr_20_out1 = v;
-        this->expr_19_in1_set(this->expr_20_out1);
+        this->floatnum_11_input_number_set(this->expr_20_out1);
     }
     
     void expr_20_in1_set(number in1) {
         this->expr_20_in1 = in1;
-        this->expr_20_out1_set(this->expr_20_in1 * this->expr_20_in2);//#map:segmento/*_obj-64:1
+        this->expr_20_out1_set(this->expr_20_in1 + this->expr_20_in2);//#map:segmento/+_obj-68:1
+    }
+    
+    void expr_21_out1_set(number v) {
+        this->expr_21_out1 = v;
+        this->expr_20_in1_set(this->expr_21_out1);
+    }
+    
+    void expr_21_in1_set(number in1) {
+        this->expr_21_in1 = in1;
+        this->expr_21_out1_set(this->expr_21_in1 * this->expr_21_in2);//#map:segmento/*_obj-64:1
     }
     
     void scale_02_out_set(const list& v) {
@@ -146567,10 +147468,10 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     
         {
             if (v->length > 1)
-                this->expr_20_in2_set(v[1]);
+                this->expr_21_in2_set(v[1]);
     
             number converted = (v->length > 0 ? v[0] : 0);
-            this->expr_20_in1_set(converted);
+            this->expr_21_in1_set(converted);
         }
     }
     
@@ -146619,17 +147520,17 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->button_02_output_bang();
     }
     
-    void select_04_match1_bang() {
+    void select_05_match1_bang() {
         this->button_02_bangval_bang();
     }
     
-    void select_04_nomatch_number_set(number ) {}
+    void select_05_nomatch_number_set(number ) {}
     
-    void select_04_input_number_set(number v) {
-        if (v == this->select_04_test1)
-            this->select_04_match1_bang();
+    void select_05_input_number_set(number v) {
+        if (v == this->select_05_test1)
+            this->select_05_match1_bang();
         else
-            this->select_04_nomatch_number_set(v);
+            this->select_05_nomatch_number_set(v);
     }
     
     void toggle_04_output_set(number ) {}
@@ -146655,7 +147556,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     
     void voice_04_muteout_set(const list& v) {
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_24_mute_set(v);
+        this->getPatcher()->p_25_mute_set(v);
     }
     
     void voice_04_mute_number_set(number v) {
@@ -146663,7 +147564,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->voice_04_muteout_set({this->voice(), v});
     }
     
-    void trigger_15_out2_set(number v) {
+    void trigger_16_out2_set(number v) {
         this->voice_04_mute_number_set(v);
     }
     
@@ -146676,23 +147577,23 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->voice_04_voicenumber_set(this->voice());
     }
     
-    void trigger_15_out1_bang() {
+    void trigger_16_out1_bang() {
         this->voice_04_voicebang_bang();
     }
     
-    void trigger_15_input_number_set(number v) {
-        this->trigger_15_out2_set(trunc(v));
-        this->trigger_15_out1_bang();
+    void trigger_16_input_number_set(number v) {
+        this->trigger_16_out2_set(trunc(v));
+        this->trigger_16_out1_bang();
     }
     
-    void expr_18_out1_set(number v) {
-        this->expr_18_out1 = v;
-        this->trigger_15_input_number_set(this->expr_18_out1);
+    void expr_19_out1_set(number v) {
+        this->expr_19_out1 = v;
+        this->trigger_16_input_number_set(this->expr_19_out1);
     }
     
-    void expr_18_in1_set(number in1) {
-        this->expr_18_in1 = in1;
-        this->expr_18_out1_set(this->expr_18_in2 - this->expr_18_in1);//#map:segmento/!-_obj-6:1
+    void expr_19_in1_set(number in1) {
+        this->expr_19_in1 = in1;
+        this->expr_19_out1_set(this->expr_19_in2 - this->expr_19_in1);//#map:segmento/!-_obj-6:1
     }
     
     number param_292_value_constrain(number v) const {
@@ -146922,16 +147823,16 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         }
     }
     
-    void ip_11_perform(SampleValue * out, Index n) {
-        auto __ip_11_lastValue = this->ip_11_lastValue;
-        auto __ip_11_lastIndex = this->ip_11_lastIndex;
+    void ip_12_perform(SampleValue * out, Index n) {
+        auto __ip_12_lastValue = this->ip_12_lastValue;
+        auto __ip_12_lastIndex = this->ip_12_lastIndex;
     
         for (Index i = 0; i < n; i++) {
-            out[(Index)i] = ((SampleIndex)(i) >= __ip_11_lastIndex ? __ip_11_lastValue : this->ip_11_sigbuf[(Index)i]);
+            out[(Index)i] = ((SampleIndex)(i) >= __ip_12_lastIndex ? __ip_12_lastValue : this->ip_12_sigbuf[(Index)i]);
         }
     
-        __ip_11_lastIndex = 0;
-        this->ip_11_lastIndex = __ip_11_lastIndex;
+        __ip_12_lastIndex = 0;
+        this->ip_12_lastIndex = __ip_12_lastIndex;
     }
     
     void signaladder_81_perform(
@@ -147071,16 +147972,16 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->param_294_value_set(preset["value"]);
     }
     
-    void ip_11_init() {
-        this->ip_11_lastValue = this->ip_11_value;
+    void ip_12_init() {
+        this->ip_12_lastValue = this->ip_12_value;
     }
     
-    void ip_11_dspsetup(bool force) {
-        if ((bool)(this->ip_11_setupDone) && (bool)(!(bool)(force)))
+    void ip_12_dspsetup(bool force) {
+        if ((bool)(this->ip_12_setupDone) && (bool)(!(bool)(force)))
             return;
     
-        this->ip_11_lastIndex = 0;
-        this->ip_11_setupDone = true;
+        this->ip_12_lastIndex = 0;
+        this->ip_12_setupDone = true;
     }
     
     void param_295_getPresetValue(PatcherStateInterface& preset) {
@@ -147134,16 +148035,16 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     void assign_defaults()
     {
         voice_04_mute_number = 0;
-        expr_18_in1 = 0;
-        expr_18_in2 = 1;
-        expr_18_out1 = 0;
+        expr_19_in1 = 0;
+        expr_19_in2 = 1;
+        expr_19_out1 = 0;
         toggle_04_value_number = 0;
         toggle_04_value_number_setter(toggle_04_value_number);
         param_291_value = 0;
         random_04_limit = 1;
         random_04_limit_setter(random_04_limit);
         random_04_seed = 0;
-        select_04_test1 = 1;
+        select_05_test1 = 1;
         gate_01_onoff = 1;
         gate_01_out1_number = 0;
         p_06_target = 0;
@@ -147154,12 +148055,12 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         pack_01_in2 = 0;
         floatnum_11_input_number = 0;
         floatnum_11_value = 0;
-        expr_19_in1 = 0;
-        expr_19_in2 = 0;
-        expr_19_out1 = 0;
         expr_20_in1 = 0;
-        expr_20_in2 = 1;
+        expr_20_in2 = 0;
         expr_20_out1 = 0;
+        expr_21_in1 = 0;
+        expr_21_in2 = 1;
+        expr_21_out1 = 0;
         scale_02_inlow = 0;
         scale_02_inhigh = 1;
         scale_02_outlow = 0;
@@ -147169,22 +148070,22 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         linetilde_01_keepramp = 0;
         param_292_value = 0.5;
         param_293_value = 0.5;
-        expr_21_in1 = 0;
-        expr_21_in2 = 0;
-        expr_21_in3 = 1;
-        expr_21_out1 = 0;
+        expr_22_in1 = 0;
+        expr_22_in2 = 0;
+        expr_22_in3 = 1;
+        expr_22_out1 = 0;
         linetilde_02_time = 0;
         linetilde_02_keepramp = 0;
         pack_02_in1 = 0;
         pack_02_in2 = 0;
         floatnum_12_input_number = 0;
         floatnum_12_value = 0;
-        expr_22_in1 = 0;
-        expr_22_in2 = 0;
-        expr_22_out1 = 0;
         expr_23_in1 = 0;
-        expr_23_in2 = 1;
+        expr_23_in2 = 0;
         expr_23_out1 = 0;
+        expr_24_in1 = 0;
+        expr_24_in2 = 1;
+        expr_24_out1 = 0;
         scale_03_inlow = 0;
         scale_03_inhigh = 1;
         scale_03_outlow = 0;
@@ -147194,8 +148095,8 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         random_05_limit_setter(random_05_limit);
         random_05_seed = 0;
         param_294_value = 0;
-        ip_11_value = 1;
-        ip_11_impulse = 0;
+        ip_12_value = 1;
+        ip_12_impulse = 0;
         scale_04_inlow = 0;
         scale_04_inhigh = 1;
         scale_04_outlow = 0;
@@ -147226,11 +148127,11 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         linetilde_02_currentValue = 0;
         floatnum_12_stored = 0;
         param_294_lastValue = 0;
-        ip_11_lastIndex = 0;
-        ip_11_lastValue = 0;
-        ip_11_resetCount = 0;
-        ip_11_sigbuf = nullptr;
-        ip_11_setupDone = false;
+        ip_12_lastIndex = 0;
+        ip_12_lastValue = 0;
+        ip_12_resetCount = 0;
+        ip_12_sigbuf = nullptr;
+        ip_12_setupDone = false;
         param_295_lastValue = 0;
         param_296_lastValue = 0;
         stackprotect_count = 0;
@@ -147243,14 +148144,14 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     // member variables
     
         number voice_04_mute_number;
-        number expr_18_in1;
-        number expr_18_in2;
-        number expr_18_out1;
+        number expr_19_in1;
+        number expr_19_in2;
+        number expr_19_out1;
         number toggle_04_value_number;
         number param_291_value;
         number random_04_limit;
         number random_04_seed;
-        number select_04_test1;
+        number select_05_test1;
         number gate_01_onoff;
         number gate_01_out1_number;
         list gate_01_out1_list;
@@ -147262,12 +148163,12 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         number pack_01_in2;
         number floatnum_11_input_number;
         number floatnum_11_value;
-        number expr_19_in1;
-        number expr_19_in2;
-        number expr_19_out1;
         number expr_20_in1;
         number expr_20_in2;
         number expr_20_out1;
+        number expr_21_in1;
+        number expr_21_in2;
+        number expr_21_out1;
         list scale_02_input;
         number scale_02_inlow;
         number scale_02_inhigh;
@@ -147280,10 +148181,10 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         number linetilde_01_keepramp;
         number param_292_value;
         number param_293_value;
-        number expr_21_in1;
-        number expr_21_in2;
-        number expr_21_in3;
-        number expr_21_out1;
+        number expr_22_in1;
+        number expr_22_in2;
+        number expr_22_in3;
+        number expr_22_out1;
         list linetilde_02_segments;
         number linetilde_02_time;
         number linetilde_02_keepramp;
@@ -147291,12 +148192,12 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         number pack_02_in2;
         number floatnum_12_input_number;
         number floatnum_12_value;
-        number expr_22_in1;
-        number expr_22_in2;
-        number expr_22_out1;
         number expr_23_in1;
         number expr_23_in2;
         number expr_23_out1;
+        number expr_24_in1;
+        number expr_24_in2;
+        number expr_24_out1;
         list scale_03_input;
         number scale_03_inlow;
         number scale_03_inhigh;
@@ -147307,8 +148208,8 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         number random_05_limit;
         number random_05_seed;
         number param_294_value;
-        number ip_11_value;
-        number ip_11_impulse;
+        number ip_12_value;
+        number ip_12_impulse;
         list scale_04_input;
         number scale_04_inlow;
         number scale_04_inhigh;
@@ -147344,11 +148245,11 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         number floatnum_12_stored;
         UInt random_05_nz_state[4] = { };
         number param_294_lastValue;
-        SampleIndex ip_11_lastIndex;
-        number ip_11_lastValue;
-        SampleIndex ip_11_resetCount;
-        signal ip_11_sigbuf;
-        bool ip_11_setupDone;
+        SampleIndex ip_12_lastIndex;
+        number ip_12_lastValue;
+        SampleIndex ip_12_resetCount;
+        signal ip_12_sigbuf;
+        bool ip_12_setupDone;
         number param_295_lastValue;
         number param_296_lastValue;
         number stackprotect_count;
@@ -147356,23 +148257,23 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         Int _noteNumber;
         Index isMuted;
         ParameterIndex parameterOffset;
-        RNBOSubpatcher_56* p_06;
-        RNBOSubpatcher_57* p_07;
-        RNBOSubpatcher_58* p_08;
+        RNBOSubpatcher_58* p_06;
+        RNBOSubpatcher_59* p_07;
+        RNBOSubpatcher_60* p_08;
     
 };
 
-class RNBOSubpatcher_75 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_75()
+    RNBOSubpatcher_78()
     {
     }
     
-    ~RNBOSubpatcher_75()
+    ~RNBOSubpatcher_78()
     {
     }
     
@@ -147871,7 +148772,7 @@ class RNBOSubpatcher_75 : public PatcherInterfaceImpl {
             this->param_297_lastValue = this->param_297_value;
         }
     
-        this->expr_24_in1_set(v);
+        this->expr_25_in1_set(v);
     }
     
     void param_298_value_set(number v) {
@@ -147973,7 +148874,7 @@ class RNBOSubpatcher_75 : public PatcherInterfaceImpl {
     
     void voice_05_muteout_set(const list& v) {
         this->getPatcher()->updateTime(this->_currentTime);
-        this->getPatcher()->p_25_mute_set(v);
+        this->getPatcher()->p_26_mute_set(v);
     }
     
     void voice_05_mute_number_set(number v) {
@@ -147981,7 +148882,7 @@ class RNBOSubpatcher_75 : public PatcherInterfaceImpl {
         this->voice_05_muteout_set({this->voice(), v});
     }
     
-    void trigger_16_out2_set(number v) {
+    void trigger_17_out2_set(number v) {
         this->voice_05_mute_number_set(v);
     }
     
@@ -147994,23 +148895,23 @@ class RNBOSubpatcher_75 : public PatcherInterfaceImpl {
         this->voice_05_voicenumber_set(this->voice());
     }
     
-    void trigger_16_out1_bang() {
+    void trigger_17_out1_bang() {
         this->voice_05_voicebang_bang();
     }
     
-    void trigger_16_input_number_set(number v) {
-        this->trigger_16_out2_set(trunc(v));
-        this->trigger_16_out1_bang();
+    void trigger_17_input_number_set(number v) {
+        this->trigger_17_out2_set(trunc(v));
+        this->trigger_17_out1_bang();
     }
     
-    void expr_24_out1_set(number v) {
-        this->expr_24_out1 = v;
-        this->trigger_16_input_number_set(this->expr_24_out1);
+    void expr_25_out1_set(number v) {
+        this->expr_25_out1 = v;
+        this->trigger_17_input_number_set(this->expr_25_out1);
     }
     
-    void expr_24_in1_set(number in1) {
-        this->expr_24_in1 = in1;
-        this->expr_24_out1_set(this->expr_24_in2 - this->expr_24_in1);//#map:traversa/!-_obj-6:1
+    void expr_25_in1_set(number in1) {
+        this->expr_25_in1 = in1;
+        this->expr_25_out1_set(this->expr_25_in2 - this->expr_25_in1);//#map:traversa/!-_obj-6:1
     }
     
     number param_298_value_constrain(number v) const {
@@ -148167,25 +149068,25 @@ class RNBOSubpatcher_75 : public PatcherInterfaceImpl {
     void assign_defaults()
     {
         voice_05_mute_number = 0;
-        expr_24_in1 = 0;
-        expr_24_in2 = 1;
-        expr_24_out1 = 0;
-        toggle_05_value_number = 0;
-        toggle_05_value_number_setter(toggle_05_value_number);
-        param_297_value = 0;
         expr_25_in1 = 0;
         expr_25_in2 = 1;
         expr_25_out1 = 0;
+        toggle_05_value_number = 0;
+        toggle_05_value_number_setter(toggle_05_value_number);
+        param_297_value = 0;
+        expr_26_in1 = 0;
+        expr_26_in2 = 1;
+        expr_26_out1 = 0;
         floatnum_13_input_number = 0;
         floatnum_13_value = 0;
-        expr_26_in1 = 0;
-        expr_26_in2 = 1000;
-        expr_26_out1 = 0;
+        expr_27_in1 = 0;
+        expr_27_in2 = 1000;
+        expr_27_out1 = 0;
         phasor_06_freq = 0;
         floatnum_14_input_number = 0;
         floatnum_14_value = 0;
-        select_05_test1 = 0;
-        select_05_test2 = 1;
+        select_06_test1 = 0;
+        select_06_test2 = 1;
         floatnum_15_input_number = 0;
         floatnum_15_value = 0;
         param_298_value = 200;
@@ -148223,24 +149124,24 @@ class RNBOSubpatcher_75 : public PatcherInterfaceImpl {
     // member variables
     
         number voice_05_mute_number;
-        number expr_24_in1;
-        number expr_24_in2;
-        number expr_24_out1;
-        number toggle_05_value_number;
-        number param_297_value;
         number expr_25_in1;
         number expr_25_in2;
         number expr_25_out1;
-        number floatnum_13_input_number;
-        number floatnum_13_value;
+        number toggle_05_value_number;
+        number param_297_value;
         number expr_26_in1;
         number expr_26_in2;
         number expr_26_out1;
+        number floatnum_13_input_number;
+        number floatnum_13_value;
+        number expr_27_in1;
+        number expr_27_in2;
+        number expr_27_out1;
         number phasor_06_freq;
         number floatnum_14_input_number;
         number floatnum_14_value;
-        number select_05_test1;
-        number select_05_test2;
+        number select_06_test1;
+        number select_06_test2;
         number floatnum_15_input_number;
         number floatnum_15_value;
         number param_298_value;
@@ -148289,23 +149190,24 @@ rnbomatic()
     delete this->p_13;
     delete this->p_14;
     delete this->p_15;
+    delete this->p_16;
     for (int i = 0; i < 1; i++) {
-        delete p_16[i];
+        delete p_17[i];
     }
-    delete this->p_17;
     delete this->p_18;
     delete this->p_19;
     delete this->p_20;
+    delete this->p_21;
     for (int i = 0; i < 1; i++) {
-        delete p_21[i];
+        delete p_22[i];
     }
-    delete this->p_22;
     delete this->p_23;
-    for (int i = 0; i < 1; i++) {
-        delete p_24[i];
-    }
+    delete this->p_24;
     for (int i = 0; i < 1; i++) {
         delete p_25[i];
+    }
+    for (int i = 0; i < 1; i++) {
+        delete p_26[i];
     }
 }
 
@@ -148694,8 +149596,9 @@ void process(
     SampleValue * out64 = (numOutputs >= 64 && outputs[63] ? outputs[63] : this->dummyBuffer);
     const SampleValue * in1 = (numInputs >= 1 && inputs[0] ? inputs[0] : this->zeroBuffer);
     const SampleValue * in2 = (numInputs >= 2 && inputs[1] ? inputs[1] : this->zeroBuffer);
+    this->p_09_perform(n);
 
-    this->p_09_perform(
+    this->p_10_perform(
         in1,
         in2,
         this->signals[0],
@@ -148765,16 +149668,16 @@ void process(
         n
     );
 
-    this->p_13_perform(n);
     this->p_14_perform(n);
     this->p_15_perform(n);
-    this->p_16_perform(this->signals[64], this->signals[65], this->signals[66], n);
-    this->ip_12_perform(this->signals[67], n);
-    this->p_18_perform(n);
+    this->p_16_perform(n);
+    this->p_17_perform(this->signals[64], this->signals[65], this->signals[66], n);
+    this->ip_13_perform(this->signals[67], n);
     this->p_19_perform(n);
     this->p_20_perform(n);
+    this->p_21_perform(n);
 
-    this->p_21_perform(
+    this->p_22_perform(
         this->signals[68],
         this->signals[69],
         this->signals[70],
@@ -148782,9 +149685,9 @@ void process(
         n
     );
 
-    this->p_22_perform(n);
     this->p_23_perform(n);
-    this->p_24_perform(this->signals[72], this->signals[73], this->signals[74], n);
+    this->p_24_perform(n);
+    this->p_25_perform(this->signals[72], this->signals[73], this->signals[74], n);
 
     this->signaladder_01_perform(
         this->signals[64],
@@ -148820,8 +149723,8 @@ void process(
         n
     );
 
-    this->p_11_perform(this->signals[75], this->signals[76], n);
-    this->p_12_perform(this->signals[77], this->signals[76], this->signals[75], n);
+    this->p_12_perform(this->signals[75], this->signals[76], n);
+    this->p_13_perform(this->signals[77], this->signals[76], this->signals[75], n);
 
     this->signaladder_04_perform(
         this->signals[64],
@@ -148905,18 +149808,18 @@ void process(
     );
 
     this->numbertilde_01_perform(this->signals[77], this->dummyBuffer, n);
-    this->snapshot_06_perform(this->signals[77], n);
+    this->snapshot_07_perform(this->signals[77], n);
     this->numbertilde_02_perform(this->signals[74], this->dummyBuffer, n);
-    this->snapshot_07_perform(this->signals[74], n);
+    this->snapshot_08_perform(this->signals[74], n);
     this->numbertilde_03_perform(this->signals[66], this->dummyBuffer, n);
-    this->snapshot_08_perform(this->signals[66], n);
+    this->snapshot_09_perform(this->signals[66], n);
     this->numbertilde_04_perform(this->signals[80], this->dummyBuffer, n);
-    this->snapshot_09_perform(this->signals[80], n);
-    this->p_17_perform(this->signals[81], this->signals[81], n);
-    this->snapshot_05_perform(this->signals[81], n);
+    this->snapshot_10_perform(this->signals[80], n);
+    this->p_18_perform(this->signals[81], this->signals[81], n);
+    this->snapshot_06_perform(this->signals[81], n);
     this->numbertilde_05_perform(this->signals[81], this->dummyBuffer, n);
 
-    this->p_10_perform(
+    this->p_11_perform(
         in1,
         in2,
         this->signals[81],
@@ -149086,10 +149989,10 @@ void process(
     this->metertilde_01_perform(this->signals[73], n);
     this->metertilde_04_perform(this->signals[75], n);
     this->metertilde_03_perform(this->signals[65], n);
-    this->snapshot_10_perform(this->signals[81], n);
-    this->snapshot_03_perform(this->signals[82], n);
-    this->snapshot_04_perform(this->signals[85], n);
-    this->p_25_perform(this->dummyBuffer, this->dummyBuffer, n);
+    this->snapshot_11_perform(this->signals[81], n);
+    this->snapshot_04_perform(this->signals[82], n);
+    this->snapshot_05_perform(this->signals[85], n);
+    this->p_26_perform(this->dummyBuffer, this->dummyBuffer, n);
     this->stackprotect_perform(n);
     this->globaltransport_advance();
     this->audioProcessSampleCount += this->vs;
@@ -149103,7 +150006,7 @@ void prepareToProcess(number sampleRate, Index maxBlockSize, bool force) {
             this->signals[i] = resizeSignal(this->signals[i], this->maxvs, maxBlockSize);
         }
 
-        this->ip_12_sigbuf = resizeSignal(this->ip_12_sigbuf, this->maxvs, maxBlockSize);
+        this->ip_13_sigbuf = resizeSignal(this->ip_13_sigbuf, this->maxvs, maxBlockSize);
         this->globaltransport_tempo = resizeSignal(this->globaltransport_tempo, this->maxvs, maxBlockSize);
         this->globaltransport_state = resizeSignal(this->globaltransport_state, this->maxvs, maxBlockSize);
         this->zeroBuffer = resizeSignal(this->zeroBuffer, this->maxvs, maxBlockSize);
@@ -149122,7 +150025,7 @@ void prepareToProcess(number sampleRate, Index maxBlockSize, bool force) {
         this->invsr = 1 / sampleRate;
     }
 
-    this->ip_12_dspsetup(forceDSPSetup);
+    this->ip_13_dspsetup(forceDSPSetup);
     this->numbertilde_01_dspsetup(forceDSPSetup);
     this->numbertilde_02_dspsetup(forceDSPSetup);
     this->numbertilde_03_dspsetup(forceDSPSetup);
@@ -149140,29 +150043,30 @@ void prepareToProcess(number sampleRate, Index maxBlockSize, bool force) {
     this->p_13->prepareToProcess(sampleRate, maxBlockSize, force);
     this->p_14->prepareToProcess(sampleRate, maxBlockSize, force);
     this->p_15->prepareToProcess(sampleRate, maxBlockSize, force);
+    this->p_16->prepareToProcess(sampleRate, maxBlockSize, force);
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[i]->prepareToProcess(sampleRate, maxBlockSize, force);
+        this->p_17[i]->prepareToProcess(sampleRate, maxBlockSize, force);
     }
 
-    this->p_17->prepareToProcess(sampleRate, maxBlockSize, force);
     this->p_18->prepareToProcess(sampleRate, maxBlockSize, force);
     this->p_19->prepareToProcess(sampleRate, maxBlockSize, force);
     this->p_20->prepareToProcess(sampleRate, maxBlockSize, force);
+    this->p_21->prepareToProcess(sampleRate, maxBlockSize, force);
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->prepareToProcess(sampleRate, maxBlockSize, force);
+        this->p_22[i]->prepareToProcess(sampleRate, maxBlockSize, force);
     }
 
-    this->p_22->prepareToProcess(sampleRate, maxBlockSize, force);
     this->p_23->prepareToProcess(sampleRate, maxBlockSize, force);
-
-    for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->prepareToProcess(sampleRate, maxBlockSize, force);
-    }
+    this->p_24->prepareToProcess(sampleRate, maxBlockSize, force);
 
     for (Index i = 0; i < 1; i++) {
         this->p_25[i]->prepareToProcess(sampleRate, maxBlockSize, force);
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_26[i]->prepareToProcess(sampleRate, maxBlockSize, force);
     }
 
     if (sampleRateChanged)
@@ -149190,180 +150094,200 @@ DataRef* getDataRef(DataRefIndex index)  {
     switch (index) {
     case 0:
         {
-        return addressOf(this->tri_idx);
+        return addressOf(this->subflag);
         break;
         }
     case 1:
         {
-        return addressOf(this->tri_inv);
+        return addressOf(this->tri_idx);
         break;
         }
     case 2:
         {
-        return addressOf(this->pair_idx);
+        return addressOf(this->tri_inv);
         break;
         }
     case 3:
         {
-        return addressOf(this->pair_inv);
+        return addressOf(this->pair_idx);
         break;
         }
     case 4:
         {
-        return addressOf(this->vbap_meta);
+        return addressOf(this->pair_inv);
         break;
         }
     case 5:
         {
-        return addressOf(this->allrad_mtx);
+        return addressOf(this->vbap_meta);
         break;
         }
     case 6:
         {
-        return addressOf(this->hoa_w);
+        return addressOf(this->allrad_mtx);
         break;
         }
     case 7:
         {
-        return addressOf(this->hoa_deg);
+        return addressOf(this->hoa_w);
         break;
         }
     case 8:
         {
-        return addressOf(this->hoa_q);
+        return addressOf(this->hoa_deg);
         break;
         }
     case 9:
         {
-        return addressOf(this->spk_meta);
+        return addressOf(this->hoa_q);
         break;
         }
     case 10:
         {
-        return addressOf(this->gains);
+        return addressOf(this->spk_meta);
         break;
         }
     case 11:
         {
-        return addressOf(this->gdir);
+        return addressOf(this->gains);
         break;
         }
     case 12:
         {
-        return addressOf(this->gains_sm);
+        return addressOf(this->gdir);
         break;
         }
     case 13:
         {
-        return addressOf(this->outacc);
+        return addressOf(this->gains_sm);
         break;
         }
     case 14:
         {
-        return addressOf(this->encY);
+        return addressOf(this->outacc);
         break;
         }
     case 15:
         {
-        return addressOf(this->atrail);
+        return addressOf(this->encY);
         break;
         }
     case 16:
         {
-        return addressOf(this->encT);
+        return addressOf(this->atrail);
         break;
         }
     case 17:
         {
-        return addressOf(this->gsh);
+        return addressOf(this->adep);
         break;
         }
     case 18:
         {
-        return addressOf(this->pdir);
+        return addressOf(this->eprev);
         break;
         }
     case 19:
         {
-        return addressOf(this->pdt);
+        return addressOf(this->hmw);
         break;
         }
     case 20:
         {
-        return addressOf(this->gtgt);
+        return addressOf(this->encT);
         break;
         }
     case 21:
         {
-        return addressOf(this->gage);
+        return addressOf(this->gsh);
         break;
         }
     case 22:
         {
-        return addressOf(this->slsg);
+        return addressOf(this->pdir);
         break;
         }
     case 23:
         {
-        return addressOf(this->slaz);
+        return addressOf(this->pdt);
         break;
         }
     case 24:
         {
-        return addressOf(this->slel);
+        return addressOf(this->gtgt);
         break;
         }
     case 25:
         {
-        return addressOf(this->slag);
+        return addressOf(this->gage);
         break;
         }
     case 26:
         {
-        return addressOf(this->diffusori);
+        return addressOf(this->slsg);
         break;
         }
     case 27:
         {
-        return addressOf(this->active_idx);
+        return addressOf(this->slaz);
         break;
         }
     case 28:
         {
-        return addressOf(this->subset_meta);
+        return addressOf(this->slel);
         break;
         }
     case 29:
         {
-        return addressOf(this->zmins);
+        return addressOf(this->slag);
         break;
         }
     case 30:
         {
-        return addressOf(this->zmaxs);
+        return addressOf(this->diffusori);
         break;
         }
     case 31:
         {
-        return addressOf(this->zelmins);
+        return addressOf(this->active_idx);
         break;
         }
     case 32:
         {
-        return addressOf(this->zelmaxs);
+        return addressOf(this->subset_meta);
         break;
         }
     case 33:
         {
-        return addressOf(this->zwgts);
+        return addressOf(this->zmins);
         break;
         }
     case 34:
         {
-        return addressOf(this->spk_active);
+        return addressOf(this->zmaxs);
         break;
         }
     case 35:
+        {
+        return addressOf(this->zelmins);
+        break;
+        }
+    case 36:
+        {
+        return addressOf(this->zelmaxs);
+        break;
+        }
+    case 37:
+        {
+        return addressOf(this->zwgts);
+        break;
+        }
+    case 38:
+        {
+        return addressOf(this->spk_active);
+        break;
+        }
+    case 39:
         {
         return addressOf(this->RNBODefaultSinus);
         break;
@@ -149376,7 +150300,7 @@ DataRef* getDataRef(DataRefIndex index)  {
 }
 
 DataRefIndex getNumDataRefs() const {
-    return 36;
+    return 40;
 }
 
 void fillRNBODefaultSinus(DataRef& ref) {
@@ -149391,7 +150315,7 @@ void fillRNBODefaultSinus(DataRef& ref) {
 
 void fillDataRef(DataRefIndex index, DataRef& ref) {
     switch (index) {
-    case 35:
+    case 39:
         {
         this->fillRNBODefaultSinus(ref);
         break;
@@ -149407,138 +150331,154 @@ void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
     this->updateTime(time);
 
     if (index == 0) {
-        this->gen_03_tri_idx = new Float32Buffer(this->tri_idx);
+        this->gen_03_subflag = new Float32Buffer(this->subflag);
     }
 
     if (index == 1) {
-        this->gen_03_tri_inv = new Float32Buffer(this->tri_inv);
+        this->gen_03_tri_idx = new Float32Buffer(this->tri_idx);
     }
 
     if (index == 2) {
-        this->gen_03_pair_idx = new Float32Buffer(this->pair_idx);
+        this->gen_03_tri_inv = new Float32Buffer(this->tri_inv);
     }
 
     if (index == 3) {
-        this->gen_03_pair_inv = new Float32Buffer(this->pair_inv);
+        this->gen_03_pair_idx = new Float32Buffer(this->pair_idx);
     }
 
     if (index == 4) {
-        this->gen_03_vbap_meta = new Float32Buffer(this->vbap_meta);
+        this->gen_03_pair_inv = new Float32Buffer(this->pair_inv);
     }
 
     if (index == 5) {
-        this->gen_03_allrad_mtx = new Float32Buffer(this->allrad_mtx);
+        this->gen_03_vbap_meta = new Float32Buffer(this->vbap_meta);
     }
 
     if (index == 6) {
-        this->gen_03_hoa_w = new Float32Buffer(this->hoa_w);
+        this->gen_03_allrad_mtx = new Float32Buffer(this->allrad_mtx);
     }
 
     if (index == 7) {
-        this->gen_03_hoa_deg = new Float32Buffer(this->hoa_deg);
+        this->gen_03_hoa_w = new Float32Buffer(this->hoa_w);
     }
 
     if (index == 8) {
-        this->gen_03_hoa_q = new Float32Buffer(this->hoa_q);
+        this->gen_03_hoa_deg = new Float32Buffer(this->hoa_deg);
     }
 
     if (index == 9) {
-        this->gen_03_spk_meta = new Float32Buffer(this->spk_meta);
+        this->gen_03_hoa_q = new Float32Buffer(this->hoa_q);
     }
 
     if (index == 10) {
-        this->gen_03_gains = new Float64Buffer(this->gains);
+        this->gen_03_spk_meta = new Float32Buffer(this->spk_meta);
     }
 
     if (index == 11) {
-        this->gen_03_gdir = new Float64Buffer(this->gdir);
+        this->gen_03_gains = new Float64Buffer(this->gains);
     }
 
     if (index == 12) {
-        this->gen_03_gains_sm = new Float64Buffer(this->gains_sm);
+        this->gen_03_gdir = new Float64Buffer(this->gdir);
     }
 
     if (index == 13) {
-        this->gen_03_outacc = new Float64Buffer(this->outacc);
+        this->gen_03_gains_sm = new Float64Buffer(this->gains_sm);
     }
 
     if (index == 14) {
-        this->gen_03_encY = new Float64Buffer(this->encY);
+        this->gen_03_outacc = new Float64Buffer(this->outacc);
     }
 
     if (index == 15) {
-        this->gen_03_atrail = new Float64Buffer(this->atrail);
+        this->gen_03_encY = new Float64Buffer(this->encY);
     }
 
     if (index == 16) {
-        this->gen_03_encT = new Float64Buffer(this->encT);
+        this->gen_03_atrail = new Float64Buffer(this->atrail);
     }
 
     if (index == 17) {
-        this->gen_03_gsh = new Float64Buffer(this->gsh);
+        this->gen_03_adep = new Float64Buffer(this->adep);
     }
 
     if (index == 18) {
-        this->gen_03_pdir = new Float64Buffer(this->pdir);
+        this->gen_03_eprev = new Float64Buffer(this->eprev);
     }
 
     if (index == 19) {
-        this->gen_03_pdt = new Float64Buffer(this->pdt);
+        this->gen_03_hmw = new Float64Buffer(this->hmw);
     }
 
     if (index == 20) {
-        this->gen_03_gtgt = new Float64Buffer(this->gtgt);
+        this->gen_03_encT = new Float64Buffer(this->encT);
     }
 
     if (index == 21) {
-        this->gen_03_gage = new Float64Buffer(this->gage);
+        this->gen_03_gsh = new Float64Buffer(this->gsh);
     }
 
     if (index == 22) {
-        this->gen_03_slsg = new Float64Buffer(this->slsg);
+        this->gen_03_pdir = new Float64Buffer(this->pdir);
     }
 
     if (index == 23) {
-        this->gen_03_slaz = new Float64Buffer(this->slaz);
+        this->gen_03_pdt = new Float64Buffer(this->pdt);
     }
 
     if (index == 24) {
-        this->gen_03_slel = new Float64Buffer(this->slel);
+        this->gen_03_gtgt = new Float64Buffer(this->gtgt);
     }
 
     if (index == 25) {
-        this->gen_03_slag = new Float64Buffer(this->slag);
+        this->gen_03_gage = new Float64Buffer(this->gage);
     }
 
     if (index == 26) {
-        this->gen_04_diffusori = new Float32Buffer(this->diffusori);
+        this->gen_03_slsg = new Float64Buffer(this->slsg);
     }
 
     if (index == 27) {
-        this->gen_04_active_idx = new Float32Buffer(this->active_idx);
+        this->gen_03_slaz = new Float64Buffer(this->slaz);
     }
 
     if (index == 28) {
-        this->gen_04_subset_meta = new Float32Buffer(this->subset_meta);
+        this->gen_03_slel = new Float64Buffer(this->slel);
     }
 
     if (index == 29) {
-        this->gen_04_zmins = new Float64Buffer(this->zmins);
+        this->gen_03_slag = new Float64Buffer(this->slag);
     }
 
     if (index == 30) {
-        this->gen_04_zmaxs = new Float64Buffer(this->zmaxs);
+        this->gen_04_diffusori = new Float32Buffer(this->diffusori);
     }
 
     if (index == 31) {
-        this->gen_04_zelmins = new Float64Buffer(this->zelmins);
+        this->gen_04_active_idx = new Float32Buffer(this->active_idx);
     }
 
     if (index == 32) {
-        this->gen_04_zelmaxs = new Float64Buffer(this->zelmaxs);
+        this->gen_04_subset_meta = new Float32Buffer(this->subset_meta);
     }
 
     if (index == 33) {
+        this->gen_04_zmins = new Float64Buffer(this->zmins);
+    }
+
+    if (index == 34) {
+        this->gen_04_zmaxs = new Float64Buffer(this->zmaxs);
+    }
+
+    if (index == 35) {
+        this->gen_04_zelmins = new Float64Buffer(this->zelmins);
+    }
+
+    if (index == 36) {
+        this->gen_04_zelmaxs = new Float64Buffer(this->zelmaxs);
+    }
+
+    if (index == 37) {
         this->gen_04_zwgts = new Float64Buffer(this->zwgts);
     }
 
@@ -149549,33 +150489,35 @@ void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
     this->p_13->processDataViewUpdate(index, time);
     this->p_14->processDataViewUpdate(index, time);
     this->p_15->processDataViewUpdate(index, time);
+    this->p_16->processDataViewUpdate(index, time);
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[i]->processDataViewUpdate(index, time);
+        this->p_17[i]->processDataViewUpdate(index, time);
     }
 
-    this->p_17->processDataViewUpdate(index, time);
     this->p_18->processDataViewUpdate(index, time);
     this->p_19->processDataViewUpdate(index, time);
     this->p_20->processDataViewUpdate(index, time);
+    this->p_21->processDataViewUpdate(index, time);
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->processDataViewUpdate(index, time);
+        this->p_22[i]->processDataViewUpdate(index, time);
     }
 
-    this->p_22->processDataViewUpdate(index, time);
     this->p_23->processDataViewUpdate(index, time);
-
-    for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->processDataViewUpdate(index, time);
-    }
+    this->p_24->processDataViewUpdate(index, time);
 
     for (Index i = 0; i < 1; i++) {
         this->p_25[i]->processDataViewUpdate(index, time);
     }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_26[i]->processDataViewUpdate(index, time);
+    }
 }
 
 void initialize() {
+    this->subflag = initDataRef("subflag", false, nullptr, "buffer~");
     this->tri_idx = initDataRef("tri_idx", false, nullptr, "buffer~");
     this->tri_inv = initDataRef("tri_inv", false, nullptr, "buffer~");
     this->pair_idx = initDataRef("pair_idx", false, nullptr, "buffer~");
@@ -149592,6 +150534,9 @@ void initialize() {
     this->outacc = initDataRef("outacc", true, nullptr, "buffer~");
     this->encY = initDataRef("encY", true, nullptr, "buffer~");
     this->atrail = initDataRef("atrail", true, nullptr, "buffer~");
+    this->adep = initDataRef("adep", true, nullptr, "buffer~");
+    this->eprev = initDataRef("eprev", true, nullptr, "buffer~");
+    this->hmw = initDataRef("hmw", true, nullptr, "buffer~");
     this->encT = initDataRef("encT", true, nullptr, "buffer~");
     this->gsh = initDataRef("gsh", true, nullptr, "buffer~");
     this->pdir = initDataRef("pdir", true, nullptr, "buffer~");
@@ -149614,76 +150559,84 @@ void initialize() {
     this->RNBODefaultSinus = initDataRef("RNBODefaultSinus", true, nullptr, "buffer~");
     this->assign_defaults();
     this->setState();
-    this->tri_idx->setIndex(0);
+    this->subflag->setIndex(0);
+    this->gen_03_subflag = new Float32Buffer(this->subflag);
+    this->tri_idx->setIndex(1);
     this->gen_03_tri_idx = new Float32Buffer(this->tri_idx);
-    this->tri_inv->setIndex(1);
+    this->tri_inv->setIndex(2);
     this->gen_03_tri_inv = new Float32Buffer(this->tri_inv);
-    this->pair_idx->setIndex(2);
+    this->pair_idx->setIndex(3);
     this->gen_03_pair_idx = new Float32Buffer(this->pair_idx);
-    this->pair_inv->setIndex(3);
+    this->pair_inv->setIndex(4);
     this->gen_03_pair_inv = new Float32Buffer(this->pair_inv);
-    this->vbap_meta->setIndex(4);
+    this->vbap_meta->setIndex(5);
     this->gen_03_vbap_meta = new Float32Buffer(this->vbap_meta);
-    this->allrad_mtx->setIndex(5);
+    this->allrad_mtx->setIndex(6);
     this->gen_03_allrad_mtx = new Float32Buffer(this->allrad_mtx);
-    this->hoa_w->setIndex(6);
+    this->hoa_w->setIndex(7);
     this->gen_03_hoa_w = new Float32Buffer(this->hoa_w);
-    this->hoa_deg->setIndex(7);
+    this->hoa_deg->setIndex(8);
     this->gen_03_hoa_deg = new Float32Buffer(this->hoa_deg);
-    this->hoa_q->setIndex(8);
+    this->hoa_q->setIndex(9);
     this->gen_03_hoa_q = new Float32Buffer(this->hoa_q);
-    this->spk_meta->setIndex(9);
+    this->spk_meta->setIndex(10);
     this->gen_03_spk_meta = new Float32Buffer(this->spk_meta);
-    this->gains->setIndex(10);
+    this->gains->setIndex(11);
     this->gen_03_gains = new Float64Buffer(this->gains);
-    this->gdir->setIndex(11);
+    this->gdir->setIndex(12);
     this->gen_03_gdir = new Float64Buffer(this->gdir);
-    this->gains_sm->setIndex(12);
+    this->gains_sm->setIndex(13);
     this->gen_03_gains_sm = new Float64Buffer(this->gains_sm);
-    this->outacc->setIndex(13);
+    this->outacc->setIndex(14);
     this->gen_03_outacc = new Float64Buffer(this->outacc);
-    this->encY->setIndex(14);
+    this->encY->setIndex(15);
     this->gen_03_encY = new Float64Buffer(this->encY);
-    this->atrail->setIndex(15);
+    this->atrail->setIndex(16);
     this->gen_03_atrail = new Float64Buffer(this->atrail);
-    this->encT->setIndex(16);
+    this->adep->setIndex(17);
+    this->gen_03_adep = new Float64Buffer(this->adep);
+    this->eprev->setIndex(18);
+    this->gen_03_eprev = new Float64Buffer(this->eprev);
+    this->hmw->setIndex(19);
+    this->gen_03_hmw = new Float64Buffer(this->hmw);
+    this->encT->setIndex(20);
     this->gen_03_encT = new Float64Buffer(this->encT);
-    this->gsh->setIndex(17);
+    this->gsh->setIndex(21);
     this->gen_03_gsh = new Float64Buffer(this->gsh);
-    this->pdir->setIndex(18);
+    this->pdir->setIndex(22);
     this->gen_03_pdir = new Float64Buffer(this->pdir);
-    this->pdt->setIndex(19);
+    this->pdt->setIndex(23);
     this->gen_03_pdt = new Float64Buffer(this->pdt);
-    this->gtgt->setIndex(20);
+    this->gtgt->setIndex(24);
     this->gen_03_gtgt = new Float64Buffer(this->gtgt);
-    this->gage->setIndex(21);
+    this->gage->setIndex(25);
     this->gen_03_gage = new Float64Buffer(this->gage);
-    this->slsg->setIndex(22);
+    this->slsg->setIndex(26);
     this->gen_03_slsg = new Float64Buffer(this->slsg);
-    this->slaz->setIndex(23);
+    this->slaz->setIndex(27);
     this->gen_03_slaz = new Float64Buffer(this->slaz);
-    this->slel->setIndex(24);
+    this->slel->setIndex(28);
     this->gen_03_slel = new Float64Buffer(this->slel);
-    this->slag->setIndex(25);
+    this->slag->setIndex(29);
     this->gen_03_slag = new Float64Buffer(this->slag);
-    this->diffusori->setIndex(26);
+    this->diffusori->setIndex(30);
     this->gen_04_diffusori = new Float32Buffer(this->diffusori);
-    this->active_idx->setIndex(27);
+    this->active_idx->setIndex(31);
     this->gen_04_active_idx = new Float32Buffer(this->active_idx);
-    this->subset_meta->setIndex(28);
+    this->subset_meta->setIndex(32);
     this->gen_04_subset_meta = new Float32Buffer(this->subset_meta);
-    this->zmins->setIndex(29);
+    this->zmins->setIndex(33);
     this->gen_04_zmins = new Float64Buffer(this->zmins);
-    this->zmaxs->setIndex(30);
+    this->zmaxs->setIndex(34);
     this->gen_04_zmaxs = new Float64Buffer(this->zmaxs);
-    this->zelmins->setIndex(31);
+    this->zelmins->setIndex(35);
     this->gen_04_zelmins = new Float64Buffer(this->zelmins);
-    this->zelmaxs->setIndex(32);
+    this->zelmaxs->setIndex(36);
     this->gen_04_zelmaxs = new Float64Buffer(this->zelmaxs);
-    this->zwgts->setIndex(33);
+    this->zwgts->setIndex(37);
     this->gen_04_zwgts = new Float64Buffer(this->zwgts);
-    this->spk_active->setIndex(34);
-    this->RNBODefaultSinus->setIndex(35);
+    this->spk_active->setIndex(38);
+    this->RNBODefaultSinus->setIndex(39);
     this->initializeObjects();
     this->allocateDataRefs();
     this->startup();
@@ -149710,29 +150663,30 @@ void processTempoEvent(MillisecondTime time, Tempo tempo) {
         this->p_13->processTempoEvent(time, tempo);
         this->p_14->processTempoEvent(time, tempo);
         this->p_15->processTempoEvent(time, tempo);
+        this->p_16->processTempoEvent(time, tempo);
 
         for (Index i = 0; i < 1; i++) {
-            this->p_16[i]->processTempoEvent(time, tempo);
+            this->p_17[i]->processTempoEvent(time, tempo);
         }
 
-        this->p_17->processTempoEvent(time, tempo);
         this->p_18->processTempoEvent(time, tempo);
         this->p_19->processTempoEvent(time, tempo);
         this->p_20->processTempoEvent(time, tempo);
+        this->p_21->processTempoEvent(time, tempo);
 
         for (Index i = 0; i < 1; i++) {
-            this->p_21[i]->processTempoEvent(time, tempo);
+            this->p_22[i]->processTempoEvent(time, tempo);
         }
 
-        this->p_22->processTempoEvent(time, tempo);
         this->p_23->processTempoEvent(time, tempo);
-
-        for (Index i = 0; i < 1; i++) {
-            this->p_24[i]->processTempoEvent(time, tempo);
-        }
+        this->p_24->processTempoEvent(time, tempo);
 
         for (Index i = 0; i < 1; i++) {
             this->p_25[i]->processTempoEvent(time, tempo);
+        }
+
+        for (Index i = 0; i < 1; i++) {
+            this->p_26[i]->processTempoEvent(time, tempo);
         }
     }
 }
@@ -149748,29 +150702,30 @@ void processTransportEvent(MillisecondTime time, TransportState state) {
         this->p_13->processTransportEvent(time, state);
         this->p_14->processTransportEvent(time, state);
         this->p_15->processTransportEvent(time, state);
+        this->p_16->processTransportEvent(time, state);
 
         for (Index i = 0; i < 1; i++) {
-            this->p_16[i]->processTransportEvent(time, state);
+            this->p_17[i]->processTransportEvent(time, state);
         }
 
-        this->p_17->processTransportEvent(time, state);
         this->p_18->processTransportEvent(time, state);
         this->p_19->processTransportEvent(time, state);
         this->p_20->processTransportEvent(time, state);
+        this->p_21->processTransportEvent(time, state);
 
         for (Index i = 0; i < 1; i++) {
-            this->p_21[i]->processTransportEvent(time, state);
+            this->p_22[i]->processTransportEvent(time, state);
         }
 
-        this->p_22->processTransportEvent(time, state);
         this->p_23->processTransportEvent(time, state);
-
-        for (Index i = 0; i < 1; i++) {
-            this->p_24[i]->processTransportEvent(time, state);
-        }
+        this->p_24->processTransportEvent(time, state);
 
         for (Index i = 0; i < 1; i++) {
             this->p_25[i]->processTransportEvent(time, state);
+        }
+
+        for (Index i = 0; i < 1; i++) {
+            this->p_26[i]->processTransportEvent(time, state);
         }
     }
 }
@@ -149786,29 +150741,30 @@ void processBeatTimeEvent(MillisecondTime time, BeatTime beattime) {
         this->p_13->processBeatTimeEvent(time, beattime);
         this->p_14->processBeatTimeEvent(time, beattime);
         this->p_15->processBeatTimeEvent(time, beattime);
+        this->p_16->processBeatTimeEvent(time, beattime);
 
         for (Index i = 0; i < 1; i++) {
-            this->p_16[i]->processBeatTimeEvent(time, beattime);
+            this->p_17[i]->processBeatTimeEvent(time, beattime);
         }
 
-        this->p_17->processBeatTimeEvent(time, beattime);
         this->p_18->processBeatTimeEvent(time, beattime);
         this->p_19->processBeatTimeEvent(time, beattime);
         this->p_20->processBeatTimeEvent(time, beattime);
+        this->p_21->processBeatTimeEvent(time, beattime);
 
         for (Index i = 0; i < 1; i++) {
-            this->p_21[i]->processBeatTimeEvent(time, beattime);
+            this->p_22[i]->processBeatTimeEvent(time, beattime);
         }
 
-        this->p_22->processBeatTimeEvent(time, beattime);
         this->p_23->processBeatTimeEvent(time, beattime);
-
-        for (Index i = 0; i < 1; i++) {
-            this->p_24[i]->processBeatTimeEvent(time, beattime);
-        }
+        this->p_24->processBeatTimeEvent(time, beattime);
 
         for (Index i = 0; i < 1; i++) {
             this->p_25[i]->processBeatTimeEvent(time, beattime);
+        }
+
+        for (Index i = 0; i < 1; i++) {
+            this->p_26[i]->processBeatTimeEvent(time, beattime);
         }
     }
 }
@@ -149824,29 +150780,30 @@ void processTimeSignatureEvent(MillisecondTime time, int numerator, int denomina
         this->p_13->processTimeSignatureEvent(time, numerator, denominator);
         this->p_14->processTimeSignatureEvent(time, numerator, denominator);
         this->p_15->processTimeSignatureEvent(time, numerator, denominator);
+        this->p_16->processTimeSignatureEvent(time, numerator, denominator);
 
         for (Index i = 0; i < 1; i++) {
-            this->p_16[i]->processTimeSignatureEvent(time, numerator, denominator);
+            this->p_17[i]->processTimeSignatureEvent(time, numerator, denominator);
         }
 
-        this->p_17->processTimeSignatureEvent(time, numerator, denominator);
         this->p_18->processTimeSignatureEvent(time, numerator, denominator);
         this->p_19->processTimeSignatureEvent(time, numerator, denominator);
         this->p_20->processTimeSignatureEvent(time, numerator, denominator);
+        this->p_21->processTimeSignatureEvent(time, numerator, denominator);
 
         for (Index i = 0; i < 1; i++) {
-            this->p_21[i]->processTimeSignatureEvent(time, numerator, denominator);
+            this->p_22[i]->processTimeSignatureEvent(time, numerator, denominator);
         }
 
-        this->p_22->processTimeSignatureEvent(time, numerator, denominator);
         this->p_23->processTimeSignatureEvent(time, numerator, denominator);
-
-        for (Index i = 0; i < 1; i++) {
-            this->p_24[i]->processTimeSignatureEvent(time, numerator, denominator);
-        }
+        this->p_24->processTimeSignatureEvent(time, numerator, denominator);
 
         for (Index i = 0; i < 1; i++) {
             this->p_25[i]->processTimeSignatureEvent(time, numerator, denominator);
+        }
+
+        for (Index i = 0; i < 1; i++) {
+            this->p_26[i]->processTimeSignatureEvent(time, numerator, denominator);
         }
     }
 }
@@ -149862,29 +150819,30 @@ void processBBUEvent(MillisecondTime time, number bars, number beats, number uni
         this->p_13->processBBUEvent(time, bars, beats, units);
         this->p_14->processBBUEvent(time, bars, beats, units);
         this->p_15->processBBUEvent(time, bars, beats, units);
+        this->p_16->processBBUEvent(time, bars, beats, units);
 
         for (Index i = 0; i < 1; i++) {
-            this->p_16[i]->processBBUEvent(time, bars, beats, units);
+            this->p_17[i]->processBBUEvent(time, bars, beats, units);
         }
 
-        this->p_17->processBBUEvent(time, bars, beats, units);
         this->p_18->processBBUEvent(time, bars, beats, units);
         this->p_19->processBBUEvent(time, bars, beats, units);
         this->p_20->processBBUEvent(time, bars, beats, units);
+        this->p_21->processBBUEvent(time, bars, beats, units);
 
         for (Index i = 0; i < 1; i++) {
-            this->p_21[i]->processBBUEvent(time, bars, beats, units);
+            this->p_22[i]->processBBUEvent(time, bars, beats, units);
         }
 
-        this->p_22->processBBUEvent(time, bars, beats, units);
         this->p_23->processBBUEvent(time, bars, beats, units);
-
-        for (Index i = 0; i < 1; i++) {
-            this->p_24[i]->processBBUEvent(time, bars, beats, units);
-        }
+        this->p_24->processBBUEvent(time, bars, beats, units);
 
         for (Index i = 0; i < 1; i++) {
             this->p_25[i]->processBBUEvent(time, bars, beats, units);
+        }
+
+        for (Index i = 0; i < 1; i++) {
+            this->p_26[i]->processBBUEvent(time, bars, beats, units);
         }
     }
 }
@@ -149896,91 +150854,95 @@ Index getPatcherSerial() const {
 void getState(PatcherStateInterface& ) {}
 
 void setState() {
-    this->p_09 = new RNBOSubpatcher_59();
+    this->p_09 = new RNBOSubpatcher_61();
     this->p_09->setEngineAndPatcher(this->getEngine(), this);
     this->p_09->initialize();
     this->p_09->setParameterOffset(this->getParameterOffset(this->p_09));
-    this->p_10 = new RNBOSubpatcher_60();
+    this->p_10 = new RNBOSubpatcher_62();
     this->p_10->setEngineAndPatcher(this->getEngine(), this);
     this->p_10->initialize();
     this->p_10->setParameterOffset(this->getParameterOffset(this->p_10));
-    this->p_11 = new RNBOSubpatcher_61();
+    this->p_11 = new RNBOSubpatcher_63();
     this->p_11->setEngineAndPatcher(this->getEngine(), this);
     this->p_11->initialize();
     this->p_11->setParameterOffset(this->getParameterOffset(this->p_11));
-    this->p_12 = new RNBOSubpatcher_62();
+    this->p_12 = new RNBOSubpatcher_64();
     this->p_12->setEngineAndPatcher(this->getEngine(), this);
     this->p_12->initialize();
     this->p_12->setParameterOffset(this->getParameterOffset(this->p_12));
-    this->p_13 = new RNBOSubpatcher_63();
+    this->p_13 = new RNBOSubpatcher_65();
     this->p_13->setEngineAndPatcher(this->getEngine(), this);
     this->p_13->initialize();
     this->p_13->setParameterOffset(this->getParameterOffset(this->p_13));
-    this->p_14 = new RNBOSubpatcher_64();
+    this->p_14 = new RNBOSubpatcher_66();
     this->p_14->setEngineAndPatcher(this->getEngine(), this);
     this->p_14->initialize();
     this->p_14->setParameterOffset(this->getParameterOffset(this->p_14));
-    this->p_15 = new RNBOSubpatcher_65();
+    this->p_15 = new RNBOSubpatcher_67();
     this->p_15->setEngineAndPatcher(this->getEngine(), this);
     this->p_15->initialize();
     this->p_15->setParameterOffset(this->getParameterOffset(this->p_15));
+    this->p_16 = new RNBOSubpatcher_68();
+    this->p_16->setEngineAndPatcher(this->getEngine(), this);
+    this->p_16->initialize();
+    this->p_16->setParameterOffset(this->getParameterOffset(this->p_16));
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[(Index)i] = new RNBOSubpatcher_66();
-        this->p_16[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
-        this->p_16[(Index)i]->initialize();
-        this->p_16[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_16[0]));
-        this->p_16[(Index)i]->setVoiceIndex(i + 1);
+        this->p_17[(Index)i] = new RNBOSubpatcher_69();
+        this->p_17[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
+        this->p_17[(Index)i]->initialize();
+        this->p_17[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_17[0]));
+        this->p_17[(Index)i]->setVoiceIndex(i + 1);
     }
 
-    this->p_17 = new RNBOSubpatcher_67();
-    this->p_17->setEngineAndPatcher(this->getEngine(), this);
-    this->p_17->initialize();
-    this->p_17->setParameterOffset(this->getParameterOffset(this->p_17));
-    this->p_18 = new RNBOSubpatcher_68();
+    this->p_18 = new RNBOSubpatcher_70();
     this->p_18->setEngineAndPatcher(this->getEngine(), this);
     this->p_18->initialize();
     this->p_18->setParameterOffset(this->getParameterOffset(this->p_18));
-    this->p_19 = new RNBOSubpatcher_69();
+    this->p_19 = new RNBOSubpatcher_71();
     this->p_19->setEngineAndPatcher(this->getEngine(), this);
     this->p_19->initialize();
     this->p_19->setParameterOffset(this->getParameterOffset(this->p_19));
-    this->p_20 = new RNBOSubpatcher_70();
+    this->p_20 = new RNBOSubpatcher_72();
     this->p_20->setEngineAndPatcher(this->getEngine(), this);
     this->p_20->initialize();
     this->p_20->setParameterOffset(this->getParameterOffset(this->p_20));
+    this->p_21 = new RNBOSubpatcher_73();
+    this->p_21->setEngineAndPatcher(this->getEngine(), this);
+    this->p_21->initialize();
+    this->p_21->setParameterOffset(this->getParameterOffset(this->p_21));
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[(Index)i] = new RNBOSubpatcher_71();
-        this->p_21[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
-        this->p_21[(Index)i]->initialize();
-        this->p_21[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_21[0]));
-        this->p_21[(Index)i]->setVoiceIndex(i + 1);
+        this->p_22[(Index)i] = new RNBOSubpatcher_74();
+        this->p_22[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
+        this->p_22[(Index)i]->initialize();
+        this->p_22[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_22[0]));
+        this->p_22[(Index)i]->setVoiceIndex(i + 1);
     }
 
-    this->p_22 = new RNBOSubpatcher_72();
-    this->p_22->setEngineAndPatcher(this->getEngine(), this);
-    this->p_22->initialize();
-    this->p_22->setParameterOffset(this->getParameterOffset(this->p_22));
-    this->p_23 = new RNBOSubpatcher_73();
+    this->p_23 = new RNBOSubpatcher_75();
     this->p_23->setEngineAndPatcher(this->getEngine(), this);
     this->p_23->initialize();
     this->p_23->setParameterOffset(this->getParameterOffset(this->p_23));
+    this->p_24 = new RNBOSubpatcher_76();
+    this->p_24->setEngineAndPatcher(this->getEngine(), this);
+    this->p_24->initialize();
+    this->p_24->setParameterOffset(this->getParameterOffset(this->p_24));
 
     for (Index i = 0; i < 1; i++) {
-        this->p_24[(Index)i] = new RNBOSubpatcher_74();
-        this->p_24[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
-        this->p_24[(Index)i]->initialize();
-        this->p_24[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_24[0]));
-        this->p_24[(Index)i]->setVoiceIndex(i + 1);
-    }
-
-    for (Index i = 0; i < 1; i++) {
-        this->p_25[(Index)i] = new RNBOSubpatcher_75();
+        this->p_25[(Index)i] = new RNBOSubpatcher_77();
         this->p_25[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
         this->p_25[(Index)i]->initialize();
         this->p_25[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_25[0]));
         this->p_25[(Index)i]->setVoiceIndex(i + 1);
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_26[(Index)i] = new RNBOSubpatcher_78();
+        this->p_26[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
+        this->p_26[(Index)i]->initialize();
+        this->p_26[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_26[0]));
+        this->p_26[(Index)i]->setVoiceIndex(i + 1);
     }
 }
 
@@ -150046,33 +151008,34 @@ void getPreset(PatcherStateInterface& preset) {
     this->gen_04_param_test_zones_rndon_getPresetValue(getSubState(preset, "test_zones/rndon"));
     this->gen_04_param_test_zones_sweepmode_getPresetValue(getSubState(preset, "test_zones/sweepmode"));
     this->gen_04_param_test_zones_tilt_getPresetValue(getSubState(preset, "test_zones/tilt"));
-    this->p_09->getPreset(getSubState(getSubState(preset, "__sps"), "sub"));
-    this->p_10->getPreset(getSubState(getSubState(preset, "__sps"), "interp"));
-    this->p_11->getPreset(getSubState(getSubState(preset, "__sps"), "setTestine"));
-    this->p_12->getPreset(getSubState(getSubState(preset, "__sps"), "testine"));
-    this->p_13->getPreset(getSubState(getSubState(preset, "__sps"), "memoria_allra"));
-    this->p_14->getPreset(getSubState(getSubState(preset, "__sps"), "memoria_vbap"));
-    this->p_15->getPreset(getSubState(getSubState(preset, "__sps"), "memoria_spk"));
+    this->p_09->getPreset(getSubState(getSubState(preset, "__sps"), "suboff"));
+    this->p_10->getPreset(getSubState(getSubState(preset, "__sps"), "sub"));
+    this->p_11->getPreset(getSubState(getSubState(preset, "__sps"), "interp"));
+    this->p_12->getPreset(getSubState(getSubState(preset, "__sps"), "setTestine"));
+    this->p_13->getPreset(getSubState(getSubState(preset, "__sps"), "testine"));
+    this->p_14->getPreset(getSubState(getSubState(preset, "__sps"), "memoria_allra"));
+    this->p_15->getPreset(getSubState(getSubState(preset, "__sps"), "memoria_vbap"));
+    this->p_16->getPreset(getSubState(getSubState(preset, "__sps"), "memoria_spk"));
 
     for (Index i = 0; i < 1; i++)
-        this->p_16[i]->getPreset(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i));
+        this->p_17[i]->getPreset(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i));
 
-    this->p_17->getPreset(getSubState(getSubState(preset, "__sps"), "dummy"));
-    this->p_18->getPreset(getSubState(getSubState(preset, "__sps"), "subset_params"));
-    this->p_19->getPreset(getSubState(getSubState(preset, "__sps"), "subset_manager"));
-    this->p_20->getPreset(getSubState(getSubState(preset, "__sps"), "precompute_vbap"));
-
-    for (Index i = 0; i < 1; i++)
-        this->p_21[i]->getPreset(getSubStateAt(getSubState(preset, "__sps"), "aleatorio", i));
-
-    this->p_22->getPreset(getSubState(getSubState(preset, "__sps"), "scrivi_diffusori"));
-    this->p_23->getPreset(getSubState(getSubState(preset, "__sps"), "spk_parameters"));
+    this->p_18->getPreset(getSubState(getSubState(preset, "__sps"), "dummy"));
+    this->p_19->getPreset(getSubState(getSubState(preset, "__sps"), "subset_params"));
+    this->p_20->getPreset(getSubState(getSubState(preset, "__sps"), "subset_manager"));
+    this->p_21->getPreset(getSubState(getSubState(preset, "__sps"), "precompute_vbap"));
 
     for (Index i = 0; i < 1; i++)
-        this->p_24[i]->getPreset(getSubStateAt(getSubState(preset, "__sps"), "segmento", i));
+        this->p_22[i]->getPreset(getSubStateAt(getSubState(preset, "__sps"), "aleatorio", i));
+
+    this->p_23->getPreset(getSubState(getSubState(preset, "__sps"), "scrivi_diffusori"));
+    this->p_24->getPreset(getSubState(getSubState(preset, "__sps"), "spk_parameters"));
 
     for (Index i = 0; i < 1; i++)
-        this->p_25[i]->getPreset(getSubStateAt(getSubState(preset, "__sps"), "traversa", i));
+        this->p_25[i]->getPreset(getSubStateAt(getSubState(preset, "__sps"), "segmento", i));
+
+    for (Index i = 0; i < 1; i++)
+        this->p_26[i]->getPreset(getSubStateAt(getSubState(preset, "__sps"), "traversa", i));
 }
 
 void setPreset(MillisecondTime time, PatcherStateInterface& preset) {
@@ -150137,1190 +151100,1190 @@ void setPreset(MillisecondTime time, PatcherStateInterface& preset) {
     this->gen_04_param_test_zones_rndon_setPresetValue(getSubState(preset, "test_zones/rndon"));
     this->gen_04_param_test_zones_sweepmode_setPresetValue(getSubState(preset, "test_zones/sweepmode"));
     this->gen_04_param_test_zones_tilt_setPresetValue(getSubState(preset, "test_zones/tilt"));
-    this->p_09->param_01_setPresetValue(getSubState(getSubState(getSubState(preset, "__sps"), "sub"), "sub_send"));
-    this->p_09->param_02_setPresetValue(getSubState(getSubState(getSubState(preset, "__sps"), "sub"), "sub_chan"));
+    this->p_10->param_01_setPresetValue(getSubState(getSubState(getSubState(preset, "__sps"), "sub"), "sub_send"));
+    this->p_10->param_02_setPresetValue(getSubState(getSubState(getSubState(preset, "__sps"), "sub"), "sub_chan"));
 
-    this->p_10->param_03_setPresetValue(
+    this->p_11->param_03_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "interp"), "msTrasferimento")
     );
 
-    this->p_10->param_04_setPresetValue(
+    this->p_11->param_04_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "interp"), "factorTrasferimento")
     );
 
-    this->p_12->param_05_setPresetValue(
+    this->p_13->param_05_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "testine"), "testinaA")
     );
 
-    this->p_12->param_06_setPresetValue(
+    this->p_13->param_06_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "testine"), "testinaH")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_16[i0]->param_10_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_17[i0]->param_10_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i0), "active")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_16[i0]->param_11_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_17[i0]->param_11_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i0), "velMax")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_16[i0]->param_12_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_17[i0]->param_12_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i0), "heightMod")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_16[i0]->param_13_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_17[i0]->param_13_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i0), "perimetralElevation")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_16[i0]->param_14_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_17[i0]->param_14_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i0), "direction")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) for (Index i1 = 0; i1 < 1; i1++) this->p_16[i1]->p_02[i0]->param_07_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) for (Index i1 = 0; i1 < 1; i1++) this->p_17[i1]->p_02[i0]->param_07_setPresetValue(
         getSubState(getSubStateAt(getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i1), "__sps"), "lfo", i0), "lfoFrequency")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) for (Index i1 = 0; i1 < 1; i1++) this->p_16[i1]->p_02[i0]->param_08_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) for (Index i1 = 0; i1 < 1; i1++) this->p_17[i1]->p_02[i0]->param_08_setPresetValue(
         getSubState(getSubStateAt(getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i1), "__sps"), "lfo", i0), "lfoWave")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) for (Index i1 = 0; i1 < 1; i1++) this->p_16[i1]->p_02[i0]->param_09_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) for (Index i1 = 0; i1 < 1; i1++) this->p_17[i1]->p_02[i0]->param_09_setPresetValue(
         getSubState(getSubStateAt(getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i1), "__sps"), "lfo", i0), "lfoDepth")
     );
 
-    this->p_18->param_15_setPresetValue(
+    this->p_19->param_15_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk40")
     );
 
-    this->p_18->param_16_setPresetValue(
+    this->p_19->param_16_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk50")
     );
 
-    this->p_18->param_17_setPresetValue(
+    this->p_19->param_17_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk60")
     );
 
-    this->p_18->param_18_setPresetValue(
+    this->p_19->param_18_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk7")
     );
 
-    this->p_18->param_19_setPresetValue(
+    this->p_19->param_19_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk6")
     );
 
-    this->p_18->param_20_setPresetValue(
+    this->p_19->param_20_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk5")
     );
 
-    this->p_18->param_21_setPresetValue(
+    this->p_19->param_21_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk4")
     );
 
-    this->p_18->param_22_setPresetValue(
+    this->p_19->param_22_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk3")
     );
 
-    this->p_18->param_23_setPresetValue(
+    this->p_19->param_23_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk2")
     );
 
-    this->p_18->param_24_setPresetValue(
+    this->p_19->param_24_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk1")
     );
 
-    this->p_18->param_25_setPresetValue(
+    this->p_19->param_25_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk0")
     );
 
-    this->p_18->param_26_setPresetValue(
+    this->p_19->param_26_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk41")
     );
 
-    this->p_18->param_27_setPresetValue(
+    this->p_19->param_27_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk51")
     );
 
-    this->p_18->param_28_setPresetValue(
+    this->p_19->param_28_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk61")
     );
 
-    this->p_18->param_29_setPresetValue(
+    this->p_19->param_29_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk15")
     );
 
-    this->p_18->param_30_setPresetValue(
+    this->p_19->param_30_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk14")
     );
 
-    this->p_18->param_31_setPresetValue(
+    this->p_19->param_31_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk13")
     );
 
-    this->p_18->param_32_setPresetValue(
+    this->p_19->param_32_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk12")
     );
 
-    this->p_18->param_33_setPresetValue(
+    this->p_19->param_33_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk11")
     );
 
-    this->p_18->param_34_setPresetValue(
+    this->p_19->param_34_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk10")
     );
 
-    this->p_18->param_35_setPresetValue(
+    this->p_19->param_35_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk9")
     );
 
-    this->p_18->param_36_setPresetValue(
+    this->p_19->param_36_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk8")
     );
 
-    this->p_18->param_37_setPresetValue(
+    this->p_19->param_37_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk42")
     );
 
-    this->p_18->param_38_setPresetValue(
+    this->p_19->param_38_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk52")
     );
 
-    this->p_18->param_39_setPresetValue(
+    this->p_19->param_39_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk62")
     );
 
-    this->p_18->param_40_setPresetValue(
+    this->p_19->param_40_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk43")
     );
 
-    this->p_18->param_41_setPresetValue(
+    this->p_19->param_41_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk53")
     );
 
-    this->p_18->param_42_setPresetValue(
+    this->p_19->param_42_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk63")
     );
 
-    this->p_18->param_43_setPresetValue(
+    this->p_19->param_43_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk23")
     );
 
-    this->p_18->param_44_setPresetValue(
+    this->p_19->param_44_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk22")
     );
 
-    this->p_18->param_45_setPresetValue(
+    this->p_19->param_45_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk21")
     );
 
-    this->p_18->param_46_setPresetValue(
+    this->p_19->param_46_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk20")
     );
 
-    this->p_18->param_47_setPresetValue(
+    this->p_19->param_47_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk19")
     );
 
-    this->p_18->param_48_setPresetValue(
+    this->p_19->param_48_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk18")
     );
 
-    this->p_18->param_49_setPresetValue(
+    this->p_19->param_49_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk17")
     );
 
-    this->p_18->param_50_setPresetValue(
+    this->p_19->param_50_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk16")
     );
 
-    this->p_18->param_51_setPresetValue(
+    this->p_19->param_51_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk44")
     );
 
-    this->p_18->param_52_setPresetValue(
+    this->p_19->param_52_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk54")
     );
 
-    this->p_18->param_53_setPresetValue(
+    this->p_19->param_53_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag8_on")
     );
 
-    this->p_18->param_54_setPresetValue(
+    this->p_19->param_54_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag7_on")
     );
 
-    this->p_18->param_55_setPresetValue(
+    this->p_19->param_55_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag6_on")
     );
 
-    this->p_18->param_56_setPresetValue(
+    this->p_19->param_56_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag5_on")
     );
 
-    this->p_18->param_57_setPresetValue(
+    this->p_19->param_57_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag4_on")
     );
 
-    this->p_18->param_58_setPresetValue(
+    this->p_19->param_58_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag3_on")
     );
 
-    this->p_18->param_59_setPresetValue(
+    this->p_19->param_59_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag2_on")
     );
 
-    this->p_18->param_60_setPresetValue(
+    this->p_19->param_60_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag1_on")
     );
 
-    this->p_18->param_61_setPresetValue(
+    this->p_19->param_61_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk45")
     );
 
-    this->p_18->param_62_setPresetValue(
+    this->p_19->param_62_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk55")
     );
 
-    this->p_18->param_63_setPresetValue(
+    this->p_19->param_63_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk31")
     );
 
-    this->p_18->param_64_setPresetValue(
+    this->p_19->param_64_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk30")
     );
 
-    this->p_18->param_65_setPresetValue(
+    this->p_19->param_65_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk29")
     );
 
-    this->p_18->param_66_setPresetValue(
+    this->p_19->param_66_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk28")
     );
 
-    this->p_18->param_67_setPresetValue(
+    this->p_19->param_67_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk27")
     );
 
-    this->p_18->param_68_setPresetValue(
+    this->p_19->param_68_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk26")
     );
 
-    this->p_18->param_69_setPresetValue(
+    this->p_19->param_69_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk25")
     );
 
-    this->p_18->param_70_setPresetValue(
+    this->p_19->param_70_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk24")
     );
 
-    this->p_18->param_71_setPresetValue(
+    this->p_19->param_71_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag16_on")
     );
 
-    this->p_18->param_72_setPresetValue(
+    this->p_19->param_72_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag15_on")
     );
 
-    this->p_18->param_73_setPresetValue(
+    this->p_19->param_73_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag14_on")
     );
 
-    this->p_18->param_74_setPresetValue(
+    this->p_19->param_74_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag13_on")
     );
 
-    this->p_18->param_75_setPresetValue(
+    this->p_19->param_75_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag12_on")
     );
 
-    this->p_18->param_76_setPresetValue(
+    this->p_19->param_76_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag11_on")
     );
 
-    this->p_18->param_77_setPresetValue(
+    this->p_19->param_77_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag10_on")
     );
 
-    this->p_18->param_78_setPresetValue(
+    this->p_19->param_78_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag9_on")
     );
 
-    this->p_18->param_79_setPresetValue(
+    this->p_19->param_79_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk46")
     );
 
-    this->p_18->param_80_setPresetValue(
+    this->p_19->param_80_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk56")
     );
 
-    this->p_18->param_81_setPresetValue(
+    this->p_19->param_81_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk37")
     );
 
-    this->p_18->param_82_setPresetValue(
+    this->p_19->param_82_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk47")
     );
 
-    this->p_18->param_83_setPresetValue(
+    this->p_19->param_83_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk57")
     );
 
-    this->p_18->param_84_setPresetValue(
+    this->p_19->param_84_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk32")
     );
 
-    this->p_18->param_85_setPresetValue(
+    this->p_19->param_85_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk36")
     );
 
-    this->p_18->param_86_setPresetValue(
+    this->p_19->param_86_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk35")
     );
 
-    this->p_18->param_87_setPresetValue(
+    this->p_19->param_87_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk34")
     );
 
-    this->p_18->param_88_setPresetValue(
+    this->p_19->param_88_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk33")
     );
 
-    this->p_18->param_89_setPresetValue(
+    this->p_19->param_89_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk38")
     );
 
-    this->p_18->param_90_setPresetValue(
+    this->p_19->param_90_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk48")
     );
 
-    this->p_18->param_91_setPresetValue(
+    this->p_19->param_91_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk58")
     );
 
-    this->p_18->param_92_setPresetValue(
+    this->p_19->param_92_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk39")
     );
 
-    this->p_18->param_93_setPresetValue(
+    this->p_19->param_93_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk49")
     );
 
-    this->p_18->param_94_setPresetValue(
+    this->p_19->param_94_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk59")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_21[i0]->param_95_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_95_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "aleatorio", i0), "active")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_21[i0]->param_96_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_96_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "aleatorio", i0), "velMin")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_21[i0]->param_97_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_97_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "aleatorio", i0), "velMax")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_21[i0]->param_98_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_98_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "aleatorio", i0), "smooth")
     );
 
-    this->p_23->param_99_setPresetValue(
+    this->p_24->param_99_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk15_az")
     );
 
-    this->p_23->param_100_setPresetValue(
+    this->p_24->param_100_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk14_az")
     );
 
-    this->p_23->param_101_setPresetValue(
+    this->p_24->param_101_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk13_az")
     );
 
-    this->p_23->param_102_setPresetValue(
+    this->p_24->param_102_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk12_az")
     );
 
-    this->p_23->param_103_setPresetValue(
+    this->p_24->param_103_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk11_az")
     );
 
-    this->p_23->param_104_setPresetValue(
+    this->p_24->param_104_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk10_az")
     );
 
-    this->p_23->param_105_setPresetValue(
+    this->p_24->param_105_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk9_az")
     );
 
-    this->p_23->param_106_setPresetValue(
+    this->p_24->param_106_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk8_az")
     );
 
-    this->p_23->param_107_setPresetValue(
+    this->p_24->param_107_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk7_az")
     );
 
-    this->p_23->param_108_setPresetValue(
+    this->p_24->param_108_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk6_az")
     );
 
-    this->p_23->param_109_setPresetValue(
+    this->p_24->param_109_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk5_az")
     );
 
-    this->p_23->param_110_setPresetValue(
+    this->p_24->param_110_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk4_az")
     );
 
-    this->p_23->param_111_setPresetValue(
+    this->p_24->param_111_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk3_az")
     );
 
-    this->p_23->param_112_setPresetValue(
+    this->p_24->param_112_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk2_az")
     );
 
-    this->p_23->param_113_setPresetValue(
+    this->p_24->param_113_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk1_az")
     );
 
-    this->p_23->param_114_setPresetValue(
+    this->p_24->param_114_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk0_az")
     );
 
-    this->p_23->param_115_setPresetValue(
+    this->p_24->param_115_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk15_el")
     );
 
-    this->p_23->param_116_setPresetValue(
+    this->p_24->param_116_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk14_el")
     );
 
-    this->p_23->param_117_setPresetValue(
+    this->p_24->param_117_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk13_el")
     );
 
-    this->p_23->param_118_setPresetValue(
+    this->p_24->param_118_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk12_el")
     );
 
-    this->p_23->param_119_setPresetValue(
+    this->p_24->param_119_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk11_el")
     );
 
-    this->p_23->param_120_setPresetValue(
+    this->p_24->param_120_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk10_el")
     );
 
-    this->p_23->param_121_setPresetValue(
+    this->p_24->param_121_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk9_el")
     );
 
-    this->p_23->param_122_setPresetValue(
+    this->p_24->param_122_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk8_el")
     );
 
-    this->p_23->param_123_setPresetValue(
+    this->p_24->param_123_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk7_el")
     );
 
-    this->p_23->param_124_setPresetValue(
+    this->p_24->param_124_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk6_el")
     );
 
-    this->p_23->param_125_setPresetValue(
+    this->p_24->param_125_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk5_el")
     );
 
-    this->p_23->param_126_setPresetValue(
+    this->p_24->param_126_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk4_el")
     );
 
-    this->p_23->param_127_setPresetValue(
+    this->p_24->param_127_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk3_el")
     );
 
-    this->p_23->param_128_setPresetValue(
+    this->p_24->param_128_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk2_el")
     );
 
-    this->p_23->param_129_setPresetValue(
+    this->p_24->param_129_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk1_el")
     );
 
-    this->p_23->param_130_setPresetValue(
+    this->p_24->param_130_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk0_el")
     );
 
-    this->p_23->param_131_setPresetValue(
+    this->p_24->param_131_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk15_d")
     );
 
-    this->p_23->param_132_setPresetValue(
+    this->p_24->param_132_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk14_d")
     );
 
-    this->p_23->param_133_setPresetValue(
+    this->p_24->param_133_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk13_d")
     );
 
-    this->p_23->param_134_setPresetValue(
+    this->p_24->param_134_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk12_d")
     );
 
-    this->p_23->param_135_setPresetValue(
+    this->p_24->param_135_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk11_d")
     );
 
-    this->p_23->param_136_setPresetValue(
+    this->p_24->param_136_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk10_d")
     );
 
-    this->p_23->param_137_setPresetValue(
+    this->p_24->param_137_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk9_d")
     );
 
-    this->p_23->param_138_setPresetValue(
+    this->p_24->param_138_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk8_d")
     );
 
-    this->p_23->param_139_setPresetValue(
+    this->p_24->param_139_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk7_d")
     );
 
-    this->p_23->param_140_setPresetValue(
+    this->p_24->param_140_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk6_d")
     );
 
-    this->p_23->param_141_setPresetValue(
+    this->p_24->param_141_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk5_d")
     );
 
-    this->p_23->param_142_setPresetValue(
+    this->p_24->param_142_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk4_d")
     );
 
-    this->p_23->param_143_setPresetValue(
+    this->p_24->param_143_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk3_d")
     );
 
-    this->p_23->param_144_setPresetValue(
+    this->p_24->param_144_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk2_d")
     );
 
-    this->p_23->param_145_setPresetValue(
+    this->p_24->param_145_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk1_d")
     );
 
-    this->p_23->param_146_setPresetValue(
+    this->p_24->param_146_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk0_d")
     );
 
-    this->p_23->param_147_setPresetValue(
+    this->p_24->param_147_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk31_az")
     );
 
-    this->p_23->param_148_setPresetValue(
+    this->p_24->param_148_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk30_az")
     );
 
-    this->p_23->param_149_setPresetValue(
+    this->p_24->param_149_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk29_az")
     );
 
-    this->p_23->param_150_setPresetValue(
+    this->p_24->param_150_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk28_az")
     );
 
-    this->p_23->param_151_setPresetValue(
+    this->p_24->param_151_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk27_az")
     );
 
-    this->p_23->param_152_setPresetValue(
+    this->p_24->param_152_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk26_az")
     );
 
-    this->p_23->param_153_setPresetValue(
+    this->p_24->param_153_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk25_az")
     );
 
-    this->p_23->param_154_setPresetValue(
+    this->p_24->param_154_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk24_az")
     );
 
-    this->p_23->param_155_setPresetValue(
+    this->p_24->param_155_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk23_az")
     );
 
-    this->p_23->param_156_setPresetValue(
+    this->p_24->param_156_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk22_az")
     );
 
-    this->p_23->param_157_setPresetValue(
+    this->p_24->param_157_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk21_az")
     );
 
-    this->p_23->param_158_setPresetValue(
+    this->p_24->param_158_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk20_az")
     );
 
-    this->p_23->param_159_setPresetValue(
+    this->p_24->param_159_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk19_az")
     );
 
-    this->p_23->param_160_setPresetValue(
+    this->p_24->param_160_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk18_az")
     );
 
-    this->p_23->param_161_setPresetValue(
+    this->p_24->param_161_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk17_az")
     );
 
-    this->p_23->param_162_setPresetValue(
+    this->p_24->param_162_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk16_az")
     );
 
-    this->p_23->param_163_setPresetValue(
+    this->p_24->param_163_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk31_el")
     );
 
-    this->p_23->param_164_setPresetValue(
+    this->p_24->param_164_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk30_el")
     );
 
-    this->p_23->param_165_setPresetValue(
+    this->p_24->param_165_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk29_el")
     );
 
-    this->p_23->param_166_setPresetValue(
+    this->p_24->param_166_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk28_el")
     );
 
-    this->p_23->param_167_setPresetValue(
+    this->p_24->param_167_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk27_el")
     );
 
-    this->p_23->param_168_setPresetValue(
+    this->p_24->param_168_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk26_el")
     );
 
-    this->p_23->param_169_setPresetValue(
+    this->p_24->param_169_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk25_el")
     );
 
-    this->p_23->param_170_setPresetValue(
+    this->p_24->param_170_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk24_el")
     );
 
-    this->p_23->param_171_setPresetValue(
+    this->p_24->param_171_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk23_el")
     );
 
-    this->p_23->param_172_setPresetValue(
+    this->p_24->param_172_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk22_el")
     );
 
-    this->p_23->param_173_setPresetValue(
+    this->p_24->param_173_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk21_el")
     );
 
-    this->p_23->param_174_setPresetValue(
+    this->p_24->param_174_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk20_el")
     );
 
-    this->p_23->param_175_setPresetValue(
+    this->p_24->param_175_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk19_el")
     );
 
-    this->p_23->param_176_setPresetValue(
+    this->p_24->param_176_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk18_el")
     );
 
-    this->p_23->param_177_setPresetValue(
+    this->p_24->param_177_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk17_el")
     );
 
-    this->p_23->param_178_setPresetValue(
+    this->p_24->param_178_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk16_el")
     );
 
-    this->p_23->param_179_setPresetValue(
+    this->p_24->param_179_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk31_d")
     );
 
-    this->p_23->param_180_setPresetValue(
+    this->p_24->param_180_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk30_d")
     );
 
-    this->p_23->param_181_setPresetValue(
+    this->p_24->param_181_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk29_d")
     );
 
-    this->p_23->param_182_setPresetValue(
+    this->p_24->param_182_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk28_d")
     );
 
-    this->p_23->param_183_setPresetValue(
+    this->p_24->param_183_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk27_d")
     );
 
-    this->p_23->param_184_setPresetValue(
+    this->p_24->param_184_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk26_d")
     );
 
-    this->p_23->param_185_setPresetValue(
+    this->p_24->param_185_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk25_d")
     );
 
-    this->p_23->param_186_setPresetValue(
+    this->p_24->param_186_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk24_d")
     );
 
-    this->p_23->param_187_setPresetValue(
+    this->p_24->param_187_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk23_d")
     );
 
-    this->p_23->param_188_setPresetValue(
+    this->p_24->param_188_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk22_d")
     );
 
-    this->p_23->param_189_setPresetValue(
+    this->p_24->param_189_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk21_d")
     );
 
-    this->p_23->param_190_setPresetValue(
+    this->p_24->param_190_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk20_d")
     );
 
-    this->p_23->param_191_setPresetValue(
+    this->p_24->param_191_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk19_d")
     );
 
-    this->p_23->param_192_setPresetValue(
+    this->p_24->param_192_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk18_d")
     );
 
-    this->p_23->param_193_setPresetValue(
+    this->p_24->param_193_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk17_d")
     );
 
-    this->p_23->param_194_setPresetValue(
+    this->p_24->param_194_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk16_d")
     );
 
-    this->p_23->param_195_setPresetValue(
+    this->p_24->param_195_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk36_az")
     );
 
-    this->p_23->param_196_setPresetValue(
+    this->p_24->param_196_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk35_az")
     );
 
-    this->p_23->param_197_setPresetValue(
+    this->p_24->param_197_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk34_az")
     );
 
-    this->p_23->param_198_setPresetValue(
+    this->p_24->param_198_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk33_az")
     );
 
-    this->p_23->param_199_setPresetValue(
+    this->p_24->param_199_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk32_az")
     );
 
-    this->p_23->param_200_setPresetValue(
+    this->p_24->param_200_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk37_az")
     );
 
-    this->p_23->param_201_setPresetValue(
+    this->p_24->param_201_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk38_az")
     );
 
-    this->p_23->param_202_setPresetValue(
+    this->p_24->param_202_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk39_az")
     );
 
-    this->p_23->param_203_setPresetValue(
+    this->p_24->param_203_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk40_az")
     );
 
-    this->p_23->param_204_setPresetValue(
+    this->p_24->param_204_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk41_az")
     );
 
-    this->p_23->param_205_setPresetValue(
+    this->p_24->param_205_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk42_az")
     );
 
-    this->p_23->param_206_setPresetValue(
+    this->p_24->param_206_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk43_az")
     );
 
-    this->p_23->param_207_setPresetValue(
+    this->p_24->param_207_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk44_az")
     );
 
-    this->p_23->param_208_setPresetValue(
+    this->p_24->param_208_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk45_az")
     );
 
-    this->p_23->param_209_setPresetValue(
+    this->p_24->param_209_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk46_az")
     );
 
-    this->p_23->param_210_setPresetValue(
+    this->p_24->param_210_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk47_az")
     );
 
-    this->p_23->param_211_setPresetValue(
+    this->p_24->param_211_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk36_el")
     );
 
-    this->p_23->param_212_setPresetValue(
+    this->p_24->param_212_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk35_el")
     );
 
-    this->p_23->param_213_setPresetValue(
+    this->p_24->param_213_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk34_el")
     );
 
-    this->p_23->param_214_setPresetValue(
+    this->p_24->param_214_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk33_el")
     );
 
-    this->p_23->param_215_setPresetValue(
+    this->p_24->param_215_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk32_el")
     );
 
-    this->p_23->param_216_setPresetValue(
+    this->p_24->param_216_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk37_el")
     );
 
-    this->p_23->param_217_setPresetValue(
+    this->p_24->param_217_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk38_el")
     );
 
-    this->p_23->param_218_setPresetValue(
+    this->p_24->param_218_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk39_el")
     );
 
-    this->p_23->param_219_setPresetValue(
+    this->p_24->param_219_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk40_el")
     );
 
-    this->p_23->param_220_setPresetValue(
+    this->p_24->param_220_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk41_el")
     );
 
-    this->p_23->param_221_setPresetValue(
+    this->p_24->param_221_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk42_el")
     );
 
-    this->p_23->param_222_setPresetValue(
+    this->p_24->param_222_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk43_el")
     );
 
-    this->p_23->param_223_setPresetValue(
+    this->p_24->param_223_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk44_el")
     );
 
-    this->p_23->param_224_setPresetValue(
+    this->p_24->param_224_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk45_el")
     );
 
-    this->p_23->param_225_setPresetValue(
+    this->p_24->param_225_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk46_el")
     );
 
-    this->p_23->param_226_setPresetValue(
+    this->p_24->param_226_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk47_el")
     );
 
-    this->p_23->param_227_setPresetValue(
+    this->p_24->param_227_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk36_d")
     );
 
-    this->p_23->param_228_setPresetValue(
+    this->p_24->param_228_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk35_d")
     );
 
-    this->p_23->param_229_setPresetValue(
+    this->p_24->param_229_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk34_d")
     );
 
-    this->p_23->param_230_setPresetValue(
+    this->p_24->param_230_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk33_d")
     );
 
-    this->p_23->param_231_setPresetValue(
+    this->p_24->param_231_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk32_d")
     );
 
-    this->p_23->param_232_setPresetValue(
+    this->p_24->param_232_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk37_d")
     );
 
-    this->p_23->param_233_setPresetValue(
+    this->p_24->param_233_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk38_d")
     );
 
-    this->p_23->param_234_setPresetValue(
+    this->p_24->param_234_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk39_d")
     );
 
-    this->p_23->param_235_setPresetValue(
+    this->p_24->param_235_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk40_d")
     );
 
-    this->p_23->param_236_setPresetValue(
+    this->p_24->param_236_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk41_d")
     );
 
-    this->p_23->param_237_setPresetValue(
+    this->p_24->param_237_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk42_d")
     );
 
-    this->p_23->param_238_setPresetValue(
+    this->p_24->param_238_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk43_d")
     );
 
-    this->p_23->param_239_setPresetValue(
+    this->p_24->param_239_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk44_d")
     );
 
-    this->p_23->param_240_setPresetValue(
+    this->p_24->param_240_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk45_d")
     );
 
-    this->p_23->param_241_setPresetValue(
+    this->p_24->param_241_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk46_d")
     );
 
-    this->p_23->param_242_setPresetValue(
+    this->p_24->param_242_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk47_d")
     );
 
-    this->p_23->param_243_setPresetValue(
+    this->p_24->param_243_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk48_az")
     );
 
-    this->p_23->param_244_setPresetValue(
+    this->p_24->param_244_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk49_az")
     );
 
-    this->p_23->param_245_setPresetValue(
+    this->p_24->param_245_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk50_az")
     );
 
-    this->p_23->param_246_setPresetValue(
+    this->p_24->param_246_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk51_az")
     );
 
-    this->p_23->param_247_setPresetValue(
+    this->p_24->param_247_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk52_az")
     );
 
-    this->p_23->param_248_setPresetValue(
+    this->p_24->param_248_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk53_az")
     );
 
-    this->p_23->param_249_setPresetValue(
+    this->p_24->param_249_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk54_az")
     );
 
-    this->p_23->param_250_setPresetValue(
+    this->p_24->param_250_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk55_az")
     );
 
-    this->p_23->param_251_setPresetValue(
+    this->p_24->param_251_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk56_az")
     );
 
-    this->p_23->param_252_setPresetValue(
+    this->p_24->param_252_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk57_az")
     );
 
-    this->p_23->param_253_setPresetValue(
+    this->p_24->param_253_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk58_az")
     );
 
-    this->p_23->param_254_setPresetValue(
+    this->p_24->param_254_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk59_az")
     );
 
-    this->p_23->param_255_setPresetValue(
+    this->p_24->param_255_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk60_az")
     );
 
-    this->p_23->param_256_setPresetValue(
+    this->p_24->param_256_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk61_az")
     );
 
-    this->p_23->param_257_setPresetValue(
+    this->p_24->param_257_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk62_az")
     );
 
-    this->p_23->param_258_setPresetValue(
+    this->p_24->param_258_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk63_az")
     );
 
-    this->p_23->param_259_setPresetValue(
+    this->p_24->param_259_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk48_el")
     );
 
-    this->p_23->param_260_setPresetValue(
+    this->p_24->param_260_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk49_el")
     );
 
-    this->p_23->param_261_setPresetValue(
+    this->p_24->param_261_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk50_el")
     );
 
-    this->p_23->param_262_setPresetValue(
+    this->p_24->param_262_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk51_el")
     );
 
-    this->p_23->param_263_setPresetValue(
+    this->p_24->param_263_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk52_el")
     );
 
-    this->p_23->param_264_setPresetValue(
+    this->p_24->param_264_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk53_el")
     );
 
-    this->p_23->param_265_setPresetValue(
+    this->p_24->param_265_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk54_el")
     );
 
-    this->p_23->param_266_setPresetValue(
+    this->p_24->param_266_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk55_el")
     );
 
-    this->p_23->param_267_setPresetValue(
+    this->p_24->param_267_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk56_el")
     );
 
-    this->p_23->param_268_setPresetValue(
+    this->p_24->param_268_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk57_el")
     );
 
-    this->p_23->param_269_setPresetValue(
+    this->p_24->param_269_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk58_el")
     );
 
-    this->p_23->param_270_setPresetValue(
+    this->p_24->param_270_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk59_el")
     );
 
-    this->p_23->param_271_setPresetValue(
+    this->p_24->param_271_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk60_el")
     );
 
-    this->p_23->param_272_setPresetValue(
+    this->p_24->param_272_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk61_el")
     );
 
-    this->p_23->param_273_setPresetValue(
+    this->p_24->param_273_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk62_el")
     );
 
-    this->p_23->param_274_setPresetValue(
+    this->p_24->param_274_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk63_el")
     );
 
-    this->p_23->param_275_setPresetValue(
+    this->p_24->param_275_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk48_d")
     );
 
-    this->p_23->param_276_setPresetValue(
+    this->p_24->param_276_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk49_d")
     );
 
-    this->p_23->param_277_setPresetValue(
+    this->p_24->param_277_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk50_d")
     );
 
-    this->p_23->param_278_setPresetValue(
+    this->p_24->param_278_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk51_d")
     );
 
-    this->p_23->param_279_setPresetValue(
+    this->p_24->param_279_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk52_d")
     );
 
-    this->p_23->param_280_setPresetValue(
+    this->p_24->param_280_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk53_d")
     );
 
-    this->p_23->param_281_setPresetValue(
+    this->p_24->param_281_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk54_d")
     );
 
-    this->p_23->param_282_setPresetValue(
+    this->p_24->param_282_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk55_d")
     );
 
-    this->p_23->param_283_setPresetValue(
+    this->p_24->param_283_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk56_d")
     );
 
-    this->p_23->param_284_setPresetValue(
+    this->p_24->param_284_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk57_d")
     );
 
-    this->p_23->param_285_setPresetValue(
+    this->p_24->param_285_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk58_d")
     );
 
-    this->p_23->param_286_setPresetValue(
+    this->p_24->param_286_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk59_d")
     );
 
-    this->p_23->param_287_setPresetValue(
+    this->p_24->param_287_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk60_d")
     );
 
-    this->p_23->param_288_setPresetValue(
+    this->p_24->param_288_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk61_d")
     );
 
-    this->p_23->param_289_setPresetValue(
+    this->p_24->param_289_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk62_d")
     );
 
-    this->p_23->param_290_setPresetValue(
+    this->p_24->param_290_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk63_d")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_24[i0]->param_291_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_291_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "active")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_24[i0]->param_292_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_292_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "segMin")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_24[i0]->param_293_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_293_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "segMax")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_24[i0]->param_294_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_294_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "heightDeviation")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_24[i0]->param_295_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_295_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "velMin")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_24[i0]->param_296_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_296_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "velMax")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_297_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_26[i0]->param_297_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "traversa", i0), "active")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_298_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_26[i0]->param_298_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "traversa", i0), "durMax")
     );
 }
@@ -151668,15 +152631,15 @@ void setParameterValue(ParameterIndex index, ParameterValue v, MillisecondTime t
 
         index -= this->p_15->getNumParameters();
 
-        if (index < this->p_16[0]->getNumParameters())
-            this->p_16[0]->setPolyParameterValue((PatcherInterface**)this->p_16, index, v, time);
+        if (index < this->p_16->getNumParameters())
+            this->p_16->setParameterValue(index, v, time);
 
-        index -= this->p_16[0]->getNumParameters();
+        index -= this->p_16->getNumParameters();
 
-        if (index < this->p_17->getNumParameters())
-            this->p_17->setParameterValue(index, v, time);
+        if (index < this->p_17[0]->getNumParameters())
+            this->p_17[0]->setPolyParameterValue((PatcherInterface**)this->p_17, index, v, time);
 
-        index -= this->p_17->getNumParameters();
+        index -= this->p_17[0]->getNumParameters();
 
         if (index < this->p_18->getNumParameters())
             this->p_18->setParameterValue(index, v, time);
@@ -151693,28 +152656,33 @@ void setParameterValue(ParameterIndex index, ParameterValue v, MillisecondTime t
 
         index -= this->p_20->getNumParameters();
 
-        if (index < this->p_21[0]->getNumParameters())
-            this->p_21[0]->setPolyParameterValue((PatcherInterface**)this->p_21, index, v, time);
+        if (index < this->p_21->getNumParameters())
+            this->p_21->setParameterValue(index, v, time);
 
-        index -= this->p_21[0]->getNumParameters();
+        index -= this->p_21->getNumParameters();
 
-        if (index < this->p_22->getNumParameters())
-            this->p_22->setParameterValue(index, v, time);
+        if (index < this->p_22[0]->getNumParameters())
+            this->p_22[0]->setPolyParameterValue((PatcherInterface**)this->p_22, index, v, time);
 
-        index -= this->p_22->getNumParameters();
+        index -= this->p_22[0]->getNumParameters();
 
         if (index < this->p_23->getNumParameters())
             this->p_23->setParameterValue(index, v, time);
 
         index -= this->p_23->getNumParameters();
 
-        if (index < this->p_24[0]->getNumParameters())
-            this->p_24[0]->setPolyParameterValue((PatcherInterface**)this->p_24, index, v, time);
+        if (index < this->p_24->getNumParameters())
+            this->p_24->setParameterValue(index, v, time);
 
-        index -= this->p_24[0]->getNumParameters();
+        index -= this->p_24->getNumParameters();
 
         if (index < this->p_25[0]->getNumParameters())
             this->p_25[0]->setPolyParameterValue((PatcherInterface**)this->p_25, index, v, time);
+
+        index -= this->p_25[0]->getNumParameters();
+
+        if (index < this->p_26[0]->getNumParameters())
+            this->p_26[0]->setPolyParameterValue((PatcherInterface**)this->p_26, index, v, time);
 
         break;
         }
@@ -152014,15 +152982,15 @@ ParameterValue getParameterValue(ParameterIndex index)  {
 
         index -= this->p_15->getNumParameters();
 
-        if (index < this->p_16[0]->getNumParameters())
-            return this->p_16[0]->getPolyParameterValue((PatcherInterface**)this->p_16, index);
+        if (index < this->p_16->getNumParameters())
+            return this->p_16->getParameterValue(index);
 
-        index -= this->p_16[0]->getNumParameters();
+        index -= this->p_16->getNumParameters();
 
-        if (index < this->p_17->getNumParameters())
-            return this->p_17->getParameterValue(index);
+        if (index < this->p_17[0]->getNumParameters())
+            return this->p_17[0]->getPolyParameterValue((PatcherInterface**)this->p_17, index);
 
-        index -= this->p_17->getNumParameters();
+        index -= this->p_17[0]->getNumParameters();
 
         if (index < this->p_18->getNumParameters())
             return this->p_18->getParameterValue(index);
@@ -152039,28 +153007,33 @@ ParameterValue getParameterValue(ParameterIndex index)  {
 
         index -= this->p_20->getNumParameters();
 
-        if (index < this->p_21[0]->getNumParameters())
-            return this->p_21[0]->getPolyParameterValue((PatcherInterface**)this->p_21, index);
+        if (index < this->p_21->getNumParameters())
+            return this->p_21->getParameterValue(index);
 
-        index -= this->p_21[0]->getNumParameters();
+        index -= this->p_21->getNumParameters();
 
-        if (index < this->p_22->getNumParameters())
-            return this->p_22->getParameterValue(index);
+        if (index < this->p_22[0]->getNumParameters())
+            return this->p_22[0]->getPolyParameterValue((PatcherInterface**)this->p_22, index);
 
-        index -= this->p_22->getNumParameters();
+        index -= this->p_22[0]->getNumParameters();
 
         if (index < this->p_23->getNumParameters())
             return this->p_23->getParameterValue(index);
 
         index -= this->p_23->getNumParameters();
 
-        if (index < this->p_24[0]->getNumParameters())
-            return this->p_24[0]->getPolyParameterValue((PatcherInterface**)this->p_24, index);
+        if (index < this->p_24->getNumParameters())
+            return this->p_24->getParameterValue(index);
 
-        index -= this->p_24[0]->getNumParameters();
+        index -= this->p_24->getNumParameters();
 
         if (index < this->p_25[0]->getNumParameters())
             return this->p_25[0]->getPolyParameterValue((PatcherInterface**)this->p_25, index);
+
+        index -= this->p_25[0]->getNumParameters();
+
+        if (index < this->p_26[0]->getNumParameters())
+            return this->p_26[0]->getPolyParameterValue((PatcherInterface**)this->p_26, index);
 
         return 0;
         }
@@ -152076,7 +153049,7 @@ ParameterIndex getNumSignalOutParameters() const {
 }
 
 ParameterIndex getNumParameters() const {
-    return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16[0]->getNumParameters() + this->p_17->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21[0]->getNumParameters() + this->p_22->getNumParameters() + this->p_23->getNumParameters() + this->p_24[0]->getNumParameters() + this->p_25[0]->getNumParameters();
+    return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters() + this->p_24->getNumParameters() + this->p_25[0]->getNumParameters() + this->p_26[0]->getNumParameters();
 }
 
 ConstCharPointer getParameterName(ParameterIndex index) const {
@@ -152360,18 +153333,18 @@ ConstCharPointer getParameterName(ParameterIndex index) const {
 
         index -= this->p_15->getNumParameters();
 
-        if (index < this->p_16[0]->getNumParameters()) {
+        if (index < this->p_16->getNumParameters())
+            return this->p_16->getParameterName(index);
+
+        index -= this->p_16->getNumParameters();
+
+        if (index < this->p_17[0]->getNumParameters()) {
             {
-                return this->p_16[0]->getParameterName(index);
+                return this->p_17[0]->getParameterName(index);
             }
         }
 
-        index -= this->p_16[0]->getNumParameters();
-
-        if (index < this->p_17->getNumParameters())
-            return this->p_17->getParameterName(index);
-
-        index -= this->p_17->getNumParameters();
+        index -= this->p_17[0]->getNumParameters();
 
         if (index < this->p_18->getNumParameters())
             return this->p_18->getParameterName(index);
@@ -152388,35 +153361,40 @@ ConstCharPointer getParameterName(ParameterIndex index) const {
 
         index -= this->p_20->getNumParameters();
 
-        if (index < this->p_21[0]->getNumParameters()) {
+        if (index < this->p_21->getNumParameters())
+            return this->p_21->getParameterName(index);
+
+        index -= this->p_21->getNumParameters();
+
+        if (index < this->p_22[0]->getNumParameters()) {
             {
-                return this->p_21[0]->getParameterName(index);
+                return this->p_22[0]->getParameterName(index);
             }
         }
 
-        index -= this->p_21[0]->getNumParameters();
-
-        if (index < this->p_22->getNumParameters())
-            return this->p_22->getParameterName(index);
-
-        index -= this->p_22->getNumParameters();
+        index -= this->p_22[0]->getNumParameters();
 
         if (index < this->p_23->getNumParameters())
             return this->p_23->getParameterName(index);
 
         index -= this->p_23->getNumParameters();
 
-        if (index < this->p_24[0]->getNumParameters()) {
-            {
-                return this->p_24[0]->getParameterName(index);
-            }
-        }
+        if (index < this->p_24->getNumParameters())
+            return this->p_24->getParameterName(index);
 
-        index -= this->p_24[0]->getNumParameters();
+        index -= this->p_24->getNumParameters();
 
         if (index < this->p_25[0]->getNumParameters()) {
             {
                 return this->p_25[0]->getParameterName(index);
+            }
+        }
+
+        index -= this->p_25[0]->getNumParameters();
+
+        if (index < this->p_26[0]->getNumParameters()) {
+            {
+                return this->p_26[0]->getParameterName(index);
             }
         }
 
@@ -152706,18 +153684,18 @@ ConstCharPointer getParameterId(ParameterIndex index) const {
 
         index -= this->p_15->getNumParameters();
 
-        if (index < this->p_16[0]->getNumParameters()) {
+        if (index < this->p_16->getNumParameters())
+            return this->p_16->getParameterId(index);
+
+        index -= this->p_16->getNumParameters();
+
+        if (index < this->p_17[0]->getNumParameters()) {
             {
-                return this->p_16[0]->getParameterId(index);
+                return this->p_17[0]->getParameterId(index);
             }
         }
 
-        index -= this->p_16[0]->getNumParameters();
-
-        if (index < this->p_17->getNumParameters())
-            return this->p_17->getParameterId(index);
-
-        index -= this->p_17->getNumParameters();
+        index -= this->p_17[0]->getNumParameters();
 
         if (index < this->p_18->getNumParameters())
             return this->p_18->getParameterId(index);
@@ -152734,35 +153712,40 @@ ConstCharPointer getParameterId(ParameterIndex index) const {
 
         index -= this->p_20->getNumParameters();
 
-        if (index < this->p_21[0]->getNumParameters()) {
+        if (index < this->p_21->getNumParameters())
+            return this->p_21->getParameterId(index);
+
+        index -= this->p_21->getNumParameters();
+
+        if (index < this->p_22[0]->getNumParameters()) {
             {
-                return this->p_21[0]->getParameterId(index);
+                return this->p_22[0]->getParameterId(index);
             }
         }
 
-        index -= this->p_21[0]->getNumParameters();
-
-        if (index < this->p_22->getNumParameters())
-            return this->p_22->getParameterId(index);
-
-        index -= this->p_22->getNumParameters();
+        index -= this->p_22[0]->getNumParameters();
 
         if (index < this->p_23->getNumParameters())
             return this->p_23->getParameterId(index);
 
         index -= this->p_23->getNumParameters();
 
-        if (index < this->p_24[0]->getNumParameters()) {
-            {
-                return this->p_24[0]->getParameterId(index);
-            }
-        }
+        if (index < this->p_24->getNumParameters())
+            return this->p_24->getParameterId(index);
 
-        index -= this->p_24[0]->getNumParameters();
+        index -= this->p_24->getNumParameters();
 
         if (index < this->p_25[0]->getNumParameters()) {
             {
                 return this->p_25[0]->getParameterId(index);
+            }
+        }
+
+        index -= this->p_25[0]->getNumParameters();
+
+        if (index < this->p_26[0]->getNumParameters()) {
+            {
+                return this->p_26[0]->getParameterId(index);
             }
         }
 
@@ -153953,18 +154936,18 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
 
             index -= this->p_15->getNumParameters();
 
-            if (index < this->p_16[0]->getNumParameters()) {
+            if (index < this->p_16->getNumParameters())
+                this->p_16->getParameterInfo(index, info);
+
+            index -= this->p_16->getNumParameters();
+
+            if (index < this->p_17[0]->getNumParameters()) {
                 for (Index i = 0; i < 1; i++) {
-                    this->p_16[i]->getParameterInfo(index, info);
+                    this->p_17[i]->getParameterInfo(index, info);
                 }
             }
 
-            index -= this->p_16[0]->getNumParameters();
-
-            if (index < this->p_17->getNumParameters())
-                this->p_17->getParameterInfo(index, info);
-
-            index -= this->p_17->getNumParameters();
+            index -= this->p_17[0]->getNumParameters();
 
             if (index < this->p_18->getNumParameters())
                 this->p_18->getParameterInfo(index, info);
@@ -153981,35 +154964,40 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
 
             index -= this->p_20->getNumParameters();
 
-            if (index < this->p_21[0]->getNumParameters()) {
+            if (index < this->p_21->getNumParameters())
+                this->p_21->getParameterInfo(index, info);
+
+            index -= this->p_21->getNumParameters();
+
+            if (index < this->p_22[0]->getNumParameters()) {
                 for (Index i = 0; i < 1; i++) {
-                    this->p_21[i]->getParameterInfo(index, info);
+                    this->p_22[i]->getParameterInfo(index, info);
                 }
             }
 
-            index -= this->p_21[0]->getNumParameters();
-
-            if (index < this->p_22->getNumParameters())
-                this->p_22->getParameterInfo(index, info);
-
-            index -= this->p_22->getNumParameters();
+            index -= this->p_22[0]->getNumParameters();
 
             if (index < this->p_23->getNumParameters())
                 this->p_23->getParameterInfo(index, info);
 
             index -= this->p_23->getNumParameters();
 
-            if (index < this->p_24[0]->getNumParameters()) {
-                for (Index i = 0; i < 1; i++) {
-                    this->p_24[i]->getParameterInfo(index, info);
-                }
-            }
+            if (index < this->p_24->getNumParameters())
+                this->p_24->getParameterInfo(index, info);
 
-            index -= this->p_24[0]->getNumParameters();
+            index -= this->p_24->getNumParameters();
 
             if (index < this->p_25[0]->getNumParameters()) {
                 for (Index i = 0; i < 1; i++) {
                     this->p_25[i]->getParameterInfo(index, info);
+                }
+            }
+
+            index -= this->p_25[0]->getNumParameters();
+
+            if (index < this->p_26[0]->getNumParameters()) {
+                for (Index i = 0; i < 1; i++) {
+                    this->p_26[i]->getParameterInfo(index, info);
                 }
             }
 
@@ -154045,35 +155033,38 @@ ParameterIndex getParameterOffset(BaseInterface* subpatcher) const {
     if (subpatcher == this->p_15)
         return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters();
 
-    if (subpatcher == this->p_16[0])
+    if (subpatcher == this->p_16)
         return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters();
 
-    if (subpatcher == this->p_17)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16[0]->getNumParameters();
+    if (subpatcher == this->p_17[0])
+        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters();
 
     if (subpatcher == this->p_18)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16[0]->getNumParameters() + this->p_17->getNumParameters();
+        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters();
 
     if (subpatcher == this->p_19)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16[0]->getNumParameters() + this->p_17->getNumParameters() + this->p_18->getNumParameters();
+        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters();
 
     if (subpatcher == this->p_20)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16[0]->getNumParameters() + this->p_17->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters();
+        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters();
 
-    if (subpatcher == this->p_21[0])
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16[0]->getNumParameters() + this->p_17->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters();
+    if (subpatcher == this->p_21)
+        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters();
 
-    if (subpatcher == this->p_22)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16[0]->getNumParameters() + this->p_17->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21[0]->getNumParameters();
+    if (subpatcher == this->p_22[0])
+        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters();
 
     if (subpatcher == this->p_23)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16[0]->getNumParameters() + this->p_17->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21[0]->getNumParameters() + this->p_22->getNumParameters();
+        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters();
 
-    if (subpatcher == this->p_24[0])
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16[0]->getNumParameters() + this->p_17->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21[0]->getNumParameters() + this->p_22->getNumParameters() + this->p_23->getNumParameters();
+    if (subpatcher == this->p_24)
+        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters();
 
     if (subpatcher == this->p_25[0])
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16[0]->getNumParameters() + this->p_17->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21[0]->getNumParameters() + this->p_22->getNumParameters() + this->p_23->getNumParameters() + this->p_24[0]->getNumParameters();
+        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters() + this->p_24->getNumParameters();
+
+    if (subpatcher == this->p_26[0])
+        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters() + this->p_24->getNumParameters() + this->p_25[0]->getNumParameters();
 
     return 0;
 }
@@ -154305,18 +155296,18 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
 
         index -= this->p_15->getNumParameters();
 
-        if (index < this->p_16[0]->getNumParameters()) {
+        if (index < this->p_16->getNumParameters())
+            return this->p_16->convertToNormalizedParameterValue(index, value);
+
+        index -= this->p_16->getNumParameters();
+
+        if (index < this->p_17[0]->getNumParameters()) {
             {
-                return this->p_16[0]->convertToNormalizedParameterValue(index, value);
+                return this->p_17[0]->convertToNormalizedParameterValue(index, value);
             }
         }
 
-        index -= this->p_16[0]->getNumParameters();
-
-        if (index < this->p_17->getNumParameters())
-            return this->p_17->convertToNormalizedParameterValue(index, value);
-
-        index -= this->p_17->getNumParameters();
+        index -= this->p_17[0]->getNumParameters();
 
         if (index < this->p_18->getNumParameters())
             return this->p_18->convertToNormalizedParameterValue(index, value);
@@ -154333,35 +155324,40 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
 
         index -= this->p_20->getNumParameters();
 
-        if (index < this->p_21[0]->getNumParameters()) {
+        if (index < this->p_21->getNumParameters())
+            return this->p_21->convertToNormalizedParameterValue(index, value);
+
+        index -= this->p_21->getNumParameters();
+
+        if (index < this->p_22[0]->getNumParameters()) {
             {
-                return this->p_21[0]->convertToNormalizedParameterValue(index, value);
+                return this->p_22[0]->convertToNormalizedParameterValue(index, value);
             }
         }
 
-        index -= this->p_21[0]->getNumParameters();
-
-        if (index < this->p_22->getNumParameters())
-            return this->p_22->convertToNormalizedParameterValue(index, value);
-
-        index -= this->p_22->getNumParameters();
+        index -= this->p_22[0]->getNumParameters();
 
         if (index < this->p_23->getNumParameters())
             return this->p_23->convertToNormalizedParameterValue(index, value);
 
         index -= this->p_23->getNumParameters();
 
-        if (index < this->p_24[0]->getNumParameters()) {
-            {
-                return this->p_24[0]->convertToNormalizedParameterValue(index, value);
-            }
-        }
+        if (index < this->p_24->getNumParameters())
+            return this->p_24->convertToNormalizedParameterValue(index, value);
 
-        index -= this->p_24[0]->getNumParameters();
+        index -= this->p_24->getNumParameters();
 
         if (index < this->p_25[0]->getNumParameters()) {
             {
                 return this->p_25[0]->convertToNormalizedParameterValue(index, value);
+            }
+        }
+
+        index -= this->p_25[0]->getNumParameters();
+
+        if (index < this->p_26[0]->getNumParameters()) {
+            {
+                return this->p_26[0]->convertToNormalizedParameterValue(index, value);
             }
         }
 
@@ -154585,18 +155581,18 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
 
         index -= this->p_15->getNumParameters();
 
-        if (index < this->p_16[0]->getNumParameters()) {
+        if (index < this->p_16->getNumParameters())
+            return this->p_16->convertFromNormalizedParameterValue(index, value);
+
+        index -= this->p_16->getNumParameters();
+
+        if (index < this->p_17[0]->getNumParameters()) {
             {
-                return this->p_16[0]->convertFromNormalizedParameterValue(index, value);
+                return this->p_17[0]->convertFromNormalizedParameterValue(index, value);
             }
         }
 
-        index -= this->p_16[0]->getNumParameters();
-
-        if (index < this->p_17->getNumParameters())
-            return this->p_17->convertFromNormalizedParameterValue(index, value);
-
-        index -= this->p_17->getNumParameters();
+        index -= this->p_17[0]->getNumParameters();
 
         if (index < this->p_18->getNumParameters())
             return this->p_18->convertFromNormalizedParameterValue(index, value);
@@ -154613,35 +155609,40 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
 
         index -= this->p_20->getNumParameters();
 
-        if (index < this->p_21[0]->getNumParameters()) {
+        if (index < this->p_21->getNumParameters())
+            return this->p_21->convertFromNormalizedParameterValue(index, value);
+
+        index -= this->p_21->getNumParameters();
+
+        if (index < this->p_22[0]->getNumParameters()) {
             {
-                return this->p_21[0]->convertFromNormalizedParameterValue(index, value);
+                return this->p_22[0]->convertFromNormalizedParameterValue(index, value);
             }
         }
 
-        index -= this->p_21[0]->getNumParameters();
-
-        if (index < this->p_22->getNumParameters())
-            return this->p_22->convertFromNormalizedParameterValue(index, value);
-
-        index -= this->p_22->getNumParameters();
+        index -= this->p_22[0]->getNumParameters();
 
         if (index < this->p_23->getNumParameters())
             return this->p_23->convertFromNormalizedParameterValue(index, value);
 
         index -= this->p_23->getNumParameters();
 
-        if (index < this->p_24[0]->getNumParameters()) {
-            {
-                return this->p_24[0]->convertFromNormalizedParameterValue(index, value);
-            }
-        }
+        if (index < this->p_24->getNumParameters())
+            return this->p_24->convertFromNormalizedParameterValue(index, value);
 
-        index -= this->p_24[0]->getNumParameters();
+        index -= this->p_24->getNumParameters();
 
         if (index < this->p_25[0]->getNumParameters()) {
             {
                 return this->p_25[0]->convertFromNormalizedParameterValue(index, value);
+            }
+        }
+
+        index -= this->p_25[0]->getNumParameters();
+
+        if (index < this->p_26[0]->getNumParameters()) {
+            {
+                return this->p_26[0]->convertFromNormalizedParameterValue(index, value);
             }
         }
 
@@ -154931,18 +155932,18 @@ ParameterValue constrainParameterValue(ParameterIndex index, ParameterValue valu
 
         index -= this->p_15->getNumParameters();
 
-        if (index < this->p_16[0]->getNumParameters()) {
+        if (index < this->p_16->getNumParameters())
+            return this->p_16->constrainParameterValue(index, value);
+
+        index -= this->p_16->getNumParameters();
+
+        if (index < this->p_17[0]->getNumParameters()) {
             {
-                return this->p_16[0]->constrainParameterValue(index, value);
+                return this->p_17[0]->constrainParameterValue(index, value);
             }
         }
 
-        index -= this->p_16[0]->getNumParameters();
-
-        if (index < this->p_17->getNumParameters())
-            return this->p_17->constrainParameterValue(index, value);
-
-        index -= this->p_17->getNumParameters();
+        index -= this->p_17[0]->getNumParameters();
 
         if (index < this->p_18->getNumParameters())
             return this->p_18->constrainParameterValue(index, value);
@@ -154959,35 +155960,40 @@ ParameterValue constrainParameterValue(ParameterIndex index, ParameterValue valu
 
         index -= this->p_20->getNumParameters();
 
-        if (index < this->p_21[0]->getNumParameters()) {
+        if (index < this->p_21->getNumParameters())
+            return this->p_21->constrainParameterValue(index, value);
+
+        index -= this->p_21->getNumParameters();
+
+        if (index < this->p_22[0]->getNumParameters()) {
             {
-                return this->p_21[0]->constrainParameterValue(index, value);
+                return this->p_22[0]->constrainParameterValue(index, value);
             }
         }
 
-        index -= this->p_21[0]->getNumParameters();
-
-        if (index < this->p_22->getNumParameters())
-            return this->p_22->constrainParameterValue(index, value);
-
-        index -= this->p_22->getNumParameters();
+        index -= this->p_22[0]->getNumParameters();
 
         if (index < this->p_23->getNumParameters())
             return this->p_23->constrainParameterValue(index, value);
 
         index -= this->p_23->getNumParameters();
 
-        if (index < this->p_24[0]->getNumParameters()) {
-            {
-                return this->p_24[0]->constrainParameterValue(index, value);
-            }
-        }
+        if (index < this->p_24->getNumParameters())
+            return this->p_24->constrainParameterValue(index, value);
 
-        index -= this->p_24[0]->getNumParameters();
+        index -= this->p_24->getNumParameters();
 
         if (index < this->p_25[0]->getNumParameters()) {
             {
                 return this->p_25[0]->constrainParameterValue(index, value);
+            }
+        }
+
+        index -= this->p_25[0]->getNumParameters();
+
+        if (index < this->p_26[0]->getNumParameters()) {
+            {
+                return this->p_26[0]->constrainParameterValue(index, value);
             }
         }
 
@@ -155022,42 +156028,42 @@ void processClockEvent(MillisecondTime time, ClockId index, bool hasValue, Param
     switch (index) {
     case 1033938262:
         {
-        this->snapshot_03_out_set(value);
+        this->snapshot_04_out_set(value);
         break;
         }
     case -1245190316:
         {
-        this->snapshot_04_out_set(value);
+        this->snapshot_05_out_set(value);
         break;
         }
     case -105626027:
         {
-        this->snapshot_05_out_set(value);
+        this->snapshot_06_out_set(value);
         break;
         }
     case 1910212691:
         {
-        this->snapshot_06_out_set(value);
+        this->snapshot_07_out_set(value);
         break;
         }
     case 770648402:
         {
-        this->snapshot_07_out_set(value);
+        this->snapshot_08_out_set(value);
         break;
         }
     case -368915887:
         {
-        this->snapshot_08_out_set(value);
+        this->snapshot_09_out_set(value);
         break;
         }
     case -1508480176:
         {
-        this->snapshot_09_out_set(value);
+        this->snapshot_10_out_set(value);
         break;
         }
     case 1646922831:
         {
-        this->snapshot_10_out_set(value);
+        this->snapshot_11_out_set(value);
         break;
         }
     case -6936981:
@@ -155171,29 +156177,30 @@ void processNumMessage(MessageTag tag, MessageTag objectId, MillisecondTime time
     this->p_13->processNumMessage(tag, objectId, time, payload);
     this->p_14->processNumMessage(tag, objectId, time, payload);
     this->p_15->processNumMessage(tag, objectId, time, payload);
+    this->p_16->processNumMessage(tag, objectId, time, payload);
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[i]->processNumMessage(tag, objectId, time, payload);
+        this->p_17[i]->processNumMessage(tag, objectId, time, payload);
     }
 
-    this->p_17->processNumMessage(tag, objectId, time, payload);
     this->p_18->processNumMessage(tag, objectId, time, payload);
     this->p_19->processNumMessage(tag, objectId, time, payload);
     this->p_20->processNumMessage(tag, objectId, time, payload);
+    this->p_21->processNumMessage(tag, objectId, time, payload);
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->processNumMessage(tag, objectId, time, payload);
+        this->p_22[i]->processNumMessage(tag, objectId, time, payload);
     }
 
-    this->p_22->processNumMessage(tag, objectId, time, payload);
     this->p_23->processNumMessage(tag, objectId, time, payload);
-
-    for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->processNumMessage(tag, objectId, time, payload);
-    }
+    this->p_24->processNumMessage(tag, objectId, time, payload);
 
     for (Index i = 0; i < 1; i++) {
         this->p_25[i]->processNumMessage(tag, objectId, time, payload);
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_26[i]->processNumMessage(tag, objectId, time, payload);
     }
 }
 
@@ -155234,29 +156241,30 @@ void processListMessage(
     this->p_13->processListMessage(tag, objectId, time, payload);
     this->p_14->processListMessage(tag, objectId, time, payload);
     this->p_15->processListMessage(tag, objectId, time, payload);
+    this->p_16->processListMessage(tag, objectId, time, payload);
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[i]->processListMessage(tag, objectId, time, payload);
+        this->p_17[i]->processListMessage(tag, objectId, time, payload);
     }
 
-    this->p_17->processListMessage(tag, objectId, time, payload);
     this->p_18->processListMessage(tag, objectId, time, payload);
     this->p_19->processListMessage(tag, objectId, time, payload);
     this->p_20->processListMessage(tag, objectId, time, payload);
+    this->p_21->processListMessage(tag, objectId, time, payload);
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->processListMessage(tag, objectId, time, payload);
+        this->p_22[i]->processListMessage(tag, objectId, time, payload);
     }
 
-    this->p_22->processListMessage(tag, objectId, time, payload);
     this->p_23->processListMessage(tag, objectId, time, payload);
-
-    for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->processListMessage(tag, objectId, time, payload);
-    }
+    this->p_24->processListMessage(tag, objectId, time, payload);
 
     for (Index i = 0; i < 1; i++) {
         this->p_25[i]->processListMessage(tag, objectId, time, payload);
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_26[i]->processListMessage(tag, objectId, time, payload);
     }
 }
 
@@ -155270,29 +156278,30 @@ void processBangMessage(MessageTag tag, MessageTag objectId, MillisecondTime tim
     this->p_13->processBangMessage(tag, objectId, time);
     this->p_14->processBangMessage(tag, objectId, time);
     this->p_15->processBangMessage(tag, objectId, time);
+    this->p_16->processBangMessage(tag, objectId, time);
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[i]->processBangMessage(tag, objectId, time);
+        this->p_17[i]->processBangMessage(tag, objectId, time);
     }
 
-    this->p_17->processBangMessage(tag, objectId, time);
     this->p_18->processBangMessage(tag, objectId, time);
     this->p_19->processBangMessage(tag, objectId, time);
     this->p_20->processBangMessage(tag, objectId, time);
+    this->p_21->processBangMessage(tag, objectId, time);
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->processBangMessage(tag, objectId, time);
+        this->p_22[i]->processBangMessage(tag, objectId, time);
     }
 
-    this->p_22->processBangMessage(tag, objectId, time);
     this->p_23->processBangMessage(tag, objectId, time);
-
-    for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->processBangMessage(tag, objectId, time);
-    }
+    this->p_24->processBangMessage(tag, objectId, time);
 
     for (Index i = 0; i < 1; i++) {
         this->p_25[i]->processBangMessage(tag, objectId, time);
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_26[i]->processBangMessage(tag, objectId, time);
     }
 }
 
@@ -155407,12 +156416,12 @@ MessageTagInfo resolveTag(MessageTag tag) const {
     if (subpatchResult_6)
         return subpatchResult_6;
 
-    auto subpatchResult_7 = this->p_16[0]->resolveTag(tag);
+    auto subpatchResult_7 = this->p_16->resolveTag(tag);
 
     if (subpatchResult_7)
         return subpatchResult_7;
 
-    auto subpatchResult_8 = this->p_17->resolveTag(tag);
+    auto subpatchResult_8 = this->p_17[0]->resolveTag(tag);
 
     if (subpatchResult_8)
         return subpatchResult_8;
@@ -155432,12 +156441,12 @@ MessageTagInfo resolveTag(MessageTag tag) const {
     if (subpatchResult_11)
         return subpatchResult_11;
 
-    auto subpatchResult_12 = this->p_21[0]->resolveTag(tag);
+    auto subpatchResult_12 = this->p_21->resolveTag(tag);
 
     if (subpatchResult_12)
         return subpatchResult_12;
 
-    auto subpatchResult_13 = this->p_22->resolveTag(tag);
+    auto subpatchResult_13 = this->p_22[0]->resolveTag(tag);
 
     if (subpatchResult_13)
         return subpatchResult_13;
@@ -155447,7 +156456,7 @@ MessageTagInfo resolveTag(MessageTag tag) const {
     if (subpatchResult_14)
         return subpatchResult_14;
 
-    auto subpatchResult_15 = this->p_24[0]->resolveTag(tag);
+    auto subpatchResult_15 = this->p_24->resolveTag(tag);
 
     if (subpatchResult_15)
         return subpatchResult_15;
@@ -155456,6 +156465,11 @@ MessageTagInfo resolveTag(MessageTag tag) const {
 
     if (subpatchResult_16)
         return subpatchResult_16;
+
+    auto subpatchResult_17 = this->p_26[0]->resolveTag(tag);
+
+    if (subpatchResult_17)
+        return subpatchResult_17;
 
     return "";
 }
@@ -155501,7 +156515,7 @@ void param_299_value_set(number v) {
         this->param_299_lastValue = this->param_299_value;
     }
 
-    this->send_07_input_number_set(v);
+    this->send_08_input_number_set(v);
 }
 
 void param_300_value_set(number v) {
@@ -155514,7 +156528,7 @@ void param_300_value_set(number v) {
         this->param_300_lastValue = this->param_300_value;
     }
 
-    this->send_08_input_number_set(v);
+    this->send_09_input_number_set(v);
 }
 
 void gen_03_param_renderer_algo_value_set(number v) {
@@ -156271,13 +157285,13 @@ void gen_04_param_test_zones_tilt_value_set(number v) {
     this->gen_04_tilt_set(v);
 }
 
-void snapshot_03_out_set(number v) {
-    this->snapshot_03_out = v;
-    this->p_12_in3_number_set(v);
-}
-
 void snapshot_04_out_set(number v) {
     this->snapshot_04_out = v;
+    this->p_13_in3_number_set(v);
+}
+
+void snapshot_05_out_set(number v) {
+    this->snapshot_05_out = v;
     this->change_05_input_set(v);
 }
 
@@ -156361,33 +157375,33 @@ void numbertilde_05_mode_set(number v) {
     }
 }
 
-void snapshot_05_out_set(number v) {
-    this->snapshot_05_out = v;
-    this->change_06_input_set(v);
-}
-
 void snapshot_06_out_set(number v) {
     this->snapshot_06_out = v;
-    this->pak_03_in1_set(v);
+    this->change_06_input_set(v);
 }
 
 void snapshot_07_out_set(number v) {
     this->snapshot_07_out = v;
-    this->pak_03_in2_set(v);
+    this->pak_03_in1_set(v);
 }
 
 void snapshot_08_out_set(number v) {
     this->snapshot_08_out = v;
-    this->pak_03_in3_set(v);
+    this->pak_03_in2_set(v);
 }
 
 void snapshot_09_out_set(number v) {
     this->snapshot_09_out = v;
-    this->pak_03_in4_set(v);
+    this->pak_03_in3_set(v);
 }
 
 void snapshot_10_out_set(number v) {
     this->snapshot_10_out = v;
+    this->pak_03_in4_set(v);
+}
+
+void snapshot_11_out_set(number v) {
+    this->snapshot_11_out = v;
     this->pak_03_in5_set(v);
 }
 
@@ -156445,29 +157459,30 @@ void allocateDataRefs() {
     this->p_13->allocateDataRefs();
     this->p_14->allocateDataRefs();
     this->p_15->allocateDataRefs();
+    this->p_16->allocateDataRefs();
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[i]->allocateDataRefs();
+        this->p_17[i]->allocateDataRefs();
     }
 
-    this->p_17->allocateDataRefs();
     this->p_18->allocateDataRefs();
     this->p_19->allocateDataRefs();
     this->p_20->allocateDataRefs();
+    this->p_21->allocateDataRefs();
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->allocateDataRefs();
+        this->p_22[i]->allocateDataRefs();
     }
 
-    this->p_22->allocateDataRefs();
     this->p_23->allocateDataRefs();
-
-    for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->allocateDataRefs();
-    }
+    this->p_24->allocateDataRefs();
 
     for (Index i = 0; i < 1; i++) {
         this->p_25[i]->allocateDataRefs();
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_26[i]->allocateDataRefs();
     }
 
     this->gen_03_gains->requestSize(64, 1);
@@ -156482,6 +157497,12 @@ void allocateDataRefs() {
     this->gen_03_encY->setSampleRate(this->sr);
     this->gen_03_atrail->requestSize(64, 4);
     this->gen_03_atrail->setSampleRate(this->sr);
+    this->gen_03_adep->requestSize(64, 4);
+    this->gen_03_adep->setSampleRate(this->sr);
+    this->gen_03_eprev->requestSize(64, 4);
+    this->gen_03_eprev->setSampleRate(this->sr);
+    this->gen_03_hmw->requestSize(8, 1);
+    this->gen_03_hmw->setSampleRate(this->sr);
     this->gen_03_encT->requestSize(64, 4);
     this->gen_03_encT->setSampleRate(this->sr);
     this->gen_03_gsh->requestSize(64, 4);
@@ -156512,13 +157533,22 @@ void allocateDataRefs() {
     this->gen_04_zelmaxs->setSampleRate(this->sr);
     this->gen_04_zwgts->requestSize(8, 1);
     this->gen_04_zwgts->setSampleRate(this->sr);
+    this->gen_03_subflag = this->gen_03_subflag->allocateIfNeeded();
+
+    if (this->subflag->hasRequestedSize()) {
+        if (this->subflag->wantsFill())
+            this->zeroDataRef(this->subflag);
+
+        this->getEngine()->sendDataRefUpdated(0);
+    }
+
     this->gen_03_tri_idx = this->gen_03_tri_idx->allocateIfNeeded();
 
     if (this->tri_idx->hasRequestedSize()) {
         if (this->tri_idx->wantsFill())
             this->zeroDataRef(this->tri_idx);
 
-        this->getEngine()->sendDataRefUpdated(0);
+        this->getEngine()->sendDataRefUpdated(1);
     }
 
     this->gen_03_tri_inv = this->gen_03_tri_inv->allocateIfNeeded();
@@ -156527,7 +157557,7 @@ void allocateDataRefs() {
         if (this->tri_inv->wantsFill())
             this->zeroDataRef(this->tri_inv);
 
-        this->getEngine()->sendDataRefUpdated(1);
+        this->getEngine()->sendDataRefUpdated(2);
     }
 
     this->gen_03_pair_idx = this->gen_03_pair_idx->allocateIfNeeded();
@@ -156536,7 +157566,7 @@ void allocateDataRefs() {
         if (this->pair_idx->wantsFill())
             this->zeroDataRef(this->pair_idx);
 
-        this->getEngine()->sendDataRefUpdated(2);
+        this->getEngine()->sendDataRefUpdated(3);
     }
 
     this->gen_03_pair_inv = this->gen_03_pair_inv->allocateIfNeeded();
@@ -156545,7 +157575,7 @@ void allocateDataRefs() {
         if (this->pair_inv->wantsFill())
             this->zeroDataRef(this->pair_inv);
 
-        this->getEngine()->sendDataRefUpdated(3);
+        this->getEngine()->sendDataRefUpdated(4);
     }
 
     this->gen_03_vbap_meta = this->gen_03_vbap_meta->allocateIfNeeded();
@@ -156554,7 +157584,7 @@ void allocateDataRefs() {
         if (this->vbap_meta->wantsFill())
             this->zeroDataRef(this->vbap_meta);
 
-        this->getEngine()->sendDataRefUpdated(4);
+        this->getEngine()->sendDataRefUpdated(5);
     }
 
     this->gen_03_allrad_mtx = this->gen_03_allrad_mtx->allocateIfNeeded();
@@ -156563,7 +157593,7 @@ void allocateDataRefs() {
         if (this->allrad_mtx->wantsFill())
             this->zeroDataRef(this->allrad_mtx);
 
-        this->getEngine()->sendDataRefUpdated(5);
+        this->getEngine()->sendDataRefUpdated(6);
     }
 
     this->gen_03_hoa_w = this->gen_03_hoa_w->allocateIfNeeded();
@@ -156572,7 +157602,7 @@ void allocateDataRefs() {
         if (this->hoa_w->wantsFill())
             this->zeroDataRef(this->hoa_w);
 
-        this->getEngine()->sendDataRefUpdated(6);
+        this->getEngine()->sendDataRefUpdated(7);
     }
 
     this->gen_03_hoa_deg = this->gen_03_hoa_deg->allocateIfNeeded();
@@ -156581,7 +157611,7 @@ void allocateDataRefs() {
         if (this->hoa_deg->wantsFill())
             this->zeroDataRef(this->hoa_deg);
 
-        this->getEngine()->sendDataRefUpdated(7);
+        this->getEngine()->sendDataRefUpdated(8);
     }
 
     this->gen_03_hoa_q = this->gen_03_hoa_q->allocateIfNeeded();
@@ -156590,7 +157620,7 @@ void allocateDataRefs() {
         if (this->hoa_q->wantsFill())
             this->zeroDataRef(this->hoa_q);
 
-        this->getEngine()->sendDataRefUpdated(8);
+        this->getEngine()->sendDataRefUpdated(9);
     }
 
     this->gen_03_spk_meta = this->gen_03_spk_meta->allocateIfNeeded();
@@ -156599,7 +157629,7 @@ void allocateDataRefs() {
         if (this->spk_meta->wantsFill())
             this->zeroDataRef(this->spk_meta);
 
-        this->getEngine()->sendDataRefUpdated(9);
+        this->getEngine()->sendDataRefUpdated(10);
     }
 
     this->gen_03_gains = this->gen_03_gains->allocateIfNeeded();
@@ -156608,7 +157638,7 @@ void allocateDataRefs() {
         if (this->gains->wantsFill())
             this->zeroDataRef(this->gains);
 
-        this->getEngine()->sendDataRefUpdated(10);
+        this->getEngine()->sendDataRefUpdated(11);
     }
 
     this->gen_03_gdir = this->gen_03_gdir->allocateIfNeeded();
@@ -156617,7 +157647,7 @@ void allocateDataRefs() {
         if (this->gdir->wantsFill())
             this->zeroDataRef(this->gdir);
 
-        this->getEngine()->sendDataRefUpdated(11);
+        this->getEngine()->sendDataRefUpdated(12);
     }
 
     this->gen_03_gains_sm = this->gen_03_gains_sm->allocateIfNeeded();
@@ -156626,7 +157656,7 @@ void allocateDataRefs() {
         if (this->gains_sm->wantsFill())
             this->zeroDataRef(this->gains_sm);
 
-        this->getEngine()->sendDataRefUpdated(12);
+        this->getEngine()->sendDataRefUpdated(13);
     }
 
     this->gen_03_outacc = this->gen_03_outacc->allocateIfNeeded();
@@ -156635,7 +157665,7 @@ void allocateDataRefs() {
         if (this->outacc->wantsFill())
             this->zeroDataRef(this->outacc);
 
-        this->getEngine()->sendDataRefUpdated(13);
+        this->getEngine()->sendDataRefUpdated(14);
     }
 
     this->gen_03_encY = this->gen_03_encY->allocateIfNeeded();
@@ -156644,7 +157674,7 @@ void allocateDataRefs() {
         if (this->encY->wantsFill())
             this->zeroDataRef(this->encY);
 
-        this->getEngine()->sendDataRefUpdated(14);
+        this->getEngine()->sendDataRefUpdated(15);
     }
 
     this->gen_03_atrail = this->gen_03_atrail->allocateIfNeeded();
@@ -156653,7 +157683,34 @@ void allocateDataRefs() {
         if (this->atrail->wantsFill())
             this->zeroDataRef(this->atrail);
 
-        this->getEngine()->sendDataRefUpdated(15);
+        this->getEngine()->sendDataRefUpdated(16);
+    }
+
+    this->gen_03_adep = this->gen_03_adep->allocateIfNeeded();
+
+    if (this->adep->hasRequestedSize()) {
+        if (this->adep->wantsFill())
+            this->zeroDataRef(this->adep);
+
+        this->getEngine()->sendDataRefUpdated(17);
+    }
+
+    this->gen_03_eprev = this->gen_03_eprev->allocateIfNeeded();
+
+    if (this->eprev->hasRequestedSize()) {
+        if (this->eprev->wantsFill())
+            this->zeroDataRef(this->eprev);
+
+        this->getEngine()->sendDataRefUpdated(18);
+    }
+
+    this->gen_03_hmw = this->gen_03_hmw->allocateIfNeeded();
+
+    if (this->hmw->hasRequestedSize()) {
+        if (this->hmw->wantsFill())
+            this->zeroDataRef(this->hmw);
+
+        this->getEngine()->sendDataRefUpdated(19);
     }
 
     this->gen_03_encT = this->gen_03_encT->allocateIfNeeded();
@@ -156662,7 +157719,7 @@ void allocateDataRefs() {
         if (this->encT->wantsFill())
             this->zeroDataRef(this->encT);
 
-        this->getEngine()->sendDataRefUpdated(16);
+        this->getEngine()->sendDataRefUpdated(20);
     }
 
     this->gen_03_gsh = this->gen_03_gsh->allocateIfNeeded();
@@ -156671,7 +157728,7 @@ void allocateDataRefs() {
         if (this->gsh->wantsFill())
             this->zeroDataRef(this->gsh);
 
-        this->getEngine()->sendDataRefUpdated(17);
+        this->getEngine()->sendDataRefUpdated(21);
     }
 
     this->gen_03_pdir = this->gen_03_pdir->allocateIfNeeded();
@@ -156680,7 +157737,7 @@ void allocateDataRefs() {
         if (this->pdir->wantsFill())
             this->zeroDataRef(this->pdir);
 
-        this->getEngine()->sendDataRefUpdated(18);
+        this->getEngine()->sendDataRefUpdated(22);
     }
 
     this->gen_03_pdt = this->gen_03_pdt->allocateIfNeeded();
@@ -156689,7 +157746,7 @@ void allocateDataRefs() {
         if (this->pdt->wantsFill())
             this->zeroDataRef(this->pdt);
 
-        this->getEngine()->sendDataRefUpdated(19);
+        this->getEngine()->sendDataRefUpdated(23);
     }
 
     this->gen_03_gtgt = this->gen_03_gtgt->allocateIfNeeded();
@@ -156698,7 +157755,7 @@ void allocateDataRefs() {
         if (this->gtgt->wantsFill())
             this->zeroDataRef(this->gtgt);
 
-        this->getEngine()->sendDataRefUpdated(20);
+        this->getEngine()->sendDataRefUpdated(24);
     }
 
     this->gen_03_gage = this->gen_03_gage->allocateIfNeeded();
@@ -156707,7 +157764,7 @@ void allocateDataRefs() {
         if (this->gage->wantsFill())
             this->zeroDataRef(this->gage);
 
-        this->getEngine()->sendDataRefUpdated(21);
+        this->getEngine()->sendDataRefUpdated(25);
     }
 
     this->gen_03_slsg = this->gen_03_slsg->allocateIfNeeded();
@@ -156716,7 +157773,7 @@ void allocateDataRefs() {
         if (this->slsg->wantsFill())
             this->zeroDataRef(this->slsg);
 
-        this->getEngine()->sendDataRefUpdated(22);
+        this->getEngine()->sendDataRefUpdated(26);
     }
 
     this->gen_03_slaz = this->gen_03_slaz->allocateIfNeeded();
@@ -156725,7 +157782,7 @@ void allocateDataRefs() {
         if (this->slaz->wantsFill())
             this->zeroDataRef(this->slaz);
 
-        this->getEngine()->sendDataRefUpdated(23);
+        this->getEngine()->sendDataRefUpdated(27);
     }
 
     this->gen_03_slel = this->gen_03_slel->allocateIfNeeded();
@@ -156734,7 +157791,7 @@ void allocateDataRefs() {
         if (this->slel->wantsFill())
             this->zeroDataRef(this->slel);
 
-        this->getEngine()->sendDataRefUpdated(24);
+        this->getEngine()->sendDataRefUpdated(28);
     }
 
     this->gen_03_slag = this->gen_03_slag->allocateIfNeeded();
@@ -156743,7 +157800,7 @@ void allocateDataRefs() {
         if (this->slag->wantsFill())
             this->zeroDataRef(this->slag);
 
-        this->getEngine()->sendDataRefUpdated(25);
+        this->getEngine()->sendDataRefUpdated(29);
     }
 
     this->gen_04_diffusori = this->gen_04_diffusori->allocateIfNeeded();
@@ -156752,7 +157809,7 @@ void allocateDataRefs() {
         if (this->diffusori->wantsFill())
             this->zeroDataRef(this->diffusori);
 
-        this->getEngine()->sendDataRefUpdated(26);
+        this->getEngine()->sendDataRefUpdated(30);
     }
 
     this->gen_04_active_idx = this->gen_04_active_idx->allocateIfNeeded();
@@ -156761,7 +157818,7 @@ void allocateDataRefs() {
         if (this->active_idx->wantsFill())
             this->zeroDataRef(this->active_idx);
 
-        this->getEngine()->sendDataRefUpdated(27);
+        this->getEngine()->sendDataRefUpdated(31);
     }
 
     this->gen_04_subset_meta = this->gen_04_subset_meta->allocateIfNeeded();
@@ -156770,7 +157827,7 @@ void allocateDataRefs() {
         if (this->subset_meta->wantsFill())
             this->zeroDataRef(this->subset_meta);
 
-        this->getEngine()->sendDataRefUpdated(28);
+        this->getEngine()->sendDataRefUpdated(32);
     }
 
     this->gen_04_zmins = this->gen_04_zmins->allocateIfNeeded();
@@ -156779,7 +157836,7 @@ void allocateDataRefs() {
         if (this->zmins->wantsFill())
             this->zeroDataRef(this->zmins);
 
-        this->getEngine()->sendDataRefUpdated(29);
+        this->getEngine()->sendDataRefUpdated(33);
     }
 
     this->gen_04_zmaxs = this->gen_04_zmaxs->allocateIfNeeded();
@@ -156788,7 +157845,7 @@ void allocateDataRefs() {
         if (this->zmaxs->wantsFill())
             this->zeroDataRef(this->zmaxs);
 
-        this->getEngine()->sendDataRefUpdated(30);
+        this->getEngine()->sendDataRefUpdated(34);
     }
 
     this->gen_04_zelmins = this->gen_04_zelmins->allocateIfNeeded();
@@ -156797,7 +157854,7 @@ void allocateDataRefs() {
         if (this->zelmins->wantsFill())
             this->zeroDataRef(this->zelmins);
 
-        this->getEngine()->sendDataRefUpdated(31);
+        this->getEngine()->sendDataRefUpdated(35);
     }
 
     this->gen_04_zelmaxs = this->gen_04_zelmaxs->allocateIfNeeded();
@@ -156806,7 +157863,7 @@ void allocateDataRefs() {
         if (this->zelmaxs->wantsFill())
             this->zeroDataRef(this->zelmaxs);
 
-        this->getEngine()->sendDataRefUpdated(32);
+        this->getEngine()->sendDataRefUpdated(36);
     }
 
     this->gen_04_zwgts = this->gen_04_zwgts->allocateIfNeeded();
@@ -156815,21 +157872,21 @@ void allocateDataRefs() {
         if (this->zwgts->wantsFill())
             this->zeroDataRef(this->zwgts);
 
-        this->getEngine()->sendDataRefUpdated(33);
+        this->getEngine()->sendDataRefUpdated(37);
     }
 
     if (this->spk_active->hasRequestedSize()) {
         if (this->spk_active->wantsFill())
             this->zeroDataRef(this->spk_active);
 
-        this->getEngine()->sendDataRefUpdated(34);
+        this->getEngine()->sendDataRefUpdated(38);
     }
 
     if (this->RNBODefaultSinus->hasRequestedSize()) {
         if (this->RNBODefaultSinus->wantsFill())
             this->fillRNBODefaultSinus(this->RNBODefaultSinus);
 
-        this->getEngine()->sendDataRefUpdated(35);
+        this->getEngine()->sendDataRefUpdated(39);
     }
 }
 
@@ -156852,6 +157909,15 @@ void initializeObjects() {
     this->gen_03_cfs1_init();
     this->gen_03_cfs2_init();
     this->gen_03_cfs3_init();
+    this->gen_03_phd_init();
+    this->gen_03_hfn0_init();
+    this->gen_03_hfn1_init();
+    this->gen_03_hfn2_init();
+    this->gen_03_hfn3_init();
+    this->gen_03_hfs0_init();
+    this->gen_03_hfs1_init();
+    this->gen_03_hfs2_init();
+    this->gen_03_hfs3_init();
     this->gen_04_prevDeg_init();
     this->gen_04_prevEl_init();
     this->gen_04_primed_init();
@@ -156875,7 +157941,7 @@ void initializeObjects() {
     this->gen_05_cA_init();
     this->gen_05_cB_init();
     this->gen_05_cnt_init();
-    this->ip_12_init();
+    this->ip_13_init();
     this->change_05_init();
     this->numbertilde_01_init();
     this->metertilde_01_init();
@@ -156894,29 +157960,30 @@ void initializeObjects() {
     this->p_13->initializeObjects();
     this->p_14->initializeObjects();
     this->p_15->initializeObjects();
+    this->p_16->initializeObjects();
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[i]->initializeObjects();
+        this->p_17[i]->initializeObjects();
     }
 
-    this->p_17->initializeObjects();
     this->p_18->initializeObjects();
     this->p_19->initializeObjects();
     this->p_20->initializeObjects();
+    this->p_21->initializeObjects();
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->initializeObjects();
+        this->p_22[i]->initializeObjects();
     }
 
-    this->p_22->initializeObjects();
     this->p_23->initializeObjects();
-
-    for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->initializeObjects();
-    }
+    this->p_24->initializeObjects();
 
     for (Index i = 0; i < 1; i++) {
         this->p_25[i]->initializeObjects();
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_26[i]->initializeObjects();
     }
 }
 
@@ -156933,29 +158000,30 @@ void startup() {
     this->p_13->startup();
     this->p_14->startup();
     this->p_15->startup();
+    this->p_16->startup();
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[i]->startup();
+        this->p_17[i]->startup();
     }
 
-    this->p_17->startup();
     this->p_18->startup();
     this->p_19->startup();
     this->p_20->startup();
+    this->p_21->startup();
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->startup();
+        this->p_22[i]->startup();
     }
 
-    this->p_22->startup();
     this->p_23->startup();
-
-    for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->startup();
-    }
+    this->p_24->startup();
 
     for (Index i = 0; i < 1; i++) {
         this->p_25[i]->startup();
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_26[i]->startup();
     }
 
     {
@@ -157206,67 +158274,67 @@ number param_299_value_constrain(number v) const {
     return v;
 }
 
-void p_16_target_scalespeed_number_set(number v) {
+void p_17_target_scalespeed_number_set(number v) {
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_16_target || 0 == this->p_16_target) {
-            this->p_16[i]->updateTime(this->_currentTime);
+        if (i + 1 == this->p_17_target || 0 == this->p_17_target) {
+            this->p_17[i]->updateTime(this->_currentTime);
         }
     }
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[i]->p_01_target_scalespeed_number_set(v);
+        this->p_17[i]->p_01_target_scalespeed_number_set(v);
     }
 }
 
-void p_21_target_scalespeed_number_set(number v) {
+void p_22_target_scalespeed_number_set(number v) {
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_21_target || 0 == this->p_21_target) {
-            this->p_21[i]->updateTime(this->_currentTime);
+        if (i + 1 == this->p_22_target || 0 == this->p_22_target) {
+            this->p_22[i]->updateTime(this->_currentTime);
         }
     }
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->p_04_target_scalespeed_number_set(v);
+        this->p_22[i]->p_04_target_scalespeed_number_set(v);
     }
 
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_21_target || 0 == this->p_21_target) {
-            this->p_21[i]->updateTime(this->_currentTime);
+        if (i + 1 == this->p_22_target || 0 == this->p_22_target) {
+            this->p_22[i]->updateTime(this->_currentTime);
         }
     }
 
     for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->p_05_target_scalespeed_number_set(v);
+        this->p_22[i]->p_05_target_scalespeed_number_set(v);
     }
 }
 
-void p_24_target_scalespeed_number_set(number v) {
+void p_25_target_scalespeed_number_set(number v) {
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_24_target || 0 == this->p_24_target) {
-            this->p_24[i]->updateTime(this->_currentTime);
+        if (i + 1 == this->p_25_target || 0 == this->p_25_target) {
+            this->p_25[i]->updateTime(this->_currentTime);
         }
     }
 
     for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->p_07_target_scalespeed_number_set(v);
+        this->p_25[i]->p_07_target_scalespeed_number_set(v);
     }
 
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_24_target || 0 == this->p_24_target) {
-            this->p_24[i]->updateTime(this->_currentTime);
+        if (i + 1 == this->p_25_target || 0 == this->p_25_target) {
+            this->p_25[i]->updateTime(this->_currentTime);
         }
     }
 
     for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->p_08_target_scalespeed_number_set(v);
+        this->p_25[i]->p_08_target_scalespeed_number_set(v);
     }
 }
 
-void send_07_input_number_set(number v) {
-    this->send_07_input_number = v;
-    this->p_16_target_scalespeed_number_set(v);
-    this->p_21_target_scalespeed_number_set(v);
-    this->p_24_target_scalespeed_number_set(v);
+void send_08_input_number_set(number v) {
+    this->send_08_input_number = v;
+    this->p_17_target_scalespeed_number_set(v);
+    this->p_22_target_scalespeed_number_set(v);
+    this->p_25_target_scalespeed_number_set(v);
 }
 
 number param_300_value_constrain(number v) const {
@@ -157274,14 +158342,14 @@ number param_300_value_constrain(number v) const {
     return v;
 }
 
-void p_12_target_setstepdeg_number_set(number v) {
-    this->p_12->updateTime(this->_currentTime);
-    this->p_12->receive_02_output_number_set(v);
+void p_13_target_setstepdeg_number_set(number v) {
+    this->p_13->updateTime(this->_currentTime);
+    this->p_13->receive_03_output_number_set(v);
 }
 
-void send_08_input_number_set(number v) {
-    this->send_08_input_number = v;
-    this->p_12_target_setstepdeg_number_set(v);
+void send_09_input_number_set(number v) {
+    this->send_09_input_number = v;
+    this->p_13_target_setstepdeg_number_set(v);
 }
 
 number gen_03_param_renderer_algo_value_constrain(number v) const {
@@ -158444,9 +159512,9 @@ void gen_04_tilt_set(number v) {
     this->gen_04_tilt = v;
 }
 
-void p_12_in3_number_set(number v) {
-    this->p_12->updateTime(this->_currentTime);
-    this->p_12->eventinlet_03_out1_number_set(v);
+void p_13_in3_number_set(number v) {
+    this->p_13->updateTime(this->_currentTime);
+    this->p_13->eventinlet_03_out1_number_set(v);
 }
 
 void change_05_zero_set(number ) {}
@@ -158473,28 +159541,28 @@ void pak_03_in6_set(number v) {
     this->pak_03_out_set(array);
 }
 
-void receive_11_output_number_set(number v) {
-    this->receive_11_output_number = v;
+void receive_12_output_number_set(number v) {
+    this->receive_12_output_number = v;
     this->pak_03_in6_set(v);
 }
 
-void p_10_source_trasferimentoviz_number_set(number v) {
-    this->receive_11_output_number_set(v);
+void p_11_source_trasferimentoviz_number_set(number v) {
+    this->receive_12_output_number_set(v);
 }
 
-void p_10_target_msTrasferimento_number_set(number v) {
-    this->p_10->updateTime(this->_currentTime);
-    this->p_10->receive_01_output_number_set(v);
+void p_11_target_msTrasferimento_number_set(number v) {
+    this->p_11->updateTime(this->_currentTime);
+    this->p_11->receive_02_output_number_set(v);
 }
 
-void send_06_input_number_set(number v) {
-    this->send_06_input_number = v;
-    this->p_10_target_msTrasferimento_number_set(v);
+void send_07_input_number_set(number v) {
+    this->send_07_input_number = v;
+    this->p_11_target_msTrasferimento_number_set(v);
 }
 
 void change_05_out_set(number v) {
     this->change_05_out = v;
-    this->send_06_input_number_set(v);
+    this->send_07_input_number_set(v);
 }
 
 void change_05_input_set(number v) {
@@ -158612,192 +159680,112 @@ void pak_03_in5_set(number v) {
     this->pak_03_out_set(array);
 }
 
-void p_12_out3_number_set(number ) {}
-
-void p_12_in1_number_set(number v) {
-    this->p_12->updateTime(this->_currentTime);
-    this->p_12->eventinlet_01_out1_number_set(v);
+void p_10_target_suboff_number_set(number v) {
+    this->p_10->updateTime(this->_currentTime);
+    this->p_10->receive_01_output_number_set(v);
 }
 
-void p_11_out1_number_set(number v) {
-    this->p_12_in1_number_set(v);
+void p_09_source_suboff_number_set(number v) {
+    this->p_10_target_suboff_number_set(v);
 }
 
-void p_12_in2_number_set(number v) {
-    this->p_12->updateTime(this->_currentTime);
-    this->p_12->eventinlet_02_out1_number_set(v);
+void p_13_out3_number_set(number ) {}
+
+void p_13_in1_number_set(number v) {
+    this->p_13->updateTime(this->_currentTime);
+    this->p_13->eventinlet_01_out1_number_set(v);
 }
 
-void p_11_out2_number_set(number v) {
-    this->p_12_in2_number_set(v);
+void p_12_out1_number_set(number v) {
+    this->p_13_in1_number_set(v);
 }
 
-void receive_10_output_number_set(number v) {
-    this->receive_10_output_number = v;
+void p_13_in2_number_set(number v) {
+    this->p_13->updateTime(this->_currentTime);
+    this->p_13->eventinlet_02_out1_number_set(v);
+}
+
+void p_12_out2_number_set(number v) {
+    this->p_13_in2_number_set(v);
+}
+
+void receive_11_output_number_set(number v) {
+    this->receive_11_output_number = v;
     this->gen_04_sweepmode_set(v);
 }
 
-void p_16_source_perimOnOff_number_set(number v) {
-    this->receive_10_output_number_set(v);
+void p_17_source_perimOnOff_number_set(number v) {
+    this->receive_11_output_number_set(v);
 }
 
-void p_16_voicestatus_set(const list& v) {
+void p_17_voicestatus_set(const list& v) {
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_16_target || 0 == this->p_16_target) {
-            this->p_16[i]->updateTime(this->_currentTime);
+        if (i + 1 == this->p_17_target || 0 == this->p_17_target) {
+            this->p_17[i]->updateTime(this->_currentTime);
         }
     }
 
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_16_target || 0 == this->p_16_target) {
-            this->p_16[i]->voice_02_mutein_list_set(v);
+        if (i + 1 == this->p_17_target || 0 == this->p_17_target) {
+            this->p_17[i]->voice_02_mutein_list_set(v);
         }
     }
 }
 
-void p_16_activevoices_set(number v) {
+void p_17_activevoices_set(number v) {
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_16_target || 0 == this->p_16_target) {
-            this->p_16[i]->updateTime(this->_currentTime);
+        if (i + 1 == this->p_17_target || 0 == this->p_17_target) {
+            this->p_17[i]->updateTime(this->_currentTime);
         }
     }
 
     for (Index i = 0; i < 1; i++) {
-        this->p_16[i]->voice_02_activevoices_set(v);
+        this->p_17[i]->voice_02_activevoices_set(v);
     }
 }
 
-void p_16_mute_set(const list& v) {
+void p_17_mute_set(const list& v) {
     Index voiceNumber = (Index)(v[0]);
     Index muteState = (Index)(v[1]);
 
     if (voiceNumber == 0) {
         for (Index i = 0; i < 1; i++) {
-            this->p_16[(Index)i]->setIsMuted(muteState);
+            this->p_17[(Index)i]->setIsMuted(muteState);
         }
     } else {
         Index subpatcherIndex = voiceNumber - 1;
 
         if (subpatcherIndex >= 0 && subpatcherIndex < 1) {
-            this->p_16[(Index)subpatcherIndex]->setIsMuted(muteState);
+            this->p_17[(Index)subpatcherIndex]->setIsMuted(muteState);
         }
     }
 
     list tmp = {v[0], v[1]};
-    this->p_16_voicestatus_set(tmp);
-    this->p_16_activevoices_set(this->p_16_calcActiveVoices());
+    this->p_17_voicestatus_set(tmp);
+    this->p_17_activevoices_set(this->p_17_calcActiveVoices());
 }
 
-void p_19_in2_list_set(const list& v) {
-    this->p_19->updateTime(this->_currentTime);
-    this->p_19->eventinlet_07_out1_list_set(v);
-}
-
-void p_20_in1_number_set(number v) {
+void p_20_in2_list_set(const list& v) {
     this->p_20->updateTime(this->_currentTime);
-    this->p_20->eventinlet_08_out1_number_set(v);
+    this->p_20->eventinlet_07_out1_list_set(v);
 }
 
-void p_19_out1_number_set(number v) {
-    this->p_20_in1_number_set(v);
+void p_21_in1_number_set(number v) {
+    this->p_21->updateTime(this->_currentTime);
+    this->p_21->eventinlet_08_out1_number_set(v);
 }
 
-void p_19_in1_bang_bang() {
-    this->p_19->updateTime(this->_currentTime);
-    this->p_19->eventinlet_06_out1_bang_bang();
+void p_20_out1_number_set(number v) {
+    this->p_21_in1_number_set(v);
 }
 
-void trigger_19_out1_bang() {
-    this->p_19_in1_bang_bang();
-}
-
-void trigger_19_input_list_set(const list& v) {
-    RNBO_UNUSED(v);
-    this->trigger_19_out1_bang();
-}
-
-void p_18_out1_list_set(const list& v) {
-    this->p_19_in2_list_set(v);
-    this->trigger_19_input_list_set(v);
-}
-
-void receive_09_output_number_set(number v) {
-    this->receive_09_output_number = v;
-    this->gen_04_rndon_set(v);
-}
-
-void p_21_source_aleaOnOff_number_set(number v) {
-    this->receive_09_output_number_set(v);
-}
-
-void p_21_voicestatus_set(const list& v) {
-    for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_21_target || 0 == this->p_21_target) {
-            this->p_21[i]->updateTime(this->_currentTime);
-        }
-    }
-
-    for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_21_target || 0 == this->p_21_target) {
-            this->p_21[i]->voice_03_mutein_list_set(v);
-        }
-    }
-}
-
-void p_21_activevoices_set(number v) {
-    for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_21_target || 0 == this->p_21_target) {
-            this->p_21[i]->updateTime(this->_currentTime);
-        }
-    }
-
-    for (Index i = 0; i < 1; i++) {
-        this->p_21[i]->voice_03_activevoices_set(v);
-    }
-}
-
-void p_21_mute_set(const list& v) {
-    Index voiceNumber = (Index)(v[0]);
-    Index muteState = (Index)(v[1]);
-
-    if (voiceNumber == 0) {
-        for (Index i = 0; i < 1; i++) {
-            this->p_21[(Index)i]->setIsMuted(muteState);
-        }
-    } else {
-        Index subpatcherIndex = voiceNumber - 1;
-
-        if (subpatcherIndex >= 0 && subpatcherIndex < 1) {
-            this->p_21[(Index)subpatcherIndex]->setIsMuted(muteState);
-        }
-    }
-
-    list tmp = {v[0], v[1]};
-    this->p_21_voicestatus_set(tmp);
-    this->p_21_activevoices_set(this->p_21_calcActiveVoices());
-}
-
-void p_21_source_msTrasferimento_number_set(number v) {
-    this->p_10_target_msTrasferimento_number_set(v);
-}
-
-void p_22_in2_list_set(const list& v) {
-    this->p_22->updateTime(this->_currentTime);
-    this->p_22->eventinlet_14_out1_list_set(v);
-}
-
-void p_22_in1_bang_bang() {
-    this->p_22->updateTime(this->_currentTime);
-    this->p_22->eventinlet_13_out1_bang_bang();
-}
-
-void trigger_19_input_bang_bang() {
-    this->trigger_19_out1_bang();
+void p_20_in1_bang_bang() {
+    this->p_20->updateTime(this->_currentTime);
+    this->p_20->eventinlet_06_out1_bang_bang();
 }
 
 void trigger_20_out1_bang() {
-    this->p_22_in1_bang_bang();
-    this->trigger_19_input_bang_bang();
+    this->p_20_in1_bang_bang();
 }
 
 void trigger_20_input_list_set(const list& v) {
@@ -158805,56 +159793,98 @@ void trigger_20_input_list_set(const list& v) {
     this->trigger_20_out1_bang();
 }
 
-void p_23_out1_list_set(const list& v) {
-    this->p_22_in2_list_set(v);
+void p_19_out1_list_set(const list& v) {
+    this->p_20_in2_list_set(v);
     this->trigger_20_input_list_set(v);
 }
 
-void p_24_voicestatus_set(const list& v) {
+void receive_10_output_number_set(number v) {
+    this->receive_10_output_number = v;
+    this->gen_04_rndon_set(v);
+}
+
+void p_22_source_aleaOnOff_number_set(number v) {
+    this->receive_10_output_number_set(v);
+}
+
+void p_22_voicestatus_set(const list& v) {
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_24_target || 0 == this->p_24_target) {
-            this->p_24[i]->updateTime(this->_currentTime);
+        if (i + 1 == this->p_22_target || 0 == this->p_22_target) {
+            this->p_22[i]->updateTime(this->_currentTime);
         }
     }
 
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_24_target || 0 == this->p_24_target) {
-            this->p_24[i]->voice_04_mutein_list_set(v);
+        if (i + 1 == this->p_22_target || 0 == this->p_22_target) {
+            this->p_22[i]->voice_03_mutein_list_set(v);
         }
     }
 }
 
-void p_24_activevoices_set(number v) {
+void p_22_activevoices_set(number v) {
     for (Index i = 0; i < 1; i++) {
-        if (i + 1 == this->p_24_target || 0 == this->p_24_target) {
-            this->p_24[i]->updateTime(this->_currentTime);
+        if (i + 1 == this->p_22_target || 0 == this->p_22_target) {
+            this->p_22[i]->updateTime(this->_currentTime);
         }
     }
 
     for (Index i = 0; i < 1; i++) {
-        this->p_24[i]->voice_04_activevoices_set(v);
+        this->p_22[i]->voice_03_activevoices_set(v);
     }
 }
 
-void p_24_mute_set(const list& v) {
+void p_22_mute_set(const list& v) {
     Index voiceNumber = (Index)(v[0]);
     Index muteState = (Index)(v[1]);
 
     if (voiceNumber == 0) {
         for (Index i = 0; i < 1; i++) {
-            this->p_24[(Index)i]->setIsMuted(muteState);
+            this->p_22[(Index)i]->setIsMuted(muteState);
         }
     } else {
         Index subpatcherIndex = voiceNumber - 1;
 
         if (subpatcherIndex >= 0 && subpatcherIndex < 1) {
-            this->p_24[(Index)subpatcherIndex]->setIsMuted(muteState);
+            this->p_22[(Index)subpatcherIndex]->setIsMuted(muteState);
         }
     }
 
     list tmp = {v[0], v[1]};
-    this->p_24_voicestatus_set(tmp);
-    this->p_24_activevoices_set(this->p_24_calcActiveVoices());
+    this->p_22_voicestatus_set(tmp);
+    this->p_22_activevoices_set(this->p_22_calcActiveVoices());
+}
+
+void p_22_source_msTrasferimento_number_set(number v) {
+    this->p_11_target_msTrasferimento_number_set(v);
+}
+
+void p_23_in2_list_set(const list& v) {
+    this->p_23->updateTime(this->_currentTime);
+    this->p_23->eventinlet_14_out1_list_set(v);
+}
+
+void p_23_in1_bang_bang() {
+    this->p_23->updateTime(this->_currentTime);
+    this->p_23->eventinlet_13_out1_bang_bang();
+}
+
+void trigger_20_input_bang_bang() {
+    this->trigger_20_out1_bang();
+}
+
+void trigger_21_out1_bang() {
+    this->p_23_in1_bang_bang();
+    this->trigger_20_input_bang_bang();
+}
+
+void trigger_21_input_list_set(const list& v) {
+    RNBO_UNUSED(v);
+    this->trigger_21_out1_bang();
+}
+
+void p_24_out1_list_set(const list& v) {
+    this->p_23_in2_list_set(v);
+    this->trigger_21_input_list_set(v);
 }
 
 void p_25_voicestatus_set(const list& v) {
@@ -158866,7 +159896,7 @@ void p_25_voicestatus_set(const list& v) {
 
     for (Index i = 0; i < 1; i++) {
         if (i + 1 == this->p_25_target || 0 == this->p_25_target) {
-            this->p_25[i]->voice_05_mutein_list_set(v);
+            this->p_25[i]->voice_04_mutein_list_set(v);
         }
     }
 }
@@ -158879,7 +159909,7 @@ void p_25_activevoices_set(number v) {
     }
 
     for (Index i = 0; i < 1; i++) {
-        this->p_25[i]->voice_05_activevoices_set(v);
+        this->p_25[i]->voice_04_activevoices_set(v);
     }
 }
 
@@ -158904,7 +159934,59 @@ void p_25_mute_set(const list& v) {
     this->p_25_activevoices_set(this->p_25_calcActiveVoices());
 }
 
-void p_09_perform(
+void p_26_voicestatus_set(const list& v) {
+    for (Index i = 0; i < 1; i++) {
+        if (i + 1 == this->p_26_target || 0 == this->p_26_target) {
+            this->p_26[i]->updateTime(this->_currentTime);
+        }
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        if (i + 1 == this->p_26_target || 0 == this->p_26_target) {
+            this->p_26[i]->voice_05_mutein_list_set(v);
+        }
+    }
+}
+
+void p_26_activevoices_set(number v) {
+    for (Index i = 0; i < 1; i++) {
+        if (i + 1 == this->p_26_target || 0 == this->p_26_target) {
+            this->p_26[i]->updateTime(this->_currentTime);
+        }
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_26[i]->voice_05_activevoices_set(v);
+    }
+}
+
+void p_26_mute_set(const list& v) {
+    Index voiceNumber = (Index)(v[0]);
+    Index muteState = (Index)(v[1]);
+
+    if (voiceNumber == 0) {
+        for (Index i = 0; i < 1; i++) {
+            this->p_26[(Index)i]->setIsMuted(muteState);
+        }
+    } else {
+        Index subpatcherIndex = voiceNumber - 1;
+
+        if (subpatcherIndex >= 0 && subpatcherIndex < 1) {
+            this->p_26[(Index)subpatcherIndex]->setIsMuted(muteState);
+        }
+    }
+
+    list tmp = {v[0], v[1]};
+    this->p_26_voicestatus_set(tmp);
+    this->p_26_activevoices_set(this->p_26_calcActiveVoices());
+}
+
+void p_09_perform(Index n) {
+    // subpatcher: suboff
+    this->p_09->process(nullptr, 0, nullptr, 0, n);
+}
+
+void p_10_perform(
     const SampleValue * in1,
     const SampleValue * in2,
     SampleValue * out1,
@@ -159043,62 +160125,62 @@ void p_09_perform(
         out64
     };
 
-    this->p_09->process(ins, 2, outs, 64, n);
-}
-
-void p_13_perform(Index n) {
-    // subpatcher: memoria_allra
-    this->p_13->process(nullptr, 0, nullptr, 0, n);
+    this->p_10->process(ins, 2, outs, 64, n);
 }
 
 void p_14_perform(Index n) {
-    // subpatcher: memoria_vbap
+    // subpatcher: memoria_allra
     this->p_14->process(nullptr, 0, nullptr, 0, n);
 }
 
 void p_15_perform(Index n) {
-    // subpatcher: memoria_spk
+    // subpatcher: memoria_vbap
     this->p_15->process(nullptr, 0, nullptr, 0, n);
 }
 
-void p_16_perform(SampleValue * out1, SampleValue * out2, SampleValue * out3, Index n) {
+void p_16_perform(Index n) {
+    // subpatcher: memoria_spk
+    this->p_16->process(nullptr, 0, nullptr, 0, n);
+}
+
+void p_17_perform(SampleValue * out1, SampleValue * out2, SampleValue * out3, Index n) {
     SampleArray<3> outs = {out1, out2, out3};
 
     for (number chan = 0; chan < 3; chan++)
         zeroSignal(outs[(Index)chan], n);
 
     for (Index i = 0; i < 1; i++)
-        this->p_16[(Index)i]->process(nullptr, 0, outs, 3, n);
+        this->p_17[(Index)i]->process(nullptr, 0, outs, 3, n);
 }
 
-void ip_12_perform(SampleValue * out, Index n) {
-    auto __ip_12_lastValue = this->ip_12_lastValue;
-    auto __ip_12_lastIndex = this->ip_12_lastIndex;
+void ip_13_perform(SampleValue * out, Index n) {
+    auto __ip_13_lastValue = this->ip_13_lastValue;
+    auto __ip_13_lastIndex = this->ip_13_lastIndex;
 
     for (Index i = 0; i < n; i++) {
-        out[(Index)i] = ((SampleIndex)(i) >= __ip_12_lastIndex ? __ip_12_lastValue : this->ip_12_sigbuf[(Index)i]);
+        out[(Index)i] = ((SampleIndex)(i) >= __ip_13_lastIndex ? __ip_13_lastValue : this->ip_13_sigbuf[(Index)i]);
     }
 
-    __ip_12_lastIndex = 0;
-    this->ip_12_lastIndex = __ip_12_lastIndex;
-}
-
-void p_18_perform(Index n) {
-    // subpatcher: subset_params
-    this->p_18->process(nullptr, 0, nullptr, 0, n);
+    __ip_13_lastIndex = 0;
+    this->ip_13_lastIndex = __ip_13_lastIndex;
 }
 
 void p_19_perform(Index n) {
-    // subpatcher: subset_manager
+    // subpatcher: subset_params
     this->p_19->process(nullptr, 0, nullptr, 0, n);
 }
 
 void p_20_perform(Index n) {
-    // subpatcher: precompute_vbap
+    // subpatcher: subset_manager
     this->p_20->process(nullptr, 0, nullptr, 0, n);
 }
 
-void p_21_perform(
+void p_21_perform(Index n) {
+    // subpatcher: precompute_vbap
+    this->p_21->process(nullptr, 0, nullptr, 0, n);
+}
+
+void p_22_perform(
     SampleValue * out1,
     SampleValue * out2,
     SampleValue * out3,
@@ -159111,27 +160193,27 @@ void p_21_perform(
         zeroSignal(outs[(Index)chan], n);
 
     for (Index i = 0; i < 1; i++)
-        this->p_21[(Index)i]->process(nullptr, 0, outs, 4, n);
-}
-
-void p_22_perform(Index n) {
-    // subpatcher: scrivi_diffusori
-    this->p_22->process(nullptr, 0, nullptr, 0, n);
+        this->p_22[(Index)i]->process(nullptr, 0, outs, 4, n);
 }
 
 void p_23_perform(Index n) {
-    // subpatcher: spk_parameters
+    // subpatcher: scrivi_diffusori
     this->p_23->process(nullptr, 0, nullptr, 0, n);
 }
 
-void p_24_perform(SampleValue * out1, SampleValue * out2, SampleValue * out3, Index n) {
+void p_24_perform(Index n) {
+    // subpatcher: spk_parameters
+    this->p_24->process(nullptr, 0, nullptr, 0, n);
+}
+
+void p_25_perform(SampleValue * out1, SampleValue * out2, SampleValue * out3, Index n) {
     SampleArray<3> outs = {out1, out2, out3};
 
     for (number chan = 0; chan < 3; chan++)
         zeroSignal(outs[(Index)chan], n);
 
     for (Index i = 0; i < 1; i++)
-        this->p_24[(Index)i]->process(nullptr, 0, outs, 3, n);
+        this->p_25[(Index)i]->process(nullptr, 0, outs, 3, n);
 }
 
 void signaladder_01_perform(
@@ -159231,19 +160313,19 @@ void gen_05_perform(
     this->gen_05_cB_value = __gen_05_cB_value;
 }
 
-void p_11_perform(const SampleValue * in1, const SampleValue * in2, Index n) {
+void p_12_perform(const SampleValue * in1, const SampleValue * in2, Index n) {
     // subpatcher: setTestine
     ConstSampleArray<2> ins = {in1, in2};
 
-    this->p_11->process(ins, 2, nullptr, 0, n);
+    this->p_12->process(ins, 2, nullptr, 0, n);
 }
 
-void p_12_perform(const SampleValue * in4, SampleValue * out1, SampleValue * out2, Index n) {
+void p_13_perform(const SampleValue * in4, SampleValue * out1, SampleValue * out2, Index n) {
     // subpatcher: testine
     ConstSampleArray<1> ins = {in4};
 
     SampleArray<2> outs = {out1, out2};
-    this->p_12->process(ins, 1, outs, 2, n);
+    this->p_13->process(ins, 1, outs, 2, n);
 }
 
 void signaladder_04_perform(
@@ -160047,12 +161129,12 @@ void gen_04_perform(
         number expr_15_142 = trig_131;
         number expr_16_143 = __gen_04_gapms_value;
         number expr_17_144 = dang_130;
+        out5[(Index)i0] = expr_13_140;
         out1[(Index)i0] = expr_9_136;
         out9[(Index)i0] = expr_16_143;
-        out4[(Index)i0] = expr_12_139;
         out3[(Index)i0] = expr_11_138;
         out6[(Index)i0] = expr_14_141;
-        out5[(Index)i0] = expr_13_140;
+        out4[(Index)i0] = expr_12_139;
         out2[(Index)i0] = expr_10_137;
         number mul_18_145 = expr_15_142 * expr_13_140;
         out8[(Index)i0] = mul_18_145;
@@ -160122,41 +161204,41 @@ void numbertilde_01_perform(const SampleValue * input_signal, SampleValue * outp
     this->numbertilde_01_lastValue = __numbertilde_01_lastValue;
 }
 
-void snapshot_06_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_06_lastValue = this->snapshot_06_lastValue;
-    auto __snapshot_06_calc = this->snapshot_06_calc;
-    auto __snapshot_06_count = this->snapshot_06_count;
-    auto __snapshot_06_nextTime = this->snapshot_06_nextTime;
-    auto __snapshot_06_interval = this->snapshot_06_interval;
-    number timeInSamples = this->msToSamps(__snapshot_06_interval, this->sr);
+void snapshot_07_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_07_lastValue = this->snapshot_07_lastValue;
+    auto __snapshot_07_calc = this->snapshot_07_calc;
+    auto __snapshot_07_count = this->snapshot_07_count;
+    auto __snapshot_07_nextTime = this->snapshot_07_nextTime;
+    auto __snapshot_07_interval = this->snapshot_07_interval;
+    number timeInSamples = this->msToSamps(__snapshot_07_interval, this->sr);
 
-    if (__snapshot_06_interval > 0) {
+    if (__snapshot_07_interval > 0) {
         for (Index i = 0; i < n; i++) {
-            if (__snapshot_06_nextTime <= __snapshot_06_count + (SampleIndex)(i)) {
+            if (__snapshot_07_nextTime <= __snapshot_07_count + (SampleIndex)(i)) {
                 {
-                    __snapshot_06_calc = input_signal[(Index)i];
+                    __snapshot_07_calc = input_signal[(Index)i];
                 }
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
                     1910212691,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_06_calc
+                    __snapshot_07_calc
                 );;
 
-                __snapshot_06_calc = 0;
-                __snapshot_06_nextTime += timeInSamples;
+                __snapshot_07_calc = 0;
+                __snapshot_07_nextTime += timeInSamples;
             }
         }
 
-        __snapshot_06_count += this->vs;
+        __snapshot_07_count += this->vs;
     }
 
-    __snapshot_06_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_06_nextTime = __snapshot_06_nextTime;
-    this->snapshot_06_count = __snapshot_06_count;
-    this->snapshot_06_calc = __snapshot_06_calc;
-    this->snapshot_06_lastValue = __snapshot_06_lastValue;
+    __snapshot_07_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_07_nextTime = __snapshot_07_nextTime;
+    this->snapshot_07_count = __snapshot_07_count;
+    this->snapshot_07_calc = __snapshot_07_calc;
+    this->snapshot_07_lastValue = __snapshot_07_lastValue;
 }
 
 void numbertilde_02_perform(const SampleValue * input_signal, SampleValue * output, Index n) {
@@ -160200,41 +161282,41 @@ void numbertilde_02_perform(const SampleValue * input_signal, SampleValue * outp
     this->numbertilde_02_lastValue = __numbertilde_02_lastValue;
 }
 
-void snapshot_07_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_07_lastValue = this->snapshot_07_lastValue;
-    auto __snapshot_07_calc = this->snapshot_07_calc;
-    auto __snapshot_07_count = this->snapshot_07_count;
-    auto __snapshot_07_nextTime = this->snapshot_07_nextTime;
-    auto __snapshot_07_interval = this->snapshot_07_interval;
-    number timeInSamples = this->msToSamps(__snapshot_07_interval, this->sr);
+void snapshot_08_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_08_lastValue = this->snapshot_08_lastValue;
+    auto __snapshot_08_calc = this->snapshot_08_calc;
+    auto __snapshot_08_count = this->snapshot_08_count;
+    auto __snapshot_08_nextTime = this->snapshot_08_nextTime;
+    auto __snapshot_08_interval = this->snapshot_08_interval;
+    number timeInSamples = this->msToSamps(__snapshot_08_interval, this->sr);
 
-    if (__snapshot_07_interval > 0) {
+    if (__snapshot_08_interval > 0) {
         for (Index i = 0; i < n; i++) {
-            if (__snapshot_07_nextTime <= __snapshot_07_count + (SampleIndex)(i)) {
+            if (__snapshot_08_nextTime <= __snapshot_08_count + (SampleIndex)(i)) {
                 {
-                    __snapshot_07_calc = input_signal[(Index)i];
+                    __snapshot_08_calc = input_signal[(Index)i];
                 }
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
                     770648402,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_07_calc
+                    __snapshot_08_calc
                 );;
 
-                __snapshot_07_calc = 0;
-                __snapshot_07_nextTime += timeInSamples;
+                __snapshot_08_calc = 0;
+                __snapshot_08_nextTime += timeInSamples;
             }
         }
 
-        __snapshot_07_count += this->vs;
+        __snapshot_08_count += this->vs;
     }
 
-    __snapshot_07_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_07_nextTime = __snapshot_07_nextTime;
-    this->snapshot_07_count = __snapshot_07_count;
-    this->snapshot_07_calc = __snapshot_07_calc;
-    this->snapshot_07_lastValue = __snapshot_07_lastValue;
+    __snapshot_08_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_08_nextTime = __snapshot_08_nextTime;
+    this->snapshot_08_count = __snapshot_08_count;
+    this->snapshot_08_calc = __snapshot_08_calc;
+    this->snapshot_08_lastValue = __snapshot_08_lastValue;
 }
 
 void numbertilde_03_perform(const SampleValue * input_signal, SampleValue * output, Index n) {
@@ -160278,41 +161360,41 @@ void numbertilde_03_perform(const SampleValue * input_signal, SampleValue * outp
     this->numbertilde_03_lastValue = __numbertilde_03_lastValue;
 }
 
-void snapshot_08_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_08_lastValue = this->snapshot_08_lastValue;
-    auto __snapshot_08_calc = this->snapshot_08_calc;
-    auto __snapshot_08_count = this->snapshot_08_count;
-    auto __snapshot_08_nextTime = this->snapshot_08_nextTime;
-    auto __snapshot_08_interval = this->snapshot_08_interval;
-    number timeInSamples = this->msToSamps(__snapshot_08_interval, this->sr);
+void snapshot_09_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_09_lastValue = this->snapshot_09_lastValue;
+    auto __snapshot_09_calc = this->snapshot_09_calc;
+    auto __snapshot_09_count = this->snapshot_09_count;
+    auto __snapshot_09_nextTime = this->snapshot_09_nextTime;
+    auto __snapshot_09_interval = this->snapshot_09_interval;
+    number timeInSamples = this->msToSamps(__snapshot_09_interval, this->sr);
 
-    if (__snapshot_08_interval > 0) {
+    if (__snapshot_09_interval > 0) {
         for (Index i = 0; i < n; i++) {
-            if (__snapshot_08_nextTime <= __snapshot_08_count + (SampleIndex)(i)) {
+            if (__snapshot_09_nextTime <= __snapshot_09_count + (SampleIndex)(i)) {
                 {
-                    __snapshot_08_calc = input_signal[(Index)i];
+                    __snapshot_09_calc = input_signal[(Index)i];
                 }
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
                     -368915887,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_08_calc
+                    __snapshot_09_calc
                 );;
 
-                __snapshot_08_calc = 0;
-                __snapshot_08_nextTime += timeInSamples;
+                __snapshot_09_calc = 0;
+                __snapshot_09_nextTime += timeInSamples;
             }
         }
 
-        __snapshot_08_count += this->vs;
+        __snapshot_09_count += this->vs;
     }
 
-    __snapshot_08_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_08_nextTime = __snapshot_08_nextTime;
-    this->snapshot_08_count = __snapshot_08_count;
-    this->snapshot_08_calc = __snapshot_08_calc;
-    this->snapshot_08_lastValue = __snapshot_08_lastValue;
+    __snapshot_09_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_09_nextTime = __snapshot_09_nextTime;
+    this->snapshot_09_count = __snapshot_09_count;
+    this->snapshot_09_calc = __snapshot_09_calc;
+    this->snapshot_09_lastValue = __snapshot_09_lastValue;
 }
 
 void numbertilde_04_perform(const SampleValue * input_signal, SampleValue * output, Index n) {
@@ -160356,85 +161438,85 @@ void numbertilde_04_perform(const SampleValue * input_signal, SampleValue * outp
     this->numbertilde_04_lastValue = __numbertilde_04_lastValue;
 }
 
-void snapshot_09_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_09_lastValue = this->snapshot_09_lastValue;
-    auto __snapshot_09_calc = this->snapshot_09_calc;
-    auto __snapshot_09_count = this->snapshot_09_count;
-    auto __snapshot_09_nextTime = this->snapshot_09_nextTime;
-    auto __snapshot_09_interval = this->snapshot_09_interval;
-    number timeInSamples = this->msToSamps(__snapshot_09_interval, this->sr);
+void snapshot_10_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_10_lastValue = this->snapshot_10_lastValue;
+    auto __snapshot_10_calc = this->snapshot_10_calc;
+    auto __snapshot_10_count = this->snapshot_10_count;
+    auto __snapshot_10_nextTime = this->snapshot_10_nextTime;
+    auto __snapshot_10_interval = this->snapshot_10_interval;
+    number timeInSamples = this->msToSamps(__snapshot_10_interval, this->sr);
 
-    if (__snapshot_09_interval > 0) {
+    if (__snapshot_10_interval > 0) {
         for (Index i = 0; i < n; i++) {
-            if (__snapshot_09_nextTime <= __snapshot_09_count + (SampleIndex)(i)) {
+            if (__snapshot_10_nextTime <= __snapshot_10_count + (SampleIndex)(i)) {
                 {
-                    __snapshot_09_calc = input_signal[(Index)i];
+                    __snapshot_10_calc = input_signal[(Index)i];
                 }
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
                     -1508480176,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_09_calc
+                    __snapshot_10_calc
                 );;
 
-                __snapshot_09_calc = 0;
-                __snapshot_09_nextTime += timeInSamples;
+                __snapshot_10_calc = 0;
+                __snapshot_10_nextTime += timeInSamples;
             }
         }
 
-        __snapshot_09_count += this->vs;
+        __snapshot_10_count += this->vs;
     }
 
-    __snapshot_09_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_09_nextTime = __snapshot_09_nextTime;
-    this->snapshot_09_count = __snapshot_09_count;
-    this->snapshot_09_calc = __snapshot_09_calc;
-    this->snapshot_09_lastValue = __snapshot_09_lastValue;
+    __snapshot_10_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_10_nextTime = __snapshot_10_nextTime;
+    this->snapshot_10_count = __snapshot_10_count;
+    this->snapshot_10_calc = __snapshot_10_calc;
+    this->snapshot_10_lastValue = __snapshot_10_lastValue;
 }
 
-void p_17_perform(const SampleValue * in1, const SampleValue * in2, Index n) {
+void p_18_perform(const SampleValue * in1, const SampleValue * in2, Index n) {
     // subpatcher: dummy
     ConstSampleArray<2> ins = {in1, in2};
 
-    this->p_17->process(ins, 2, nullptr, 0, n);
+    this->p_18->process(ins, 2, nullptr, 0, n);
 }
 
-void snapshot_05_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_05_lastValue = this->snapshot_05_lastValue;
-    auto __snapshot_05_calc = this->snapshot_05_calc;
-    auto __snapshot_05_count = this->snapshot_05_count;
-    auto __snapshot_05_nextTime = this->snapshot_05_nextTime;
-    auto __snapshot_05_interval = this->snapshot_05_interval;
-    number timeInSamples = this->msToSamps(__snapshot_05_interval, this->sr);
+void snapshot_06_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_06_lastValue = this->snapshot_06_lastValue;
+    auto __snapshot_06_calc = this->snapshot_06_calc;
+    auto __snapshot_06_count = this->snapshot_06_count;
+    auto __snapshot_06_nextTime = this->snapshot_06_nextTime;
+    auto __snapshot_06_interval = this->snapshot_06_interval;
+    number timeInSamples = this->msToSamps(__snapshot_06_interval, this->sr);
 
-    if (__snapshot_05_interval > 0) {
+    if (__snapshot_06_interval > 0) {
         for (Index i = 0; i < n; i++) {
-            if (__snapshot_05_nextTime <= __snapshot_05_count + (SampleIndex)(i)) {
+            if (__snapshot_06_nextTime <= __snapshot_06_count + (SampleIndex)(i)) {
                 {
-                    __snapshot_05_calc = input_signal[(Index)i];
+                    __snapshot_06_calc = input_signal[(Index)i];
                 }
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
                     -105626027,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_05_calc
+                    __snapshot_06_calc
                 );;
 
-                __snapshot_05_calc = 0;
-                __snapshot_05_nextTime += timeInSamples;
+                __snapshot_06_calc = 0;
+                __snapshot_06_nextTime += timeInSamples;
             }
         }
 
-        __snapshot_05_count += this->vs;
+        __snapshot_06_count += this->vs;
     }
 
-    __snapshot_05_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_05_nextTime = __snapshot_05_nextTime;
-    this->snapshot_05_count = __snapshot_05_count;
-    this->snapshot_05_calc = __snapshot_05_calc;
-    this->snapshot_05_lastValue = __snapshot_05_lastValue;
+    __snapshot_06_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_06_nextTime = __snapshot_06_nextTime;
+    this->snapshot_06_count = __snapshot_06_count;
+    this->snapshot_06_calc = __snapshot_06_calc;
+    this->snapshot_06_lastValue = __snapshot_06_lastValue;
 }
 
 void numbertilde_05_perform(const SampleValue * input_signal, SampleValue * output, Index n) {
@@ -160478,7 +161560,7 @@ void numbertilde_05_perform(const SampleValue * input_signal, SampleValue * outp
     this->numbertilde_05_lastValue = __numbertilde_05_lastValue;
 }
 
-void p_10_perform(
+void p_11_perform(
     const SampleValue * in1,
     const SampleValue * in2,
     const SampleValue * in3,
@@ -160492,7 +161574,7 @@ void p_10_perform(
     ConstSampleArray<3> ins = {in1, in2, in3};
 
     SampleArray<4> outs = {out1, out2, out3, out4};
-    this->p_10->process(ins, 3, outs, 4, n);
+    this->p_11->process(ins, 3, outs, 4, n);
 }
 
 void gen_03_perform(
@@ -160594,6 +161676,15 @@ void gen_03_perform(
     auto __gen_03_cfn2_value = this->gen_03_cfn2_value;
     auto __gen_03_cfn1_value = this->gen_03_cfn1_value;
     auto __gen_03_cfn0_value = this->gen_03_cfn0_value;
+    auto __gen_03_hfs3_value = this->gen_03_hfs3_value;
+    auto __gen_03_hfs2_value = this->gen_03_hfs2_value;
+    auto __gen_03_hfs1_value = this->gen_03_hfs1_value;
+    auto __gen_03_hfs0_value = this->gen_03_hfs0_value;
+    auto __gen_03_hfn3_value = this->gen_03_hfn3_value;
+    auto __gen_03_hfn2_value = this->gen_03_hfn2_value;
+    auto __gen_03_hfn1_value = this->gen_03_hfn1_value;
+    auto __gen_03_hfn0_value = this->gen_03_hfn0_value;
+    auto __gen_03_phd_value = this->gen_03_phd_value;
     auto __gen_03_pstm_value = this->gen_03_pstm_value;
     auto __gen_03_swfr_value = this->gen_03_swfr_value;
     auto __gen_03_palgo_value = this->gen_03_palgo_value;
@@ -160604,67 +161695,72 @@ void gen_03_perform(
     auto __gen_03_hlat0_value = this->gen_03_hlat0_value;
     auto __gen_03_hord_value = this->gen_03_hord_value;
     number cfstep_2 = (this->mstosamps(30) == 0. ? 0. : (number)1 / this->mstosamps(30));
-    number stp_8 = (this->mstosamps(5) == 0. ? 0. : (number)1 / this->mstosamps(5));
-    number tgt_9 = (hoaord > 7 ? 7 : (hoaord < 0 ? 0 : hoaord));
+    number stp_13 = (this->mstosamps(5) == 0. ? 0. : (number)1 / this->mstosamps(5));
+    number tgt_14 = (hoaord > 7 ? 7 : (hoaord < 0 ? 0 : hoaord));
     Index i0;
 
     for (i0 = 0; i0 < n; i0++) {
         number upst_0 = (this->mstosamps((spkAtk > 10000 ? 10000 : (spkAtk < 0.05 ? 0.05 : spkAtk))) == 0. ? 0. : (number)1 / this->mstosamps((spkAtk > 10000 ? 10000 : (spkAtk < 0.05 ? 0.05 : spkAtk))));
         number dnst_1 = (this->mstosamps((spkDecay > 5000 ? 5000 : (spkDecay < 0.05 ? 0.05 : spkDecay))) == 0. ? 0. : (number)1 / this->mstosamps((spkDecay > 5000 ? 5000 : (spkDecay < 0.05 ? 0.05 : spkDecay))));
+        number hdec_3 = (algo == 2) * (spkDecay > 20);
+        number hfstp_4 = (this->mstosamps(10) == 0. ? 0. : (number)1 / this->mstosamps(10));
+        auto hdsm_5 = this->mstosamps((spkDecay > 5000 ? 5000 : (spkDecay < 0.05 ? 0.05 : spkDecay)));
+        number hts_6 = 1;
+        number hrm_7 = 0;
         number qnt = 0;
-        auto result_3 = this->peek_default(this->gen_03_spk_meta, 4, 0);
-        qnt = result_3[0];
+        auto result_8 = this->peek_default(this->gen_03_spk_meta, 4, 0);
+        qnt = result_8[0];
 
         if (qnt < 0.001) {
             qnt = 30;
         }
 
-        number rch_4 = reach;
+        number rch_9 = reach;
 
-        if (rch_4 < 0.001) {
-            rch_4 = 0.001;
+        if (rch_9 < 0.001) {
+            rch_9 = 0.001;
         }
 
-        number tlon_5 = reach > 0.001;
-        number tgn_6 = tlon_5;
-        number drfF_7 = (this->samplerate() == 0. ? 0. : driftdeg * 32 / this->samplerate());
-        number ordr_10 = __gen_03_hord_value + ((tgt_9 - __gen_03_hord_value > stp_8 ? stp_8 : (tgt_9 - __gen_03_hord_value < -stp_8 ? -stp_8 : tgt_9 - __gen_03_hord_value)));
-        __gen_03_hord_value = ordr_10;
-        number oi_11 = this->__wrapped_op_clamp(rnbo_floor(ordr_10), 0, 6);
-        number of_12 = (ordr_10 - oi_11 > 1 ? 1 : (ordr_10 - oi_11 < 0 ? 0 : ordr_10 - oi_11));
-        number wcol_13 = 0;
+        number tlon_10 = reach > 0.001;
+        number tgn_11 = tlon_10;
+        number drfF_12 = (this->samplerate() == 0. ? 0. : driftdeg * 32 / this->samplerate());
+        number ordr_15 = __gen_03_hord_value + ((tgt_14 - __gen_03_hord_value > stp_13 ? stp_13 : (tgt_14 - __gen_03_hord_value < -stp_13 ? -stp_13 : tgt_14 - __gen_03_hord_value)));
+        __gen_03_hord_value = ordr_15;
+        number oi_16 = this->__wrapped_op_clamp(rnbo_floor(ordr_15), 0, 6);
+        number of_17 = (ordr_15 - oi_16 > 1 ? 1 : (ordr_15 - oi_16 < 0 ? 0 : ordr_15 - oi_16));
+        number wcol_18 = 0;
 
         if (inphase > 0.5) {
-            wcol_13 = 8;
+            wcol_18 = 8;
         }
 
-        number km1_14 = (oi_11 - 1 > 7 ? 7 : (oi_11 - 1 < 0 ? 0 : oi_11 - 1));
-        number kp2_15 = (oi_11 + 2 > 7 ? 7 : (oi_11 + 2 < 0 ? 0 : oi_11 + 2));
-        number of2_16 = of_12 * of_12;
-        number of3_17 = of2_16 * of_12;
-        number h00_18 = 2 * of3_17 - 3 * of2_16 + 1;
-        number h10_19 = of3_17 - 2 * of2_16 + of_12;
-        number h01_20 = -2 * of3_17 + 3 * of2_16;
-        number h11_21 = of3_17 - of2_16;
-        number nmax_22 = ((oi_11 + 2) * (oi_11 + 2) > 64 ? 64 : ((oi_11 + 2) * (oi_11 + 2) < 1 ? 1 : (oi_11 + 2) * (oi_11 + 2)));
-        number hoA_23 = in9[(Index)i0] > 0.5;
-        number hoB_24 = in10[(Index)i0] > 0.5;
-        number hdst_25 = 0;
-        number hsrc_26 = 2;
+        number km1_19 = (oi_16 - 1 > 7 ? 7 : (oi_16 - 1 < 0 ? 0 : oi_16 - 1));
+        number kp2_20 = (oi_16 + 2 > 7 ? 7 : (oi_16 + 2 < 0 ? 0 : oi_16 + 2));
+        number of2_21 = of_17 * of_17;
+        number of3_22 = of2_21 * of_17;
+        number h00_23 = 2 * of3_22 - 3 * of2_21 + 1;
+        number h10_24 = of3_22 - 2 * of2_21 + of_17;
+        number h01_25 = -2 * of3_22 + 3 * of2_21;
+        number h11_26 = of3_22 - of2_21;
+        number nmax_27 = ((oi_16 + 2) * (oi_16 + 2) > 64 ? 64 : ((oi_16 + 2) * (oi_16 + 2) < 1 ? 1 : (oi_16 + 2) * (oi_16 + 2)));
+        number hoA_28 = in9[(Index)i0] > 0.5;
+        number hoB_29 = in10[(Index)i0] > 0.5;
+        number hdst_30 = 0;
+        number hsrc_31 = 2;
 
-        if (hoB_24 > 0) {
-            hdst_25 = 2;
-            hsrc_26 = 0;
+        if (hoB_29 > 0) {
+            hdst_30 = 2;
+            hsrc_31 = 0;
         }
 
-        number hnow_27 = hoA_23 + hoB_24 > 0;
+        number hnow_32 = hoA_28 + hoB_29 > 0;
 
-        if (hoA_23 > 0) {
+        if (hoA_28 > 0) {
             __gen_03_hlat0_value = 1;
             __gen_03_tlat0_value = 1;
         }
 
-        if (hoB_24 > 0) {
+        if (hoB_29 > 0) {
             __gen_03_hlat1_value = 1;
             __gen_03_tlat1_value = 1;
         }
@@ -160675,119 +161771,119 @@ void gen_03_perform(
             __gen_03_uctr_value = 0;
         }
 
-        number upd_28 = __gen_03_uctr_value == 0;
-        number tolA_29 = 0;
-        number tolB_30 = 0;
+        number upd_33 = __gen_03_uctr_value == 0;
+        number tolA_34 = 0;
+        number tolB_35 = 0;
 
         if (algo != __gen_03_palgo_value) {
             __gen_03_swfr_value = 1;
             __gen_03_palgo_value = algo;
         }
 
-        number swn_31 = 0;
+        number swn_36 = 0;
 
-        if (upd_28 > 0) {
+        if (upd_33 > 0) {
             if (__gen_03_swfr_value > 0.5) {
-                swn_31 = 1;
+                swn_36 = 1;
                 __gen_03_swfr_value = 0;
             }
 
             if (__gen_03_tlat0_value > 0.5) {
-                tolA_29 = qnt;
+                tolA_34 = qnt;
                 __gen_03_tlat0_value = 0;
             }
 
             if (__gen_03_tlat1_value > 0.5) {
-                tolB_30 = qnt;
+                tolB_35 = qnt;
                 __gen_03_tlat1_value = 0;
             }
         }
 
-        number encnow_32 = (algo == 2) + (algo == 3) * upd_28;
+        number encnow_37 = (algo == 2) + (algo == 3) * upd_33;
         number n_tri = 0;
-        auto result_33 = this->peek_default(this->gen_03_vbap_meta, 0, 0);
-        n_tri = result_33[0];
+        auto result_38 = this->peek_default(this->gen_03_vbap_meta, 0, 0);
+        n_tri = result_38[0];
         number n_pair = 0;
-        auto result_34 = this->peek_default(this->gen_03_vbap_meta, 1, 0);
-        n_pair = result_34[0];
+        auto result_39 = this->peek_default(this->gen_03_vbap_meta, 1, 0);
+        n_pair = result_39[0];
 
         for (number i = 0; i < 64; i = i + 1) {
             this->poke_default(this->gen_03_outacc, 0, i, 0, 0);
         }
 
-        number dg1_35 = 1;
+        number dg1_40 = 1;
 
         if (in4[(Index)i0] >= 0.001) {
-            dg1_35 = (in4[(Index)i0] == 0. ? 0. : (number)1 / in4[(Index)i0]);
+            dg1_40 = (in4[(Index)i0] == 0. ? 0. : (number)1 / in4[(Index)i0]);
         }
 
-        number dg2_36 = 1;
+        number dg2_41 = 1;
 
         if (in8[(Index)i0] >= 0.001) {
-            dg2_36 = (in8[(Index)i0] == 0. ? 0. : (number)1 / in8[(Index)i0]);
+            dg2_41 = (in8[(Index)i0] == 0. ? 0. : (number)1 / in8[(Index)i0]);
         }
 
-        number offh_37 = 0;
-        number mirr_38 = 0;
-        number oppo_39 = 0;
+        number offh_42 = 0;
+        number mirr_43 = 0;
+        number oppo_44 = 0;
 
         if (stmode > 0.5) {
             if (stmode < 1.5) {
                 number peek_1 = 0;
                 number peek_2 = 0;
-                auto result_40 = this->peek_default(this->gen_03_spk_meta, 0, 0);
-                peek_2 = result_40[1];
-                peek_1 = result_40[0];
-                offh_37 = peek_1 * 0.5;
+                auto result_45 = this->peek_default(this->gen_03_spk_meta, 0, 0);
+                peek_2 = result_45[1];
+                peek_1 = result_45[0];
+                offh_42 = peek_1 * 0.5;
             } else {
                 if (stmode < 2.5) {
                     number peek_3 = 0;
                     number peek_4 = 0;
-                    auto result_41 = this->peek_default(this->gen_03_spk_meta, 1, 0);
-                    peek_4 = result_41[1];
-                    peek_3 = result_41[0];
-                    offh_37 = peek_3 * 0.5;
+                    auto result_46 = this->peek_default(this->gen_03_spk_meta, 1, 0);
+                    peek_4 = result_46[1];
+                    peek_3 = result_46[0];
+                    offh_42 = peek_3 * 0.5;
                 } else {
                     if (stmode < 3.5) {
-                        mirr_38 = 1;
+                        mirr_43 = 1;
                     } else {
-                        oppo_39 = 1;
+                        oppo_44 = 1;
                     }
                 }
             }
         }
 
-        number elsg_42 = 1;
+        number elsg_47 = 1;
 
         if (sphmode > 0.5) {
-            elsg_42 = -1;
+            elsg_47 = -1;
         }
 
         number imf = 0;
-        auto result_43 = this->peek_default(this->gen_03_spk_meta, 3, 0);
-        imf = result_43[0];
-        number elhi_44 = 90;
-        number ello_45 = -90;
+        auto result_48 = this->peek_default(this->gen_03_spk_meta, 3, 0);
+        imf = result_48[0];
+        number elhi_49 = 90;
+        number ello_50 = -90;
 
         if (imf > 1.5) {
-            elhi_44 = 89.5;
+            elhi_49 = 89.5;
             imf = imf - 2;
         }
 
         if (imf > 0.5) {
-            ello_45 = -89.5;
+            ello_50 = -89.5;
         }
 
-        number sstep_46 = 2;
+        number sstep_51 = 2;
 
         if (stmode > 0.5) {
-            sstep_46 = 1;
+            sstep_51 = 1;
         }
 
         if (stmode < 0.5) {
             this->poke_default(
                 this->gen_03_slsg,
-                (in1[(Index)i0] + in11[(Index)i0]) * 0.5 * dg1_35,
+                (in1[(Index)i0] + in11[(Index)i0]) * 0.5 * dg1_40,
                 0,
                 0,
                 0
@@ -160797,7 +161893,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_slsg,
-                (in5[(Index)i0] + in12[(Index)i0]) * 0.5 * dg2_36,
+                (in5[(Index)i0] + in12[(Index)i0]) * 0.5 * dg2_41,
                 2,
                 0,
                 0
@@ -160813,57 +161909,57 @@ void gen_03_perform(
             this->poke_default(this->gen_03_slaz, in6[(Index)i0], 3, 0, 0);
             this->poke_default(this->gen_03_slel, in7[(Index)i0], 3, 0, 0);
         } else {
-            this->poke_default(this->gen_03_slsg, in1[(Index)i0] * 0.70710678118655 * dg1_35, 0, 0, 0);
-            this->poke_default(this->gen_03_slsg, in11[(Index)i0] * 0.70710678118655 * dg1_35, 1, 0, 0);
-            this->poke_default(this->gen_03_slsg, in5[(Index)i0] * 0.70710678118655 * dg2_36, 2, 0, 0);
-            this->poke_default(this->gen_03_slsg, in12[(Index)i0] * 0.70710678118655 * dg2_36, 3, 0, 0);
-            number aL0_47 = in2[(Index)i0] + offh_37;
-            number aR0_48 = in2[(Index)i0] - offh_37;
-            number eR0_49 = in3[(Index)i0];
-            number aL1_50 = in6[(Index)i0] + offh_37;
-            number aR1_51 = in6[(Index)i0] - offh_37;
-            number eR1_52 = in7[(Index)i0];
+            this->poke_default(this->gen_03_slsg, in1[(Index)i0] * 0.70710678118655 * dg1_40, 0, 0, 0);
+            this->poke_default(this->gen_03_slsg, in11[(Index)i0] * 0.70710678118655 * dg1_40, 1, 0, 0);
+            this->poke_default(this->gen_03_slsg, in5[(Index)i0] * 0.70710678118655 * dg2_41, 2, 0, 0);
+            this->poke_default(this->gen_03_slsg, in12[(Index)i0] * 0.70710678118655 * dg2_41, 3, 0, 0);
+            number aL0_52 = in2[(Index)i0] + offh_42;
+            number aR0_53 = in2[(Index)i0] - offh_42;
+            number eR0_54 = in3[(Index)i0];
+            number aL1_55 = in6[(Index)i0] + offh_42;
+            number aR1_56 = in6[(Index)i0] - offh_42;
+            number eR1_57 = in7[(Index)i0];
 
-            if (mirr_38 > 0) {
-                aL0_47 = in2[(Index)i0];
-                aR0_48 = -in2[(Index)i0];
-                eR0_49 = in3[(Index)i0] * elsg_42;
-                aL1_50 = in6[(Index)i0];
-                aR1_51 = -in6[(Index)i0];
-                eR1_52 = in7[(Index)i0] * elsg_42;
+            if (mirr_43 > 0) {
+                aL0_52 = in2[(Index)i0];
+                aR0_53 = -in2[(Index)i0];
+                eR0_54 = in3[(Index)i0] * elsg_47;
+                aL1_55 = in6[(Index)i0];
+                aR1_56 = -in6[(Index)i0];
+                eR1_57 = in7[(Index)i0] * elsg_47;
             }
 
-            if (oppo_39 > 0) {
-                aL0_47 = in2[(Index)i0];
-                aR0_48 = in2[(Index)i0] + 180;
-                eR0_49 = in3[(Index)i0] * elsg_42;
-                aL1_50 = in6[(Index)i0];
-                aR1_51 = in6[(Index)i0] + 180;
-                eR1_52 = in7[(Index)i0] * elsg_42;
+            if (oppo_44 > 0) {
+                aL0_52 = in2[(Index)i0];
+                aR0_53 = in2[(Index)i0] + 180;
+                eR0_54 = in3[(Index)i0] * elsg_47;
+                aL1_55 = in6[(Index)i0];
+                aR1_56 = in6[(Index)i0] + 180;
+                eR1_57 = in7[(Index)i0] * elsg_47;
             }
 
-            this->poke_default(this->gen_03_slaz, aL0_47, 0, 0, 0);
+            this->poke_default(this->gen_03_slaz, aL0_52, 0, 0, 0);
             this->poke_default(this->gen_03_slel, in3[(Index)i0], 0, 0, 0);
-            this->poke_default(this->gen_03_slaz, aR0_48, 1, 0, 0);
-            this->poke_default(this->gen_03_slel, eR0_49, 1, 0, 0);
-            this->poke_default(this->gen_03_slaz, aL1_50, 2, 0, 0);
+            this->poke_default(this->gen_03_slaz, aR0_53, 1, 0, 0);
+            this->poke_default(this->gen_03_slel, eR0_54, 1, 0, 0);
+            this->poke_default(this->gen_03_slaz, aL1_55, 2, 0, 0);
             this->poke_default(this->gen_03_slel, in7[(Index)i0], 2, 0, 0);
-            this->poke_default(this->gen_03_slaz, aR1_51, 3, 0, 0);
-            this->poke_default(this->gen_03_slel, eR1_52, 3, 0, 0);
+            this->poke_default(this->gen_03_slaz, aR1_56, 3, 0, 0);
+            this->poke_default(this->gen_03_slel, eR1_57, 3, 0, 0);
         }
 
         number sg0 = 0;
-        auto result_53 = this->peek_default(this->gen_03_slsg, 0, 0);
-        sg0 = result_53[0];
+        auto result_58 = this->peek_default(this->gen_03_slsg, 0, 0);
+        sg0 = result_58[0];
         number sg1 = 0;
-        auto result_54 = this->peek_default(this->gen_03_slsg, 1, 0);
-        sg1 = result_54[0];
+        auto result_59 = this->peek_default(this->gen_03_slsg, 1, 0);
+        sg1 = result_59[0];
         number sg2 = 0;
-        auto result_55 = this->peek_default(this->gen_03_slsg, 2, 0);
-        sg2 = result_55[0];
+        auto result_60 = this->peek_default(this->gen_03_slsg, 2, 0);
+        sg2 = result_60[0];
         number sg3 = 0;
-        auto result_56 = this->peek_default(this->gen_03_slsg, 3, 0);
-        sg3 = result_56[0];
+        auto result_61 = this->peek_default(this->gen_03_slsg, 3, 0);
+        sg3 = result_61[0];
 
         if (stmode != __gen_03_pstm_value) {
             for (number i = 0; i < 64; i = i + 1) {
@@ -160880,280 +161976,282 @@ void gen_03_perform(
             for (number i = 0; i < 64; i = i + 1) {
                 this->poke_default(this->gen_03_atrail, 0, i, 1, 0);
                 this->poke_default(this->gen_03_atrail, 0, i, 3, 0);
+                this->poke_default(this->gen_03_adep, 0, i, 1, 0);
+                this->poke_default(this->gen_03_adep, 0, i, 3, 0);
             }
 
             __gen_03_pstm_value = stmode;
         }
 
         if (algo == 1) {
-            if (hnow_27 > 0) {
+            if (hnow_32 > 0) {
                 for (number i = 0; i < 64; i = i + 1) {
                     number peek_5 = 0;
                     number peek_6 = 0;
-                    auto result_57 = this->peek_default(this->gen_03_gsh, i, hsrc_26);
-                    peek_6 = result_57[1];
-                    peek_5 = result_57[0];
-                    this->poke_default(this->gen_03_gsh, peek_5, i, hdst_25, 0);
+                    auto result_62 = this->peek_default(this->gen_03_gsh, i, hsrc_31);
+                    peek_6 = result_62[1];
+                    peek_5 = result_62[0];
+                    this->poke_default(this->gen_03_gsh, peek_5, i, hdst_30, 0);
                     number peek_7 = 0;
                     number peek_8 = 0;
-                    auto result_58 = this->peek_default(this->gen_03_gsh, i, hsrc_26 + 1);
-                    peek_8 = result_58[1];
-                    peek_7 = result_58[0];
-                    this->poke_default(this->gen_03_gsh, peek_7, i, hdst_25 + 1, 0);
+                    auto result_63 = this->peek_default(this->gen_03_gsh, i, hsrc_31 + 1);
+                    peek_8 = result_63[1];
+                    peek_7 = result_63[0];
+                    this->poke_default(this->gen_03_gsh, peek_7, i, hdst_30 + 1, 0);
                     number peek_9 = 0;
                     number peek_10 = 0;
-                    auto result_59 = this->peek_default(this->gen_03_gage, i, hsrc_26);
-                    peek_10 = result_59[1];
-                    peek_9 = result_59[0];
-                    this->poke_default(this->gen_03_gage, peek_9, i, hdst_25, 0);
+                    auto result_64 = this->peek_default(this->gen_03_gage, i, hsrc_31);
+                    peek_10 = result_64[1];
+                    peek_9 = result_64[0];
+                    this->poke_default(this->gen_03_gage, peek_9, i, hdst_30, 0);
                     number peek_11 = 0;
                     number peek_12 = 0;
-                    auto result_60 = this->peek_default(this->gen_03_gage, i, hsrc_26 + 1);
-                    peek_12 = result_60[1];
-                    peek_11 = result_60[0];
-                    this->poke_default(this->gen_03_gage, peek_11, i, hdst_25 + 1, 0);
+                    auto result_65 = this->peek_default(this->gen_03_gage, i, hsrc_31 + 1);
+                    peek_12 = result_65[1];
+                    peek_11 = result_65[0];
+                    this->poke_default(this->gen_03_gage, peek_11, i, hdst_30 + 1, 0);
                     number peek_13 = 0;
                     number peek_14 = 0;
-                    auto result_61 = this->peek_default(this->gen_03_gains_sm, i, hsrc_26);
-                    peek_14 = result_61[1];
-                    peek_13 = result_61[0];
-                    this->poke_default(this->gen_03_gains_sm, peek_13, i, hdst_25, 0);
+                    auto result_66 = this->peek_default(this->gen_03_gains_sm, i, hsrc_31);
+                    peek_14 = result_66[1];
+                    peek_13 = result_66[0];
+                    this->poke_default(this->gen_03_gains_sm, peek_13, i, hdst_30, 0);
                     number peek_15 = 0;
                     number peek_16 = 0;
-                    auto result_62 = this->peek_default(this->gen_03_gains_sm, i, hsrc_26 + 1);
-                    peek_16 = result_62[1];
-                    peek_15 = result_62[0];
-                    this->poke_default(this->gen_03_gains_sm, peek_15, i, hdst_25 + 1, 0);
+                    auto result_67 = this->peek_default(this->gen_03_gains_sm, i, hsrc_31 + 1);
+                    peek_16 = result_67[1];
+                    peek_15 = result_67[0];
+                    this->poke_default(this->gen_03_gains_sm, peek_15, i, hdst_30 + 1, 0);
                     number peek_17 = 0;
                     number peek_18 = 0;
-                    auto result_63 = this->peek_default(this->gen_03_gtgt, i, hsrc_26);
-                    peek_18 = result_63[1];
-                    peek_17 = result_63[0];
-                    this->poke_default(this->gen_03_gtgt, peek_17, i, hdst_25, 0);
+                    auto result_68 = this->peek_default(this->gen_03_gtgt, i, hsrc_31);
+                    peek_18 = result_68[1];
+                    peek_17 = result_68[0];
+                    this->poke_default(this->gen_03_gtgt, peek_17, i, hdst_30, 0);
                     number peek_19 = 0;
                     number peek_20 = 0;
-                    auto result_64 = this->peek_default(this->gen_03_gtgt, i, hsrc_26 + 1);
-                    peek_20 = result_64[1];
-                    peek_19 = result_64[0];
-                    this->poke_default(this->gen_03_gtgt, peek_19, i, hdst_25 + 1, 0);
+                    auto result_69 = this->peek_default(this->gen_03_gtgt, i, hsrc_31 + 1);
+                    peek_20 = result_69[1];
+                    peek_19 = result_69[0];
+                    this->poke_default(this->gen_03_gtgt, peek_19, i, hdst_30 + 1, 0);
                 }
 
                 for (number i = 0; i < 3; i = i + 1) {
                     number peek_21 = 0;
                     number peek_22 = 0;
-                    auto result_65 = this->peek_default(this->gen_03_pdir, i, hsrc_26);
-                    peek_22 = result_65[1];
-                    peek_21 = result_65[0];
-                    this->poke_default(this->gen_03_pdir, peek_21, i, hdst_25, 0);
+                    auto result_70 = this->peek_default(this->gen_03_pdir, i, hsrc_31);
+                    peek_22 = result_70[1];
+                    peek_21 = result_70[0];
+                    this->poke_default(this->gen_03_pdir, peek_21, i, hdst_30, 0);
                     number peek_23 = 0;
                     number peek_24 = 0;
-                    auto result_66 = this->peek_default(this->gen_03_pdir, i, hsrc_26 + 1);
-                    peek_24 = result_66[1];
-                    peek_23 = result_66[0];
-                    this->poke_default(this->gen_03_pdir, peek_23, i, hdst_25 + 1, 0);
+                    auto result_71 = this->peek_default(this->gen_03_pdir, i, hsrc_31 + 1);
+                    peek_24 = result_71[1];
+                    peek_23 = result_71[0];
+                    this->poke_default(this->gen_03_pdir, peek_23, i, hdst_30 + 1, 0);
                 }
             }
 
-            for (number src = 0; src < 4; src = src + sstep_46) {
-                if (upd_28 > 0) {
+            for (number src = 0; src < 4; src = src + sstep_51) {
+                if (upd_33 > 0) {
                     number peek_25 = 0;
                     number peek_26 = 0;
-                    auto result_67 = this->peek_default(this->gen_03_slel, src, 0);
-                    peek_26 = result_67[1];
-                    peek_25 = result_67[0];
-                    number cel2_68 = (peek_25 > elhi_44 ? elhi_44 : (peek_25 < ello_45 ? ello_45 : peek_25));
+                    auto result_72 = this->peek_default(this->gen_03_slel, src, 0);
+                    peek_26 = result_72[1];
+                    peek_25 = result_72[0];
+                    number cel2_73 = (peek_25 > elhi_49 ? elhi_49 : (peek_25 < ello_50 ? ello_50 : peek_25));
                     number peek_27 = 0;
                     number peek_28 = 0;
-                    auto result_69 = this->peek_default(this->gen_03_slaz, src, 0);
-                    peek_28 = result_69[1];
-                    peek_27 = result_69[0];
-                    number saz_70 = peek_27 * 0.017453292519943;
-                    number sel2_71 = cel2_68 * 0.017453292519943;
-                    number sx_72 = rnbo_cos(sel2_71) * rnbo_cos(saz_70);
-                    number sy_73 = rnbo_cos(sel2_71) * rnbo_sin(saz_70);
-                    number sz_74 = rnbo_sin(sel2_71);
+                    auto result_74 = this->peek_default(this->gen_03_slaz, src, 0);
+                    peek_28 = result_74[1];
+                    peek_27 = result_74[0];
+                    number saz_75 = peek_27 * 0.017453292519943;
+                    number sel2_76 = cel2_73 * 0.017453292519943;
+                    number sx_77 = rnbo_cos(sel2_76) * rnbo_cos(saz_75);
+                    number sy_78 = rnbo_cos(sel2_76) * rnbo_sin(saz_75);
+                    number sz_79 = rnbo_sin(sel2_76);
                     number peek_29 = 0;
                     number peek_30 = 0;
-                    auto result_75 = this->peek_default(this->gen_03_pdir, 0, src);
-                    peek_30 = result_75[1];
-                    peek_29 = result_75[0];
-                    number ddx_76 = sx_72 - peek_29;
+                    auto result_80 = this->peek_default(this->gen_03_pdir, 0, src);
+                    peek_30 = result_80[1];
+                    peek_29 = result_80[0];
+                    number ddx_81 = sx_77 - peek_29;
                     number peek_31 = 0;
                     number peek_32 = 0;
-                    auto result_77 = this->peek_default(this->gen_03_pdir, 1, src);
-                    peek_32 = result_77[1];
-                    peek_31 = result_77[0];
-                    number ddy_78 = sy_73 - peek_31;
+                    auto result_82 = this->peek_default(this->gen_03_pdir, 1, src);
+                    peek_32 = result_82[1];
+                    peek_31 = result_82[0];
+                    number ddy_83 = sy_78 - peek_31;
                     number peek_33 = 0;
                     number peek_34 = 0;
-                    auto result_79 = this->peek_default(this->gen_03_pdir, 2, src);
-                    peek_34 = result_79[1];
-                    peek_33 = result_79[0];
-                    number ddz_80 = sz_74 - peek_33;
-                    number dgm_81 = (ddx_76 * ddx_76 + ddy_78 * ddy_78 + ddz_80 * ddz_80 <= 0 ? 0 : rnbo_sqrt(ddx_76 * ddx_76 + ddy_78 * ddy_78 + ddz_80 * ddz_80));
-                    this->poke_default(this->gen_03_pdir, sx_72, 0, src, 0);
-                    this->poke_default(this->gen_03_pdir, sy_73, 1, src, 0);
-                    this->poke_default(this->gen_03_pdir, sz_74, 2, src, 0);
-                    number angd_82 = 2 * ((((dgm_81 * 0.5 > 1 ? 1 : (dgm_81 * 0.5 < 0 ? 0 : dgm_81 * 0.5))) < -1 || ((dgm_81 * 0.5 > 1 ? 1 : (dgm_81 * 0.5 < 0 ? 0 : dgm_81 * 0.5))) > 1 ? 0 : rnbo_asin((dgm_81 * 0.5 > 1 ? 1 : (dgm_81 * 0.5 < 0 ? 0 : dgm_81 * 0.5))))) / (number)0.017453292519943;
-                    number tolc_83 = tolA_29;
+                    auto result_84 = this->peek_default(this->gen_03_pdir, 2, src);
+                    peek_34 = result_84[1];
+                    peek_33 = result_84[0];
+                    number ddz_85 = sz_79 - peek_33;
+                    number dgm_86 = (ddx_81 * ddx_81 + ddy_83 * ddy_83 + ddz_85 * ddz_85 <= 0 ? 0 : rnbo_sqrt(ddx_81 * ddx_81 + ddy_83 * ddy_83 + ddz_85 * ddz_85));
+                    this->poke_default(this->gen_03_pdir, sx_77, 0, src, 0);
+                    this->poke_default(this->gen_03_pdir, sy_78, 1, src, 0);
+                    this->poke_default(this->gen_03_pdir, sz_79, 2, src, 0);
+                    number angd_87 = 2 * ((((dgm_86 * 0.5 > 1 ? 1 : (dgm_86 * 0.5 < 0 ? 0 : dgm_86 * 0.5))) < -1 || ((dgm_86 * 0.5 > 1 ? 1 : (dgm_86 * 0.5 < 0 ? 0 : dgm_86 * 0.5))) > 1 ? 0 : rnbo_asin((dgm_86 * 0.5 > 1 ? 1 : (dgm_86 * 0.5 < 0 ? 0 : dgm_86 * 0.5))))) / (number)0.017453292519943;
+                    number tolc_88 = tolA_34;
 
                     if (src > 1.5) {
-                        tolc_83 = tolB_30;
+                        tolc_88 = tolB_35;
                     }
 
-                    if (tolc_83 > 0) {
-                        angd_82 = tolc_83;
+                    if (tolc_88 > 0) {
+                        angd_87 = tolc_88;
                     }
 
-                    number dageF_84 = angd_82 + drfF_7;
+                    number dageF_89 = angd_87 + drfF_12;
 
                     for (number i = 0; i < 64; i = i + 1) {
                         this->poke_default(this->gen_03_gains, 0, i, 0, 0);
                     }
 
-                    number use2d_85 = rnbo_abs(cel2_68) < 5;
-                    number sprd_86 = spread * 0.017453292519943;
-                    number ndir_87 = 1;
+                    number use2d_90 = rnbo_abs(cel2_73) < 5;
+                    number sprd_91 = spread * 0.017453292519943;
+                    number ndir_92 = 1;
 
                     if (spread > 0.001) {
-                        if (use2d_85 > 0) {
-                            number stp2_88 = (this->maximum(n_pair, 1) == 0. ? 0. : (number)360 / this->maximum(n_pair, 1));
-                            ndir_87 = rnbo_ceil((stp2_88 == 0. ? 0. : 2 * spread / stp2_88)) + 1;
-                            ndir_87 = 2 * rnbo_floor(ndir_87 * 0.5) + 1;
-                            ndir_87 = (ndir_87 > 17 ? 17 : (ndir_87 < 3 ? 3 : ndir_87));
+                        if (use2d_90 > 0) {
+                            number stp2_93 = (this->maximum(n_pair, 1) == 0. ? 0. : (number)360 / this->maximum(n_pair, 1));
+                            ndir_92 = rnbo_ceil((stp2_93 == 0. ? 0. : 2 * spread / stp2_93)) + 1;
+                            ndir_92 = 2 * rnbo_floor(ndir_92 * 0.5) + 1;
+                            ndir_92 = (ndir_92 > 17 ? 17 : (ndir_92 < 3 ? 3 : ndir_92));
                         } else {
-                            number nspk_89 = (n_tri + 4) * 0.5;
+                            number nspk_94 = (n_tri + 4) * 0.5;
 
-                            number h3_90 = (((this->maximum(nspk_89, 4) == 0. ? 0. : (number)12.566370614359 / this->maximum(nspk_89, 4))) <= 0 ? 0 : rnbo_sqrt(
-                                (this->maximum(nspk_89, 4) == 0. ? 0. : (number)12.566370614359 / this->maximum(nspk_89, 4))
+                            number h3_95 = (((this->maximum(nspk_94, 4) == 0. ? 0. : (number)12.566370614359 / this->maximum(nspk_94, 4))) <= 0 ? 0 : rnbo_sqrt(
+                                (this->maximum(nspk_94, 4) == 0. ? 0. : (number)12.566370614359 / this->maximum(nspk_94, 4))
                             ));
 
-                            ndir_87 = rnbo_ceil(
-                                1 + 4 * ((h3_90 == 0. ? 0. : sprd_86 / h3_90)) * ((h3_90 == 0. ? 0. : sprd_86 / h3_90))
+                            ndir_92 = rnbo_ceil(
+                                1 + 4 * ((h3_95 == 0. ? 0. : sprd_91 / h3_95)) * ((h3_95 == 0. ? 0. : sprd_91 / h3_95))
                             );
 
-                            ndir_87 = (ndir_87 > 19 ? 19 : (ndir_87 < 3 ? 3 : ndir_87));
+                            ndir_92 = (ndir_92 > 19 ? 19 : (ndir_92 < 3 ? 3 : ndir_92));
                         }
                     }
 
-                    number rx_91 = 1;
-                    number ry_92 = 0;
-                    number rz_93 = 0;
+                    number rx_96 = 1;
+                    number ry_97 = 0;
+                    number rz_98 = 0;
 
-                    if (rnbo_abs(sx_72) > 0.9) {
-                        rx_91 = 0;
-                        ry_92 = 1;
-                        rz_93 = 0;
+                    if (rnbo_abs(sx_77) > 0.9) {
+                        rx_96 = 0;
+                        ry_97 = 1;
+                        rz_98 = 0;
                     }
 
-                    number rdot_94 = rx_91 * sx_72 + ry_92 * sy_73 + rz_93 * sz_74;
-                    number uax_95 = rx_91 - rdot_94 * sx_72;
-                    number uay_96 = ry_92 - rdot_94 * sy_73;
-                    number uaz_97 = rz_93 - rdot_94 * sz_74;
-                    number ul_98 = (uax_95 * uax_95 + uay_96 * uay_96 + uaz_97 * uaz_97 <= 0 ? 0 : rnbo_sqrt(uax_95 * uax_95 + uay_96 * uay_96 + uaz_97 * uaz_97));
+                    number rdot_99 = rx_96 * sx_77 + ry_97 * sy_78 + rz_98 * sz_79;
+                    number uax_100 = rx_96 - rdot_99 * sx_77;
+                    number uay_101 = ry_97 - rdot_99 * sy_78;
+                    number uaz_102 = rz_98 - rdot_99 * sz_79;
+                    number ul_103 = (uax_100 * uax_100 + uay_101 * uay_101 + uaz_102 * uaz_102 <= 0 ? 0 : rnbo_sqrt(uax_100 * uax_100 + uay_101 * uay_101 + uaz_102 * uaz_102));
 
-                    if (ul_98 < 1e-9) {
-                        ul_98 = 1e-9;
+                    if (ul_103 < 1e-9) {
+                        ul_103 = 1e-9;
                     }
 
-                    number uax_35_99 = (ul_98 == 0. ? 0. : uax_95 / ul_98);
-                    number uay_36_100 = (ul_98 == 0. ? 0. : uay_96 / ul_98);
-                    number uaz_37_101 = (ul_98 == 0. ? 0. : uaz_97 / ul_98);
-                    number vax_102 = sy_73 * uaz_37_101 - sz_74 * uay_36_100;
-                    number vay_103 = sz_74 * uax_35_99 - sx_72 * uaz_37_101;
-                    number vaz_104 = sx_72 * uay_36_100 - sy_73 * uax_35_99;
+                    number uax_35_104 = (ul_103 == 0. ? 0. : uax_100 / ul_103);
+                    number uay_36_105 = (ul_103 == 0. ? 0. : uay_101 / ul_103);
+                    number uaz_37_106 = (ul_103 == 0. ? 0. : uaz_102 / ul_103);
+                    number vax_107 = sy_78 * uaz_37_106 - sz_79 * uay_36_105;
+                    number vay_108 = sz_79 * uax_35_104 - sx_77 * uaz_37_106;
+                    number vaz_109 = sx_77 * uay_36_105 - sy_78 * uax_35_104;
 
-                    for (number d = 0; d < ndir_87; d = d + 1) {
-                        number ex_105 = sx_72;
-                        number ey_106 = sy_73;
-                        number ez_107 = sz_74;
+                    for (number d = 0; d < ndir_92; d = d + 1) {
+                        number ex_110 = sx_77;
+                        number ey_111 = sy_78;
+                        number ez_112 = sz_79;
 
-                        if (ndir_87 > 1) {
-                            if (use2d_85 > 0) {
-                                number aoff_108 = spread * (((ndir_87 - 1 == 0. ? 0. : 2 * d / (ndir_87 - 1))) - 1);
-                                number daz_109 = saz_70 + aoff_108 * 0.017453292519943;
-                                ex_105 = rnbo_cos(daz_109);
-                                ey_106 = rnbo_sin(daz_109);
-                                ez_107 = 0;
+                        if (ndir_92 > 1) {
+                            if (use2d_90 > 0) {
+                                number aoff_113 = spread * (((ndir_92 - 1 == 0. ? 0. : 2 * d / (ndir_92 - 1))) - 1);
+                                number daz_114 = saz_75 + aoff_113 * 0.017453292519943;
+                                ex_110 = rnbo_cos(daz_114);
+                                ey_111 = rnbo_sin(daz_114);
+                                ez_112 = 0;
                             } else {
-                                number rad3_110 = sprd_86 * ((((ndir_87 - 1 == 0. ? 0. : d / (ndir_87 - 1))) <= 0 ? 0 : rnbo_sqrt((ndir_87 - 1 == 0. ? 0. : d / (ndir_87 - 1)))));
-                                number phz_111 = d * 2.3999632297287;
-                                number cx_112 = rnbo_cos(phz_111) * uax_35_99 + rnbo_sin(phz_111) * vax_102;
-                                number cy_113 = rnbo_cos(phz_111) * uay_36_100 + rnbo_sin(phz_111) * vay_103;
-                                number cz_114 = rnbo_cos(phz_111) * uaz_37_101 + rnbo_sin(phz_111) * vaz_104;
-                                ex_105 = rnbo_cos(rad3_110) * sx_72 + rnbo_sin(rad3_110) * cx_112;
-                                ey_106 = rnbo_cos(rad3_110) * sy_73 + rnbo_sin(rad3_110) * cy_113;
-                                ez_107 = rnbo_cos(rad3_110) * sz_74 + rnbo_sin(rad3_110) * cz_114;
+                                number rad3_115 = sprd_91 * ((((ndir_92 - 1 == 0. ? 0. : d / (ndir_92 - 1))) <= 0 ? 0 : rnbo_sqrt((ndir_92 - 1 == 0. ? 0. : d / (ndir_92 - 1)))));
+                                number phz_116 = d * 2.3999632297287;
+                                number cx_117 = rnbo_cos(phz_116) * uax_35_104 + rnbo_sin(phz_116) * vax_107;
+                                number cy_118 = rnbo_cos(phz_116) * uay_36_105 + rnbo_sin(phz_116) * vay_108;
+                                number cz_119 = rnbo_cos(phz_116) * uaz_37_106 + rnbo_sin(phz_116) * vaz_109;
+                                ex_110 = rnbo_cos(rad3_115) * sx_77 + rnbo_sin(rad3_115) * cx_117;
+                                ey_111 = rnbo_cos(rad3_115) * sy_78 + rnbo_sin(rad3_115) * cy_118;
+                                ez_112 = rnbo_cos(rad3_115) * sz_79 + rnbo_sin(rad3_115) * cz_119;
                             }
                         }
 
-                        number best_min_115 = -1;
-                        number bt_116 = -1;
-                        number gg0_117 = 0;
-                        number gg1_118 = 0;
+                        number best_min_120 = -1;
+                        number bt_121 = -1;
+                        number gg0_122 = 0;
+                        number gg1_123 = 0;
 
-                        if (use2d_85 > 0) {
-                            number plen_119 = (ex_105 * ex_105 + ey_106 * ey_106 <= 0 ? 0 : rnbo_sqrt(ex_105 * ex_105 + ey_106 * ey_106));
+                        if (use2d_90 > 0) {
+                            number plen_124 = (ex_110 * ex_110 + ey_111 * ey_111 <= 0 ? 0 : rnbo_sqrt(ex_110 * ex_110 + ey_111 * ey_111));
 
-                            if (plen_119 < 1e-9) {
-                                plen_119 = 1e-9;
+                            if (plen_124 < 1e-9) {
+                                plen_124 = 1e-9;
                             }
 
-                            number px_120 = (plen_119 == 0. ? 0. : ex_105 / plen_119);
-                            number py_121 = (plen_119 == 0. ? 0. : ey_106 / plen_119);
+                            number px_125 = (plen_124 == 0. ? 0. : ex_110 / plen_124);
+                            number py_126 = (plen_124 == 0. ? 0. : ey_111 / plen_124);
 
                             for (number t = 0; t < n_pair; t = t + 1) {
                                 number m00 = 0;
-                                auto result_122 = this->peek_default(this->gen_03_pair_inv, t, 0);
-                                m00 = result_122[0];
+                                auto result_127 = this->peek_default(this->gen_03_pair_inv, t, 0);
+                                m00 = result_127[0];
                                 number m01 = 0;
-                                auto result_123 = this->peek_default(this->gen_03_pair_inv, t, 1);
-                                m01 = result_123[0];
+                                auto result_128 = this->peek_default(this->gen_03_pair_inv, t, 1);
+                                m01 = result_128[0];
                                 number m10 = 0;
-                                auto result_124 = this->peek_default(this->gen_03_pair_inv, t, 2);
-                                m10 = result_124[0];
+                                auto result_129 = this->peek_default(this->gen_03_pair_inv, t, 2);
+                                m10 = result_129[0];
                                 number m11 = 0;
-                                auto result_125 = this->peek_default(this->gen_03_pair_inv, t, 3);
-                                m11 = result_125[0];
-                                number g0_126 = m00 * px_120 + m01 * py_121;
-                                number g1_127 = m10 * px_120 + m11 * py_121;
+                                auto result_130 = this->peek_default(this->gen_03_pair_inv, t, 3);
+                                m11 = result_130[0];
+                                number g0_131 = m00 * px_125 + m01 * py_126;
+                                number g1_132 = m10 * px_125 + m11 * py_126;
 
-                                if ((g0_126 >= -0.001) * (g1_127 >= -0.001) > 0) {
-                                    g0_126 = this->maximum(g0_126, 0);
-                                    g1_127 = this->maximum(g1_127, 0);
-                                    auto mg_128 = this->minimum(g0_126, g1_127);
+                                if ((g0_131 >= -0.001) * (g1_132 >= -0.001) > 0) {
+                                    g0_131 = this->maximum(g0_131, 0);
+                                    g1_132 = this->maximum(g1_132, 0);
+                                    auto mg_133 = this->minimum(g0_131, g1_132);
 
-                                    if (mg_128 > best_min_115) {
-                                        best_min_115 = mg_128;
-                                        bt_116 = t;
-                                        gg0_117 = g0_126;
-                                        gg1_118 = g1_127;
+                                    if (mg_133 > best_min_120) {
+                                        best_min_120 = mg_133;
+                                        bt_121 = t;
+                                        gg0_122 = g0_131;
+                                        gg1_123 = g1_132;
                                     }
                                 }
                             }
 
-                            if (best_min_115 >= 0) {
+                            if (best_min_120 >= 0) {
                                 number b0i = 0;
-                                auto result_129 = this->peek_default(this->gen_03_pair_idx, bt_116, 0);
-                                b0i = result_129[0];
+                                auto result_134 = this->peek_default(this->gen_03_pair_idx, bt_121, 0);
+                                b0i = result_134[0];
                                 number b1i = 0;
-                                auto result_130 = this->peek_default(this->gen_03_pair_idx, bt_116, 1);
-                                b1i = result_130[0];
-                                number nrm_131 = (gg0_117 * gg0_117 + gg1_118 * gg1_118 <= 0 ? 0 : rnbo_sqrt(gg0_117 * gg0_117 + gg1_118 * gg1_118));
+                                auto result_135 = this->peek_default(this->gen_03_pair_idx, bt_121, 1);
+                                b1i = result_135[0];
+                                number nrm_136 = (gg0_122 * gg0_122 + gg1_123 * gg1_123 <= 0 ? 0 : rnbo_sqrt(gg0_122 * gg0_122 + gg1_123 * gg1_123));
 
-                                if (nrm_131 < 1e-9) {
-                                    nrm_131 = 1e-9;
+                                if (nrm_136 < 1e-9) {
+                                    nrm_136 = 1e-9;
                                 }
 
                                 number peek_38 = 0;
                                 number peek_39 = 0;
-                                auto result_132 = this->peek_default(this->gen_03_gains, b0i, 0);
-                                peek_39 = result_132[1];
-                                peek_38 = result_132[0];
+                                auto result_137 = this->peek_default(this->gen_03_gains, b0i, 0);
+                                peek_39 = result_137[1];
+                                peek_38 = result_137[0];
 
                                 this->poke_default(
                                     this->gen_03_gains,
-                                    peek_38 + ((nrm_131 == 0. ? 0. : gg0_117 / nrm_131)),
+                                    peek_38 + ((nrm_136 == 0. ? 0. : gg0_122 / nrm_136)),
                                     b0i,
                                     0,
                                     0
@@ -161161,13 +162259,13 @@ void gen_03_perform(
 
                                 number peek_40 = 0;
                                 number peek_41 = 0;
-                                auto result_133 = this->peek_default(this->gen_03_gains, b1i, 0);
-                                peek_41 = result_133[1];
-                                peek_40 = result_133[0];
+                                auto result_138 = this->peek_default(this->gen_03_gains, b1i, 0);
+                                peek_41 = result_138[1];
+                                peek_40 = result_138[0];
 
                                 this->poke_default(
                                     this->gen_03_gains,
-                                    peek_40 + ((nrm_131 == 0. ? 0. : gg1_118 / nrm_131)),
+                                    peek_40 + ((nrm_136 == 0. ? 0. : gg1_123 / nrm_136)),
                                     b1i,
                                     0,
                                     0
@@ -161180,212 +162278,212 @@ void gen_03_perform(
 
                             for (number t = 0; t < n_tri; t = t + 1) {
                                 number m0 = 0;
-                                auto result_134 = this->peek_default(this->gen_03_tri_inv, t, 0);
-                                m0 = result_134[0];
+                                auto result_139 = this->peek_default(this->gen_03_tri_inv, t, 0);
+                                m0 = result_139[0];
                                 number m1 = 0;
-                                auto result_135 = this->peek_default(this->gen_03_tri_inv, t, 1);
-                                m1 = result_135[0];
+                                auto result_140 = this->peek_default(this->gen_03_tri_inv, t, 1);
+                                m1 = result_140[0];
                                 number m2 = 0;
-                                auto result_136 = this->peek_default(this->gen_03_tri_inv, t, 2);
-                                m2 = result_136[0];
+                                auto result_141 = this->peek_default(this->gen_03_tri_inv, t, 2);
+                                m2 = result_141[0];
                                 number m3 = 0;
-                                auto result_137 = this->peek_default(this->gen_03_tri_inv, t, 3);
-                                m3 = result_137[0];
+                                auto result_142 = this->peek_default(this->gen_03_tri_inv, t, 3);
+                                m3 = result_142[0];
                                 number m4 = 0;
-                                auto result_138 = this->peek_default(this->gen_03_tri_inv, t, 4);
-                                m4 = result_138[0];
+                                auto result_143 = this->peek_default(this->gen_03_tri_inv, t, 4);
+                                m4 = result_143[0];
                                 number m5 = 0;
-                                auto result_139 = this->peek_default(this->gen_03_tri_inv, t, 5);
-                                m5 = result_139[0];
+                                auto result_144 = this->peek_default(this->gen_03_tri_inv, t, 5);
+                                m5 = result_144[0];
                                 number m6 = 0;
-                                auto result_140 = this->peek_default(this->gen_03_tri_inv, t, 6);
-                                m6 = result_140[0];
+                                auto result_145 = this->peek_default(this->gen_03_tri_inv, t, 6);
+                                m6 = result_145[0];
                                 number m7 = 0;
-                                auto result_141 = this->peek_default(this->gen_03_tri_inv, t, 7);
-                                m7 = result_141[0];
+                                auto result_146 = this->peek_default(this->gen_03_tri_inv, t, 7);
+                                m7 = result_146[0];
                                 number m8 = 0;
-                                auto result_142 = this->peek_default(this->gen_03_tri_inv, t, 8);
-                                m8 = result_142[0];
-                                number g0_143 = m0 * ex_105 + m1 * ey_106 + m2 * ez_107;
-                                number g1_144 = m3 * ex_105 + m4 * ey_106 + m5 * ez_107;
-                                number g2_145 = m6 * ex_105 + m7 * ey_106 + m8 * ez_107;
+                                auto result_147 = this->peek_default(this->gen_03_tri_inv, t, 8);
+                                m8 = result_147[0];
+                                number g0_148 = m0 * ex_110 + m1 * ey_111 + m2 * ez_112;
+                                number g1_149 = m3 * ex_110 + m4 * ey_111 + m5 * ez_112;
+                                number g2_150 = m6 * ex_110 + m7 * ey_111 + m8 * ez_112;
 
-                                if ((g0_143 >= -0.001) * (g1_144 >= -0.001) * (g2_145 >= -0.001) > 0) {
-                                    g0_143 = this->maximum(g0_143, 0);
-                                    g1_144 = this->maximum(g1_144, 0);
-                                    g2_145 = this->maximum(g2_145, 0);
-                                    number twt_146 = this->minimum(g0_143, this->minimum(g1_144, g2_145)) + 0.001;
+                                if ((g0_148 >= -0.001) * (g1_149 >= -0.001) * (g2_150 >= -0.001) > 0) {
+                                    g0_148 = this->maximum(g0_148, 0);
+                                    g1_149 = this->maximum(g1_149, 0);
+                                    g2_150 = this->maximum(g2_150, 0);
+                                    number twt_151 = this->minimum(g0_148, this->minimum(g1_149, g2_150)) + 0.001;
                                     number b0i = 0;
-                                    auto result_147 = this->peek_default(this->gen_03_tri_idx, t, 0);
-                                    b0i = result_147[0];
+                                    auto result_152 = this->peek_default(this->gen_03_tri_idx, t, 0);
+                                    b0i = result_152[0];
                                     number b1i = 0;
-                                    auto result_148 = this->peek_default(this->gen_03_tri_idx, t, 1);
-                                    b1i = result_148[0];
+                                    auto result_153 = this->peek_default(this->gen_03_tri_idx, t, 1);
+                                    b1i = result_153[0];
                                     number b2i = 0;
-                                    auto result_149 = this->peek_default(this->gen_03_tri_idx, t, 2);
-                                    b2i = result_149[0];
+                                    auto result_154 = this->peek_default(this->gen_03_tri_idx, t, 2);
+                                    b2i = result_154[0];
 
                                     if (b0i < 0) {
-                                        g0_143 = 0;
+                                        g0_148 = 0;
                                     }
 
                                     if (b1i < 0) {
-                                        g1_144 = 0;
+                                        g1_149 = 0;
                                     }
 
                                     if (b2i < 0) {
-                                        g2_145 = 0;
+                                        g2_150 = 0;
                                     }
 
-                                    number nrm_150 = (g0_143 * g0_143 + g1_144 * g1_144 + g2_145 * g2_145 <= 0 ? 0 : rnbo_sqrt(g0_143 * g0_143 + g1_144 * g1_144 + g2_145 * g2_145));
+                                    number nrm_155 = (g0_148 * g0_148 + g1_149 * g1_149 + g2_150 * g2_150 <= 0 ? 0 : rnbo_sqrt(g0_148 * g0_148 + g1_149 * g1_149 + g2_150 * g2_150));
 
-                                    if (nrm_150 > 1e-9) {
-                                        nrm_150 = (nrm_150 == 0. ? 0. : twt_146 / nrm_150);
+                                    if (nrm_155 > 1e-9) {
+                                        nrm_155 = (nrm_155 == 0. ? 0. : twt_151 / nrm_155);
 
                                         if (b0i >= 0) {
                                             number peek_42 = 0;
                                             number peek_43 = 0;
-                                            auto result_151 = this->peek_default(this->gen_03_gdir, b0i, 0);
-                                            peek_43 = result_151[1];
-                                            peek_42 = result_151[0];
-                                            this->poke_default(this->gen_03_gdir, peek_42 + g0_143 * nrm_150, b0i, 0, 0);
+                                            auto result_156 = this->peek_default(this->gen_03_gdir, b0i, 0);
+                                            peek_43 = result_156[1];
+                                            peek_42 = result_156[0];
+                                            this->poke_default(this->gen_03_gdir, peek_42 + g0_148 * nrm_155, b0i, 0, 0);
                                         }
 
                                         if (b1i >= 0) {
                                             number peek_44 = 0;
                                             number peek_45 = 0;
-                                            auto result_152 = this->peek_default(this->gen_03_gdir, b1i, 0);
-                                            peek_45 = result_152[1];
-                                            peek_44 = result_152[0];
-                                            this->poke_default(this->gen_03_gdir, peek_44 + g1_144 * nrm_150, b1i, 0, 0);
+                                            auto result_157 = this->peek_default(this->gen_03_gdir, b1i, 0);
+                                            peek_45 = result_157[1];
+                                            peek_44 = result_157[0];
+                                            this->poke_default(this->gen_03_gdir, peek_44 + g1_149 * nrm_155, b1i, 0, 0);
                                         }
 
                                         if (b2i >= 0) {
                                             number peek_46 = 0;
                                             number peek_47 = 0;
-                                            auto result_153 = this->peek_default(this->gen_03_gdir, b2i, 0);
-                                            peek_47 = result_153[1];
-                                            peek_46 = result_153[0];
-                                            this->poke_default(this->gen_03_gdir, peek_46 + g2_145 * nrm_150, b2i, 0, 0);
+                                            auto result_158 = this->peek_default(this->gen_03_gdir, b2i, 0);
+                                            peek_47 = result_158[1];
+                                            peek_46 = result_158[0];
+                                            this->poke_default(this->gen_03_gdir, peek_46 + g2_150 * nrm_155, b2i, 0, 0);
                                         }
                                     }
                                 }
                             }
 
-                            number dnr_154 = 0;
+                            number dnr_159 = 0;
 
                             for (number iq = 0; iq < 64; iq = iq + 1) {
                                 number gv2 = 0;
-                                auto result_155 = this->peek_default(this->gen_03_gdir, iq, 0);
-                                gv2 = result_155[0];
-                                dnr_154 = dnr_154 + gv2 * gv2;
+                                auto result_160 = this->peek_default(this->gen_03_gdir, iq, 0);
+                                gv2 = result_160[0];
+                                dnr_159 = dnr_159 + gv2 * gv2;
                             }
 
-                            if (dnr_154 > 1e-18) {
-                                dnr_154 = (((dnr_154 <= 0 ? 0 : rnbo_sqrt(dnr_154))) == 0. ? 0. : (number)1 / ((dnr_154 <= 0 ? 0 : rnbo_sqrt(dnr_154))));
+                            if (dnr_159 > 1e-18) {
+                                dnr_159 = (((dnr_159 <= 0 ? 0 : rnbo_sqrt(dnr_159))) == 0. ? 0. : (number)1 / ((dnr_159 <= 0 ? 0 : rnbo_sqrt(dnr_159))));
 
                                 for (number iq = 0; iq < 64; iq = iq + 1) {
                                     number gv2 = 0;
-                                    auto result_156 = this->peek_default(this->gen_03_gdir, iq, 0);
-                                    gv2 = result_156[0];
+                                    auto result_161 = this->peek_default(this->gen_03_gdir, iq, 0);
+                                    gv2 = result_161[0];
 
                                     if (gv2 > 1e-12) {
                                         number peek_48 = 0;
                                         number peek_49 = 0;
-                                        auto result_157 = this->peek_default(this->gen_03_gains, iq, 0);
-                                        peek_49 = result_157[1];
-                                        peek_48 = result_157[0];
-                                        this->poke_default(this->gen_03_gains, peek_48 + gv2 * dnr_154, iq, 0, 0);
+                                        auto result_162 = this->peek_default(this->gen_03_gains, iq, 0);
+                                        peek_49 = result_162[1];
+                                        peek_48 = result_162[0];
+                                        this->poke_default(this->gen_03_gains, peek_48 + gv2 * dnr_159, iq, 0, 0);
                                     }
                                 }
                             }
                         }
                     }
 
-                    number tot_158 = 0;
+                    number tot_163 = 0;
 
                     for (number i = 0; i < 64; i = i + 1) {
                         number gv = 0;
-                        auto result_159 = this->peek_default(this->gen_03_gains, i, 0);
-                        gv = result_159[0];
-                        tot_158 = tot_158 + gv * gv;
+                        auto result_164 = this->peek_default(this->gen_03_gains, i, 0);
+                        gv = result_164[0];
+                        tot_163 = tot_163 + gv * gv;
                     }
 
-                    number tot_50_160 = (tot_158 <= 0 ? 0 : rnbo_sqrt(tot_158));
+                    number tot_50_165 = (tot_163 <= 0 ? 0 : rnbo_sqrt(tot_163));
 
-                    if (tot_50_160 > 0.000001) {
+                    if (tot_50_165 > 0.000001) {
                         for (number i = 0; i < 64; i = i + 1) {
                             number peek_51 = 0;
                             number peek_52 = 0;
-                            auto result_161 = this->peek_default(this->gen_03_gains, i, 0);
-                            peek_52 = result_161[1];
-                            peek_51 = result_161[0];
+                            auto result_166 = this->peek_default(this->gen_03_gains, i, 0);
+                            peek_52 = result_166[1];
+                            peek_51 = result_166[0];
 
                             this->poke_default(
                                 this->gen_03_gains,
-                                (tot_50_160 == 0. ? 0. : peek_51 / tot_50_160),
+                                (tot_50_165 == 0. ? 0. : peek_51 / tot_50_165),
                                 i,
                                 0,
                                 0
                             );
                         }
 
-                        number tot2_162 = 0;
+                        number tot2_167 = 0;
 
                         for (number i = 0; i < 64; i = i + 1) {
                             number hdv = 0;
-                            auto result_163 = this->peek_default(this->gen_03_gains, i, 0);
-                            hdv = result_163[0];
+                            auto result_168 = this->peek_default(this->gen_03_gains, i, 0);
+                            hdv = result_168[0];
                             number pkv = 0;
-                            auto result_164 = this->peek_default(this->gen_03_gsh, i, src);
-                            pkv = result_164[0];
+                            auto result_169 = this->peek_default(this->gen_03_gsh, i, src);
+                            pkv = result_169[0];
                             number peek_53 = 0;
                             number peek_54 = 0;
-                            auto result_165 = this->peek_default(this->gen_03_gage, i, src);
-                            peek_54 = result_165[1];
-                            peek_53 = result_165[0];
-                            number agv_166 = peek_53 + dageF_84;
-                            number cvv_167 = 0;
+                            auto result_170 = this->peek_default(this->gen_03_gage, i, src);
+                            peek_54 = result_170[1];
+                            peek_53 = result_170[0];
+                            number agv_171 = peek_53 + dageF_89;
+                            number cvv_172 = 0;
 
-                            if (tgn_6 > 0) {
-                                number xxv_168 = 1 - ((rch_4 == 0. ? 0. : agv_166 / rch_4));
+                            if (tgn_11 > 0) {
+                                number xxv_173 = 1 - ((rch_9 == 0. ? 0. : agv_171 / rch_9));
 
-                                if (xxv_168 < 0) {
-                                    xxv_168 = 0;
+                                if (xxv_173 < 0) {
+                                    xxv_173 = 0;
                                 }
 
-                                cvv_167 = rnbo_exp(shape * rnbo_log(
-                                    (this->maximum(xxv_168, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(xxv_168, 1e-9))
+                                cvv_172 = rnbo_exp(shape * rnbo_log(
+                                    (this->maximum(xxv_173, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(xxv_173, 1e-9))
                                 ));
                             }
 
-                            number vvv_169 = pkv * cvv_167;
+                            number vvv_174 = pkv * cvv_172;
 
-                            if (hdv >= vvv_169) {
+                            if (hdv >= vvv_174) {
                                 pkv = hdv;
-                                agv_166 = 0;
-                                vvv_169 = hdv;
+                                agv_171 = 0;
+                                vvv_174 = hdv;
                             }
 
                             this->poke_default(this->gen_03_gsh, pkv, i, src, 0);
-                            this->poke_default(this->gen_03_gage, agv_166, i, src, 0);
-                            this->poke_default(this->gen_03_gains, vvv_169, i, 0, 0);
-                            tot2_162 = tot2_162 + vvv_169 * vvv_169;
+                            this->poke_default(this->gen_03_gage, agv_171, i, src, 0);
+                            this->poke_default(this->gen_03_gains, vvv_174, i, 0, 0);
+                            tot2_167 = tot2_167 + vvv_174 * vvv_174;
                         }
 
-                        number tot_55_170 = (tot2_162 <= 0 ? 0 : rnbo_sqrt(tot2_162));
+                        number tot_55_175 = (tot2_167 <= 0 ? 0 : rnbo_sqrt(tot2_167));
 
-                        if (tot_55_170 > 1e-9) {
+                        if (tot_55_175 > 1e-9) {
                             for (number i = 0; i < 64; i = i + 1) {
                                 number peek_56 = 0;
                                 number peek_57 = 0;
-                                auto result_171 = this->peek_default(this->gen_03_gains, i, 0);
-                                peek_57 = result_171[1];
-                                peek_56 = result_171[0];
+                                auto result_176 = this->peek_default(this->gen_03_gains, i, 0);
+                                peek_57 = result_176[1];
+                                peek_56 = result_176[0];
 
                                 this->poke_default(
                                     this->gen_03_gtgt,
-                                    (tot_55_170 == 0. ? 0. : peek_56 / tot_55_170),
+                                    (tot_55_175 == 0. ? 0. : peek_56 / tot_55_175),
                                     i,
                                     src,
                                     0
@@ -161397,79 +162495,79 @@ void gen_03_perform(
             }
         }
 
-        if (encnow_32 > 0) {
+        if (encnow_37 > 0) {
             number peek_58 = 0;
             number peek_59 = 0;
-            auto result_172 = this->peek_default(this->gen_03_slaz, 0, 0);
-            peek_59 = result_172[1];
-            peek_58 = result_172[0];
-            number azr_173 = 1 * peek_58 * ((number)3.141592653589793 / (number)180);
+            auto result_177 = this->peek_default(this->gen_03_slaz, 0, 0);
+            peek_59 = result_177[1];
+            peek_58 = result_177[0];
+            number azr_178 = 1 * peek_58 * ((number)3.141592653589793 / (number)180);
             number peek_60 = 0;
             number peek_61 = 0;
-            auto result_174 = this->peek_default(this->gen_03_slel, 0, 0);
-            peek_61 = result_174[1];
-            peek_60 = result_174[0];
-            number elr_175 = peek_60 * ((number)3.141592653589793 / (number)180);
-            number sel_176 = rnbo_sin(elr_175);
-            number cel_177 = rnbo_cos(elr_175);
-            number ca_178 = rnbo_cos(azr_173);
-            number sa_179 = rnbo_sin(azr_173);
-            number c2_180 = ca_178 * ca_178 - sa_179 * sa_179;
-            number s2_181 = sa_179 * ca_178 + ca_178 * sa_179;
-            number c3_182 = ca_178 * c2_180 - sa_179 * s2_181;
-            number s3_183 = sa_179 * c2_180 + ca_178 * s2_181;
-            number c4_184 = ca_178 * c3_182 - sa_179 * s3_183;
-            number s4_185 = sa_179 * c3_182 + ca_178 * s3_183;
-            number c5_186 = ca_178 * c4_184 - sa_179 * s4_185;
-            number s5_187 = sa_179 * c4_184 + ca_178 * s4_185;
-            number c6_188 = ca_178 * c5_186 - sa_179 * s5_187;
-            number s6_189 = sa_179 * c5_186 + ca_178 * s5_187;
-            number c7_190 = ca_178 * c6_188 - sa_179 * s6_189;
-            number s7_191 = sa_179 * c6_188 + ca_178 * s6_189;
-            number p2_192 = cel_177 * cel_177;
-            number p3_193 = p2_192 * cel_177;
-            number p4_194 = p3_193 * cel_177;
-            number p5_195 = p4_194 * cel_177;
-            number p6_196 = p5_195 * cel_177;
-            number p7_197 = p6_196 * cel_177;
+            auto result_179 = this->peek_default(this->gen_03_slel, 0, 0);
+            peek_61 = result_179[1];
+            peek_60 = result_179[0];
+            number elr_180 = peek_60 * ((number)3.141592653589793 / (number)180);
+            number sel_181 = rnbo_sin(elr_180);
+            number cel_182 = rnbo_cos(elr_180);
+            number ca_183 = rnbo_cos(azr_178);
+            number sa_184 = rnbo_sin(azr_178);
+            number c2_185 = ca_183 * ca_183 - sa_184 * sa_184;
+            number s2_186 = sa_184 * ca_183 + ca_183 * sa_184;
+            number c3_187 = ca_183 * c2_185 - sa_184 * s2_186;
+            number s3_188 = sa_184 * c2_185 + ca_183 * s2_186;
+            number c4_189 = ca_183 * c3_187 - sa_184 * s3_188;
+            number s4_190 = sa_184 * c3_187 + ca_183 * s3_188;
+            number c5_191 = ca_183 * c4_189 - sa_184 * s4_190;
+            number s5_192 = sa_184 * c4_189 + ca_183 * s4_190;
+            number c6_193 = ca_183 * c5_191 - sa_184 * s5_192;
+            number s6_194 = sa_184 * c5_191 + ca_183 * s5_192;
+            number c7_195 = ca_183 * c6_193 - sa_184 * s6_194;
+            number s7_196 = sa_184 * c6_193 + ca_183 * s6_194;
+            number p2_197 = cel_182 * cel_182;
+            number p3_198 = p2_197 * cel_182;
+            number p4_199 = p3_198 * cel_182;
+            number p5_200 = p4_199 * cel_182;
+            number p6_201 = p5_200 * cel_182;
+            number p7_202 = p6_201 * cel_182;
             this->poke_default(this->gen_03_encY, 1, 0, 0, 0);
-            this->poke_default(this->gen_03_encY, cel_177 * sa_179, 1, 0, 0);
-            this->poke_default(this->gen_03_encY, sel_176 * 1, 2, 0, 0);
-            this->poke_default(this->gen_03_encY, cel_177 * ca_178, 3, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.86602540378444 * p2_192 * s2_181, 4, 0, 0);
-            this->poke_default(this->gen_03_encY, sel_176 * 1.7320508075689 * cel_177 * sa_179, 5, 0, 0);
-            this->poke_default(this->gen_03_encY, sel_176 * (sel_176 * 1.5) - 0.5, 6, 0, 0);
-            this->poke_default(this->gen_03_encY, sel_176 * 1.7320508075689 * cel_177 * ca_178, 7, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.86602540378444 * p2_192 * c2_180, 8, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.79056941504209 * p3_193 * s3_183, 9, 0, 0);
-            this->poke_default(this->gen_03_encY, sel_176 * 1.9364916731037 * p2_192 * s2_181, 10, 0, 0);
+            this->poke_default(this->gen_03_encY, cel_182 * sa_184, 1, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 1, 2, 0, 0);
+            this->poke_default(this->gen_03_encY, cel_182 * ca_183, 3, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.86602540378444 * p2_197 * s2_186, 4, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 1.7320508075689 * cel_182 * sa_184, 5, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * (sel_181 * 1.5) - 0.5, 6, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 1.7320508075689 * cel_182 * ca_183, 7, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.86602540378444 * p2_197 * c2_185, 8, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.79056941504209 * p3_198 * s3_188, 9, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 1.9364916731037 * p2_197 * s2_186, 10, 0, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * 3.061862178479) - 0.61237243569579) * cel_177 * sa_179,
+                (sel_181 * (sel_181 * 3.061862178479) - 0.61237243569579) * cel_182 * sa_184,
                 11,
                 0,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, sel_176 * (sel_176 * (sel_176 * 2.5) - 1.5), 12, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * (sel_181 * (sel_181 * 2.5) - 1.5), 12, 0, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * 3.061862178479) - 0.61237243569579) * cel_177 * ca_178,
+                (sel_181 * (sel_181 * 3.061862178479) - 0.61237243569579) * cel_182 * ca_183,
                 13,
                 0,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, sel_176 * 1.9364916731037 * p2_192 * c2_180, 14, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.79056941504209 * p3_193 * c3_182, 15, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.73950997288745 * p4_194 * s4_185, 16, 0, 0);
-            this->poke_default(this->gen_03_encY, sel_176 * 2.0916500663352 * p3_193 * s3_183, 17, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 1.9364916731037 * p2_197 * c2_185, 14, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.79056941504209 * p3_198 * c3_187, 15, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.73950997288745 * p4_199 * s4_190, 16, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 2.0916500663352 * p3_198 * s3_188, 17, 0, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * 3.9131189606246) - 0.55901699437495) * p2_192 * s2_181,
+                (sel_181 * (sel_181 * 3.9131189606246) - 0.55901699437495) * p2_197 * s2_186,
                 18,
                 0,
                 0
@@ -161477,7 +162575,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * 5.5339859052947) - 2.3717082451263) * cel_177 * sa_179,
+                sel_181 * (sel_181 * (sel_181 * 5.5339859052947) - 2.3717082451263) * cel_182 * sa_184,
                 19,
                 0,
                 0
@@ -161485,7 +162583,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * (sel_176 * 4.375) - 3.75)) + 0.375,
+                sel_181 * (sel_181 * (sel_181 * (sel_181 * 4.375) - 3.75)) + 0.375,
                 20,
                 0,
                 0
@@ -161493,7 +162591,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * 5.5339859052947) - 2.3717082451263) * cel_177 * ca_178,
+                sel_181 * (sel_181 * (sel_181 * 5.5339859052947) - 2.3717082451263) * cel_182 * ca_183,
                 21,
                 0,
                 0
@@ -161501,20 +162599,20 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * 3.9131189606246) - 0.55901699437495) * p2_192 * c2_180,
+                (sel_181 * (sel_181 * 3.9131189606246) - 0.55901699437495) * p2_197 * c2_185,
                 22,
                 0,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, sel_176 * 2.0916500663352 * p3_193 * c3_182, 23, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.73950997288745 * p4_194 * c4_184, 24, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.70156076002011 * p5_195 * s5_187, 25, 0, 0);
-            this->poke_default(this->gen_03_encY, sel_176 * 2.2185299186624 * p4_194 * s4_185, 26, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 2.0916500663352 * p3_198 * c3_187, 23, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.73950997288745 * p4_199 * c4_189, 24, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.70156076002011 * p5_200 * s5_192, 25, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 2.2185299186624 * p4_199 * s4_190, 26, 0, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * 4.7062126492542) - 0.5229125165838) * p3_193 * s3_183,
+                (sel_181 * (sel_181 * 4.7062126492542) - 0.5229125165838) * p3_198 * s3_188,
                 27,
                 0,
                 0
@@ -161522,7 +162620,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * 7.6852130744697) - 2.5617376914899) * p2_192 * s2_181,
+                sel_181 * (sel_181 * (sel_181 * 7.6852130744697) - 2.5617376914899) * p2_197 * s2_186,
                 28,
                 0,
                 0
@@ -161530,7 +162628,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * (sel_176 * (sel_176 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * cel_177 * sa_179,
+                (sel_181 * (sel_181 * (sel_181 * (sel_181 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * cel_182 * sa_184,
                 29,
                 0,
                 0
@@ -161538,7 +162636,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * 7.875) - 8.75)) + 1.875),
+                sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * 7.875) - 8.75)) + 1.875),
                 30,
                 0,
                 0
@@ -161546,7 +162644,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * (sel_176 * (sel_176 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * cel_177 * ca_178,
+                (sel_181 * (sel_181 * (sel_181 * (sel_181 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * cel_182 * ca_183,
                 31,
                 0,
                 0
@@ -161554,7 +162652,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * 7.6852130744697) - 2.5617376914899) * p2_192 * c2_180,
+                sel_181 * (sel_181 * (sel_181 * 7.6852130744697) - 2.5617376914899) * p2_197 * c2_185,
                 32,
                 0,
                 0
@@ -161562,20 +162660,20 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * 4.7062126492542) - 0.5229125165838) * p3_193 * c3_182,
+                (sel_181 * (sel_181 * 4.7062126492542) - 0.5229125165838) * p3_198 * c3_187,
                 33,
                 0,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, sel_176 * 2.2185299186624 * p4_194 * c4_184, 34, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.70156076002011 * p5_195 * c5_186, 35, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.6716932893814 * p6_196 * s6_189, 36, 0, 0);
-            this->poke_default(this->gen_03_encY, sel_176 * 2.3268138086233 * p5_195 * s5_187, 37, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 2.2185299186624 * p4_199 * c4_189, 34, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.70156076002011 * p5_200 * c5_191, 35, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.6716932893814 * p6_201 * s6_194, 36, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 2.3268138086233 * p5_200 * s5_192, 37, 0, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * 5.4568620790707) - 0.49607837082461) * p4_194 * s4_185,
+                (sel_181 * (sel_181 * 5.4568620790707) - 0.49607837082461) * p4_199 * s4_190,
                 38,
                 0,
                 0
@@ -161583,7 +162681,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * 9.9628215130052) - 2.7171331399105) * p3_193 * s3_183,
+                sel_181 * (sel_181 * (sel_181 * 9.9628215130052) - 2.7171331399105) * p3_198 * s3_188,
                 39,
                 0,
                 0
@@ -161591,7 +162689,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * (sel_176 * (sel_176 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p2_192 * s2_181,
+                (sel_181 * (sel_181 * (sel_181 * (sel_181 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p2_197 * s2_186,
                 40,
                 0,
                 0
@@ -161599,7 +162697,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * cel_177 * sa_179,
+                sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * cel_182 * sa_184,
                 41,
                 0,
                 0
@@ -161607,7 +162705,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * 14.4375) - 19.6875)) + 6.5625)) - 0.3125,
+                sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * 14.4375) - 19.6875)) + 6.5625)) - 0.3125,
                 42,
                 0,
                 0
@@ -161615,7 +162713,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * cel_177 * ca_178,
+                sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * cel_182 * ca_183,
                 43,
                 0,
                 0
@@ -161623,7 +162721,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * (sel_176 * (sel_176 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p2_192 * c2_180,
+                (sel_181 * (sel_181 * (sel_181 * (sel_181 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p2_197 * c2_185,
                 44,
                 0,
                 0
@@ -161631,7 +162729,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * 9.9628215130052) - 2.7171331399105) * p3_193 * c3_182,
+                sel_181 * (sel_181 * (sel_181 * 9.9628215130052) - 2.7171331399105) * p3_198 * c3_187,
                 45,
                 0,
                 0
@@ -161639,20 +162737,20 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * 5.4568620790707) - 0.49607837082461) * p4_194 * c4_184,
+                (sel_181 * (sel_181 * 5.4568620790707) - 0.49607837082461) * p4_199 * c4_189,
                 46,
                 0,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, sel_176 * 2.3268138086233 * p5_195 * c5_186, 47, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.6716932893814 * p6_196 * c6_188, 48, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.64725984928775 * p7_197 * s7_191, 49, 0, 0);
-            this->poke_default(this->gen_03_encY, sel_176 * 2.4218245962497 * p6_196 * s6_189, 50, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 2.3268138086233 * p5_200 * c5_191, 47, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.6716932893814 * p6_201 * c6_193, 48, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.64725984928775 * p7_202 * s7_196, 49, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 2.4218245962497 * p6_201 * s6_194, 50, 0, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * 6.1744654373881) - 0.47495887979908) * p5_195 * s5_187,
+                (sel_181 * (sel_181 * 6.1744654373881) - 0.47495887979908) * p5_200 * s5_192,
                 51,
                 0,
                 0
@@ -161660,7 +162758,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * 12.348930874776) - 2.8497532787945) * p4_194 * s4_185,
+                sel_181 * (sel_181 * (sel_181 * 12.348930874776) - 2.8497532787945) * p4_199 * s4_190,
                 52,
                 0,
                 0
@@ -161668,7 +162766,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * (sel_176 * (sel_176 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p3_193 * s3_183,
+                (sel_181 * (sel_181 * (sel_181 * (sel_181 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p3_198 * s3_188,
                 53,
                 0,
                 0
@@ -161676,7 +162774,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p2_192 * s2_181,
+                sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p2_197 * s2_186,
                 54,
                 0,
                 0
@@ -161684,7 +162782,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * cel_177 * sa_179,
+                (sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * cel_182 * sa_184,
                 55,
                 0,
                 0
@@ -161692,7 +162790,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * 26.8125) - 43.3125)) + 19.6875)) - 2.1875),
+                sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * 26.8125) - 43.3125)) + 19.6875)) - 2.1875),
                 56,
                 0,
                 0
@@ -161700,7 +162798,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * cel_177 * ca_178,
+                (sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * cel_182 * ca_183,
                 57,
                 0,
                 0
@@ -161708,7 +162806,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * (sel_176 * (sel_176 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p2_192 * c2_180,
+                sel_181 * (sel_181 * (sel_181 * (sel_181 * (sel_181 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p2_197 * c2_185,
                 58,
                 0,
                 0
@@ -161716,7 +162814,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * (sel_176 * (sel_176 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p3_193 * c3_182,
+                (sel_181 * (sel_181 * (sel_181 * (sel_181 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p3_198 * c3_187,
                 59,
                 0,
                 0
@@ -161724,7 +162822,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_176 * (sel_176 * (sel_176 * 12.348930874776) - 2.8497532787945) * p4_194 * c4_184,
+                sel_181 * (sel_181 * (sel_181 * 12.348930874776) - 2.8497532787945) * p4_199 * c4_189,
                 60,
                 0,
                 0
@@ -161732,81 +162830,81 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_176 * (sel_176 * 6.1744654373881) - 0.47495887979908) * p5_195 * c5_186,
+                (sel_181 * (sel_181 * 6.1744654373881) - 0.47495887979908) * p5_200 * c5_191,
                 61,
                 0,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, sel_176 * 2.4218245962497 * p6_196 * c6_188, 62, 0, 0);
-            this->poke_default(this->gen_03_encY, 0.64725984928775 * p7_197 * c7_190, 63, 0, 0);
+            this->poke_default(this->gen_03_encY, sel_181 * 2.4218245962497 * p6_201 * c6_193, 62, 0, 0);
+            this->poke_default(this->gen_03_encY, 0.64725984928775 * p7_202 * c7_195, 63, 0, 0);
             number peek_62 = 0;
             number peek_63 = 0;
-            auto result_198 = this->peek_default(this->gen_03_slaz, 2, 0);
-            peek_63 = result_198[1];
-            peek_62 = result_198[0];
-            number azr_64_199 = 1 * peek_62 * ((number)3.141592653589793 / (number)180);
+            auto result_203 = this->peek_default(this->gen_03_slaz, 2, 0);
+            peek_63 = result_203[1];
+            peek_62 = result_203[0];
+            number azr_64_204 = 1 * peek_62 * ((number)3.141592653589793 / (number)180);
             number peek_65 = 0;
             number peek_66 = 0;
-            auto result_200 = this->peek_default(this->gen_03_slel, 2, 0);
-            peek_66 = result_200[1];
-            peek_65 = result_200[0];
-            number elr_67_201 = peek_65 * ((number)3.141592653589793 / (number)180);
-            number sel_68_202 = rnbo_sin(elr_67_201);
-            number cel_69_203 = rnbo_cos(elr_67_201);
-            number ca_70_204 = rnbo_cos(azr_64_199);
-            number sa_71_205 = rnbo_sin(azr_64_199);
-            number c_72_206 = ca_70_204;
-            number s_73_207 = sa_71_205;
-            number c_74_208 = ca_70_204 * c_72_206 - sa_71_205 * s_73_207;
-            number s_75_209 = sa_71_205 * c_72_206 + ca_70_204 * s_73_207;
-            number c_76_210 = ca_70_204 * c_74_208 - sa_71_205 * s_75_209;
-            number s_77_211 = sa_71_205 * c_74_208 + ca_70_204 * s_75_209;
-            number c_78_212 = ca_70_204 * c_76_210 - sa_71_205 * s_77_211;
-            number s_79_213 = sa_71_205 * c_76_210 + ca_70_204 * s_77_211;
-            number c_80_214 = ca_70_204 * c_78_212 - sa_71_205 * s_79_213;
-            number s_81_215 = sa_71_205 * c_78_212 + ca_70_204 * s_79_213;
-            number c_82_216 = ca_70_204 * c_80_214 - sa_71_205 * s_81_215;
-            number s_83_217 = sa_71_205 * c_80_214 + ca_70_204 * s_81_215;
-            number c_84_218 = ca_70_204 * c_82_216 - sa_71_205 * s_83_217;
-            number s_85_219 = sa_71_205 * c_82_216 + ca_70_204 * s_83_217;
-            number p_86_220 = cel_69_203;
-            number p_87_221 = p_86_220 * cel_69_203;
-            number p_88_222 = p_87_221 * cel_69_203;
-            number p_89_223 = p_88_222 * cel_69_203;
-            number p_90_224 = p_89_223 * cel_69_203;
-            number p_91_225 = p_90_224 * cel_69_203;
-            number p_92_226 = p_91_225 * cel_69_203;
+            auto result_205 = this->peek_default(this->gen_03_slel, 2, 0);
+            peek_66 = result_205[1];
+            peek_65 = result_205[0];
+            number elr_67_206 = peek_65 * ((number)3.141592653589793 / (number)180);
+            number sel_68_207 = rnbo_sin(elr_67_206);
+            number cel_69_208 = rnbo_cos(elr_67_206);
+            number ca_70_209 = rnbo_cos(azr_64_204);
+            number sa_71_210 = rnbo_sin(azr_64_204);
+            number c_72_211 = ca_70_209;
+            number s_73_212 = sa_71_210;
+            number c_74_213 = ca_70_209 * c_72_211 - sa_71_210 * s_73_212;
+            number s_75_214 = sa_71_210 * c_72_211 + ca_70_209 * s_73_212;
+            number c_76_215 = ca_70_209 * c_74_213 - sa_71_210 * s_75_214;
+            number s_77_216 = sa_71_210 * c_74_213 + ca_70_209 * s_75_214;
+            number c_78_217 = ca_70_209 * c_76_215 - sa_71_210 * s_77_216;
+            number s_79_218 = sa_71_210 * c_76_215 + ca_70_209 * s_77_216;
+            number c_80_219 = ca_70_209 * c_78_217 - sa_71_210 * s_79_218;
+            number s_81_220 = sa_71_210 * c_78_217 + ca_70_209 * s_79_218;
+            number c_82_221 = ca_70_209 * c_80_219 - sa_71_210 * s_81_220;
+            number s_83_222 = sa_71_210 * c_80_219 + ca_70_209 * s_81_220;
+            number c_84_223 = ca_70_209 * c_82_221 - sa_71_210 * s_83_222;
+            number s_85_224 = sa_71_210 * c_82_221 + ca_70_209 * s_83_222;
+            number p_86_225 = cel_69_208;
+            number p_87_226 = p_86_225 * cel_69_208;
+            number p_88_227 = p_87_226 * cel_69_208;
+            number p_89_228 = p_88_227 * cel_69_208;
+            number p_90_229 = p_89_228 * cel_69_208;
+            number p_91_230 = p_90_229 * cel_69_208;
+            number p_92_231 = p_91_230 * cel_69_208;
             this->poke_default(this->gen_03_encY, 1, 0, 2, 0);
-            this->poke_default(this->gen_03_encY, p_86_220 * s_73_207, 1, 2, 0);
-            this->poke_default(this->gen_03_encY, sel_68_202 * 1, 2, 2, 0);
-            this->poke_default(this->gen_03_encY, p_86_220 * c_72_206, 3, 2, 0);
-            this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_221 * s_75_209, 4, 2, 0);
+            this->poke_default(this->gen_03_encY, p_86_225 * s_73_212, 1, 2, 0);
+            this->poke_default(this->gen_03_encY, sel_68_207 * 1, 2, 2, 0);
+            this->poke_default(this->gen_03_encY, p_86_225 * c_72_211, 3, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_226 * s_75_214, 4, 2, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 1.7320508075689 * p_86_220 * s_73_207,
+                sel_68_207 * 1.7320508075689 * p_86_225 * s_73_212,
                 5,
                 2,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, sel_68_202 * (sel_68_202 * 1.5) - 0.5, 6, 2, 0);
+            this->poke_default(this->gen_03_encY, sel_68_207 * (sel_68_207 * 1.5) - 0.5, 6, 2, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 1.7320508075689 * p_86_220 * c_72_206,
+                sel_68_207 * 1.7320508075689 * p_86_225 * c_72_211,
                 7,
                 2,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_221 * c_74_208, 8, 2, 0);
-            this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_222 * s_77_211, 9, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_226 * c_74_213, 8, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_227 * s_77_216, 9, 2, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 1.9364916731037 * p_87_221 * s_75_209,
+                sel_68_207 * 1.9364916731037 * p_87_226 * s_75_214,
                 10,
                 2,
                 0
@@ -161814,7 +162912,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * 3.061862178479) - 0.61237243569579) * p_86_220 * s_73_207,
+                (sel_68_207 * (sel_68_207 * 3.061862178479) - 0.61237243569579) * p_86_225 * s_73_212,
                 11,
                 2,
                 0
@@ -161822,7 +162920,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * 2.5) - 1.5),
+                sel_68_207 * (sel_68_207 * (sel_68_207 * 2.5) - 1.5),
                 12,
                 2,
                 0
@@ -161830,7 +162928,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * 3.061862178479) - 0.61237243569579) * p_86_220 * c_72_206,
+                (sel_68_207 * (sel_68_207 * 3.061862178479) - 0.61237243569579) * p_86_225 * c_72_211,
                 13,
                 2,
                 0
@@ -161838,18 +162936,18 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 1.9364916731037 * p_87_221 * c_74_208,
+                sel_68_207 * 1.9364916731037 * p_87_226 * c_74_213,
                 14,
                 2,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_222 * c_76_210, 15, 2, 0);
-            this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_223 * s_79_213, 16, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_227 * c_76_215, 15, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_228 * s_79_218, 16, 2, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 2.0916500663352 * p_88_222 * s_77_211,
+                sel_68_207 * 2.0916500663352 * p_88_227 * s_77_216,
                 17,
                 2,
                 0
@@ -161857,7 +162955,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * 3.9131189606246) - 0.55901699437495) * p_87_221 * s_75_209,
+                (sel_68_207 * (sel_68_207 * 3.9131189606246) - 0.55901699437495) * p_87_226 * s_75_214,
                 18,
                 2,
                 0
@@ -161865,7 +162963,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * 5.5339859052947) - 2.3717082451263) * p_86_220 * s_73_207,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * 5.5339859052947) - 2.3717082451263) * p_86_225 * s_73_212,
                 19,
                 2,
                 0
@@ -161873,7 +162971,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 4.375) - 3.75)) + 0.375,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 4.375) - 3.75)) + 0.375,
                 20,
                 2,
                 0
@@ -161881,7 +162979,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * 5.5339859052947) - 2.3717082451263) * p_86_220 * c_72_206,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * 5.5339859052947) - 2.3717082451263) * p_86_225 * c_72_211,
                 21,
                 2,
                 0
@@ -161889,7 +162987,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * 3.9131189606246) - 0.55901699437495) * p_87_221 * c_74_208,
+                (sel_68_207 * (sel_68_207 * 3.9131189606246) - 0.55901699437495) * p_87_226 * c_74_213,
                 22,
                 2,
                 0
@@ -161897,18 +162995,18 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 2.0916500663352 * p_88_222 * c_76_210,
+                sel_68_207 * 2.0916500663352 * p_88_227 * c_76_215,
                 23,
                 2,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_223 * c_78_212, 24, 2, 0);
-            this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_224 * s_81_215, 25, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_228 * c_78_217, 24, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_229 * s_81_220, 25, 2, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 2.2185299186624 * p_89_223 * s_79_213,
+                sel_68_207 * 2.2185299186624 * p_89_228 * s_79_218,
                 26,
                 2,
                 0
@@ -161916,7 +163014,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * 4.7062126492542) - 0.5229125165838) * p_88_222 * s_77_211,
+                (sel_68_207 * (sel_68_207 * 4.7062126492542) - 0.5229125165838) * p_88_227 * s_77_216,
                 27,
                 2,
                 0
@@ -161924,7 +163022,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * 7.6852130744697) - 2.5617376914899) * p_87_221 * s_75_209,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * 7.6852130744697) - 2.5617376914899) * p_87_226 * s_75_214,
                 28,
                 2,
                 0
@@ -161932,7 +163030,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_220 * s_73_207,
+                (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_225 * s_73_212,
                 29,
                 2,
                 0
@@ -161940,7 +163038,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 7.875) - 8.75)) + 1.875),
+                sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 7.875) - 8.75)) + 1.875),
                 30,
                 2,
                 0
@@ -161948,7 +163046,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_220 * c_72_206,
+                (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_225 * c_72_211,
                 31,
                 2,
                 0
@@ -161956,7 +163054,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * 7.6852130744697) - 2.5617376914899) * p_87_221 * c_74_208,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * 7.6852130744697) - 2.5617376914899) * p_87_226 * c_74_213,
                 32,
                 2,
                 0
@@ -161964,7 +163062,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * 4.7062126492542) - 0.5229125165838) * p_88_222 * c_76_210,
+                (sel_68_207 * (sel_68_207 * 4.7062126492542) - 0.5229125165838) * p_88_227 * c_76_215,
                 33,
                 2,
                 0
@@ -161972,18 +163070,18 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 2.2185299186624 * p_89_223 * c_78_212,
+                sel_68_207 * 2.2185299186624 * p_89_228 * c_78_217,
                 34,
                 2,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_224 * c_80_214, 35, 2, 0);
-            this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_225 * s_83_217, 36, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_229 * c_80_219, 35, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_230 * s_83_222, 36, 2, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 2.3268138086233 * p_90_224 * s_81_215,
+                sel_68_207 * 2.3268138086233 * p_90_229 * s_81_220,
                 37,
                 2,
                 0
@@ -161991,7 +163089,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * 5.4568620790707) - 0.49607837082461) * p_89_223 * s_79_213,
+                (sel_68_207 * (sel_68_207 * 5.4568620790707) - 0.49607837082461) * p_89_228 * s_79_218,
                 38,
                 2,
                 0
@@ -161999,7 +163097,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * 9.9628215130052) - 2.7171331399105) * p_88_222 * s_77_211,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * 9.9628215130052) - 2.7171331399105) * p_88_227 * s_77_216,
                 39,
                 2,
                 0
@@ -162007,7 +163105,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_221 * s_75_209,
+                (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_226 * s_75_214,
                 40,
                 2,
                 0
@@ -162015,7 +163113,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_220 * s_73_207,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_225 * s_73_212,
                 41,
                 2,
                 0
@@ -162023,7 +163121,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 14.4375) - 19.6875)) + 6.5625)) - 0.3125,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 14.4375) - 19.6875)) + 6.5625)) - 0.3125,
                 42,
                 2,
                 0
@@ -162031,7 +163129,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_220 * c_72_206,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_225 * c_72_211,
                 43,
                 2,
                 0
@@ -162039,7 +163137,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_221 * c_74_208,
+                (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_226 * c_74_213,
                 44,
                 2,
                 0
@@ -162047,7 +163145,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * 9.9628215130052) - 2.7171331399105) * p_88_222 * c_76_210,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * 9.9628215130052) - 2.7171331399105) * p_88_227 * c_76_215,
                 45,
                 2,
                 0
@@ -162055,7 +163153,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * 5.4568620790707) - 0.49607837082461) * p_89_223 * c_78_212,
+                (sel_68_207 * (sel_68_207 * 5.4568620790707) - 0.49607837082461) * p_89_228 * c_78_217,
                 46,
                 2,
                 0
@@ -162063,18 +163161,18 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 2.3268138086233 * p_90_224 * c_80_214,
+                sel_68_207 * 2.3268138086233 * p_90_229 * c_80_219,
                 47,
                 2,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_225 * c_82_216, 48, 2, 0);
-            this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_226 * s_85_219, 49, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_230 * c_82_221, 48, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_231 * s_85_224, 49, 2, 0);
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 2.4218245962497 * p_91_225 * s_83_217,
+                sel_68_207 * 2.4218245962497 * p_91_230 * s_83_222,
                 50,
                 2,
                 0
@@ -162082,7 +163180,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * 6.1744654373881) - 0.47495887979908) * p_90_224 * s_81_215,
+                (sel_68_207 * (sel_68_207 * 6.1744654373881) - 0.47495887979908) * p_90_229 * s_81_220,
                 51,
                 2,
                 0
@@ -162090,7 +163188,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * 12.348930874776) - 2.8497532787945) * p_89_223 * s_79_213,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * 12.348930874776) - 2.8497532787945) * p_89_228 * s_79_218,
                 52,
                 2,
                 0
@@ -162098,7 +163196,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_222 * s_77_211,
+                (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_227 * s_77_216,
                 53,
                 2,
                 0
@@ -162106,7 +163204,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_221 * s_75_209,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_226 * s_75_214,
                 54,
                 2,
                 0
@@ -162114,7 +163212,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_220 * s_73_207,
+                (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_225 * s_73_212,
                 55,
                 2,
                 0
@@ -162122,7 +163220,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 26.8125) - 43.3125)) + 19.6875)) - 2.1875),
+                sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 26.8125) - 43.3125)) + 19.6875)) - 2.1875),
                 56,
                 2,
                 0
@@ -162130,7 +163228,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_220 * c_72_206,
+                (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_225 * c_72_211,
                 57,
                 2,
                 0
@@ -162138,7 +163236,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_221 * c_74_208,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_226 * c_74_213,
                 58,
                 2,
                 0
@@ -162146,7 +163244,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_222 * c_76_210,
+                (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_227 * c_76_215,
                 59,
                 2,
                 0
@@ -162154,7 +163252,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * (sel_68_202 * (sel_68_202 * 12.348930874776) - 2.8497532787945) * p_89_223 * c_78_212,
+                sel_68_207 * (sel_68_207 * (sel_68_207 * 12.348930874776) - 2.8497532787945) * p_89_228 * c_78_217,
                 60,
                 2,
                 0
@@ -162162,7 +163260,7 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                (sel_68_202 * (sel_68_202 * 6.1744654373881) - 0.47495887979908) * p_90_224 * c_80_214,
+                (sel_68_207 * (sel_68_207 * 6.1744654373881) - 0.47495887979908) * p_90_229 * c_80_219,
                 61,
                 2,
                 0
@@ -162170,82 +163268,82 @@ void gen_03_perform(
 
             this->poke_default(
                 this->gen_03_encY,
-                sel_68_202 * 2.4218245962497 * p_91_225 * c_82_216,
+                sel_68_207 * 2.4218245962497 * p_91_230 * c_82_221,
                 62,
                 2,
                 0
             );
 
-            this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_226 * c_84_218, 63, 2, 0);
+            this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_231 * c_84_223, 63, 2, 0);
 
             if (stmode > 0.5) {
                 number peek_93 = 0;
                 number peek_94 = 0;
-                auto result_227 = this->peek_default(this->gen_03_slaz, 1, 0);
-                peek_94 = result_227[1];
-                peek_93 = result_227[0];
-                azr_64_199 = 1 * peek_93 * ((number)3.141592653589793 / (number)180);
+                auto result_232 = this->peek_default(this->gen_03_slaz, 1, 0);
+                peek_94 = result_232[1];
+                peek_93 = result_232[0];
+                azr_64_204 = 1 * peek_93 * ((number)3.141592653589793 / (number)180);
                 number peek_95 = 0;
                 number peek_96 = 0;
-                auto result_228 = this->peek_default(this->gen_03_slel, 1, 0);
-                peek_96 = result_228[1];
-                peek_95 = result_228[0];
-                elr_67_201 = peek_95 * ((number)3.141592653589793 / (number)180);
-                sel_68_202 = rnbo_sin(elr_67_201);
-                cel_69_203 = rnbo_cos(elr_67_201);
-                ca_70_204 = rnbo_cos(azr_64_199);
-                sa_71_205 = rnbo_sin(azr_64_199);
-                c_72_206 = ca_70_204;
-                s_73_207 = sa_71_205;
-                c_74_208 = ca_70_204 * c_72_206 - sa_71_205 * s_73_207;
-                s_75_209 = sa_71_205 * c_72_206 + ca_70_204 * s_73_207;
-                c_76_210 = ca_70_204 * c_74_208 - sa_71_205 * s_75_209;
-                s_77_211 = sa_71_205 * c_74_208 + ca_70_204 * s_75_209;
-                c_78_212 = ca_70_204 * c_76_210 - sa_71_205 * s_77_211;
-                s_79_213 = sa_71_205 * c_76_210 + ca_70_204 * s_77_211;
-                c_80_214 = ca_70_204 * c_78_212 - sa_71_205 * s_79_213;
-                s_81_215 = sa_71_205 * c_78_212 + ca_70_204 * s_79_213;
-                c_82_216 = ca_70_204 * c_80_214 - sa_71_205 * s_81_215;
-                s_83_217 = sa_71_205 * c_80_214 + ca_70_204 * s_81_215;
-                c_84_218 = ca_70_204 * c_82_216 - sa_71_205 * s_83_217;
-                s_85_219 = sa_71_205 * c_82_216 + ca_70_204 * s_83_217;
-                p_86_220 = cel_69_203;
-                p_87_221 = p_86_220 * cel_69_203;
-                p_88_222 = p_87_221 * cel_69_203;
-                p_89_223 = p_88_222 * cel_69_203;
-                p_90_224 = p_89_223 * cel_69_203;
-                p_91_225 = p_90_224 * cel_69_203;
-                p_92_226 = p_91_225 * cel_69_203;
+                auto result_233 = this->peek_default(this->gen_03_slel, 1, 0);
+                peek_96 = result_233[1];
+                peek_95 = result_233[0];
+                elr_67_206 = peek_95 * ((number)3.141592653589793 / (number)180);
+                sel_68_207 = rnbo_sin(elr_67_206);
+                cel_69_208 = rnbo_cos(elr_67_206);
+                ca_70_209 = rnbo_cos(azr_64_204);
+                sa_71_210 = rnbo_sin(azr_64_204);
+                c_72_211 = ca_70_209;
+                s_73_212 = sa_71_210;
+                c_74_213 = ca_70_209 * c_72_211 - sa_71_210 * s_73_212;
+                s_75_214 = sa_71_210 * c_72_211 + ca_70_209 * s_73_212;
+                c_76_215 = ca_70_209 * c_74_213 - sa_71_210 * s_75_214;
+                s_77_216 = sa_71_210 * c_74_213 + ca_70_209 * s_75_214;
+                c_78_217 = ca_70_209 * c_76_215 - sa_71_210 * s_77_216;
+                s_79_218 = sa_71_210 * c_76_215 + ca_70_209 * s_77_216;
+                c_80_219 = ca_70_209 * c_78_217 - sa_71_210 * s_79_218;
+                s_81_220 = sa_71_210 * c_78_217 + ca_70_209 * s_79_218;
+                c_82_221 = ca_70_209 * c_80_219 - sa_71_210 * s_81_220;
+                s_83_222 = sa_71_210 * c_80_219 + ca_70_209 * s_81_220;
+                c_84_223 = ca_70_209 * c_82_221 - sa_71_210 * s_83_222;
+                s_85_224 = sa_71_210 * c_82_221 + ca_70_209 * s_83_222;
+                p_86_225 = cel_69_208;
+                p_87_226 = p_86_225 * cel_69_208;
+                p_88_227 = p_87_226 * cel_69_208;
+                p_89_228 = p_88_227 * cel_69_208;
+                p_90_229 = p_89_228 * cel_69_208;
+                p_91_230 = p_90_229 * cel_69_208;
+                p_92_231 = p_91_230 * cel_69_208;
                 this->poke_default(this->gen_03_encY, 1, 0, 1, 0);
-                this->poke_default(this->gen_03_encY, p_86_220 * s_73_207, 1, 1, 0);
-                this->poke_default(this->gen_03_encY, sel_68_202 * 1, 2, 1, 0);
-                this->poke_default(this->gen_03_encY, p_86_220 * c_72_206, 3, 1, 0);
-                this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_221 * s_75_209, 4, 1, 0);
+                this->poke_default(this->gen_03_encY, p_86_225 * s_73_212, 1, 1, 0);
+                this->poke_default(this->gen_03_encY, sel_68_207 * 1, 2, 1, 0);
+                this->poke_default(this->gen_03_encY, p_86_225 * c_72_211, 3, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_226 * s_75_214, 4, 1, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 1.7320508075689 * p_86_220 * s_73_207,
+                    sel_68_207 * 1.7320508075689 * p_86_225 * s_73_212,
                     5,
                     1,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, sel_68_202 * (sel_68_202 * 1.5) - 0.5, 6, 1, 0);
+                this->poke_default(this->gen_03_encY, sel_68_207 * (sel_68_207 * 1.5) - 0.5, 6, 1, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 1.7320508075689 * p_86_220 * c_72_206,
+                    sel_68_207 * 1.7320508075689 * p_86_225 * c_72_211,
                     7,
                     1,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_221 * c_74_208, 8, 1, 0);
-                this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_222 * s_77_211, 9, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_226 * c_74_213, 8, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_227 * s_77_216, 9, 1, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 1.9364916731037 * p_87_221 * s_75_209,
+                    sel_68_207 * 1.9364916731037 * p_87_226 * s_75_214,
                     10,
                     1,
                     0
@@ -162253,7 +163351,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 3.061862178479) - 0.61237243569579) * p_86_220 * s_73_207,
+                    (sel_68_207 * (sel_68_207 * 3.061862178479) - 0.61237243569579) * p_86_225 * s_73_212,
                     11,
                     1,
                     0
@@ -162261,7 +163359,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 2.5) - 1.5),
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 2.5) - 1.5),
                     12,
                     1,
                     0
@@ -162269,7 +163367,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 3.061862178479) - 0.61237243569579) * p_86_220 * c_72_206,
+                    (sel_68_207 * (sel_68_207 * 3.061862178479) - 0.61237243569579) * p_86_225 * c_72_211,
                     13,
                     1,
                     0
@@ -162277,18 +163375,18 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 1.9364916731037 * p_87_221 * c_74_208,
+                    sel_68_207 * 1.9364916731037 * p_87_226 * c_74_213,
                     14,
                     1,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_222 * c_76_210, 15, 1, 0);
-                this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_223 * s_79_213, 16, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_227 * c_76_215, 15, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_228 * s_79_218, 16, 1, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.0916500663352 * p_88_222 * s_77_211,
+                    sel_68_207 * 2.0916500663352 * p_88_227 * s_77_216,
                     17,
                     1,
                     0
@@ -162296,7 +163394,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 3.9131189606246) - 0.55901699437495) * p_87_221 * s_75_209,
+                    (sel_68_207 * (sel_68_207 * 3.9131189606246) - 0.55901699437495) * p_87_226 * s_75_214,
                     18,
                     1,
                     0
@@ -162304,7 +163402,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 5.5339859052947) - 2.3717082451263) * p_86_220 * s_73_207,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 5.5339859052947) - 2.3717082451263) * p_86_225 * s_73_212,
                     19,
                     1,
                     0
@@ -162312,7 +163410,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 4.375) - 3.75)) + 0.375,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 4.375) - 3.75)) + 0.375,
                     20,
                     1,
                     0
@@ -162320,7 +163418,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 5.5339859052947) - 2.3717082451263) * p_86_220 * c_72_206,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 5.5339859052947) - 2.3717082451263) * p_86_225 * c_72_211,
                     21,
                     1,
                     0
@@ -162328,7 +163426,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 3.9131189606246) - 0.55901699437495) * p_87_221 * c_74_208,
+                    (sel_68_207 * (sel_68_207 * 3.9131189606246) - 0.55901699437495) * p_87_226 * c_74_213,
                     22,
                     1,
                     0
@@ -162336,18 +163434,18 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.0916500663352 * p_88_222 * c_76_210,
+                    sel_68_207 * 2.0916500663352 * p_88_227 * c_76_215,
                     23,
                     1,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_223 * c_78_212, 24, 1, 0);
-                this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_224 * s_81_215, 25, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_228 * c_78_217, 24, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_229 * s_81_220, 25, 1, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.2185299186624 * p_89_223 * s_79_213,
+                    sel_68_207 * 2.2185299186624 * p_89_228 * s_79_218,
                     26,
                     1,
                     0
@@ -162355,7 +163453,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 4.7062126492542) - 0.5229125165838) * p_88_222 * s_77_211,
+                    (sel_68_207 * (sel_68_207 * 4.7062126492542) - 0.5229125165838) * p_88_227 * s_77_216,
                     27,
                     1,
                     0
@@ -162363,7 +163461,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 7.6852130744697) - 2.5617376914899) * p_87_221 * s_75_209,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 7.6852130744697) - 2.5617376914899) * p_87_226 * s_75_214,
                     28,
                     1,
                     0
@@ -162371,7 +163469,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_220 * s_73_207,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_225 * s_73_212,
                     29,
                     1,
                     0
@@ -162379,7 +163477,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 7.875) - 8.75)) + 1.875),
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 7.875) - 8.75)) + 1.875),
                     30,
                     1,
                     0
@@ -162387,7 +163485,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_220 * c_72_206,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_225 * c_72_211,
                     31,
                     1,
                     0
@@ -162395,7 +163493,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 7.6852130744697) - 2.5617376914899) * p_87_221 * c_74_208,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 7.6852130744697) - 2.5617376914899) * p_87_226 * c_74_213,
                     32,
                     1,
                     0
@@ -162403,7 +163501,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 4.7062126492542) - 0.5229125165838) * p_88_222 * c_76_210,
+                    (sel_68_207 * (sel_68_207 * 4.7062126492542) - 0.5229125165838) * p_88_227 * c_76_215,
                     33,
                     1,
                     0
@@ -162411,18 +163509,18 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.2185299186624 * p_89_223 * c_78_212,
+                    sel_68_207 * 2.2185299186624 * p_89_228 * c_78_217,
                     34,
                     1,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_224 * c_80_214, 35, 1, 0);
-                this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_225 * s_83_217, 36, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_229 * c_80_219, 35, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_230 * s_83_222, 36, 1, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.3268138086233 * p_90_224 * s_81_215,
+                    sel_68_207 * 2.3268138086233 * p_90_229 * s_81_220,
                     37,
                     1,
                     0
@@ -162430,7 +163528,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 5.4568620790707) - 0.49607837082461) * p_89_223 * s_79_213,
+                    (sel_68_207 * (sel_68_207 * 5.4568620790707) - 0.49607837082461) * p_89_228 * s_79_218,
                     38,
                     1,
                     0
@@ -162438,7 +163536,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 9.9628215130052) - 2.7171331399105) * p_88_222 * s_77_211,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 9.9628215130052) - 2.7171331399105) * p_88_227 * s_77_216,
                     39,
                     1,
                     0
@@ -162446,7 +163544,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_221 * s_75_209,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_226 * s_75_214,
                     40,
                     1,
                     0
@@ -162454,7 +163552,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_220 * s_73_207,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_225 * s_73_212,
                     41,
                     1,
                     0
@@ -162462,7 +163560,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 14.4375) - 19.6875)) + 6.5625)) - 0.3125,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 14.4375) - 19.6875)) + 6.5625)) - 0.3125,
                     42,
                     1,
                     0
@@ -162470,7 +163568,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_220 * c_72_206,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_225 * c_72_211,
                     43,
                     1,
                     0
@@ -162478,7 +163576,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_221 * c_74_208,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_226 * c_74_213,
                     44,
                     1,
                     0
@@ -162486,7 +163584,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 9.9628215130052) - 2.7171331399105) * p_88_222 * c_76_210,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 9.9628215130052) - 2.7171331399105) * p_88_227 * c_76_215,
                     45,
                     1,
                     0
@@ -162494,7 +163592,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 5.4568620790707) - 0.49607837082461) * p_89_223 * c_78_212,
+                    (sel_68_207 * (sel_68_207 * 5.4568620790707) - 0.49607837082461) * p_89_228 * c_78_217,
                     46,
                     1,
                     0
@@ -162502,18 +163600,18 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.3268138086233 * p_90_224 * c_80_214,
+                    sel_68_207 * 2.3268138086233 * p_90_229 * c_80_219,
                     47,
                     1,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_225 * c_82_216, 48, 1, 0);
-                this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_226 * s_85_219, 49, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_230 * c_82_221, 48, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_231 * s_85_224, 49, 1, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.4218245962497 * p_91_225 * s_83_217,
+                    sel_68_207 * 2.4218245962497 * p_91_230 * s_83_222,
                     50,
                     1,
                     0
@@ -162521,7 +163619,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 6.1744654373881) - 0.47495887979908) * p_90_224 * s_81_215,
+                    (sel_68_207 * (sel_68_207 * 6.1744654373881) - 0.47495887979908) * p_90_229 * s_81_220,
                     51,
                     1,
                     0
@@ -162529,7 +163627,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 12.348930874776) - 2.8497532787945) * p_89_223 * s_79_213,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 12.348930874776) - 2.8497532787945) * p_89_228 * s_79_218,
                     52,
                     1,
                     0
@@ -162537,7 +163635,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_222 * s_77_211,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_227 * s_77_216,
                     53,
                     1,
                     0
@@ -162545,7 +163643,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_221 * s_75_209,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_226 * s_75_214,
                     54,
                     1,
                     0
@@ -162553,7 +163651,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_220 * s_73_207,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_225 * s_73_212,
                     55,
                     1,
                     0
@@ -162561,7 +163659,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 26.8125) - 43.3125)) + 19.6875)) - 2.1875),
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 26.8125) - 43.3125)) + 19.6875)) - 2.1875),
                     56,
                     1,
                     0
@@ -162569,7 +163667,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_220 * c_72_206,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_225 * c_72_211,
                     57,
                     1,
                     0
@@ -162577,7 +163675,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_221 * c_74_208,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_226 * c_74_213,
                     58,
                     1,
                     0
@@ -162585,7 +163683,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_222 * c_76_210,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_227 * c_76_215,
                     59,
                     1,
                     0
@@ -162593,7 +163691,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 12.348930874776) - 2.8497532787945) * p_89_223 * c_78_212,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 12.348930874776) - 2.8497532787945) * p_89_228 * c_78_217,
                     60,
                     1,
                     0
@@ -162601,7 +163699,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 6.1744654373881) - 0.47495887979908) * p_90_224 * c_80_214,
+                    (sel_68_207 * (sel_68_207 * 6.1744654373881) - 0.47495887979908) * p_90_229 * c_80_219,
                     61,
                     1,
                     0
@@ -162609,80 +163707,80 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.4218245962497 * p_91_225 * c_82_216,
+                    sel_68_207 * 2.4218245962497 * p_91_230 * c_82_221,
                     62,
                     1,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_226 * c_84_218, 63, 1, 0);
+                this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_231 * c_84_223, 63, 1, 0);
                 number peek_97 = 0;
                 number peek_98 = 0;
-                auto result_229 = this->peek_default(this->gen_03_slaz, 3, 0);
-                peek_98 = result_229[1];
-                peek_97 = result_229[0];
-                azr_64_199 = 1 * peek_97 * ((number)3.141592653589793 / (number)180);
+                auto result_234 = this->peek_default(this->gen_03_slaz, 3, 0);
+                peek_98 = result_234[1];
+                peek_97 = result_234[0];
+                azr_64_204 = 1 * peek_97 * ((number)3.141592653589793 / (number)180);
                 number peek_99 = 0;
                 number peek_100 = 0;
-                auto result_230 = this->peek_default(this->gen_03_slel, 3, 0);
-                peek_100 = result_230[1];
-                peek_99 = result_230[0];
-                elr_67_201 = peek_99 * ((number)3.141592653589793 / (number)180);
-                sel_68_202 = rnbo_sin(elr_67_201);
-                cel_69_203 = rnbo_cos(elr_67_201);
-                ca_70_204 = rnbo_cos(azr_64_199);
-                sa_71_205 = rnbo_sin(azr_64_199);
-                c_72_206 = ca_70_204;
-                s_73_207 = sa_71_205;
-                c_74_208 = ca_70_204 * c_72_206 - sa_71_205 * s_73_207;
-                s_75_209 = sa_71_205 * c_72_206 + ca_70_204 * s_73_207;
-                c_76_210 = ca_70_204 * c_74_208 - sa_71_205 * s_75_209;
-                s_77_211 = sa_71_205 * c_74_208 + ca_70_204 * s_75_209;
-                c_78_212 = ca_70_204 * c_76_210 - sa_71_205 * s_77_211;
-                s_79_213 = sa_71_205 * c_76_210 + ca_70_204 * s_77_211;
-                c_80_214 = ca_70_204 * c_78_212 - sa_71_205 * s_79_213;
-                s_81_215 = sa_71_205 * c_78_212 + ca_70_204 * s_79_213;
-                c_82_216 = ca_70_204 * c_80_214 - sa_71_205 * s_81_215;
-                s_83_217 = sa_71_205 * c_80_214 + ca_70_204 * s_81_215;
-                c_84_218 = ca_70_204 * c_82_216 - sa_71_205 * s_83_217;
-                s_85_219 = sa_71_205 * c_82_216 + ca_70_204 * s_83_217;
-                p_86_220 = cel_69_203;
-                p_87_221 = p_86_220 * cel_69_203;
-                p_88_222 = p_87_221 * cel_69_203;
-                p_89_223 = p_88_222 * cel_69_203;
-                p_90_224 = p_89_223 * cel_69_203;
-                p_91_225 = p_90_224 * cel_69_203;
-                p_92_226 = p_91_225 * cel_69_203;
+                auto result_235 = this->peek_default(this->gen_03_slel, 3, 0);
+                peek_100 = result_235[1];
+                peek_99 = result_235[0];
+                elr_67_206 = peek_99 * ((number)3.141592653589793 / (number)180);
+                sel_68_207 = rnbo_sin(elr_67_206);
+                cel_69_208 = rnbo_cos(elr_67_206);
+                ca_70_209 = rnbo_cos(azr_64_204);
+                sa_71_210 = rnbo_sin(azr_64_204);
+                c_72_211 = ca_70_209;
+                s_73_212 = sa_71_210;
+                c_74_213 = ca_70_209 * c_72_211 - sa_71_210 * s_73_212;
+                s_75_214 = sa_71_210 * c_72_211 + ca_70_209 * s_73_212;
+                c_76_215 = ca_70_209 * c_74_213 - sa_71_210 * s_75_214;
+                s_77_216 = sa_71_210 * c_74_213 + ca_70_209 * s_75_214;
+                c_78_217 = ca_70_209 * c_76_215 - sa_71_210 * s_77_216;
+                s_79_218 = sa_71_210 * c_76_215 + ca_70_209 * s_77_216;
+                c_80_219 = ca_70_209 * c_78_217 - sa_71_210 * s_79_218;
+                s_81_220 = sa_71_210 * c_78_217 + ca_70_209 * s_79_218;
+                c_82_221 = ca_70_209 * c_80_219 - sa_71_210 * s_81_220;
+                s_83_222 = sa_71_210 * c_80_219 + ca_70_209 * s_81_220;
+                c_84_223 = ca_70_209 * c_82_221 - sa_71_210 * s_83_222;
+                s_85_224 = sa_71_210 * c_82_221 + ca_70_209 * s_83_222;
+                p_86_225 = cel_69_208;
+                p_87_226 = p_86_225 * cel_69_208;
+                p_88_227 = p_87_226 * cel_69_208;
+                p_89_228 = p_88_227 * cel_69_208;
+                p_90_229 = p_89_228 * cel_69_208;
+                p_91_230 = p_90_229 * cel_69_208;
+                p_92_231 = p_91_230 * cel_69_208;
                 this->poke_default(this->gen_03_encY, 1, 0, 3, 0);
-                this->poke_default(this->gen_03_encY, p_86_220 * s_73_207, 1, 3, 0);
-                this->poke_default(this->gen_03_encY, sel_68_202 * 1, 2, 3, 0);
-                this->poke_default(this->gen_03_encY, p_86_220 * c_72_206, 3, 3, 0);
-                this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_221 * s_75_209, 4, 3, 0);
+                this->poke_default(this->gen_03_encY, p_86_225 * s_73_212, 1, 3, 0);
+                this->poke_default(this->gen_03_encY, sel_68_207 * 1, 2, 3, 0);
+                this->poke_default(this->gen_03_encY, p_86_225 * c_72_211, 3, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_226 * s_75_214, 4, 3, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 1.7320508075689 * p_86_220 * s_73_207,
+                    sel_68_207 * 1.7320508075689 * p_86_225 * s_73_212,
                     5,
                     3,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, sel_68_202 * (sel_68_202 * 1.5) - 0.5, 6, 3, 0);
+                this->poke_default(this->gen_03_encY, sel_68_207 * (sel_68_207 * 1.5) - 0.5, 6, 3, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 1.7320508075689 * p_86_220 * c_72_206,
+                    sel_68_207 * 1.7320508075689 * p_86_225 * c_72_211,
                     7,
                     3,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_221 * c_74_208, 8, 3, 0);
-                this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_222 * s_77_211, 9, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.86602540378444 * p_87_226 * c_74_213, 8, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_227 * s_77_216, 9, 3, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 1.9364916731037 * p_87_221 * s_75_209,
+                    sel_68_207 * 1.9364916731037 * p_87_226 * s_75_214,
                     10,
                     3,
                     0
@@ -162690,7 +163788,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 3.061862178479) - 0.61237243569579) * p_86_220 * s_73_207,
+                    (sel_68_207 * (sel_68_207 * 3.061862178479) - 0.61237243569579) * p_86_225 * s_73_212,
                     11,
                     3,
                     0
@@ -162698,7 +163796,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 2.5) - 1.5),
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 2.5) - 1.5),
                     12,
                     3,
                     0
@@ -162706,7 +163804,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 3.061862178479) - 0.61237243569579) * p_86_220 * c_72_206,
+                    (sel_68_207 * (sel_68_207 * 3.061862178479) - 0.61237243569579) * p_86_225 * c_72_211,
                     13,
                     3,
                     0
@@ -162714,18 +163812,18 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 1.9364916731037 * p_87_221 * c_74_208,
+                    sel_68_207 * 1.9364916731037 * p_87_226 * c_74_213,
                     14,
                     3,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_222 * c_76_210, 15, 3, 0);
-                this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_223 * s_79_213, 16, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.79056941504209 * p_88_227 * c_76_215, 15, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_228 * s_79_218, 16, 3, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.0916500663352 * p_88_222 * s_77_211,
+                    sel_68_207 * 2.0916500663352 * p_88_227 * s_77_216,
                     17,
                     3,
                     0
@@ -162733,7 +163831,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 3.9131189606246) - 0.55901699437495) * p_87_221 * s_75_209,
+                    (sel_68_207 * (sel_68_207 * 3.9131189606246) - 0.55901699437495) * p_87_226 * s_75_214,
                     18,
                     3,
                     0
@@ -162741,7 +163839,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 5.5339859052947) - 2.3717082451263) * p_86_220 * s_73_207,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 5.5339859052947) - 2.3717082451263) * p_86_225 * s_73_212,
                     19,
                     3,
                     0
@@ -162749,7 +163847,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 4.375) - 3.75)) + 0.375,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 4.375) - 3.75)) + 0.375,
                     20,
                     3,
                     0
@@ -162757,7 +163855,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 5.5339859052947) - 2.3717082451263) * p_86_220 * c_72_206,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 5.5339859052947) - 2.3717082451263) * p_86_225 * c_72_211,
                     21,
                     3,
                     0
@@ -162765,7 +163863,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 3.9131189606246) - 0.55901699437495) * p_87_221 * c_74_208,
+                    (sel_68_207 * (sel_68_207 * 3.9131189606246) - 0.55901699437495) * p_87_226 * c_74_213,
                     22,
                     3,
                     0
@@ -162773,18 +163871,18 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.0916500663352 * p_88_222 * c_76_210,
+                    sel_68_207 * 2.0916500663352 * p_88_227 * c_76_215,
                     23,
                     3,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_223 * c_78_212, 24, 3, 0);
-                this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_224 * s_81_215, 25, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.73950997288745 * p_89_228 * c_78_217, 24, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_229 * s_81_220, 25, 3, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.2185299186624 * p_89_223 * s_79_213,
+                    sel_68_207 * 2.2185299186624 * p_89_228 * s_79_218,
                     26,
                     3,
                     0
@@ -162792,7 +163890,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 4.7062126492542) - 0.5229125165838) * p_88_222 * s_77_211,
+                    (sel_68_207 * (sel_68_207 * 4.7062126492542) - 0.5229125165838) * p_88_227 * s_77_216,
                     27,
                     3,
                     0
@@ -162800,7 +163898,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 7.6852130744697) - 2.5617376914899) * p_87_221 * s_75_209,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 7.6852130744697) - 2.5617376914899) * p_87_226 * s_75_214,
                     28,
                     3,
                     0
@@ -162808,7 +163906,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_220 * s_73_207,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_225 * s_73_212,
                     29,
                     3,
                     0
@@ -162816,7 +163914,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 7.875) - 8.75)) + 1.875),
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 7.875) - 8.75)) + 1.875),
                     30,
                     3,
                     0
@@ -162824,7 +163922,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_220 * c_72_206,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 10.166581283794) - 6.777720855863)) + 0.48412291827593) * p_86_225 * c_72_211,
                     31,
                     3,
                     0
@@ -162832,7 +163930,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 7.6852130744697) - 2.5617376914899) * p_87_221 * c_74_208,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 7.6852130744697) - 2.5617376914899) * p_87_226 * c_74_213,
                     32,
                     3,
                     0
@@ -162840,7 +163938,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 4.7062126492542) - 0.5229125165838) * p_88_222 * c_76_210,
+                    (sel_68_207 * (sel_68_207 * 4.7062126492542) - 0.5229125165838) * p_88_227 * c_76_215,
                     33,
                     3,
                     0
@@ -162848,18 +163946,18 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.2185299186624 * p_89_223 * c_78_212,
+                    sel_68_207 * 2.2185299186624 * p_89_228 * c_78_217,
                     34,
                     3,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_224 * c_80_214, 35, 3, 0);
-                this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_225 * s_83_217, 36, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.70156076002011 * p_90_229 * c_80_219, 35, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_230 * s_83_222, 36, 3, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.3268138086233 * p_90_224 * s_81_215,
+                    sel_68_207 * 2.3268138086233 * p_90_229 * s_81_220,
                     37,
                     3,
                     0
@@ -162867,7 +163965,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 5.4568620790707) - 0.49607837082461) * p_89_223 * s_79_213,
+                    (sel_68_207 * (sel_68_207 * 5.4568620790707) - 0.49607837082461) * p_89_228 * s_79_218,
                     38,
                     3,
                     0
@@ -162875,7 +163973,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 9.9628215130052) - 2.7171331399105) * p_88_222 * s_77_211,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 9.9628215130052) - 2.7171331399105) * p_88_227 * s_77_216,
                     39,
                     3,
                     0
@@ -162883,7 +163981,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_221 * s_75_209,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_226 * s_75_214,
                     40,
                     3,
                     0
@@ -162891,7 +163989,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_220 * s_73_207,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_225 * s_73_212,
                     41,
                     3,
                     0
@@ -162899,7 +163997,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 14.4375) - 19.6875)) + 6.5625)) - 0.3125,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 14.4375) - 19.6875)) + 6.5625)) - 0.3125,
                     42,
                     3,
                     0
@@ -162907,7 +164005,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_220 * c_72_206,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 18.903124741693) - 17.184658856084)) + 2.8641098093474) * p_86_225 * c_72_211,
                     43,
                     3,
                     0
@@ -162915,7 +164013,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_221 * c_74_208,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 14.944232269508) - 8.1513994197316)) + 0.45285552331842) * p_87_226 * c_74_213,
                     44,
                     3,
                     0
@@ -162923,7 +164021,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 9.9628215130052) - 2.7171331399105) * p_88_222 * c_76_210,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 9.9628215130052) - 2.7171331399105) * p_88_227 * c_76_215,
                     45,
                     3,
                     0
@@ -162931,7 +164029,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 5.4568620790707) - 0.49607837082461) * p_89_223 * c_78_212,
+                    (sel_68_207 * (sel_68_207 * 5.4568620790707) - 0.49607837082461) * p_89_228 * c_78_217,
                     46,
                     3,
                     0
@@ -162939,18 +164037,18 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.3268138086233 * p_90_224 * c_80_214,
+                    sel_68_207 * 2.3268138086233 * p_90_229 * c_80_219,
                     47,
                     3,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_225 * c_82_216, 48, 3, 0);
-                this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_226 * s_85_219, 49, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.6716932893814 * p_91_230 * c_82_221, 48, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_231 * s_85_224, 49, 3, 0);
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.4218245962497 * p_91_225 * s_83_217,
+                    sel_68_207 * 2.4218245962497 * p_91_230 * s_83_222,
                     50,
                     3,
                     0
@@ -162958,7 +164056,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 6.1744654373881) - 0.47495887979908) * p_90_224 * s_81_215,
+                    (sel_68_207 * (sel_68_207 * 6.1744654373881) - 0.47495887979908) * p_90_229 * s_81_220,
                     51,
                     3,
                     0
@@ -162966,7 +164064,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 12.348930874776) - 2.8497532787945) * p_89_223 * s_79_213,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 12.348930874776) - 2.8497532787945) * p_89_228 * s_79_218,
                     52,
                     3,
                     0
@@ -162974,7 +164072,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_222 * s_77_211,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_227 * s_77_216,
                     53,
                     3,
                     0
@@ -162982,7 +164080,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_221 * s_75_209,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_226 * s_75_214,
                     54,
                     3,
                     0
@@ -162990,7 +164088,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_220 * s_73_207,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_225 * s_73_212,
                     55,
                     3,
                     0
@@ -162998,7 +164096,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 26.8125) - 43.3125)) + 19.6875)) - 2.1875),
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 26.8125) - 43.3125)) + 19.6875)) - 2.1875),
                     56,
                     3,
                     0
@@ -163006,7 +164104,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_220 * c_72_206,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 35.46960351396) - 40.92646559303)) + 11.161763343554)) - 0.41339864235384) * p_86_225 * c_72_211,
                     57,
                     3,
                     0
@@ -163014,7 +164112,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_221 * c_74_208,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 28.96080999601) - 22.277546150777)) + 3.0378472023787) * p_87_226 * c_74_213,
                     58,
                     3,
                     0
@@ -163022,7 +164120,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * (sel_68_202 * (sel_68_202 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_222 * c_76_210,
+                    (sel_68_207 * (sel_68_207 * (sel_68_207 * (sel_68_207 * 20.478385136834) - 9.4515623708464)) + 0.42961647140211) * p_88_227 * c_76_215,
                     59,
                     3,
                     0
@@ -163030,7 +164128,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * (sel_68_202 * (sel_68_202 * 12.348930874776) - 2.8497532787945) * p_89_223 * c_78_212,
+                    sel_68_207 * (sel_68_207 * (sel_68_207 * 12.348930874776) - 2.8497532787945) * p_89_228 * c_78_217,
                     60,
                     3,
                     0
@@ -163038,7 +164136,7 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    (sel_68_202 * (sel_68_202 * 6.1744654373881) - 0.47495887979908) * p_90_224 * c_80_214,
+                    (sel_68_207 * (sel_68_207 * 6.1744654373881) - 0.47495887979908) * p_90_229 * c_80_219,
                     61,
                     3,
                     0
@@ -163046,105 +164144,129 @@ void gen_03_perform(
 
                 this->poke_default(
                     this->gen_03_encY,
-                    sel_68_202 * 2.4218245962497 * p_91_225 * c_82_216,
+                    sel_68_207 * 2.4218245962497 * p_91_230 * c_82_221,
                     62,
                     3,
                     0
                 );
 
-                this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_226 * c_84_218, 63, 3, 0);
+                this->poke_default(this->gen_03_encY, 0.64725984928775 * p_92_231 * c_84_223, 63, 3, 0);
             }
         }
 
-        if (upd_28 > 0) {
+        if (upd_33 > 0) {
             if (__gen_03_hlat0_value + __gen_03_hlat1_value > 0) {
-                number adst_231 = 0;
-                number asrc_232 = 2;
+                number adst_236 = 0;
+                number asrc_237 = 2;
 
                 if (__gen_03_hlat1_value > 0) {
-                    adst_231 = 2;
-                    asrc_232 = 0;
+                    adst_236 = 2;
+                    asrc_237 = 0;
                 }
 
                 for (number n = 0; n < 64; n = n + 1) {
                     number peek_101 = 0;
                     number peek_102 = 0;
-                    auto result_233 = this->peek_default(this->gen_03_atrail, n, asrc_232);
-                    peek_102 = result_233[1];
-                    peek_101 = result_233[0];
-                    this->poke_default(this->gen_03_atrail, peek_101, n, adst_231, 0);
+                    auto result_238 = this->peek_default(this->gen_03_atrail, n, asrc_237);
+                    peek_102 = result_238[1];
+                    peek_101 = result_238[0];
+                    this->poke_default(this->gen_03_atrail, peek_101, n, adst_236, 0);
                     number peek_103 = 0;
                     number peek_104 = 0;
-                    auto result_234 = this->peek_default(this->gen_03_atrail, n, asrc_232 + 1);
-                    peek_104 = result_234[1];
-                    peek_103 = result_234[0];
-                    this->poke_default(this->gen_03_atrail, peek_103, n, adst_231 + 1, 0);
+                    auto result_239 = this->peek_default(this->gen_03_atrail, n, asrc_237 + 1);
+                    peek_104 = result_239[1];
+                    peek_103 = result_239[0];
+                    this->poke_default(this->gen_03_atrail, peek_103, n, adst_236 + 1, 0);
+                    number peek_105 = 0;
+                    number peek_106 = 0;
+                    auto result_240 = this->peek_default(this->gen_03_eprev, n, asrc_237);
+                    peek_106 = result_240[1];
+                    peek_105 = result_240[0];
+                    this->poke_default(this->gen_03_eprev, peek_105, n, adst_236, 0);
+                    number peek_107 = 0;
+                    number peek_108 = 0;
+                    auto result_241 = this->peek_default(this->gen_03_eprev, n, asrc_237 + 1);
+                    peek_108 = result_241[1];
+                    peek_107 = result_241[0];
+                    this->poke_default(this->gen_03_eprev, peek_107, n, adst_236 + 1, 0);
+                    number peek_109 = 0;
+                    number peek_110 = 0;
+                    auto result_242 = this->peek_default(this->gen_03_adep, n, asrc_237);
+                    peek_110 = result_242[1];
+                    peek_109 = result_242[0];
+                    this->poke_default(this->gen_03_adep, peek_109, n, adst_236, 0);
+                    number peek_111 = 0;
+                    number peek_112 = 0;
+                    auto result_243 = this->peek_default(this->gen_03_adep, n, asrc_237 + 1);
+                    peek_112 = result_243[1];
+                    peek_111 = result_243[0];
+                    this->poke_default(this->gen_03_adep, peek_111, n, adst_236 + 1, 0);
                 }
 
                 for (number n = 0; n < 3; n = n + 1) {
-                    number peek_105 = 0;
-                    number peek_106 = 0;
-                    auto result_235 = this->peek_default(this->gen_03_pdt, n, asrc_232);
-                    peek_106 = result_235[1];
-                    peek_105 = result_235[0];
-                    this->poke_default(this->gen_03_pdt, peek_105, n, adst_231, 0);
-                    number peek_107 = 0;
-                    number peek_108 = 0;
-                    auto result_236 = this->peek_default(this->gen_03_pdt, n, asrc_232 + 1);
-                    peek_108 = result_236[1];
-                    peek_107 = result_236[0];
-                    this->poke_default(this->gen_03_pdt, peek_107, n, adst_231 + 1, 0);
+                    number peek_113 = 0;
+                    number peek_114 = 0;
+                    auto result_244 = this->peek_default(this->gen_03_pdt, n, asrc_237);
+                    peek_114 = result_244[1];
+                    peek_113 = result_244[0];
+                    this->poke_default(this->gen_03_pdt, peek_113, n, adst_236, 0);
+                    number peek_115 = 0;
+                    number peek_116 = 0;
+                    auto result_245 = this->peek_default(this->gen_03_pdt, n, asrc_237 + 1);
+                    peek_116 = result_245[1];
+                    peek_115 = result_245[0];
+                    this->poke_default(this->gen_03_pdt, peek_115, n, adst_236 + 1, 0);
                 }
 
                 for (number sk = 0; sk < 64; sk = sk + 1) {
-                    number peek_109 = 0;
-                    number peek_110 = 0;
-                    auto result_237 = this->peek_default(this->gen_03_gains_sm, sk, asrc_232);
-                    peek_110 = result_237[1];
-                    peek_109 = result_237[0];
-                    this->poke_default(this->gen_03_gains_sm, peek_109, sk, adst_231, 0);
-                    number peek_111 = 0;
-                    number peek_112 = 0;
-                    auto result_238 = this->peek_default(this->gen_03_gains_sm, sk, asrc_232 + 1);
-                    peek_112 = result_238[1];
-                    peek_111 = result_238[0];
-                    this->poke_default(this->gen_03_gains_sm, peek_111, sk, adst_231 + 1, 0);
-                    number peek_113 = 0;
-                    number peek_114 = 0;
-                    auto result_239 = this->peek_default(this->gen_03_gtgt, sk, asrc_232);
-                    peek_114 = result_239[1];
-                    peek_113 = result_239[0];
-                    this->poke_default(this->gen_03_gtgt, peek_113, sk, adst_231, 0);
-                    number peek_115 = 0;
-                    number peek_116 = 0;
-                    auto result_240 = this->peek_default(this->gen_03_gtgt, sk, asrc_232 + 1);
-                    peek_116 = result_240[1];
-                    peek_115 = result_240[0];
-                    this->poke_default(this->gen_03_gtgt, peek_115, sk, adst_231 + 1, 0);
                     number peek_117 = 0;
                     number peek_118 = 0;
-                    auto result_241 = this->peek_default(this->gen_03_gsh, sk, asrc_232);
-                    peek_118 = result_241[1];
-                    peek_117 = result_241[0];
-                    this->poke_default(this->gen_03_gsh, peek_117, sk, adst_231, 0);
+                    auto result_246 = this->peek_default(this->gen_03_gains_sm, sk, asrc_237);
+                    peek_118 = result_246[1];
+                    peek_117 = result_246[0];
+                    this->poke_default(this->gen_03_gains_sm, peek_117, sk, adst_236, 0);
                     number peek_119 = 0;
                     number peek_120 = 0;
-                    auto result_242 = this->peek_default(this->gen_03_gsh, sk, asrc_232 + 1);
-                    peek_120 = result_242[1];
-                    peek_119 = result_242[0];
-                    this->poke_default(this->gen_03_gsh, peek_119, sk, adst_231 + 1, 0);
+                    auto result_247 = this->peek_default(this->gen_03_gains_sm, sk, asrc_237 + 1);
+                    peek_120 = result_247[1];
+                    peek_119 = result_247[0];
+                    this->poke_default(this->gen_03_gains_sm, peek_119, sk, adst_236 + 1, 0);
                     number peek_121 = 0;
                     number peek_122 = 0;
-                    auto result_243 = this->peek_default(this->gen_03_gage, sk, asrc_232);
-                    peek_122 = result_243[1];
-                    peek_121 = result_243[0];
-                    this->poke_default(this->gen_03_gage, peek_121, sk, adst_231, 0);
+                    auto result_248 = this->peek_default(this->gen_03_gtgt, sk, asrc_237);
+                    peek_122 = result_248[1];
+                    peek_121 = result_248[0];
+                    this->poke_default(this->gen_03_gtgt, peek_121, sk, adst_236, 0);
                     number peek_123 = 0;
                     number peek_124 = 0;
-                    auto result_244 = this->peek_default(this->gen_03_gage, sk, asrc_232 + 1);
-                    peek_124 = result_244[1];
-                    peek_123 = result_244[0];
-                    this->poke_default(this->gen_03_gage, peek_123, sk, adst_231 + 1, 0);
+                    auto result_249 = this->peek_default(this->gen_03_gtgt, sk, asrc_237 + 1);
+                    peek_124 = result_249[1];
+                    peek_123 = result_249[0];
+                    this->poke_default(this->gen_03_gtgt, peek_123, sk, adst_236 + 1, 0);
+                    number peek_125 = 0;
+                    number peek_126 = 0;
+                    auto result_250 = this->peek_default(this->gen_03_gsh, sk, asrc_237);
+                    peek_126 = result_250[1];
+                    peek_125 = result_250[0];
+                    this->poke_default(this->gen_03_gsh, peek_125, sk, adst_236, 0);
+                    number peek_127 = 0;
+                    number peek_128 = 0;
+                    auto result_251 = this->peek_default(this->gen_03_gsh, sk, asrc_237 + 1);
+                    peek_128 = result_251[1];
+                    peek_127 = result_251[0];
+                    this->poke_default(this->gen_03_gsh, peek_127, sk, adst_236 + 1, 0);
+                    number peek_129 = 0;
+                    number peek_130 = 0;
+                    auto result_252 = this->peek_default(this->gen_03_gage, sk, asrc_237);
+                    peek_130 = result_252[1];
+                    peek_129 = result_252[0];
+                    this->poke_default(this->gen_03_gage, peek_129, sk, adst_236, 0);
+                    number peek_131 = 0;
+                    number peek_132 = 0;
+                    auto result_253 = this->peek_default(this->gen_03_gage, sk, asrc_237 + 1);
+                    peek_132 = result_253[1];
+                    peek_131 = result_253[0];
+                    this->poke_default(this->gen_03_gage, peek_131, sk, adst_236 + 1, 0);
                 }
 
                 __gen_03_hlat0_value = 0;
@@ -163152,104 +164274,344 @@ void gen_03_perform(
             }
         }
 
-        if (tlon_5 * (algo > 1.5) > 0) {
-            if (upd_28 > 0) {
-                for (number sl = 0; sl < 4; sl = sl + sstep_46) {
-                    number peek_125 = 0;
-                    number peek_126 = 0;
-                    auto result_245 = this->peek_default(this->gen_03_encY, 3, sl);
-                    peek_126 = result_245[1];
-                    peek_125 = result_245[0];
-                    number peek_127 = 0;
-                    number peek_128 = 0;
-                    auto result_246 = this->peek_default(this->gen_03_pdt, 0, sl);
-                    peek_128 = result_246[1];
-                    peek_127 = result_246[0];
-                    number tdx_247 = peek_125 - peek_127;
-                    number peek_129 = 0;
-                    number peek_130 = 0;
-                    auto result_248 = this->peek_default(this->gen_03_encY, 1, sl);
-                    peek_130 = result_248[1];
-                    peek_129 = result_248[0];
-                    number peek_131 = 0;
-                    number peek_132 = 0;
-                    auto result_249 = this->peek_default(this->gen_03_pdt, 1, sl);
-                    peek_132 = result_249[1];
-                    peek_131 = result_249[0];
-                    number tdy_250 = peek_129 - peek_131;
+        if (tlon_10 * (algo > 1.5) > 0) {
+            if (upd_33 > 0) {
+                for (number sl = 0; sl < 4; sl = sl + sstep_51) {
                     number peek_133 = 0;
                     number peek_134 = 0;
-                    auto result_251 = this->peek_default(this->gen_03_encY, 2, sl);
-                    peek_134 = result_251[1];
-                    peek_133 = result_251[0];
+                    auto result_254 = this->peek_default(this->gen_03_encY, 3, sl);
+                    peek_134 = result_254[1];
+                    peek_133 = result_254[0];
                     number peek_135 = 0;
                     number peek_136 = 0;
-                    auto result_252 = this->peek_default(this->gen_03_pdt, 2, sl);
-                    peek_136 = result_252[1];
-                    peek_135 = result_252[0];
-                    number tdz_253 = peek_133 - peek_135;
-                    number tgv_254 = (tdx_247 * tdx_247 + tdy_250 * tdy_250 + tdz_253 * tdz_253 <= 0 ? 0 : rnbo_sqrt(tdx_247 * tdx_247 + tdy_250 * tdy_250 + tdz_253 * tdz_253));
+                    auto result_255 = this->peek_default(this->gen_03_pdt, 0, sl);
+                    peek_136 = result_255[1];
+                    peek_135 = result_255[0];
+                    number tdx_256 = peek_133 - peek_135;
                     number peek_137 = 0;
                     number peek_138 = 0;
-                    auto result_255 = this->peek_default(this->gen_03_encY, 3, sl);
-                    peek_138 = result_255[1];
-                    peek_137 = result_255[0];
-                    this->poke_default(this->gen_03_pdt, peek_137, 0, sl, 0);
+                    auto result_257 = this->peek_default(this->gen_03_encY, 1, sl);
+                    peek_138 = result_257[1];
+                    peek_137 = result_257[0];
                     number peek_139 = 0;
                     number peek_140 = 0;
-                    auto result_256 = this->peek_default(this->gen_03_encY, 1, sl);
-                    peek_140 = result_256[1];
-                    peek_139 = result_256[0];
-                    this->poke_default(this->gen_03_pdt, peek_139, 1, sl, 0);
+                    auto result_258 = this->peek_default(this->gen_03_pdt, 1, sl);
+                    peek_140 = result_258[1];
+                    peek_139 = result_258[0];
+                    number tdy_259 = peek_137 - peek_139;
                     number peek_141 = 0;
                     number peek_142 = 0;
-                    auto result_257 = this->peek_default(this->gen_03_encY, 2, sl);
-                    peek_142 = result_257[1];
-                    peek_141 = result_257[0];
-                    this->poke_default(this->gen_03_pdt, peek_141, 2, sl, 0);
-                    number angf_258 = 2 * ((((tgv_254 * 0.5 > 1 ? 1 : (tgv_254 * 0.5 < 0 ? 0 : tgv_254 * 0.5))) < -1 || ((tgv_254 * 0.5 > 1 ? 1 : (tgv_254 * 0.5 < 0 ? 0 : tgv_254 * 0.5))) > 1 ? 0 : rnbo_asin((tgv_254 * 0.5 > 1 ? 1 : (tgv_254 * 0.5 < 0 ? 0 : tgv_254 * 0.5))))) / (number)0.017453292519943;
-                    number tolh_259 = tolA_29;
+                    auto result_260 = this->peek_default(this->gen_03_encY, 2, sl);
+                    peek_142 = result_260[1];
+                    peek_141 = result_260[0];
+                    number peek_143 = 0;
+                    number peek_144 = 0;
+                    auto result_261 = this->peek_default(this->gen_03_pdt, 2, sl);
+                    peek_144 = result_261[1];
+                    peek_143 = result_261[0];
+                    number tdz_262 = peek_141 - peek_143;
+                    number tgv_263 = (tdx_256 * tdx_256 + tdy_259 * tdy_259 + tdz_262 * tdz_262 <= 0 ? 0 : rnbo_sqrt(tdx_256 * tdx_256 + tdy_259 * tdy_259 + tdz_262 * tdz_262));
+                    number peek_145 = 0;
+                    number peek_146 = 0;
+                    auto result_264 = this->peek_default(this->gen_03_encY, 3, sl);
+                    peek_146 = result_264[1];
+                    peek_145 = result_264[0];
+                    this->poke_default(this->gen_03_pdt, peek_145, 0, sl, 0);
+                    number peek_147 = 0;
+                    number peek_148 = 0;
+                    auto result_265 = this->peek_default(this->gen_03_encY, 1, sl);
+                    peek_148 = result_265[1];
+                    peek_147 = result_265[0];
+                    this->poke_default(this->gen_03_pdt, peek_147, 1, sl, 0);
+                    number peek_149 = 0;
+                    number peek_150 = 0;
+                    auto result_266 = this->peek_default(this->gen_03_encY, 2, sl);
+                    peek_150 = result_266[1];
+                    peek_149 = result_266[0];
+                    this->poke_default(this->gen_03_pdt, peek_149, 2, sl, 0);
+                    number angf_267 = 2 * ((((tgv_263 * 0.5 > 1 ? 1 : (tgv_263 * 0.5 < 0 ? 0 : tgv_263 * 0.5))) < -1 || ((tgv_263 * 0.5 > 1 ? 1 : (tgv_263 * 0.5 < 0 ? 0 : tgv_263 * 0.5))) > 1 ? 0 : rnbo_asin((tgv_263 * 0.5 > 1 ? 1 : (tgv_263 * 0.5 < 0 ? 0 : tgv_263 * 0.5))))) / (number)0.017453292519943;
+                    number tolh_268 = tolA_34;
 
                     if (sl > 1.5) {
-                        tolh_259 = tolB_30;
+                        tolh_268 = tolB_35;
                     }
 
-                    if (tolh_259 > 0) {
-                        angf_258 = tolh_259;
+                    if (tolh_268 > 0) {
+                        angf_267 = tolh_268;
                     }
 
-                    if (swn_31 > 0.5) {
-                        angf_258 = 0;
+                    if (swn_36 > 0.5) {
+                        angf_267 = 0;
                     }
 
-                    this->poke_default(this->gen_03_slag, angf_258 + drfF_7, sl, 0, 0);
+                    this->poke_default(this->gen_03_slag, angf_267 + drfF_12, sl, 0, 0);
                 }
             }
         }
 
+        if (hdec_3 != __gen_03_phd_value) {
+            for (number n = 0; n < 64; n = n + 1) {
+                this->poke_default(this->gen_03_atrail, 0, n, 0, 0);
+                this->poke_default(this->gen_03_atrail, 0, n, 1, 0);
+                this->poke_default(this->gen_03_atrail, 0, n, 2, 0);
+                this->poke_default(this->gen_03_atrail, 0, n, 3, 0);
+                this->poke_default(this->gen_03_adep, 0, n, 0, 0);
+                this->poke_default(this->gen_03_adep, 0, n, 1, 0);
+                this->poke_default(this->gen_03_adep, 0, n, 2, 0);
+                this->poke_default(this->gen_03_adep, 0, n, 3, 0);
+                number peek_155 = 0;
+                number peek_156 = 0;
+                auto result_274 = this->peek_default(this->gen_03_encY, n, 0);
+                peek_156 = result_274[1];
+                peek_155 = result_274[0];
+                this->poke_default(this->gen_03_eprev, peek_155, n, 0, 0);
+                number peek_157 = 0;
+                number peek_158 = 0;
+                auto result_275 = this->peek_default(this->gen_03_encY, n, 1);
+                peek_158 = result_275[1];
+                peek_157 = result_275[0];
+                this->poke_default(this->gen_03_eprev, peek_157, n, 1, 0);
+                number peek_159 = 0;
+                number peek_160 = 0;
+                auto result_276 = this->peek_default(this->gen_03_encY, n, 2);
+                peek_160 = result_276[1];
+                peek_159 = result_276[0];
+                this->poke_default(this->gen_03_eprev, peek_159, n, 2, 0);
+                number peek_161 = 0;
+                number peek_162 = 0;
+                auto result_277 = this->peek_default(this->gen_03_encY, n, 3);
+                peek_162 = result_277[1];
+                peek_161 = result_277[0];
+                this->poke_default(this->gen_03_eprev, peek_161, n, 3, 0);
+            }
+
+            __gen_03_hfn0_value = 1;
+            __gen_03_hfn1_value = 1;
+            __gen_03_hfn2_value = 1;
+            __gen_03_hfn3_value = 1;
+            __gen_03_hfs0_value = 1;
+            __gen_03_hfs1_value = 1;
+            __gen_03_hfs2_value = 1;
+            __gen_03_hfs3_value = 1;
+            __gen_03_phd_value = hdec_3;
+        }
+
+        if (hdec_3 > 0) {
+            if (upd_33 > 0) {
+                number hdk_292 = rnbo_exp((hdsm_5 == 0. ? 0. : -96 / hdsm_5));
+                number hthb_293 = (2 * ordr_15 + 1 == 0. ? 0. : (number)360 / (2 * ordr_15 + 1));
+                number hv0_294 = __gen_03_hfn0_value;
+                number hv1_295 = __gen_03_hfn1_value;
+                number hv2_296 = __gen_03_hfn2_value;
+                number hv3_297 = __gen_03_hfn3_value;
+
+                for (number sl = 0; sl < 4; sl = sl + sstep_51) {
+                    number peek_163 = 0;
+                    number peek_164 = 0;
+                    auto result_298 = this->peek_default(this->gen_03_encY, 3, sl);
+                    peek_164 = result_298[1];
+                    peek_163 = result_298[0];
+                    number peek_165 = 0;
+                    number peek_166 = 0;
+                    auto result_299 = this->peek_default(this->gen_03_eprev, 3, sl);
+                    peek_166 = result_299[1];
+                    peek_165 = result_299[0];
+                    number tdx_300 = peek_163 - peek_165;
+                    number peek_167 = 0;
+                    number peek_168 = 0;
+                    auto result_301 = this->peek_default(this->gen_03_encY, 1, sl);
+                    peek_168 = result_301[1];
+                    peek_167 = result_301[0];
+                    number peek_169 = 0;
+                    number peek_170 = 0;
+                    auto result_302 = this->peek_default(this->gen_03_eprev, 1, sl);
+                    peek_170 = result_302[1];
+                    peek_169 = result_302[0];
+                    number tdy_303 = peek_167 - peek_169;
+                    number peek_171 = 0;
+                    number peek_172 = 0;
+                    auto result_304 = this->peek_default(this->gen_03_encY, 2, sl);
+                    peek_172 = result_304[1];
+                    peek_171 = result_304[0];
+                    number peek_173 = 0;
+                    number peek_174 = 0;
+                    auto result_305 = this->peek_default(this->gen_03_eprev, 2, sl);
+                    peek_174 = result_305[1];
+                    peek_173 = result_305[0];
+                    number tdz_306 = peek_171 - peek_173;
+
+                    number hang_307 = 2 * ((this->__wrapped_op_clamp(
+                        ((tdx_300 * tdx_300 + tdy_303 * tdy_303 + tdz_306 * tdz_306 <= 0 ? 0 : rnbo_sqrt(tdx_300 * tdx_300 + tdy_303 * tdy_303 + tdz_306 * tdz_306))) * 0.5,
+                        0,
+                        1
+                    ) < -1 || this->__wrapped_op_clamp(
+                        ((tdx_300 * tdx_300 + tdy_303 * tdy_303 + tdz_306 * tdz_306 <= 0 ? 0 : rnbo_sqrt(tdx_300 * tdx_300 + tdy_303 * tdy_303 + tdz_306 * tdz_306))) * 0.5,
+                        0,
+                        1
+                    ) > 1 ? 0 : rnbo_asin(this->__wrapped_op_clamp(
+                        ((tdx_300 * tdx_300 + tdy_303 * tdy_303 + tdz_306 * tdz_306 <= 0 ? 0 : rnbo_sqrt(tdx_300 * tdx_300 + tdy_303 * tdy_303 + tdz_306 * tdz_306))) * 0.5,
+                        0,
+                        1
+                    )))) / (number)0.017453292519943;
+
+                    number hdep_308 = (((hthb_293 == 0. ? 0. : hang_307 / hthb_293)) > 1 ? 1 : (((hthb_293 == 0. ? 0. : hang_307 / hthb_293)) < 0 ? 0 : (hthb_293 == 0. ? 0. : hang_307 / hthb_293)));
+                    number hpt_309 = 0;
+                    number hpr_310 = 0;
+
+                    for (number n = 0; n < 64; n = n + 1) {
+                        number te = 0;
+                        auto result_311 = this->peek_default(this->gen_03_encY, n, sl);
+                        te = result_311[0];
+                        number peek_175 = 0;
+                        number peek_176 = 0;
+                        auto result_312 = this->peek_default(this->gen_03_atrail, n, sl);
+                        peek_176 = result_312[1];
+                        peek_175 = result_312[0];
+                        number peek_177 = 0;
+                        number peek_178 = 0;
+                        auto result_313 = this->peek_default(this->gen_03_adep, n, sl);
+                        peek_178 = result_313[1];
+                        peek_177 = result_313[0];
+                        number tt_314 = hdk_292 * peek_175 + peek_177;
+                        number peek_179 = 0;
+                        number peek_180 = 0;
+                        auto result_315 = this->peek_default(this->gen_03_eprev, n, sl);
+                        peek_180 = result_315[1];
+                        peek_179 = result_315[0];
+                        number td_316 = hdep_308 * peek_179;
+                        this->poke_default(this->gen_03_atrail, tt_314, n, sl, 0);
+                        this->poke_default(this->gen_03_adep, td_316, n, sl, 0);
+                        this->poke_default(this->gen_03_eprev, te, n, sl, 0);
+                    }
+
+                    number hfv_319 = 1;
+
+                    if (sl < 0.5) {
+                        hv0_294 = hfv_319;
+                    } else {
+                        if (sl < 1.5) {
+                            hv1_295 = hfv_319;
+                        } else {
+                            if (sl < 2.5) {
+                                hv2_296 = hfv_319;
+                            } else {
+                                hv3_297 = hfv_319;
+                            }
+                        }
+                    }
+                }
+
+                __gen_03_hfn0_value = hv0_294;
+                __gen_03_hfn1_value = hv1_295;
+                __gen_03_hfn2_value = hv2_296;
+                __gen_03_hfn3_value = hv3_297;
+            }
+
+            __gen_03_hfs0_value = __gen_03_hfs0_value + ((__gen_03_hfn0_value - __gen_03_hfs0_value > hfstp_4 ? hfstp_4 : (__gen_03_hfn0_value - __gen_03_hfs0_value < -hfstp_4 ? -hfstp_4 : __gen_03_hfn0_value - __gen_03_hfs0_value)));
+            __gen_03_hfs1_value = __gen_03_hfs1_value + ((__gen_03_hfn1_value - __gen_03_hfs1_value > hfstp_4 ? hfstp_4 : (__gen_03_hfn1_value - __gen_03_hfs1_value < -hfstp_4 ? -hfstp_4 : __gen_03_hfn1_value - __gen_03_hfs1_value)));
+            __gen_03_hfs2_value = __gen_03_hfs2_value + ((__gen_03_hfn2_value - __gen_03_hfs2_value > hfstp_4 ? hfstp_4 : (__gen_03_hfn2_value - __gen_03_hfs2_value < -hfstp_4 ? -hfstp_4 : __gen_03_hfn2_value - __gen_03_hfs2_value)));
+            __gen_03_hfs3_value = __gen_03_hfs3_value + ((__gen_03_hfn3_value - __gen_03_hfs3_value > hfstp_4 ? hfstp_4 : (__gen_03_hfn3_value - __gen_03_hfs3_value < -hfstp_4 ? -hfstp_4 : __gen_03_hfn3_value - __gen_03_hfs3_value)));
+            hts_6 = rnbo_exp((hdsm_5 == 0. ? 0. : -3 * __gen_03_uctr_value / hdsm_5));
+            hrm_7 = __gen_03_uctr_value / (number)32;
+        }
+
         if (algo == 2) {
+            number sh0_324 = sg0;
+            number sh1_325 = sg1;
+            number sh2_326 = sg2;
+            number sh3_327 = sg3;
+
+            if (hdec_3 > 0) {
+                number hta0 = 0;
+                auto result_328 = this->peek_default(this->gen_03_atrail, 0, 0);
+                hta0 = result_328[0];
+                number htd0 = 0;
+                auto result_329 = this->peek_default(this->gen_03_adep, 0, 0);
+                htd0 = result_329[0];
+                number hta1 = 0;
+                auto result_330 = this->peek_default(this->gen_03_atrail, 0, 1);
+                hta1 = result_330[0];
+                number htd1 = 0;
+                auto result_331 = this->peek_default(this->gen_03_adep, 0, 1);
+                htd1 = result_331[0];
+                number hta2 = 0;
+                auto result_332 = this->peek_default(this->gen_03_atrail, 0, 2);
+                hta2 = result_332[0];
+                number htd2 = 0;
+                auto result_333 = this->peek_default(this->gen_03_adep, 0, 2);
+                htd2 = result_333[0];
+                number hta3 = 0;
+                auto result_334 = this->peek_default(this->gen_03_atrail, 0, 3);
+                hta3 = result_334[0];
+                number htd3 = 0;
+                auto result_335 = this->peek_default(this->gen_03_adep, 0, 3);
+                htd3 = result_335[0];
+                sh0_324 = (1 + hts_6 * hta0 + hrm_7 * htd0 == 0. ? 0. : sg0 * __gen_03_hfs0_value / (1 + hts_6 * hta0 + hrm_7 * htd0));
+                sh1_325 = (1 + hts_6 * hta1 + hrm_7 * htd1 == 0. ? 0. : sg1 * __gen_03_hfs1_value / (1 + hts_6 * hta1 + hrm_7 * htd1));
+                sh2_326 = (1 + hts_6 * hta2 + hrm_7 * htd2 == 0. ? 0. : sg2 * __gen_03_hfs2_value / (1 + hts_6 * hta2 + hrm_7 * htd2));
+                sh3_327 = (1 + hts_6 * hta3 + hrm_7 * htd3 == 0. ? 0. : sg3 * __gen_03_hfs3_value / (1 + hts_6 * hta3 + hrm_7 * htd3));
+            }
+
             if (stmode < 0.5) {
                 for (number n = 0; n < 64; n = n + 1) {
-                    number peek_147 = 0;
-                    number peek_148 = 0;
-                    auto result_265 = this->peek_default(this->gen_03_encY, n, 0);
-                    peek_148 = result_265[1];
-                    peek_147 = result_265[0];
-                    number peek_149 = 0;
-                    number peek_150 = 0;
-                    auto result_266 = this->peek_default(this->gen_03_encY, n, 2);
-                    peek_150 = result_266[1];
-                    peek_149 = result_266[0];
-                    number vv2_267 = sg0 * peek_147 + sg2 * peek_149;
-                    number peek_155 = 0;
-                    number peek_156 = 0;
-                    auto result_270 = this->peek_default(this->gen_03_hoa_deg, n, 0);
-                    peek_156 = result_270[1];
-                    peek_155 = result_270[0];
+                    number peek_185 = 0;
+                    number peek_186 = 0;
+                    auto result_336 = this->peek_default(this->gen_03_encY, n, 0);
+                    peek_186 = result_336[1];
+                    peek_185 = result_336[0];
+                    number peek_187 = 0;
+                    number peek_188 = 0;
+                    auto result_337 = this->peek_default(this->gen_03_encY, n, 2);
+                    peek_188 = result_337[1];
+                    peek_187 = result_337[0];
+                    number vv2_338 = sg0 * peek_185 + sg2 * peek_187;
+
+                    if (hdec_3 > 0) {
+                        number peek_189 = 0;
+                        number peek_190 = 0;
+                        auto result_339 = this->peek_default(this->gen_03_encY, n, 0);
+                        peek_190 = result_339[1];
+                        peek_189 = result_339[0];
+                        number peek_191 = 0;
+                        number peek_192 = 0;
+                        auto result_340 = this->peek_default(this->gen_03_atrail, n, 0);
+                        peek_192 = result_340[1];
+                        peek_191 = result_340[0];
+                        number peek_193 = 0;
+                        number peek_194 = 0;
+                        auto result_341 = this->peek_default(this->gen_03_adep, n, 0);
+                        peek_194 = result_341[1];
+                        peek_193 = result_341[0];
+                        number peek_195 = 0;
+                        number peek_196 = 0;
+                        auto result_342 = this->peek_default(this->gen_03_encY, n, 2);
+                        peek_196 = result_342[1];
+                        peek_195 = result_342[0];
+                        number peek_197 = 0;
+                        number peek_198 = 0;
+                        auto result_343 = this->peek_default(this->gen_03_atrail, n, 2);
+                        peek_198 = result_343[1];
+                        peek_197 = result_343[0];
+                        number peek_199 = 0;
+                        number peek_200 = 0;
+                        auto result_344 = this->peek_default(this->gen_03_adep, n, 2);
+                        peek_200 = result_344[1];
+                        peek_199 = result_344[0];
+                        vv2_338 = sh0_324 * (peek_189 + hts_6 * peek_191 + hrm_7 * peek_193) + sh2_326 * (peek_195 + hts_6 * peek_197 + hrm_7 * peek_199);
+                    }
+
+                    number dg = 0;
+                    auto result_345 = this->peek_default(this->gen_03_hoa_deg, n, 0);
+                    dg = result_345[0];
+                    number sgm_346 = 1;
+
+                    if (n < dg * dg + dg) {
+                        sgm_346 = -1;
+                    }
 
                     this->poke_default(
                         this->gen_03_outacc,
-                        vv2_267 * ((ordr_10 - (peek_155 - 1) > 1 ? 1 : (ordr_10 - (peek_155 - 1) < 0 ? 0 : ordr_10 - (peek_155 - 1)))),
+                        sgm_346 * vv2_338 * ((ordr_15 - (dg - 1) > 1 ? 1 : (ordr_15 - (dg - 1) < 0 ? 0 : ordr_15 - (dg - 1)))),
                         n,
                         0,
                         0
@@ -163257,36 +164619,104 @@ void gen_03_perform(
                 }
             } else {
                 for (number n = 0; n < 64; n = n + 1) {
-                    number peek_157 = 0;
-                    number peek_158 = 0;
-                    auto result_271 = this->peek_default(this->gen_03_encY, n, 0);
-                    peek_158 = result_271[1];
-                    peek_157 = result_271[0];
-                    number peek_159 = 0;
-                    number peek_160 = 0;
-                    auto result_272 = this->peek_default(this->gen_03_encY, n, 1);
-                    peek_160 = result_272[1];
-                    peek_159 = result_272[0];
-                    number peek_161 = 0;
-                    number peek_162 = 0;
-                    auto result_273 = this->peek_default(this->gen_03_encY, n, 2);
-                    peek_162 = result_273[1];
-                    peek_161 = result_273[0];
-                    number peek_163 = 0;
-                    number peek_164 = 0;
-                    auto result_274 = this->peek_default(this->gen_03_encY, n, 3);
-                    peek_164 = result_274[1];
-                    peek_163 = result_274[0];
-                    number vv2_275 = sg0 * peek_157 + sg1 * peek_159 + sg2 * peek_161 + sg3 * peek_163;
-                    number peek_173 = 0;
-                    number peek_174 = 0;
-                    auto result_280 = this->peek_default(this->gen_03_hoa_deg, n, 0);
-                    peek_174 = result_280[1];
-                    peek_173 = result_280[0];
+                    number peek_201 = 0;
+                    number peek_202 = 0;
+                    auto result_347 = this->peek_default(this->gen_03_encY, n, 0);
+                    peek_202 = result_347[1];
+                    peek_201 = result_347[0];
+                    number peek_203 = 0;
+                    number peek_204 = 0;
+                    auto result_348 = this->peek_default(this->gen_03_encY, n, 1);
+                    peek_204 = result_348[1];
+                    peek_203 = result_348[0];
+                    number peek_205 = 0;
+                    number peek_206 = 0;
+                    auto result_349 = this->peek_default(this->gen_03_encY, n, 2);
+                    peek_206 = result_349[1];
+                    peek_205 = result_349[0];
+                    number peek_207 = 0;
+                    number peek_208 = 0;
+                    auto result_350 = this->peek_default(this->gen_03_encY, n, 3);
+                    peek_208 = result_350[1];
+                    peek_207 = result_350[0];
+                    number vv2_351 = sg0 * peek_201 + sg1 * peek_203 + sg2 * peek_205 + sg3 * peek_207;
+
+                    if (hdec_3 > 0) {
+                        number peek_209 = 0;
+                        number peek_210 = 0;
+                        auto result_352 = this->peek_default(this->gen_03_encY, n, 0);
+                        peek_210 = result_352[1];
+                        peek_209 = result_352[0];
+                        number peek_211 = 0;
+                        number peek_212 = 0;
+                        auto result_353 = this->peek_default(this->gen_03_atrail, n, 0);
+                        peek_212 = result_353[1];
+                        peek_211 = result_353[0];
+                        number peek_213 = 0;
+                        number peek_214 = 0;
+                        auto result_354 = this->peek_default(this->gen_03_adep, n, 0);
+                        peek_214 = result_354[1];
+                        peek_213 = result_354[0];
+                        number peek_215 = 0;
+                        number peek_216 = 0;
+                        auto result_355 = this->peek_default(this->gen_03_encY, n, 1);
+                        peek_216 = result_355[1];
+                        peek_215 = result_355[0];
+                        number peek_217 = 0;
+                        number peek_218 = 0;
+                        auto result_356 = this->peek_default(this->gen_03_atrail, n, 1);
+                        peek_218 = result_356[1];
+                        peek_217 = result_356[0];
+                        number peek_219 = 0;
+                        number peek_220 = 0;
+                        auto result_357 = this->peek_default(this->gen_03_adep, n, 1);
+                        peek_220 = result_357[1];
+                        peek_219 = result_357[0];
+                        number peek_221 = 0;
+                        number peek_222 = 0;
+                        auto result_358 = this->peek_default(this->gen_03_encY, n, 2);
+                        peek_222 = result_358[1];
+                        peek_221 = result_358[0];
+                        number peek_223 = 0;
+                        number peek_224 = 0;
+                        auto result_359 = this->peek_default(this->gen_03_atrail, n, 2);
+                        peek_224 = result_359[1];
+                        peek_223 = result_359[0];
+                        number peek_225 = 0;
+                        number peek_226 = 0;
+                        auto result_360 = this->peek_default(this->gen_03_adep, n, 2);
+                        peek_226 = result_360[1];
+                        peek_225 = result_360[0];
+                        number peek_227 = 0;
+                        number peek_228 = 0;
+                        auto result_361 = this->peek_default(this->gen_03_encY, n, 3);
+                        peek_228 = result_361[1];
+                        peek_227 = result_361[0];
+                        number peek_229 = 0;
+                        number peek_230 = 0;
+                        auto result_362 = this->peek_default(this->gen_03_atrail, n, 3);
+                        peek_230 = result_362[1];
+                        peek_229 = result_362[0];
+                        number peek_231 = 0;
+                        number peek_232 = 0;
+                        auto result_363 = this->peek_default(this->gen_03_adep, n, 3);
+                        peek_232 = result_363[1];
+                        peek_231 = result_363[0];
+                        vv2_351 = sh0_324 * (peek_209 + hts_6 * peek_211 + hrm_7 * peek_213) + sh1_325 * (peek_215 + hts_6 * peek_217 + hrm_7 * peek_219) + sh2_326 * (peek_221 + hts_6 * peek_223 + hrm_7 * peek_225) + sh3_327 * (peek_227 + hts_6 * peek_229 + hrm_7 * peek_231);
+                    }
+
+                    number dg = 0;
+                    auto result_364 = this->peek_default(this->gen_03_hoa_deg, n, 0);
+                    dg = result_364[0];
+                    number sgm_365 = 1;
+
+                    if (n < dg * dg + dg) {
+                        sgm_365 = -1;
+                    }
 
                     this->poke_default(
                         this->gen_03_outacc,
-                        vv2_275 * ((ordr_10 - (peek_173 - 1) > 1 ? 1 : (ordr_10 - (peek_173 - 1) < 0 ? 0 : ordr_10 - (peek_173 - 1)))),
+                        sgm_365 * vv2_351 * ((ordr_15 - (dg - 1) > 1 ? 1 : (ordr_15 - (dg - 1) < 0 ? 0 : ordr_15 - (dg - 1)))),
                         n,
                         0,
                         0
@@ -163296,418 +164726,418 @@ void gen_03_perform(
         }
 
         if (algo == 3) {
-            if (upd_28 > 0) {
-                number pw_281 = 0;
+            if (upd_33 > 0) {
+                number pw_366 = 0;
 
-                for (number n = 0; n < nmax_22; n = n + 1) {
-                    number peek_175 = 0;
-                    number peek_176 = 0;
-                    auto result_282 = this->peek_default(this->gen_03_hoa_deg, n, 0);
-                    peek_176 = result_282[1];
-                    peek_175 = result_282[0];
-                    number cc_283 = peek_175 + wcol_13;
+                for (number n = 0; n < nmax_27; n = n + 1) {
+                    number peek_233 = 0;
+                    number peek_234 = 0;
+                    auto result_367 = this->peek_default(this->gen_03_hoa_deg, n, 0);
+                    peek_234 = result_367[1];
+                    peek_233 = result_367[0];
+                    number cc_368 = peek_233 + wcol_18;
                     number hym = 0;
-                    auto result_284 = this->peek_default(this->gen_03_hoa_w, km1_14, cc_283);
-                    hym = result_284[0];
+                    auto result_369 = this->peek_default(this->gen_03_hoa_w, km1_19, cc_368);
+                    hym = result_369[0];
                     number hy0 = 0;
-                    auto result_285 = this->peek_default(this->gen_03_hoa_w, oi_11, cc_283);
-                    hy0 = result_285[0];
+                    auto result_370 = this->peek_default(this->gen_03_hoa_w, oi_16, cc_368);
+                    hy0 = result_370[0];
                     number hy1 = 0;
-                    auto result_286 = this->peek_default(this->gen_03_hoa_w, oi_11 + 1, cc_283);
-                    hy1 = result_286[0];
+                    auto result_371 = this->peek_default(this->gen_03_hoa_w, oi_16 + 1, cc_368);
+                    hy1 = result_371[0];
                     number hy2 = 0;
-                    auto result_287 = this->peek_default(this->gen_03_hoa_w, kp2_15, cc_283);
-                    hy2 = result_287[0];
-                    number hd0_288 = hy0 - hym;
-                    number hd1_289 = hy1 - hy0;
-                    number hd2_290 = hy2 - hy1;
+                    auto result_372 = this->peek_default(this->gen_03_hoa_w, kp2_20, cc_368);
+                    hy2 = result_372[0];
+                    number hd0_373 = hy0 - hym;
+                    number hd1_374 = hy1 - hy0;
+                    number hd2_375 = hy2 - hy1;
 
-                    if (oi_11 < 1) {
-                        hd0_288 = hd1_289;
+                    if (oi_16 < 1) {
+                        hd0_373 = hd1_374;
                     }
 
-                    if (oi_11 > 5) {
-                        hd2_290 = hd1_289;
+                    if (oi_16 > 5) {
+                        hd2_375 = hd1_374;
                     }
 
-                    number ht0_291 = 0;
+                    number ht0_376 = 0;
 
-                    if (hd0_288 * hd1_289 > 0) {
-                        ht0_291 = (hd0_288 + hd1_289 == 0. ? 0. : 2 * hd0_288 * hd1_289 / (hd0_288 + hd1_289));
+                    if (hd0_373 * hd1_374 > 0) {
+                        ht0_376 = (hd0_373 + hd1_374 == 0. ? 0. : 2 * hd0_373 * hd1_374 / (hd0_373 + hd1_374));
                     }
 
-                    number ht1_292 = 0;
+                    number ht1_377 = 0;
 
-                    if (hd1_289 * hd2_290 > 0) {
-                        ht1_292 = (hd1_289 + hd2_290 == 0. ? 0. : 2 * hd1_289 * hd2_290 / (hd1_289 + hd2_290));
+                    if (hd1_374 * hd2_375 > 0) {
+                        ht1_377 = (hd1_374 + hd2_375 == 0. ? 0. : 2 * hd1_374 * hd2_375 / (hd1_374 + hd2_375));
                     }
 
-                    number wv_293 = hy0 * h00_18 + ht0_291 * h10_19 + hy1 * h01_20 + ht1_292 * h11_21;
-                    number peek_177 = 0;
-                    number peek_178 = 0;
-                    auto result_294 = this->peek_default(this->gen_03_hoa_q, n, 0);
-                    peek_178 = result_294[1];
-                    peek_177 = result_294[0];
-                    pw_281 = pw_281 + wv_293 * wv_293 * peek_177;
+                    number wv_378 = hy0 * h00_23 + ht0_376 * h10_24 + hy1 * h01_25 + ht1_377 * h11_26;
+                    number peek_235 = 0;
+                    number peek_236 = 0;
+                    auto result_379 = this->peek_default(this->gen_03_hoa_q, n, 0);
+                    peek_236 = result_379[1];
+                    peek_235 = result_379[0];
+                    pw_366 = pw_366 + wv_378 * wv_378 * peek_235;
 
-                    for (number sl = 0; sl < 4; sl = sl + sstep_46) {
-                        number peek_179 = 0;
-                        number peek_180 = 0;
-                        auto result_295 = this->peek_default(this->gen_03_encY, n, sl);
-                        peek_180 = result_295[1];
-                        peek_179 = result_295[0];
-                        this->poke_default(this->gen_03_encY, peek_179 * wv_293, n, sl, 0);
+                    for (number sl = 0; sl < 4; sl = sl + sstep_51) {
+                        number peek_237 = 0;
+                        number peek_238 = 0;
+                        auto result_380 = this->peek_default(this->gen_03_encY, n, sl);
+                        peek_238 = result_380[1];
+                        peek_237 = result_380[0];
+                        this->poke_default(this->gen_03_encY, peek_237 * wv_378, n, sl, 0);
                     }
                 }
 
-                number wsc_297 = 1;
+                number wsc_382 = 1;
 
-                if (pw_281 > 1e-12) {
-                    wsc_297 = (((pw_281 <= 0 ? 0 : rnbo_sqrt(pw_281))) == 0. ? 0. : (number)1 / ((pw_281 <= 0 ? 0 : rnbo_sqrt(pw_281))));
+                if (pw_366 > 1e-12) {
+                    wsc_382 = (((pw_366 <= 0 ? 0 : rnbo_sqrt(pw_366))) == 0. ? 0. : (number)1 / ((pw_366 <= 0 ? 0 : rnbo_sqrt(pw_366))));
                 }
 
                 {
-                    number pa0_298 = 0;
-                    number pa1_299 = 0;
-                    number pa2_300 = 0;
-                    number pa3_301 = 0;
-                    number ph0_302 = 0;
-                    number ph1_303 = 0;
-                    number ph2_304 = 0;
-                    number ph3_305 = 0;
+                    number pa0_383 = 0;
+                    number pa1_384 = 0;
+                    number pa2_385 = 0;
+                    number pa3_386 = 0;
+                    number ph0_387 = 0;
+                    number ph1_388 = 0;
+                    number ph2_389 = 0;
+                    number ph3_390 = 0;
                     number dg0 = 0;
-                    auto result_306 = this->peek_default(this->gen_03_slag, 0, 0);
-                    dg0 = result_306[0];
-                    number dg1_35 = 0;
-                    auto result_307 = this->peek_default(this->gen_03_slag, 1, 0);
-                    dg1_35 = result_307[0];
-                    number dg2_36 = 0;
-                    auto result_308 = this->peek_default(this->gen_03_slag, 2, 0);
-                    dg2_36 = result_308[0];
+                    auto result_391 = this->peek_default(this->gen_03_slag, 0, 0);
+                    dg0 = result_391[0];
+                    number dg1_40 = 0;
+                    auto result_392 = this->peek_default(this->gen_03_slag, 1, 0);
+                    dg1_40 = result_392[0];
+                    number dg2_41 = 0;
+                    auto result_393 = this->peek_default(this->gen_03_slag, 2, 0);
+                    dg2_41 = result_393[0];
                     number dg3 = 0;
-                    auto result_309 = this->peek_default(this->gen_03_slag, 3, 0);
-                    dg3 = result_309[0];
+                    auto result_394 = this->peek_default(this->gen_03_slag, 3, 0);
+                    dg3 = result_394[0];
 
                     for (number sk = 0; sk < 64; sk = sk + 1) {
-                        number q0_310 = 0;
-                        number q1_311 = 0;
-                        number q2_312 = 0;
-                        number q3_313 = 0;
+                        number q0_395 = 0;
+                        number q1_396 = 0;
+                        number q2_397 = 0;
+                        number q3_398 = 0;
 
                         if (stmode < 0.5) {
-                            for (number n = 0; n < nmax_22; n = n + 1) {
+                            for (number n = 0; n < nmax_27; n = n + 1) {
                                 number dv = 0;
-                                auto result_314 = this->peek_default(this->gen_03_allrad_mtx, n, sk);
-                                dv = result_314[0];
-                                number peek_183 = 0;
-                                number peek_184 = 0;
-                                auto result_315 = this->peek_default(this->gen_03_encY, n, 0);
-                                peek_184 = result_315[1];
-                                peek_183 = result_315[0];
-                                q0_310 = q0_310 + peek_183 * dv;
-                                number peek_185 = 0;
-                                number peek_186 = 0;
-                                auto result_316 = this->peek_default(this->gen_03_encY, n, 2);
-                                peek_186 = result_316[1];
-                                peek_185 = result_316[0];
-                                q2_312 = q2_312 + peek_185 * dv;
+                                auto result_399 = this->peek_default(this->gen_03_allrad_mtx, n, sk);
+                                dv = result_399[0];
+                                number peek_241 = 0;
+                                number peek_242 = 0;
+                                auto result_400 = this->peek_default(this->gen_03_encY, n, 0);
+                                peek_242 = result_400[1];
+                                peek_241 = result_400[0];
+                                q0_395 = q0_395 + peek_241 * dv;
+                                number peek_243 = 0;
+                                number peek_244 = 0;
+                                auto result_401 = this->peek_default(this->gen_03_encY, n, 2);
+                                peek_244 = result_401[1];
+                                peek_243 = result_401[0];
+                                q2_397 = q2_397 + peek_243 * dv;
                             }
                         } else {
-                            for (number n = 0; n < nmax_22; n = n + 1) {
+                            for (number n = 0; n < nmax_27; n = n + 1) {
                                 number dv = 0;
-                                auto result_317 = this->peek_default(this->gen_03_allrad_mtx, n, sk);
-                                dv = result_317[0];
-                                number peek_187 = 0;
-                                number peek_188 = 0;
-                                auto result_318 = this->peek_default(this->gen_03_encY, n, 0);
-                                peek_188 = result_318[1];
-                                peek_187 = result_318[0];
-                                q0_310 = q0_310 + peek_187 * dv;
-                                number peek_189 = 0;
-                                number peek_190 = 0;
-                                auto result_319 = this->peek_default(this->gen_03_encY, n, 1);
-                                peek_190 = result_319[1];
-                                peek_189 = result_319[0];
-                                q1_311 = q1_311 + peek_189 * dv;
-                                number peek_191 = 0;
-                                number peek_192 = 0;
-                                auto result_320 = this->peek_default(this->gen_03_encY, n, 2);
-                                peek_192 = result_320[1];
-                                peek_191 = result_320[0];
-                                q2_312 = q2_312 + peek_191 * dv;
-                                number peek_193 = 0;
-                                number peek_194 = 0;
-                                auto result_321 = this->peek_default(this->gen_03_encY, n, 3);
-                                peek_194 = result_321[1];
-                                peek_193 = result_321[0];
-                                q3_313 = q3_313 + peek_193 * dv;
+                                auto result_402 = this->peek_default(this->gen_03_allrad_mtx, n, sk);
+                                dv = result_402[0];
+                                number peek_245 = 0;
+                                number peek_246 = 0;
+                                auto result_403 = this->peek_default(this->gen_03_encY, n, 0);
+                                peek_246 = result_403[1];
+                                peek_245 = result_403[0];
+                                q0_395 = q0_395 + peek_245 * dv;
+                                number peek_247 = 0;
+                                number peek_248 = 0;
+                                auto result_404 = this->peek_default(this->gen_03_encY, n, 1);
+                                peek_248 = result_404[1];
+                                peek_247 = result_404[0];
+                                q1_396 = q1_396 + peek_247 * dv;
+                                number peek_249 = 0;
+                                number peek_250 = 0;
+                                auto result_405 = this->peek_default(this->gen_03_encY, n, 2);
+                                peek_250 = result_405[1];
+                                peek_249 = result_405[0];
+                                q2_397 = q2_397 + peek_249 * dv;
+                                number peek_251 = 0;
+                                number peek_252 = 0;
+                                auto result_406 = this->peek_default(this->gen_03_encY, n, 3);
+                                peek_252 = result_406[1];
+                                peek_251 = result_406[0];
+                                q3_398 = q3_398 + peek_251 * dv;
                             }
                         }
 
-                        number q_195_322 = q0_310 * wsc_297;
-                        number q_196_323 = q2_312 * wsc_297;
-                        ph0_302 = ph0_302 + q_195_322 * q_195_322;
-                        ph2_304 = ph2_304 + q_196_323 * q_196_323;
-                        number hdv_324 = q_195_322;
+                        number q_253_407 = q0_395 * wsc_382;
+                        number q_254_408 = q2_397 * wsc_382;
+                        ph0_387 = ph0_387 + q_253_407 * q_253_407;
+                        ph2_389 = ph2_389 + q_254_408 * q_254_408;
+                        number hdv_409 = q_253_407;
                         number pkv = 0;
-                        auto result_325 = this->peek_default(this->gen_03_gsh, sk, 0);
-                        pkv = result_325[0];
-                        number peek_197 = 0;
-                        number peek_198 = 0;
-                        auto result_326 = this->peek_default(this->gen_03_gage, sk, 0);
-                        peek_198 = result_326[1];
-                        peek_197 = result_326[0];
-                        number agv_327 = peek_197 + dg0;
-                        number cvv_328 = 0;
+                        auto result_410 = this->peek_default(this->gen_03_gsh, sk, 0);
+                        pkv = result_410[0];
+                        number peek_255 = 0;
+                        number peek_256 = 0;
+                        auto result_411 = this->peek_default(this->gen_03_gage, sk, 0);
+                        peek_256 = result_411[1];
+                        peek_255 = result_411[0];
+                        number agv_412 = peek_255 + dg0;
+                        number cvv_413 = 0;
 
-                        if (tgn_6 > 0) {
-                            number xxv_329 = 1 - ((rch_4 == 0. ? 0. : agv_327 / rch_4));
+                        if (tgn_11 > 0) {
+                            number xxv_414 = 1 - ((rch_9 == 0. ? 0. : agv_412 / rch_9));
 
-                            if (xxv_329 < 0) {
-                                xxv_329 = 0;
+                            if (xxv_414 < 0) {
+                                xxv_414 = 0;
                             }
 
-                            cvv_328 = rnbo_exp(shape * rnbo_log(
-                                (this->maximum(xxv_329, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(xxv_329, 1e-9))
+                            cvv_413 = rnbo_exp(shape * rnbo_log(
+                                (this->maximum(xxv_414, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(xxv_414, 1e-9))
                             ));
                         }
 
-                        number vvv_330 = pkv * cvv_328;
+                        number vvv_415 = pkv * cvv_413;
 
-                        if (rnbo_abs(hdv_324) >= rnbo_abs(vvv_330)) {
-                            pkv = hdv_324;
-                            agv_327 = 0;
-                            vvv_330 = hdv_324;
+                        if (rnbo_abs(hdv_409) >= rnbo_abs(vvv_415)) {
+                            pkv = hdv_409;
+                            agv_412 = 0;
+                            vvv_415 = hdv_409;
                         }
 
                         this->poke_default(this->gen_03_gsh, pkv, sk, 0, 0);
-                        this->poke_default(this->gen_03_gage, agv_327, sk, 0, 0);
-                        this->poke_default(this->gen_03_gtgt, vvv_330, sk, 0, 0);
-                        pa0_298 = pa0_298 + vvv_330 * vvv_330;
-                        number hdv_199_331 = q_196_323;
-                        number pkv_200 = 0;
-                        auto result_332 = this->peek_default(this->gen_03_gsh, sk, 2);
-                        pkv_200 = result_332[0];
-                        number peek_201 = 0;
-                        number peek_202 = 0;
-                        auto result_333 = this->peek_default(this->gen_03_gage, sk, 2);
-                        peek_202 = result_333[1];
-                        peek_201 = result_333[0];
-                        number agv_203_334 = peek_201 + dg2_36;
-                        number cvv_204_335 = 0;
+                        this->poke_default(this->gen_03_gage, agv_412, sk, 0, 0);
+                        this->poke_default(this->gen_03_gtgt, vvv_415, sk, 0, 0);
+                        pa0_383 = pa0_383 + vvv_415 * vvv_415;
+                        number hdv_257_416 = q_254_408;
+                        number pkv_258 = 0;
+                        auto result_417 = this->peek_default(this->gen_03_gsh, sk, 2);
+                        pkv_258 = result_417[0];
+                        number peek_259 = 0;
+                        number peek_260 = 0;
+                        auto result_418 = this->peek_default(this->gen_03_gage, sk, 2);
+                        peek_260 = result_418[1];
+                        peek_259 = result_418[0];
+                        number agv_261_419 = peek_259 + dg2_41;
+                        number cvv_262_420 = 0;
 
-                        if (tgn_6 > 0) {
-                            number xxv_336 = 1 - ((rch_4 == 0. ? 0. : agv_203_334 / rch_4));
+                        if (tgn_11 > 0) {
+                            number xxv_421 = 1 - ((rch_9 == 0. ? 0. : agv_261_419 / rch_9));
 
-                            if (xxv_336 < 0) {
-                                xxv_336 = 0;
+                            if (xxv_421 < 0) {
+                                xxv_421 = 0;
                             }
 
-                            cvv_204_335 = rnbo_exp(shape * rnbo_log(
-                                (this->maximum(xxv_336, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(xxv_336, 1e-9))
+                            cvv_262_420 = rnbo_exp(shape * rnbo_log(
+                                (this->maximum(xxv_421, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(xxv_421, 1e-9))
                             ));
                         }
 
-                        number vvv_205_337 = pkv_200 * cvv_204_335;
+                        number vvv_263_422 = pkv_258 * cvv_262_420;
 
-                        if (rnbo_abs(hdv_199_331) >= rnbo_abs(vvv_205_337)) {
-                            pkv_200 = hdv_199_331;
-                            agv_203_334 = 0;
-                            vvv_205_337 = hdv_199_331;
+                        if (rnbo_abs(hdv_257_416) >= rnbo_abs(vvv_263_422)) {
+                            pkv_258 = hdv_257_416;
+                            agv_261_419 = 0;
+                            vvv_263_422 = hdv_257_416;
                         }
 
-                        this->poke_default(this->gen_03_gsh, pkv_200, sk, 2, 0);
-                        this->poke_default(this->gen_03_gage, agv_203_334, sk, 2, 0);
-                        this->poke_default(this->gen_03_gtgt, vvv_205_337, sk, 2, 0);
-                        pa2_300 = pa2_300 + vvv_205_337 * vvv_205_337;
+                        this->poke_default(this->gen_03_gsh, pkv_258, sk, 2, 0);
+                        this->poke_default(this->gen_03_gage, agv_261_419, sk, 2, 0);
+                        this->poke_default(this->gen_03_gtgt, vvv_263_422, sk, 2, 0);
+                        pa2_385 = pa2_385 + vvv_263_422 * vvv_263_422;
 
                         if (stmode > 0.5) {
-                            q1_311 = q1_311 * wsc_297;
-                            q3_313 = q3_313 * wsc_297;
-                            ph1_303 = ph1_303 + q1_311 * q1_311;
-                            ph3_305 = ph3_305 + q3_313 * q3_313;
-                            hdv_199_331 = q1_311;
-                            auto result_338 = this->peek_default(this->gen_03_gsh, sk, 1);
-                            pkv_200 = result_338[0];
-                            number peek_206 = 0;
-                            number peek_207 = 0;
-                            auto result_339 = this->peek_default(this->gen_03_gage, sk, 1);
-                            peek_207 = result_339[1];
-                            peek_206 = result_339[0];
-                            agv_203_334 = peek_206 + dg1_35;
-                            cvv_204_335 = 0;
+                            q1_396 = q1_396 * wsc_382;
+                            q3_398 = q3_398 * wsc_382;
+                            ph1_388 = ph1_388 + q1_396 * q1_396;
+                            ph3_390 = ph3_390 + q3_398 * q3_398;
+                            hdv_257_416 = q1_396;
+                            auto result_423 = this->peek_default(this->gen_03_gsh, sk, 1);
+                            pkv_258 = result_423[0];
+                            number peek_264 = 0;
+                            number peek_265 = 0;
+                            auto result_424 = this->peek_default(this->gen_03_gage, sk, 1);
+                            peek_265 = result_424[1];
+                            peek_264 = result_424[0];
+                            agv_261_419 = peek_264 + dg1_40;
+                            cvv_262_420 = 0;
 
-                            if (tgn_6 > 0) {
-                                number xxv_340 = 1 - ((rch_4 == 0. ? 0. : agv_203_334 / rch_4));
+                            if (tgn_11 > 0) {
+                                number xxv_425 = 1 - ((rch_9 == 0. ? 0. : agv_261_419 / rch_9));
 
-                                if (xxv_340 < 0) {
-                                    xxv_340 = 0;
+                                if (xxv_425 < 0) {
+                                    xxv_425 = 0;
                                 }
 
-                                cvv_204_335 = rnbo_exp(shape * rnbo_log(
-                                    (this->maximum(xxv_340, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(xxv_340, 1e-9))
+                                cvv_262_420 = rnbo_exp(shape * rnbo_log(
+                                    (this->maximum(xxv_425, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(xxv_425, 1e-9))
                                 ));
                             }
 
-                            vvv_205_337 = pkv_200 * cvv_204_335;
+                            vvv_263_422 = pkv_258 * cvv_262_420;
 
-                            if (rnbo_abs(hdv_199_331) >= rnbo_abs(vvv_205_337)) {
-                                pkv_200 = hdv_199_331;
-                                agv_203_334 = 0;
-                                vvv_205_337 = hdv_199_331;
+                            if (rnbo_abs(hdv_257_416) >= rnbo_abs(vvv_263_422)) {
+                                pkv_258 = hdv_257_416;
+                                agv_261_419 = 0;
+                                vvv_263_422 = hdv_257_416;
                             }
 
-                            this->poke_default(this->gen_03_gsh, pkv_200, sk, 1, 0);
-                            this->poke_default(this->gen_03_gage, agv_203_334, sk, 1, 0);
-                            this->poke_default(this->gen_03_gtgt, vvv_205_337, sk, 1, 0);
-                            pa1_299 = pa1_299 + vvv_205_337 * vvv_205_337;
-                            hdv_199_331 = q3_313;
-                            auto result_341 = this->peek_default(this->gen_03_gsh, sk, 3);
-                            pkv_200 = result_341[0];
-                            number peek_208 = 0;
-                            number peek_209 = 0;
-                            auto result_342 = this->peek_default(this->gen_03_gage, sk, 3);
-                            peek_209 = result_342[1];
-                            peek_208 = result_342[0];
-                            agv_203_334 = peek_208 + dg3;
-                            cvv_204_335 = 0;
+                            this->poke_default(this->gen_03_gsh, pkv_258, sk, 1, 0);
+                            this->poke_default(this->gen_03_gage, agv_261_419, sk, 1, 0);
+                            this->poke_default(this->gen_03_gtgt, vvv_263_422, sk, 1, 0);
+                            pa1_384 = pa1_384 + vvv_263_422 * vvv_263_422;
+                            hdv_257_416 = q3_398;
+                            auto result_426 = this->peek_default(this->gen_03_gsh, sk, 3);
+                            pkv_258 = result_426[0];
+                            number peek_266 = 0;
+                            number peek_267 = 0;
+                            auto result_427 = this->peek_default(this->gen_03_gage, sk, 3);
+                            peek_267 = result_427[1];
+                            peek_266 = result_427[0];
+                            agv_261_419 = peek_266 + dg3;
+                            cvv_262_420 = 0;
 
-                            if (tgn_6 > 0) {
-                                number xxv_343 = 1 - ((rch_4 == 0. ? 0. : agv_203_334 / rch_4));
+                            if (tgn_11 > 0) {
+                                number xxv_428 = 1 - ((rch_9 == 0. ? 0. : agv_261_419 / rch_9));
 
-                                if (xxv_343 < 0) {
-                                    xxv_343 = 0;
+                                if (xxv_428 < 0) {
+                                    xxv_428 = 0;
                                 }
 
-                                cvv_204_335 = rnbo_exp(shape * rnbo_log(
-                                    (this->maximum(xxv_343, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(xxv_343, 1e-9))
+                                cvv_262_420 = rnbo_exp(shape * rnbo_log(
+                                    (this->maximum(xxv_428, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(xxv_428, 1e-9))
                                 ));
                             }
 
-                            vvv_205_337 = pkv_200 * cvv_204_335;
+                            vvv_263_422 = pkv_258 * cvv_262_420;
 
-                            if (rnbo_abs(hdv_199_331) >= rnbo_abs(vvv_205_337)) {
-                                pkv_200 = hdv_199_331;
-                                agv_203_334 = 0;
-                                vvv_205_337 = hdv_199_331;
+                            if (rnbo_abs(hdv_257_416) >= rnbo_abs(vvv_263_422)) {
+                                pkv_258 = hdv_257_416;
+                                agv_261_419 = 0;
+                                vvv_263_422 = hdv_257_416;
                             }
 
-                            this->poke_default(this->gen_03_gsh, pkv_200, sk, 3, 0);
-                            this->poke_default(this->gen_03_gage, agv_203_334, sk, 3, 0);
-                            this->poke_default(this->gen_03_gtgt, vvv_205_337, sk, 3, 0);
-                            pa3_301 = pa3_301 + vvv_205_337 * vvv_205_337;
+                            this->poke_default(this->gen_03_gsh, pkv_258, sk, 3, 0);
+                            this->poke_default(this->gen_03_gage, agv_261_419, sk, 3, 0);
+                            this->poke_default(this->gen_03_gtgt, vvv_263_422, sk, 3, 0);
+                            pa3_386 = pa3_386 + vvv_263_422 * vvv_263_422;
                         }
                     }
 
-                    number cf0_344 = 1;
+                    number cf0_429 = 1;
 
-                    if (pa0_298 > 1e-12) {
-                        cf0_344 = (((pa0_298 == 0. ? 0. : ph0_302 / pa0_298)) <= 0 ? 0 : rnbo_sqrt((pa0_298 == 0. ? 0. : ph0_302 / pa0_298)));
+                    if (pa0_383 > 1e-12) {
+                        cf0_429 = (((pa0_383 == 0. ? 0. : ph0_387 / pa0_383)) <= 0 ? 0 : rnbo_sqrt((pa0_383 == 0. ? 0. : ph0_387 / pa0_383)));
                     }
 
-                    number cf1_345 = 1;
+                    number cf1_430 = 1;
 
-                    if (pa1_299 > 1e-12) {
-                        cf1_345 = (((pa1_299 == 0. ? 0. : ph1_303 / pa1_299)) <= 0 ? 0 : rnbo_sqrt((pa1_299 == 0. ? 0. : ph1_303 / pa1_299)));
+                    if (pa1_384 > 1e-12) {
+                        cf1_430 = (((pa1_384 == 0. ? 0. : ph1_388 / pa1_384)) <= 0 ? 0 : rnbo_sqrt((pa1_384 == 0. ? 0. : ph1_388 / pa1_384)));
                     }
 
-                    number cf2_346 = 1;
+                    number cf2_431 = 1;
 
-                    if (pa2_300 > 1e-12) {
-                        cf2_346 = (((pa2_300 == 0. ? 0. : ph2_304 / pa2_300)) <= 0 ? 0 : rnbo_sqrt((pa2_300 == 0. ? 0. : ph2_304 / pa2_300)));
+                    if (pa2_385 > 1e-12) {
+                        cf2_431 = (((pa2_385 == 0. ? 0. : ph2_389 / pa2_385)) <= 0 ? 0 : rnbo_sqrt((pa2_385 == 0. ? 0. : ph2_389 / pa2_385)));
                     }
 
-                    number cf3_347 = 1;
+                    number cf3_432 = 1;
 
-                    if (pa3_301 > 1e-12) {
-                        cf3_347 = (((pa3_301 == 0. ? 0. : ph3_305 / pa3_301)) <= 0 ? 0 : rnbo_sqrt((pa3_301 == 0. ? 0. : ph3_305 / pa3_301)));
+                    if (pa3_386 > 1e-12) {
+                        cf3_432 = (((pa3_386 == 0. ? 0. : ph3_390 / pa3_386)) <= 0 ? 0 : rnbo_sqrt((pa3_386 == 0. ? 0. : ph3_390 / pa3_386)));
                     }
 
                     for (number sk = 0; sk < 64; sk = sk + 1) {
-                        number peek_210 = 0;
-                        number peek_211 = 0;
-                        auto result_348 = this->peek_default(this->gen_03_gtgt, sk, 0);
-                        peek_211 = result_348[1];
-                        peek_210 = result_348[0];
-                        this->poke_default(this->gen_03_gtgt, peek_210 * cf0_344, sk, 0, 0);
-                        number peek_212 = 0;
-                        number peek_213 = 0;
-                        auto result_349 = this->peek_default(this->gen_03_gtgt, sk, 2);
-                        peek_213 = result_349[1];
-                        peek_212 = result_349[0];
-                        this->poke_default(this->gen_03_gtgt, peek_212 * cf2_346, sk, 2, 0);
+                        number peek_268 = 0;
+                        number peek_269 = 0;
+                        auto result_433 = this->peek_default(this->gen_03_gtgt, sk, 0);
+                        peek_269 = result_433[1];
+                        peek_268 = result_433[0];
+                        this->poke_default(this->gen_03_gtgt, peek_268 * cf0_429, sk, 0, 0);
+                        number peek_270 = 0;
+                        number peek_271 = 0;
+                        auto result_434 = this->peek_default(this->gen_03_gtgt, sk, 2);
+                        peek_271 = result_434[1];
+                        peek_270 = result_434[0];
+                        this->poke_default(this->gen_03_gtgt, peek_270 * cf2_431, sk, 2, 0);
 
                         if (stmode > 0.5) {
-                            number peek_214 = 0;
-                            number peek_215 = 0;
-                            auto result_350 = this->peek_default(this->gen_03_gtgt, sk, 1);
-                            peek_215 = result_350[1];
-                            peek_214 = result_350[0];
-                            this->poke_default(this->gen_03_gtgt, peek_214 * cf1_345, sk, 1, 0);
-                            number peek_216 = 0;
-                            number peek_217 = 0;
-                            auto result_351 = this->peek_default(this->gen_03_gtgt, sk, 3);
-                            peek_217 = result_351[1];
-                            peek_216 = result_351[0];
-                            this->poke_default(this->gen_03_gtgt, peek_216 * cf3_347, sk, 3, 0);
+                            number peek_272 = 0;
+                            number peek_273 = 0;
+                            auto result_435 = this->peek_default(this->gen_03_gtgt, sk, 1);
+                            peek_273 = result_435[1];
+                            peek_272 = result_435[0];
+                            this->poke_default(this->gen_03_gtgt, peek_272 * cf1_430, sk, 1, 0);
+                            number peek_274 = 0;
+                            number peek_275 = 0;
+                            auto result_436 = this->peek_default(this->gen_03_gtgt, sk, 3);
+                            peek_275 = result_436[1];
+                            peek_274 = result_436[0];
+                            this->poke_default(this->gen_03_gtgt, peek_274 * cf3_432, sk, 3, 0);
                         }
                     }
                 }
             }
         }
 
-        number gapp_390 = (algo == 1) + (algo == 3);
+        number gapp_475 = (algo == 1) + (algo == 3);
 
-        if (gapp_390 * upd_28 > 0) {
-            number pt0_391 = 0;
-            number ps0_392 = 0;
-            number pt1_393 = 0;
-            number ps1_394 = 0;
-            number pt2_395 = 0;
-            number ps2_396 = 0;
-            number pt3_397 = 0;
-            number ps3_398 = 0;
+        if (gapp_475 * upd_33 > 0) {
+            number pt0_476 = 0;
+            number ps0_477 = 0;
+            number pt1_478 = 0;
+            number ps1_479 = 0;
+            number pt2_480 = 0;
+            number ps2_481 = 0;
+            number pt3_482 = 0;
+            number ps3_483 = 0;
 
             for (number sk = 0; sk < 64; sk = sk + 1) {
                 number ptv = 0;
-                auto result_399 = this->peek_default(this->gen_03_gtgt, sk, 0);
-                ptv = result_399[0];
-                pt0_391 = pt0_391 + ptv * ptv;
+                auto result_484 = this->peek_default(this->gen_03_gtgt, sk, 0);
+                ptv = result_484[0];
+                pt0_476 = pt0_476 + ptv * ptv;
                 number pgv = 0;
-                auto result_400 = this->peek_default(this->gen_03_gains_sm, sk, 0);
-                pgv = result_400[0];
-                ps0_392 = ps0_392 + pgv * pgv;
-                number ptv_250 = 0;
-                auto result_401 = this->peek_default(this->gen_03_gtgt, sk, 2);
-                ptv_250 = result_401[0];
-                pt2_395 = pt2_395 + ptv_250 * ptv_250;
-                number pgv_251 = 0;
-                auto result_402 = this->peek_default(this->gen_03_gains_sm, sk, 2);
-                pgv_251 = result_402[0];
-                ps2_396 = ps2_396 + pgv_251 * pgv_251;
+                auto result_485 = this->peek_default(this->gen_03_gains_sm, sk, 0);
+                pgv = result_485[0];
+                ps0_477 = ps0_477 + pgv * pgv;
+                number ptv_308 = 0;
+                auto result_486 = this->peek_default(this->gen_03_gtgt, sk, 2);
+                ptv_308 = result_486[0];
+                pt2_480 = pt2_480 + ptv_308 * ptv_308;
+                number pgv_309 = 0;
+                auto result_487 = this->peek_default(this->gen_03_gains_sm, sk, 2);
+                pgv_309 = result_487[0];
+                ps2_481 = ps2_481 + pgv_309 * pgv_309;
 
                 if (stmode > 0.5) {
-                    auto result_403 = this->peek_default(this->gen_03_gtgt, sk, 1);
-                    ptv_250 = result_403[0];
-                    pt1_393 = pt1_393 + ptv_250 * ptv_250;
-                    auto result_404 = this->peek_default(this->gen_03_gains_sm, sk, 1);
-                    pgv_251 = result_404[0];
-                    ps1_394 = ps1_394 + pgv_251 * pgv_251;
-                    auto result_405 = this->peek_default(this->gen_03_gtgt, sk, 3);
-                    ptv_250 = result_405[0];
-                    pt3_397 = pt3_397 + ptv_250 * ptv_250;
-                    auto result_406 = this->peek_default(this->gen_03_gains_sm, sk, 3);
-                    pgv_251 = result_406[0];
-                    ps3_398 = ps3_398 + pgv_251 * pgv_251;
+                    auto result_488 = this->peek_default(this->gen_03_gtgt, sk, 1);
+                    ptv_308 = result_488[0];
+                    pt1_478 = pt1_478 + ptv_308 * ptv_308;
+                    auto result_489 = this->peek_default(this->gen_03_gains_sm, sk, 1);
+                    pgv_309 = result_489[0];
+                    ps1_479 = ps1_479 + pgv_309 * pgv_309;
+                    auto result_490 = this->peek_default(this->gen_03_gtgt, sk, 3);
+                    ptv_308 = result_490[0];
+                    pt3_482 = pt3_482 + ptv_308 * ptv_308;
+                    auto result_491 = this->peek_default(this->gen_03_gains_sm, sk, 3);
+                    pgv_309 = result_491[0];
+                    ps3_483 = ps3_483 + pgv_309 * pgv_309;
                 }
             }
 
             __gen_03_cfn0_value = 1;
 
-            if (pt0_391 > 1e-12) {
-                if (ps0_392 > pt0_391) {
+            if (pt0_476 > 1e-12) {
+                if (ps0_477 > pt0_476) {
                     __gen_03_cfn0_value = this->maximum(
-                        (((ps0_392 == 0. ? 0. : pt0_391 / ps0_392)) <= 0 ? 0 : rnbo_sqrt((ps0_392 == 0. ? 0. : pt0_391 / ps0_392))),
+                        (((ps0_477 == 0. ? 0. : pt0_476 / ps0_477)) <= 0 ? 0 : rnbo_sqrt((ps0_477 == 0. ? 0. : pt0_476 / ps0_477))),
                         0.05
                     );
                 }
@@ -163715,10 +165145,10 @@ void gen_03_perform(
 
             __gen_03_cfn1_value = 1;
 
-            if (pt1_393 > 1e-12) {
-                if (ps1_394 > pt1_393) {
+            if (pt1_478 > 1e-12) {
+                if (ps1_479 > pt1_478) {
                     __gen_03_cfn1_value = this->maximum(
-                        (((ps1_394 == 0. ? 0. : pt1_393 / ps1_394)) <= 0 ? 0 : rnbo_sqrt((ps1_394 == 0. ? 0. : pt1_393 / ps1_394))),
+                        (((ps1_479 == 0. ? 0. : pt1_478 / ps1_479)) <= 0 ? 0 : rnbo_sqrt((ps1_479 == 0. ? 0. : pt1_478 / ps1_479))),
                         0.05
                     );
                 }
@@ -163726,10 +165156,10 @@ void gen_03_perform(
 
             __gen_03_cfn2_value = 1;
 
-            if (pt2_395 > 1e-12) {
-                if (ps2_396 > pt2_395) {
+            if (pt2_480 > 1e-12) {
+                if (ps2_481 > pt2_480) {
                     __gen_03_cfn2_value = this->maximum(
-                        (((ps2_396 == 0. ? 0. : pt2_395 / ps2_396)) <= 0 ? 0 : rnbo_sqrt((ps2_396 == 0. ? 0. : pt2_395 / ps2_396))),
+                        (((ps2_481 == 0. ? 0. : pt2_480 / ps2_481)) <= 0 ? 0 : rnbo_sqrt((ps2_481 == 0. ? 0. : pt2_480 / ps2_481))),
                         0.05
                     );
                 }
@@ -163737,10 +165167,10 @@ void gen_03_perform(
 
             __gen_03_cfn3_value = 1;
 
-            if (pt3_397 > 1e-12) {
-                if (ps3_398 > pt3_397) {
+            if (pt3_482 > 1e-12) {
+                if (ps3_483 > pt3_482) {
                     __gen_03_cfn3_value = this->maximum(
-                        (((ps3_398 == 0. ? 0. : pt3_397 / ps3_398)) <= 0 ? 0 : rnbo_sqrt((ps3_398 == 0. ? 0. : pt3_397 / ps3_398))),
+                        (((ps3_483 == 0. ? 0. : pt3_482 / ps3_483)) <= 0 ? 0 : rnbo_sqrt((ps3_483 == 0. ? 0. : pt3_482 / ps3_483))),
                         0.05
                     );
                 }
@@ -163751,106 +165181,106 @@ void gen_03_perform(
         __gen_03_cfs1_value = __gen_03_cfs1_value + ((__gen_03_cfn1_value - __gen_03_cfs1_value > cfstep_2 ? cfstep_2 : (__gen_03_cfn1_value - __gen_03_cfs1_value < -cfstep_2 ? -cfstep_2 : __gen_03_cfn1_value - __gen_03_cfs1_value)));
         __gen_03_cfs2_value = __gen_03_cfs2_value + ((__gen_03_cfn2_value - __gen_03_cfs2_value > cfstep_2 ? cfstep_2 : (__gen_03_cfn2_value - __gen_03_cfs2_value < -cfstep_2 ? -cfstep_2 : __gen_03_cfn2_value - __gen_03_cfs2_value)));
         __gen_03_cfs3_value = __gen_03_cfs3_value + ((__gen_03_cfn3_value - __gen_03_cfs3_value > cfstep_2 ? cfstep_2 : (__gen_03_cfn3_value - __gen_03_cfs3_value < -cfstep_2 ? -cfstep_2 : __gen_03_cfn3_value - __gen_03_cfs3_value)));
-        number sc0_407 = sg0 * __gen_03_cfs0_value;
-        number sc1_408 = sg1 * __gen_03_cfs1_value;
-        number sc2_409 = sg2 * __gen_03_cfs2_value;
-        number sc3_410 = sg3 * __gen_03_cfs3_value;
+        number sc0_492 = sg0 * __gen_03_cfs0_value;
+        number sc1_493 = sg1 * __gen_03_cfs1_value;
+        number sc2_494 = sg2 * __gen_03_cfs2_value;
+        number sc3_495 = sg3 * __gen_03_cfs3_value;
 
-        if (gapp_390 > 0) {
+        if (gapp_475 > 0) {
             if (stmode < 0.5) {
                 for (number sk = 0; sk < 64; sk = sk + 1) {
                     number gc0 = 0;
-                    auto result_411 = this->peek_default(this->gen_03_gains_sm, sk, 0);
-                    gc0 = result_411[0];
+                    auto result_496 = this->peek_default(this->gen_03_gains_sm, sk, 0);
+                    gc0 = result_496[0];
                     number tv = 0;
-                    auto result_412 = this->peek_default(this->gen_03_gtgt, sk, 0);
-                    tv = result_412[0];
-                    number lim_413 = dnst_1;
+                    auto result_497 = this->peek_default(this->gen_03_gtgt, sk, 0);
+                    tv = result_497[0];
+                    number lim_498 = dnst_1;
 
                     if (rnbo_abs(tv) > rnbo_abs(gc0)) {
-                        lim_413 = upst_0;
+                        lim_498 = upst_0;
                     }
 
-                    number gc_252_414 = gc0 + ((tv - gc0 > lim_413 ? lim_413 : (tv - gc0 < -lim_413 ? -lim_413 : tv - gc0)));
+                    number gc_310_499 = gc0 + ((tv - gc0 > lim_498 ? lim_498 : (tv - gc0 < -lim_498 ? -lim_498 : tv - gc0)));
                     number gc2 = 0;
-                    auto result_415 = this->peek_default(this->gen_03_gains_sm, sk, 2);
-                    gc2 = result_415[0];
-                    number tv_253 = 0;
-                    auto result_416 = this->peek_default(this->gen_03_gtgt, sk, 2);
-                    tv_253 = result_416[0];
-                    number lim_254_417 = dnst_1;
+                    auto result_500 = this->peek_default(this->gen_03_gains_sm, sk, 2);
+                    gc2 = result_500[0];
+                    number tv_311 = 0;
+                    auto result_501 = this->peek_default(this->gen_03_gtgt, sk, 2);
+                    tv_311 = result_501[0];
+                    number lim_312_502 = dnst_1;
 
-                    if (rnbo_abs(tv_253) > rnbo_abs(gc2)) {
-                        lim_254_417 = upst_0;
+                    if (rnbo_abs(tv_311) > rnbo_abs(gc2)) {
+                        lim_312_502 = upst_0;
                     }
 
-                    number gc_255_418 = gc2 + ((tv_253 - gc2 > lim_254_417 ? lim_254_417 : (tv_253 - gc2 < -lim_254_417 ? -lim_254_417 : tv_253 - gc2)));
-                    this->poke_default(this->gen_03_gains_sm, gc_252_414, sk, 0, 0);
-                    this->poke_default(this->gen_03_gains_sm, gc_255_418, sk, 2, 0);
-                    this->poke_default(this->gen_03_outacc, sc0_407 * gc_252_414 + sc2_409 * gc_255_418, sk, 0, 0);
+                    number gc_313_503 = gc2 + ((tv_311 - gc2 > lim_312_502 ? lim_312_502 : (tv_311 - gc2 < -lim_312_502 ? -lim_312_502 : tv_311 - gc2)));
+                    this->poke_default(this->gen_03_gains_sm, gc_310_499, sk, 0, 0);
+                    this->poke_default(this->gen_03_gains_sm, gc_313_503, sk, 2, 0);
+                    this->poke_default(this->gen_03_outacc, sc0_492 * gc_310_499 + sc2_494 * gc_313_503, sk, 0, 0);
                 }
             } else {
                 for (number sk = 0; sk < 64; sk = sk + 1) {
-                    number gc_252 = 0;
-                    auto result_419 = this->peek_default(this->gen_03_gains_sm, sk, 0);
-                    gc_252 = result_419[0];
-                    number tv_253 = 0;
-                    auto result_420 = this->peek_default(this->gen_03_gtgt, sk, 0);
-                    tv_253 = result_420[0];
-                    number lim_254_421 = dnst_1;
+                    number gc_310 = 0;
+                    auto result_504 = this->peek_default(this->gen_03_gains_sm, sk, 0);
+                    gc_310 = result_504[0];
+                    number tv_311 = 0;
+                    auto result_505 = this->peek_default(this->gen_03_gtgt, sk, 0);
+                    tv_311 = result_505[0];
+                    number lim_312_506 = dnst_1;
 
-                    if (rnbo_abs(tv_253) > rnbo_abs(gc_252)) {
-                        lim_254_421 = upst_0;
+                    if (rnbo_abs(tv_311) > rnbo_abs(gc_310)) {
+                        lim_312_506 = upst_0;
                     }
 
-                    number gc_256_422 = gc_252 + ((tv_253 - gc_252 > lim_254_421 ? lim_254_421 : (tv_253 - gc_252 < -lim_254_421 ? -lim_254_421 : tv_253 - gc_252)));
+                    number gc_314_507 = gc_310 + ((tv_311 - gc_310 > lim_312_506 ? lim_312_506 : (tv_311 - gc_310 < -lim_312_506 ? -lim_312_506 : tv_311 - gc_310)));
                     number gc1 = 0;
-                    auto result_423 = this->peek_default(this->gen_03_gains_sm, sk, 1);
-                    gc1 = result_423[0];
-                    number tv_257 = 0;
-                    auto result_424 = this->peek_default(this->gen_03_gtgt, sk, 1);
-                    tv_257 = result_424[0];
-                    number lim_258_425 = dnst_1;
+                    auto result_508 = this->peek_default(this->gen_03_gains_sm, sk, 1);
+                    gc1 = result_508[0];
+                    number tv_315 = 0;
+                    auto result_509 = this->peek_default(this->gen_03_gtgt, sk, 1);
+                    tv_315 = result_509[0];
+                    number lim_316_510 = dnst_1;
 
-                    if (rnbo_abs(tv_257) > rnbo_abs(gc1)) {
-                        lim_258_425 = upst_0;
+                    if (rnbo_abs(tv_315) > rnbo_abs(gc1)) {
+                        lim_316_510 = upst_0;
                     }
 
-                    number gc_259_426 = gc1 + ((tv_257 - gc1 > lim_258_425 ? lim_258_425 : (tv_257 - gc1 < -lim_258_425 ? -lim_258_425 : tv_257 - gc1)));
-                    number gc_255 = 0;
-                    auto result_427 = this->peek_default(this->gen_03_gains_sm, sk, 2);
-                    gc_255 = result_427[0];
-                    number tv_260 = 0;
-                    auto result_428 = this->peek_default(this->gen_03_gtgt, sk, 2);
-                    tv_260 = result_428[0];
-                    number lim_261_429 = dnst_1;
+                    number gc_317_511 = gc1 + ((tv_315 - gc1 > lim_316_510 ? lim_316_510 : (tv_315 - gc1 < -lim_316_510 ? -lim_316_510 : tv_315 - gc1)));
+                    number gc_313 = 0;
+                    auto result_512 = this->peek_default(this->gen_03_gains_sm, sk, 2);
+                    gc_313 = result_512[0];
+                    number tv_318 = 0;
+                    auto result_513 = this->peek_default(this->gen_03_gtgt, sk, 2);
+                    tv_318 = result_513[0];
+                    number lim_319_514 = dnst_1;
 
-                    if (rnbo_abs(tv_260) > rnbo_abs(gc_255)) {
-                        lim_261_429 = upst_0;
+                    if (rnbo_abs(tv_318) > rnbo_abs(gc_313)) {
+                        lim_319_514 = upst_0;
                     }
 
-                    number gc_262_430 = gc_255 + ((tv_260 - gc_255 > lim_261_429 ? lim_261_429 : (tv_260 - gc_255 < -lim_261_429 ? -lim_261_429 : tv_260 - gc_255)));
+                    number gc_320_515 = gc_313 + ((tv_318 - gc_313 > lim_319_514 ? lim_319_514 : (tv_318 - gc_313 < -lim_319_514 ? -lim_319_514 : tv_318 - gc_313)));
                     number gc3 = 0;
-                    auto result_431 = this->peek_default(this->gen_03_gains_sm, sk, 3);
-                    gc3 = result_431[0];
-                    number tv_263 = 0;
-                    auto result_432 = this->peek_default(this->gen_03_gtgt, sk, 3);
-                    tv_263 = result_432[0];
-                    number lim_264_433 = dnst_1;
+                    auto result_516 = this->peek_default(this->gen_03_gains_sm, sk, 3);
+                    gc3 = result_516[0];
+                    number tv_321 = 0;
+                    auto result_517 = this->peek_default(this->gen_03_gtgt, sk, 3);
+                    tv_321 = result_517[0];
+                    number lim_322_518 = dnst_1;
 
-                    if (rnbo_abs(tv_263) > rnbo_abs(gc3)) {
-                        lim_264_433 = upst_0;
+                    if (rnbo_abs(tv_321) > rnbo_abs(gc3)) {
+                        lim_322_518 = upst_0;
                     }
 
-                    number gc_265_434 = gc3 + ((tv_263 - gc3 > lim_264_433 ? lim_264_433 : (tv_263 - gc3 < -lim_264_433 ? -lim_264_433 : tv_263 - gc3)));
-                    this->poke_default(this->gen_03_gains_sm, gc_256_422, sk, 0, 0);
-                    this->poke_default(this->gen_03_gains_sm, gc_259_426, sk, 1, 0);
-                    this->poke_default(this->gen_03_gains_sm, gc_262_430, sk, 2, 0);
-                    this->poke_default(this->gen_03_gains_sm, gc_265_434, sk, 3, 0);
+                    number gc_323_519 = gc3 + ((tv_321 - gc3 > lim_322_518 ? lim_322_518 : (tv_321 - gc3 < -lim_322_518 ? -lim_322_518 : tv_321 - gc3)));
+                    this->poke_default(this->gen_03_gains_sm, gc_314_507, sk, 0, 0);
+                    this->poke_default(this->gen_03_gains_sm, gc_317_511, sk, 1, 0);
+                    this->poke_default(this->gen_03_gains_sm, gc_320_515, sk, 2, 0);
+                    this->poke_default(this->gen_03_gains_sm, gc_323_519, sk, 3, 0);
 
                     this->poke_default(
                         this->gen_03_outacc,
-                        sc0_407 * gc_256_422 + sc1_408 * gc_259_426 + sc2_409 * gc_262_430 + sc3_410 * gc_265_434,
+                        sc0_492 * gc_314_507 + sc1_493 * gc_317_511 + sc2_494 * gc_320_515 + sc3_495 * gc_323_519,
                         sk,
                         0,
                         0
@@ -163859,262 +165289,263 @@ void gen_03_perform(
             }
         }
 
-        number expr_266 = 0;
-        auto result_435 = this->peek_default(this->gen_03_outacc, 0, 0);
-        expr_266 = result_435[0];
-        number expr_267 = 0;
-        auto result_436 = this->peek_default(this->gen_03_outacc, 1, 0);
-        expr_267 = result_436[0];
-        number expr_268 = 0;
-        auto result_437 = this->peek_default(this->gen_03_outacc, 2, 0);
-        expr_268 = result_437[0];
-        number expr_269 = 0;
-        auto result_438 = this->peek_default(this->gen_03_outacc, 3, 0);
-        expr_269 = result_438[0];
-        number expr_270 = 0;
-        auto result_439 = this->peek_default(this->gen_03_outacc, 4, 0);
-        expr_270 = result_439[0];
-        number expr_271 = 0;
-        auto result_440 = this->peek_default(this->gen_03_outacc, 5, 0);
-        expr_271 = result_440[0];
-        number expr_272 = 0;
-        auto result_441 = this->peek_default(this->gen_03_outacc, 6, 0);
-        expr_272 = result_441[0];
-        number expr_273 = 0;
-        auto result_442 = this->peek_default(this->gen_03_outacc, 7, 0);
-        expr_273 = result_442[0];
-        number expr_274 = 0;
-        auto result_443 = this->peek_default(this->gen_03_outacc, 8, 0);
-        expr_274 = result_443[0];
-        number expr_275 = 0;
-        auto result_444 = this->peek_default(this->gen_03_outacc, 9, 0);
-        expr_275 = result_444[0];
-        number expr_276 = 0;
-        auto result_445 = this->peek_default(this->gen_03_outacc, 10, 0);
-        expr_276 = result_445[0];
-        number expr_277 = 0;
-        auto result_446 = this->peek_default(this->gen_03_outacc, 11, 0);
-        expr_277 = result_446[0];
-        number expr_278 = 0;
-        auto result_447 = this->peek_default(this->gen_03_outacc, 12, 0);
-        expr_278 = result_447[0];
-        number expr_279 = 0;
-        auto result_448 = this->peek_default(this->gen_03_outacc, 13, 0);
-        expr_279 = result_448[0];
-        number expr_280 = 0;
-        auto result_449 = this->peek_default(this->gen_03_outacc, 14, 0);
-        expr_280 = result_449[0];
-        number expr_281 = 0;
-        auto result_450 = this->peek_default(this->gen_03_outacc, 15, 0);
-        expr_281 = result_450[0];
-        number expr_282 = 0;
-        auto result_451 = this->peek_default(this->gen_03_outacc, 16, 0);
-        expr_282 = result_451[0];
-        number expr_283 = 0;
-        auto result_452 = this->peek_default(this->gen_03_outacc, 17, 0);
-        expr_283 = result_452[0];
-        number expr_284 = 0;
-        auto result_453 = this->peek_default(this->gen_03_outacc, 18, 0);
-        expr_284 = result_453[0];
-        number expr_285 = 0;
-        auto result_454 = this->peek_default(this->gen_03_outacc, 19, 0);
-        expr_285 = result_454[0];
-        number expr_286 = 0;
-        auto result_455 = this->peek_default(this->gen_03_outacc, 20, 0);
-        expr_286 = result_455[0];
-        number expr_287 = 0;
-        auto result_456 = this->peek_default(this->gen_03_outacc, 21, 0);
-        expr_287 = result_456[0];
-        number expr_288 = 0;
-        auto result_457 = this->peek_default(this->gen_03_outacc, 22, 0);
-        expr_288 = result_457[0];
-        number expr_289 = 0;
-        auto result_458 = this->peek_default(this->gen_03_outacc, 23, 0);
-        expr_289 = result_458[0];
-        number expr_290 = 0;
-        auto result_459 = this->peek_default(this->gen_03_outacc, 24, 0);
-        expr_290 = result_459[0];
-        number expr_291 = 0;
-        auto result_460 = this->peek_default(this->gen_03_outacc, 25, 0);
-        expr_291 = result_460[0];
-        number expr_292 = 0;
-        auto result_461 = this->peek_default(this->gen_03_outacc, 26, 0);
-        expr_292 = result_461[0];
-        number expr_293 = 0;
-        auto result_462 = this->peek_default(this->gen_03_outacc, 27, 0);
-        expr_293 = result_462[0];
-        number expr_294 = 0;
-        auto result_463 = this->peek_default(this->gen_03_outacc, 28, 0);
-        expr_294 = result_463[0];
-        number expr_295 = 0;
-        auto result_464 = this->peek_default(this->gen_03_outacc, 29, 0);
-        expr_295 = result_464[0];
-        number expr_296 = 0;
-        auto result_465 = this->peek_default(this->gen_03_outacc, 30, 0);
-        expr_296 = result_465[0];
-        number expr_297 = 0;
-        auto result_466 = this->peek_default(this->gen_03_outacc, 31, 0);
-        expr_297 = result_466[0];
-        number expr_298 = 0;
-        auto result_467 = this->peek_default(this->gen_03_outacc, 32, 0);
-        expr_298 = result_467[0];
-        number expr_299 = 0;
-        auto result_468 = this->peek_default(this->gen_03_outacc, 33, 0);
-        expr_299 = result_468[0];
-        number expr_300 = 0;
-        auto result_469 = this->peek_default(this->gen_03_outacc, 34, 0);
-        expr_300 = result_469[0];
-        number expr_301 = 0;
-        auto result_470 = this->peek_default(this->gen_03_outacc, 35, 0);
-        expr_301 = result_470[0];
-        number expr_302 = 0;
-        auto result_471 = this->peek_default(this->gen_03_outacc, 36, 0);
-        expr_302 = result_471[0];
-        number expr_303 = 0;
-        auto result_472 = this->peek_default(this->gen_03_outacc, 37, 0);
-        expr_303 = result_472[0];
-        number expr_304 = 0;
-        auto result_473 = this->peek_default(this->gen_03_outacc, 38, 0);
-        expr_304 = result_473[0];
-        number expr_305 = 0;
-        auto result_474 = this->peek_default(this->gen_03_outacc, 39, 0);
-        expr_305 = result_474[0];
-        number expr_306 = 0;
-        auto result_475 = this->peek_default(this->gen_03_outacc, 40, 0);
-        expr_306 = result_475[0];
-        number expr_307 = 0;
-        auto result_476 = this->peek_default(this->gen_03_outacc, 41, 0);
-        expr_307 = result_476[0];
-        number expr_308 = 0;
-        auto result_477 = this->peek_default(this->gen_03_outacc, 42, 0);
-        expr_308 = result_477[0];
-        number expr_309 = 0;
-        auto result_478 = this->peek_default(this->gen_03_outacc, 43, 0);
-        expr_309 = result_478[0];
-        number expr_310 = 0;
-        auto result_479 = this->peek_default(this->gen_03_outacc, 44, 0);
-        expr_310 = result_479[0];
-        number expr_311 = 0;
-        auto result_480 = this->peek_default(this->gen_03_outacc, 45, 0);
-        expr_311 = result_480[0];
-        number expr_312 = 0;
-        auto result_481 = this->peek_default(this->gen_03_outacc, 46, 0);
-        expr_312 = result_481[0];
-        number expr_313 = 0;
-        auto result_482 = this->peek_default(this->gen_03_outacc, 47, 0);
-        expr_313 = result_482[0];
-        number expr_314 = 0;
-        auto result_483 = this->peek_default(this->gen_03_outacc, 48, 0);
-        expr_314 = result_483[0];
-        number expr_315 = 0;
-        auto result_484 = this->peek_default(this->gen_03_outacc, 49, 0);
-        expr_315 = result_484[0];
-        number expr_316 = 0;
-        auto result_485 = this->peek_default(this->gen_03_outacc, 50, 0);
-        expr_316 = result_485[0];
-        number expr_317 = 0;
-        auto result_486 = this->peek_default(this->gen_03_outacc, 51, 0);
-        expr_317 = result_486[0];
-        number expr_318 = 0;
-        auto result_487 = this->peek_default(this->gen_03_outacc, 52, 0);
-        expr_318 = result_487[0];
-        number expr_319 = 0;
-        auto result_488 = this->peek_default(this->gen_03_outacc, 53, 0);
-        expr_319 = result_488[0];
-        number expr_320 = 0;
-        auto result_489 = this->peek_default(this->gen_03_outacc, 54, 0);
-        expr_320 = result_489[0];
-        number expr_321 = 0;
-        auto result_490 = this->peek_default(this->gen_03_outacc, 55, 0);
-        expr_321 = result_490[0];
-        number expr_322 = 0;
-        auto result_491 = this->peek_default(this->gen_03_outacc, 56, 0);
-        expr_322 = result_491[0];
-        number expr_323 = 0;
-        auto result_492 = this->peek_default(this->gen_03_outacc, 57, 0);
-        expr_323 = result_492[0];
+        this->poke_default(this->gen_03_subflag, algo, 0, 0, 0);
         number expr_324 = 0;
-        auto result_493 = this->peek_default(this->gen_03_outacc, 58, 0);
-        expr_324 = result_493[0];
+        auto result_520 = this->peek_default(this->gen_03_outacc, 0, 0);
+        expr_324 = result_520[0];
         number expr_325 = 0;
-        auto result_494 = this->peek_default(this->gen_03_outacc, 59, 0);
-        expr_325 = result_494[0];
+        auto result_521 = this->peek_default(this->gen_03_outacc, 1, 0);
+        expr_325 = result_521[0];
         number expr_326 = 0;
-        auto result_495 = this->peek_default(this->gen_03_outacc, 60, 0);
-        expr_326 = result_495[0];
+        auto result_522 = this->peek_default(this->gen_03_outacc, 2, 0);
+        expr_326 = result_522[0];
         number expr_327 = 0;
-        auto result_496 = this->peek_default(this->gen_03_outacc, 61, 0);
-        expr_327 = result_496[0];
+        auto result_523 = this->peek_default(this->gen_03_outacc, 3, 0);
+        expr_327 = result_523[0];
         number expr_328 = 0;
-        auto result_497 = this->peek_default(this->gen_03_outacc, 62, 0);
-        expr_328 = result_497[0];
+        auto result_524 = this->peek_default(this->gen_03_outacc, 4, 0);
+        expr_328 = result_524[0];
         number expr_329 = 0;
-        auto result_498 = this->peek_default(this->gen_03_outacc, 63, 0);
-        expr_329 = result_498[0];
-        out42[(Index)i0] = expr_307;
-        out4[(Index)i0] = expr_269;
-        out56[(Index)i0] = expr_321;
-        out30[(Index)i0] = expr_295;
-        number out64_499 = expr_329;
-        out59[(Index)i0] = expr_324;
-        out5[(Index)i0] = expr_270;
-        out17[(Index)i0] = expr_282;
-        out40[(Index)i0] = expr_305;
-        out20[(Index)i0] = expr_285;
-        out16[(Index)i0] = expr_281;
-        out34[(Index)i0] = expr_299;
-        out7[(Index)i0] = expr_272;
-        out23[(Index)i0] = expr_288;
-        out3[(Index)i0] = expr_268;
-        out14[(Index)i0] = expr_279;
-        out60[(Index)i0] = expr_325;
-        out32[(Index)i0] = expr_297;
-        out9[(Index)i0] = expr_274;
-        out19[(Index)i0] = expr_284;
-        out33[(Index)i0] = expr_298;
-        out52[(Index)i0] = expr_317;
-        out55[(Index)i0] = expr_320;
-        out53[(Index)i0] = expr_318;
-        out10[(Index)i0] = expr_275;
-        out31[(Index)i0] = expr_296;
-        out48[(Index)i0] = expr_313;
-        out29[(Index)i0] = expr_294;
-        out43[(Index)i0] = expr_308;
-        out2[(Index)i0] = expr_267;
-        out8[(Index)i0] = expr_273;
-        out6[(Index)i0] = expr_271;
-        out28[(Index)i0] = expr_293;
-        out12[(Index)i0] = expr_277;
-        out24[(Index)i0] = expr_289;
-        out1[(Index)i0] = expr_266;
-        out47[(Index)i0] = expr_312;
-        out54[(Index)i0] = expr_319;
-        out63[(Index)i0] = expr_328;
-        out62[(Index)i0] = expr_327;
-        out27[(Index)i0] = expr_292;
-        out61[(Index)i0] = expr_326;
-        out58[(Index)i0] = expr_323;
-        out57[(Index)i0] = expr_322;
-        out21[(Index)i0] = expr_286;
-        out51[(Index)i0] = expr_316;
-        out36[(Index)i0] = expr_301;
-        out13[(Index)i0] = expr_278;
-        out50[(Index)i0] = expr_315;
-        out49[(Index)i0] = expr_314;
-        out15[(Index)i0] = expr_280;
-        out35[(Index)i0] = expr_300;
-        out26[(Index)i0] = expr_291;
-        out25[(Index)i0] = expr_290;
-        out39[(Index)i0] = expr_304;
-        out38[(Index)i0] = expr_303;
-        out44[(Index)i0] = expr_309;
-        out41[(Index)i0] = expr_306;
-        out46[(Index)i0] = expr_311;
-        out18[(Index)i0] = expr_283;
-        out37[(Index)i0] = expr_302;
-        out22[(Index)i0] = expr_287;
-        out11[(Index)i0] = expr_276;
-        out45[(Index)i0] = expr_310;
+        auto result_525 = this->peek_default(this->gen_03_outacc, 5, 0);
+        expr_329 = result_525[0];
+        number expr_330 = 0;
+        auto result_526 = this->peek_default(this->gen_03_outacc, 6, 0);
+        expr_330 = result_526[0];
+        number expr_331 = 0;
+        auto result_527 = this->peek_default(this->gen_03_outacc, 7, 0);
+        expr_331 = result_527[0];
+        number expr_332 = 0;
+        auto result_528 = this->peek_default(this->gen_03_outacc, 8, 0);
+        expr_332 = result_528[0];
+        number expr_333 = 0;
+        auto result_529 = this->peek_default(this->gen_03_outacc, 9, 0);
+        expr_333 = result_529[0];
+        number expr_334 = 0;
+        auto result_530 = this->peek_default(this->gen_03_outacc, 10, 0);
+        expr_334 = result_530[0];
+        number expr_335 = 0;
+        auto result_531 = this->peek_default(this->gen_03_outacc, 11, 0);
+        expr_335 = result_531[0];
+        number expr_336 = 0;
+        auto result_532 = this->peek_default(this->gen_03_outacc, 12, 0);
+        expr_336 = result_532[0];
+        number expr_337 = 0;
+        auto result_533 = this->peek_default(this->gen_03_outacc, 13, 0);
+        expr_337 = result_533[0];
+        number expr_338 = 0;
+        auto result_534 = this->peek_default(this->gen_03_outacc, 14, 0);
+        expr_338 = result_534[0];
+        number expr_339 = 0;
+        auto result_535 = this->peek_default(this->gen_03_outacc, 15, 0);
+        expr_339 = result_535[0];
+        number expr_340 = 0;
+        auto result_536 = this->peek_default(this->gen_03_outacc, 16, 0);
+        expr_340 = result_536[0];
+        number expr_341 = 0;
+        auto result_537 = this->peek_default(this->gen_03_outacc, 17, 0);
+        expr_341 = result_537[0];
+        number expr_342 = 0;
+        auto result_538 = this->peek_default(this->gen_03_outacc, 18, 0);
+        expr_342 = result_538[0];
+        number expr_343 = 0;
+        auto result_539 = this->peek_default(this->gen_03_outacc, 19, 0);
+        expr_343 = result_539[0];
+        number expr_344 = 0;
+        auto result_540 = this->peek_default(this->gen_03_outacc, 20, 0);
+        expr_344 = result_540[0];
+        number expr_345 = 0;
+        auto result_541 = this->peek_default(this->gen_03_outacc, 21, 0);
+        expr_345 = result_541[0];
+        number expr_346 = 0;
+        auto result_542 = this->peek_default(this->gen_03_outacc, 22, 0);
+        expr_346 = result_542[0];
+        number expr_347 = 0;
+        auto result_543 = this->peek_default(this->gen_03_outacc, 23, 0);
+        expr_347 = result_543[0];
+        number expr_348 = 0;
+        auto result_544 = this->peek_default(this->gen_03_outacc, 24, 0);
+        expr_348 = result_544[0];
+        number expr_349 = 0;
+        auto result_545 = this->peek_default(this->gen_03_outacc, 25, 0);
+        expr_349 = result_545[0];
+        number expr_350 = 0;
+        auto result_546 = this->peek_default(this->gen_03_outacc, 26, 0);
+        expr_350 = result_546[0];
+        number expr_351 = 0;
+        auto result_547 = this->peek_default(this->gen_03_outacc, 27, 0);
+        expr_351 = result_547[0];
+        number expr_352 = 0;
+        auto result_548 = this->peek_default(this->gen_03_outacc, 28, 0);
+        expr_352 = result_548[0];
+        number expr_353 = 0;
+        auto result_549 = this->peek_default(this->gen_03_outacc, 29, 0);
+        expr_353 = result_549[0];
+        number expr_354 = 0;
+        auto result_550 = this->peek_default(this->gen_03_outacc, 30, 0);
+        expr_354 = result_550[0];
+        number expr_355 = 0;
+        auto result_551 = this->peek_default(this->gen_03_outacc, 31, 0);
+        expr_355 = result_551[0];
+        number expr_356 = 0;
+        auto result_552 = this->peek_default(this->gen_03_outacc, 32, 0);
+        expr_356 = result_552[0];
+        number expr_357 = 0;
+        auto result_553 = this->peek_default(this->gen_03_outacc, 33, 0);
+        expr_357 = result_553[0];
+        number expr_358 = 0;
+        auto result_554 = this->peek_default(this->gen_03_outacc, 34, 0);
+        expr_358 = result_554[0];
+        number expr_359 = 0;
+        auto result_555 = this->peek_default(this->gen_03_outacc, 35, 0);
+        expr_359 = result_555[0];
+        number expr_360 = 0;
+        auto result_556 = this->peek_default(this->gen_03_outacc, 36, 0);
+        expr_360 = result_556[0];
+        number expr_361 = 0;
+        auto result_557 = this->peek_default(this->gen_03_outacc, 37, 0);
+        expr_361 = result_557[0];
+        number expr_362 = 0;
+        auto result_558 = this->peek_default(this->gen_03_outacc, 38, 0);
+        expr_362 = result_558[0];
+        number expr_363 = 0;
+        auto result_559 = this->peek_default(this->gen_03_outacc, 39, 0);
+        expr_363 = result_559[0];
+        number expr_364 = 0;
+        auto result_560 = this->peek_default(this->gen_03_outacc, 40, 0);
+        expr_364 = result_560[0];
+        number expr_365 = 0;
+        auto result_561 = this->peek_default(this->gen_03_outacc, 41, 0);
+        expr_365 = result_561[0];
+        number expr_366 = 0;
+        auto result_562 = this->peek_default(this->gen_03_outacc, 42, 0);
+        expr_366 = result_562[0];
+        number expr_367 = 0;
+        auto result_563 = this->peek_default(this->gen_03_outacc, 43, 0);
+        expr_367 = result_563[0];
+        number expr_368 = 0;
+        auto result_564 = this->peek_default(this->gen_03_outacc, 44, 0);
+        expr_368 = result_564[0];
+        number expr_369 = 0;
+        auto result_565 = this->peek_default(this->gen_03_outacc, 45, 0);
+        expr_369 = result_565[0];
+        number expr_370 = 0;
+        auto result_566 = this->peek_default(this->gen_03_outacc, 46, 0);
+        expr_370 = result_566[0];
+        number expr_371 = 0;
+        auto result_567 = this->peek_default(this->gen_03_outacc, 47, 0);
+        expr_371 = result_567[0];
+        number expr_372 = 0;
+        auto result_568 = this->peek_default(this->gen_03_outacc, 48, 0);
+        expr_372 = result_568[0];
+        number expr_373 = 0;
+        auto result_569 = this->peek_default(this->gen_03_outacc, 49, 0);
+        expr_373 = result_569[0];
+        number expr_374 = 0;
+        auto result_570 = this->peek_default(this->gen_03_outacc, 50, 0);
+        expr_374 = result_570[0];
+        number expr_375 = 0;
+        auto result_571 = this->peek_default(this->gen_03_outacc, 51, 0);
+        expr_375 = result_571[0];
+        number expr_376 = 0;
+        auto result_572 = this->peek_default(this->gen_03_outacc, 52, 0);
+        expr_376 = result_572[0];
+        number expr_377 = 0;
+        auto result_573 = this->peek_default(this->gen_03_outacc, 53, 0);
+        expr_377 = result_573[0];
+        number expr_378 = 0;
+        auto result_574 = this->peek_default(this->gen_03_outacc, 54, 0);
+        expr_378 = result_574[0];
+        number expr_379 = 0;
+        auto result_575 = this->peek_default(this->gen_03_outacc, 55, 0);
+        expr_379 = result_575[0];
+        number expr_380 = 0;
+        auto result_576 = this->peek_default(this->gen_03_outacc, 56, 0);
+        expr_380 = result_576[0];
+        number expr_381 = 0;
+        auto result_577 = this->peek_default(this->gen_03_outacc, 57, 0);
+        expr_381 = result_577[0];
+        number expr_382 = 0;
+        auto result_578 = this->peek_default(this->gen_03_outacc, 58, 0);
+        expr_382 = result_578[0];
+        number expr_383 = 0;
+        auto result_579 = this->peek_default(this->gen_03_outacc, 59, 0);
+        expr_383 = result_579[0];
+        number expr_384 = 0;
+        auto result_580 = this->peek_default(this->gen_03_outacc, 60, 0);
+        expr_384 = result_580[0];
+        number expr_385 = 0;
+        auto result_581 = this->peek_default(this->gen_03_outacc, 61, 0);
+        expr_385 = result_581[0];
+        number expr_386 = 0;
+        auto result_582 = this->peek_default(this->gen_03_outacc, 62, 0);
+        expr_386 = result_582[0];
+        number expr_387 = 0;
+        auto result_583 = this->peek_default(this->gen_03_outacc, 63, 0);
+        expr_387 = result_583[0];
+        out25[(Index)i0] = expr_348;
+        out50[(Index)i0] = expr_373;
+        out45[(Index)i0] = expr_368;
+        out42[(Index)i0] = expr_365;
+        out12[(Index)i0] = expr_335;
+        out55[(Index)i0] = expr_378;
+        out7[(Index)i0] = expr_330;
+        out14[(Index)i0] = expr_337;
+        out16[(Index)i0] = expr_339;
+        out10[(Index)i0] = expr_333;
+        out54[(Index)i0] = expr_377;
+        out46[(Index)i0] = expr_369;
+        out27[(Index)i0] = expr_350;
+        out29[(Index)i0] = expr_352;
+        out37[(Index)i0] = expr_360;
+        out36[(Index)i0] = expr_359;
+        out8[(Index)i0] = expr_331;
+        out9[(Index)i0] = expr_332;
+        out31[(Index)i0] = expr_354;
+        out49[(Index)i0] = expr_372;
+        out41[(Index)i0] = expr_364;
+        out19[(Index)i0] = expr_342;
+        out52[(Index)i0] = expr_375;
+        out61[(Index)i0] = expr_384;
+        out48[(Index)i0] = expr_371;
+        out35[(Index)i0] = expr_358;
+        out58[(Index)i0] = expr_381;
+        out43[(Index)i0] = expr_366;
+        out24[(Index)i0] = expr_347;
+        out53[(Index)i0] = expr_376;
+        out44[(Index)i0] = expr_367;
+        out51[(Index)i0] = expr_374;
+        out62[(Index)i0] = expr_385;
+        out15[(Index)i0] = expr_338;
+        out28[(Index)i0] = expr_351;
+        out6[(Index)i0] = expr_329;
+        out59[(Index)i0] = expr_382;
+        out56[(Index)i0] = expr_379;
+        number out64_584 = expr_387;
+        out13[(Index)i0] = expr_336;
+        out39[(Index)i0] = expr_362;
+        out20[(Index)i0] = expr_343;
+        out30[(Index)i0] = expr_353;
+        out63[(Index)i0] = expr_386;
+        out1[(Index)i0] = expr_324;
+        out60[(Index)i0] = expr_383;
+        out40[(Index)i0] = expr_363;
+        out23[(Index)i0] = expr_346;
+        out21[(Index)i0] = expr_344;
+        out47[(Index)i0] = expr_370;
+        out17[(Index)i0] = expr_340;
+        out4[(Index)i0] = expr_327;
+        out57[(Index)i0] = expr_380;
+        out11[(Index)i0] = expr_334;
+        out18[(Index)i0] = expr_341;
+        out34[(Index)i0] = expr_357;
+        out38[(Index)i0] = expr_361;
+        out3[(Index)i0] = expr_326;
+        out22[(Index)i0] = expr_345;
+        out5[(Index)i0] = expr_328;
+        out26[(Index)i0] = expr_349;
+        out32[(Index)i0] = expr_355;
+        out2[(Index)i0] = expr_325;
+        out33[(Index)i0] = expr_356;
     }
 
     this->gen_03_hord_value = __gen_03_hord_value;
@@ -164126,6 +165557,15 @@ void gen_03_perform(
     this->gen_03_palgo_value = __gen_03_palgo_value;
     this->gen_03_swfr_value = __gen_03_swfr_value;
     this->gen_03_pstm_value = __gen_03_pstm_value;
+    this->gen_03_phd_value = __gen_03_phd_value;
+    this->gen_03_hfn0_value = __gen_03_hfn0_value;
+    this->gen_03_hfn1_value = __gen_03_hfn1_value;
+    this->gen_03_hfn2_value = __gen_03_hfn2_value;
+    this->gen_03_hfn3_value = __gen_03_hfn3_value;
+    this->gen_03_hfs0_value = __gen_03_hfs0_value;
+    this->gen_03_hfs1_value = __gen_03_hfs1_value;
+    this->gen_03_hfs2_value = __gen_03_hfs2_value;
+    this->gen_03_hfs3_value = __gen_03_hfs3_value;
     this->gen_03_cfn0_value = __gen_03_cfn0_value;
     this->gen_03_cfn1_value = __gen_03_cfn1_value;
     this->gen_03_cfn2_value = __gen_03_cfn2_value;
@@ -165120,78 +166560,41 @@ void metertilde_03_perform(const SampleValue * input, Index n) {
     this->metertilde_03_currentInterval = __metertilde_03_currentInterval;
 }
 
-void snapshot_10_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_10_lastValue = this->snapshot_10_lastValue;
-    auto __snapshot_10_calc = this->snapshot_10_calc;
-    auto __snapshot_10_count = this->snapshot_10_count;
-    auto __snapshot_10_nextTime = this->snapshot_10_nextTime;
-    auto __snapshot_10_interval = this->snapshot_10_interval;
-    number timeInSamples = this->msToSamps(__snapshot_10_interval, this->sr);
+void snapshot_11_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_11_lastValue = this->snapshot_11_lastValue;
+    auto __snapshot_11_calc = this->snapshot_11_calc;
+    auto __snapshot_11_count = this->snapshot_11_count;
+    auto __snapshot_11_nextTime = this->snapshot_11_nextTime;
+    auto __snapshot_11_interval = this->snapshot_11_interval;
+    number timeInSamples = this->msToSamps(__snapshot_11_interval, this->sr);
 
-    if (__snapshot_10_interval > 0) {
+    if (__snapshot_11_interval > 0) {
         for (Index i = 0; i < n; i++) {
-            if (__snapshot_10_nextTime <= __snapshot_10_count + (SampleIndex)(i)) {
+            if (__snapshot_11_nextTime <= __snapshot_11_count + (SampleIndex)(i)) {
                 {
-                    __snapshot_10_calc = input_signal[(Index)i];
+                    __snapshot_11_calc = input_signal[(Index)i];
                 }
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
                     1646922831,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_10_calc
+                    __snapshot_11_calc
                 );;
 
-                __snapshot_10_calc = 0;
-                __snapshot_10_nextTime += timeInSamples;
+                __snapshot_11_calc = 0;
+                __snapshot_11_nextTime += timeInSamples;
             }
         }
 
-        __snapshot_10_count += this->vs;
+        __snapshot_11_count += this->vs;
     }
 
-    __snapshot_10_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_10_nextTime = __snapshot_10_nextTime;
-    this->snapshot_10_count = __snapshot_10_count;
-    this->snapshot_10_calc = __snapshot_10_calc;
-    this->snapshot_10_lastValue = __snapshot_10_lastValue;
-}
-
-void snapshot_03_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_03_lastValue = this->snapshot_03_lastValue;
-    auto __snapshot_03_calc = this->snapshot_03_calc;
-    auto __snapshot_03_count = this->snapshot_03_count;
-    auto __snapshot_03_nextTime = this->snapshot_03_nextTime;
-    auto __snapshot_03_interval = this->snapshot_03_interval;
-    number timeInSamples = this->msToSamps(__snapshot_03_interval, this->sr);
-
-    if (__snapshot_03_interval > 0) {
-        for (Index i = 0; i < n; i++) {
-            if (__snapshot_03_nextTime <= __snapshot_03_count + (SampleIndex)(i)) {
-                {
-                    __snapshot_03_calc = input_signal[(Index)i];
-                }
-
-                this->getEngine()->scheduleClockEventWithValue(
-                    this,
-                    1033938262,
-                    this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_03_calc
-                );;
-
-                __snapshot_03_calc = 0;
-                __snapshot_03_nextTime += timeInSamples;
-            }
-        }
-
-        __snapshot_03_count += this->vs;
-    }
-
-    __snapshot_03_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_03_nextTime = __snapshot_03_nextTime;
-    this->snapshot_03_count = __snapshot_03_count;
-    this->snapshot_03_calc = __snapshot_03_calc;
-    this->snapshot_03_lastValue = __snapshot_03_lastValue;
+    __snapshot_11_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_11_nextTime = __snapshot_11_nextTime;
+    this->snapshot_11_count = __snapshot_11_count;
+    this->snapshot_11_calc = __snapshot_11_calc;
+    this->snapshot_11_lastValue = __snapshot_11_lastValue;
 }
 
 void snapshot_04_perform(const SampleValue * input_signal, Index n) {
@@ -165211,7 +166614,7 @@ void snapshot_04_perform(const SampleValue * input_signal, Index n) {
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
-                    -1245190316,
+                    1033938262,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
                     __snapshot_04_calc
                 );;
@@ -165231,14 +166634,51 @@ void snapshot_04_perform(const SampleValue * input_signal, Index n) {
     this->snapshot_04_lastValue = __snapshot_04_lastValue;
 }
 
-void p_25_perform(SampleValue * out1, SampleValue * out2, Index n) {
+void snapshot_05_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_05_lastValue = this->snapshot_05_lastValue;
+    auto __snapshot_05_calc = this->snapshot_05_calc;
+    auto __snapshot_05_count = this->snapshot_05_count;
+    auto __snapshot_05_nextTime = this->snapshot_05_nextTime;
+    auto __snapshot_05_interval = this->snapshot_05_interval;
+    number timeInSamples = this->msToSamps(__snapshot_05_interval, this->sr);
+
+    if (__snapshot_05_interval > 0) {
+        for (Index i = 0; i < n; i++) {
+            if (__snapshot_05_nextTime <= __snapshot_05_count + (SampleIndex)(i)) {
+                {
+                    __snapshot_05_calc = input_signal[(Index)i];
+                }
+
+                this->getEngine()->scheduleClockEventWithValue(
+                    this,
+                    -1245190316,
+                    this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
+                    __snapshot_05_calc
+                );;
+
+                __snapshot_05_calc = 0;
+                __snapshot_05_nextTime += timeInSamples;
+            }
+        }
+
+        __snapshot_05_count += this->vs;
+    }
+
+    __snapshot_05_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_05_nextTime = __snapshot_05_nextTime;
+    this->snapshot_05_count = __snapshot_05_count;
+    this->snapshot_05_calc = __snapshot_05_calc;
+    this->snapshot_05_lastValue = __snapshot_05_lastValue;
+}
+
+void p_26_perform(SampleValue * out1, SampleValue * out2, Index n) {
     SampleArray<2> outs = {out1, out2};
 
     for (number chan = 0; chan < 2; chan++)
         zeroSignal(outs[(Index)chan], n);
 
     for (Index i = 0; i < 1; i++)
-        this->p_25[(Index)i]->process(nullptr, 0, outs, 2, n);
+        this->p_26[(Index)i]->process(nullptr, 0, outs, 2, n);
 }
 
 void stackprotect_perform(Index n) {
@@ -165534,6 +166974,150 @@ void gen_03_cfs3_reset() {
 
 void gen_03_cfs3_init() {
     this->gen_03_cfs3_value = 1;
+}
+
+number gen_03_phd_getvalue() {
+    return this->gen_03_phd_value;
+}
+
+void gen_03_phd_setvalue(number val) {
+    this->gen_03_phd_value = val;
+}
+
+void gen_03_phd_reset() {
+    this->gen_03_phd_value = 0;
+}
+
+void gen_03_phd_init() {
+    this->gen_03_phd_value = 0;
+}
+
+number gen_03_hfn0_getvalue() {
+    return this->gen_03_hfn0_value;
+}
+
+void gen_03_hfn0_setvalue(number val) {
+    this->gen_03_hfn0_value = val;
+}
+
+void gen_03_hfn0_reset() {
+    this->gen_03_hfn0_value = 0;
+}
+
+void gen_03_hfn0_init() {
+    this->gen_03_hfn0_value = 1;
+}
+
+number gen_03_hfn1_getvalue() {
+    return this->gen_03_hfn1_value;
+}
+
+void gen_03_hfn1_setvalue(number val) {
+    this->gen_03_hfn1_value = val;
+}
+
+void gen_03_hfn1_reset() {
+    this->gen_03_hfn1_value = 0;
+}
+
+void gen_03_hfn1_init() {
+    this->gen_03_hfn1_value = 1;
+}
+
+number gen_03_hfn2_getvalue() {
+    return this->gen_03_hfn2_value;
+}
+
+void gen_03_hfn2_setvalue(number val) {
+    this->gen_03_hfn2_value = val;
+}
+
+void gen_03_hfn2_reset() {
+    this->gen_03_hfn2_value = 0;
+}
+
+void gen_03_hfn2_init() {
+    this->gen_03_hfn2_value = 1;
+}
+
+number gen_03_hfn3_getvalue() {
+    return this->gen_03_hfn3_value;
+}
+
+void gen_03_hfn3_setvalue(number val) {
+    this->gen_03_hfn3_value = val;
+}
+
+void gen_03_hfn3_reset() {
+    this->gen_03_hfn3_value = 0;
+}
+
+void gen_03_hfn3_init() {
+    this->gen_03_hfn3_value = 1;
+}
+
+number gen_03_hfs0_getvalue() {
+    return this->gen_03_hfs0_value;
+}
+
+void gen_03_hfs0_setvalue(number val) {
+    this->gen_03_hfs0_value = val;
+}
+
+void gen_03_hfs0_reset() {
+    this->gen_03_hfs0_value = 0;
+}
+
+void gen_03_hfs0_init() {
+    this->gen_03_hfs0_value = 1;
+}
+
+number gen_03_hfs1_getvalue() {
+    return this->gen_03_hfs1_value;
+}
+
+void gen_03_hfs1_setvalue(number val) {
+    this->gen_03_hfs1_value = val;
+}
+
+void gen_03_hfs1_reset() {
+    this->gen_03_hfs1_value = 0;
+}
+
+void gen_03_hfs1_init() {
+    this->gen_03_hfs1_value = 1;
+}
+
+number gen_03_hfs2_getvalue() {
+    return this->gen_03_hfs2_value;
+}
+
+void gen_03_hfs2_setvalue(number val) {
+    this->gen_03_hfs2_value = val;
+}
+
+void gen_03_hfs2_reset() {
+    this->gen_03_hfs2_value = 0;
+}
+
+void gen_03_hfs2_init() {
+    this->gen_03_hfs2_value = 1;
+}
+
+number gen_03_hfs3_getvalue() {
+    return this->gen_03_hfs3_value;
+}
+
+void gen_03_hfs3_setvalue(number val) {
+    this->gen_03_hfs3_value = val;
+}
+
+void gen_03_hfs3_reset() {
+    this->gen_03_hfs3_value = 0;
+}
+
+void gen_03_hfs3_init() {
+    this->gen_03_hfs3_value = 1;
 }
 
 number gen_04_prevDeg_getvalue() {
@@ -165904,12 +167488,12 @@ void gen_05_cnt_init() {
     this->gen_05_cnt_value = 0;
 }
 
-number p_16_calcActiveVoices() {
+number p_17_calcActiveVoices() {
     {
         number activeVoices = 0;
 
         for (Index i = 0; i < 1; i++) {
-            if ((bool)(!(bool)(this->p_16[(Index)i]->getIsMuted())))
+            if ((bool)(!(bool)(this->p_17[(Index)i]->getIsMuted())))
                 activeVoices++;
         }
 
@@ -165917,28 +167501,28 @@ number p_16_calcActiveVoices() {
     }
 }
 
-void ip_12_init() {
-    this->ip_12_lastValue = this->ip_12_value;
+void ip_13_init() {
+    this->ip_13_lastValue = this->ip_13_value;
 }
 
-void ip_12_dspsetup(bool force) {
-    if ((bool)(this->ip_12_setupDone) && (bool)(!(bool)(force)))
+void ip_13_dspsetup(bool force) {
+    if ((bool)(this->ip_13_setupDone) && (bool)(!(bool)(force)))
         return;
 
-    this->ip_12_lastIndex = 0;
-    this->ip_12_setupDone = true;
+    this->ip_13_lastIndex = 0;
+    this->ip_13_setupDone = true;
 }
 
 void change_05_init() {
     this->change_05_prev = this->change_05_input;
 }
 
-number p_21_calcActiveVoices() {
+number p_22_calcActiveVoices() {
     {
         number activeVoices = 0;
 
         for (Index i = 0; i < 1; i++) {
-            if ((bool)(!(bool)(this->p_21[(Index)i]->getIsMuted())))
+            if ((bool)(!(bool)(this->p_22[(Index)i]->getIsMuted())))
                 activeVoices++;
         }
 
@@ -166213,12 +167797,12 @@ void param_299_setPresetValue(PatcherStateInterface& preset) {
     this->param_299_value_set(preset["value"]);
 }
 
-number p_24_calcActiveVoices() {
+number p_25_calcActiveVoices() {
     {
         number activeVoices = 0;
 
         for (Index i = 0; i < 1; i++) {
-            if ((bool)(!(bool)(this->p_24[(Index)i]->getIsMuted())))
+            if ((bool)(!(bool)(this->p_25[(Index)i]->getIsMuted())))
                 activeVoices++;
         }
 
@@ -166373,12 +167957,12 @@ void param_300_setPresetValue(PatcherStateInterface& preset) {
     this->param_300_value_set(preset["value"]);
 }
 
-number p_25_calcActiveVoices() {
+number p_26_calcActiveVoices() {
     {
         number activeVoices = 0;
 
         for (Index i = 0; i < 1; i++) {
-            if ((bool)(!(bool)(this->p_25[(Index)i]->getIsMuted())))
+            if ((bool)(!(bool)(this->p_26[(Index)i]->getIsMuted())))
                 activeVoices++;
         }
 
@@ -167333,6 +168917,7 @@ void assign_defaults()
 {
     p_09_target = 0;
     p_10_target = 0;
+    p_11_target = 0;
     gen_03_in1 = 0;
     gen_03_in2 = 0;
     gen_03_in3 = 0;
@@ -167356,7 +168941,7 @@ void assign_defaults()
     gen_03_driftdeg = 0;
     gen_03_stmode = 0;
     gen_03_sphmode = 0;
-    p_11_target = 0;
+    p_12_target = 0;
     gen_04_in1 = 0;
     gen_04_in2 = 0;
     gen_04_in3 = 0;
@@ -167407,60 +168992,58 @@ void assign_defaults()
     gen_04_rndon = 0;
     gen_04_sweepmode = 0;
     gen_04_tilt = 0;
-    p_12_target = 0;
-    receive_09_output_number = 0;
     p_13_target = 0;
+    receive_10_output_number = 0;
     p_14_target = 0;
     p_15_target = 0;
+    p_16_target = 0;
     gen_05_in1 = 0;
     gen_05_in2 = 0;
     gen_05_in3 = 0;
-    p_16_target = 0;
-    receive_10_output_number = 0;
     p_17_target = 0;
-    snapshot_03_interval = 100;
-    snapshot_03_out = 0;
-    ip_12_value = 1;
-    ip_12_impulse = 0;
+    receive_11_output_number = 0;
     p_18_target = 0;
+    snapshot_04_interval = 100;
+    snapshot_04_out = 0;
+    ip_13_value = 1;
+    ip_13_impulse = 0;
     p_19_target = 0;
     p_20_target = 0;
+    p_21_target = 0;
     change_05_input = 1;
     change_05_out = 0;
-    send_06_input_number = 0;
-    snapshot_04_interval = 10;
-    snapshot_04_out = 0;
-    p_21_target = 0;
+    send_07_input_number = 0;
+    snapshot_05_interval = 10;
+    snapshot_05_out = 0;
+    p_22_target = 0;
     numbertilde_01_input_number = 0;
     numbertilde_01_ramp = 0;
-    p_22_target = 0;
+    p_23_target = 0;
     numbertilde_02_input_number = 0;
     numbertilde_02_ramp = 0;
-    p_23_target = 0;
+    p_24_target = 0;
     numbertilde_03_input_number = 0;
     numbertilde_03_ramp = 0;
-    send_07_input_number = 0;
+    send_08_input_number = 0;
     param_299_value = 1;
-    p_24_target = 0;
+    p_25_target = 0;
     numbertilde_04_input_number = 0;
     numbertilde_04_ramp = 0;
     numbertilde_05_input_number = 0;
     numbertilde_05_ramp = 0;
-    send_08_input_number = 0;
+    send_09_input_number = 0;
     param_300_value = 5;
-    p_25_target = 0;
+    p_26_target = 0;
     change_06_input = 0;
     change_06_out = 0;
-    snapshot_05_interval = 100;
-    snapshot_05_out = 0;
+    snapshot_06_interval = 100;
+    snapshot_06_out = 0;
     pak_03_in1 = 0;
     pak_03_in2 = 0;
     pak_03_in3 = 0;
     pak_03_in4 = 0;
     pak_03_in5 = 0;
     pak_03_in6 = 0;
-    snapshot_06_interval = 60;
-    snapshot_06_out = 0;
     snapshot_07_interval = 60;
     snapshot_07_out = 0;
     snapshot_08_interval = 60;
@@ -167469,7 +169052,9 @@ void assign_defaults()
     snapshot_09_out = 0;
     snapshot_10_interval = 60;
     snapshot_10_out = 0;
-    receive_11_output_number = 0;
+    snapshot_11_interval = 60;
+    snapshot_11_out = 0;
+    receive_12_output_number = 0;
     gen_03_param_renderer_algo_value = 1;
     gen_03_param_renderer_spkAtk_value = 5;
     gen_03_param_renderer_spread_value = 0;
@@ -167703,6 +169288,15 @@ void assign_defaults()
     gen_03_cfs1_value = 0;
     gen_03_cfs2_value = 0;
     gen_03_cfs3_value = 0;
+    gen_03_phd_value = 0;
+    gen_03_hfn0_value = 0;
+    gen_03_hfn1_value = 0;
+    gen_03_hfn2_value = 0;
+    gen_03_hfn3_value = 0;
+    gen_03_hfs0_value = 0;
+    gen_03_hfs1_value = 0;
+    gen_03_hfs2_value = 0;
+    gen_03_hfs3_value = 0;
     gen_04_prevDeg_value = 0;
     gen_04_prevEl_value = 0;
     gen_04_primed_value = 0;
@@ -167726,19 +169320,19 @@ void assign_defaults()
     gen_05_cA_value = 0;
     gen_05_cB_value = 0;
     gen_05_cnt_value = 0;
-    snapshot_03_calc = 0;
-    snapshot_03_nextTime = 0;
-    snapshot_03_count = 0;
-    snapshot_03_lastValue = 0;
-    ip_12_lastIndex = 0;
-    ip_12_lastValue = 0;
-    ip_12_resetCount = 0;
-    ip_12_sigbuf = nullptr;
-    ip_12_setupDone = false;
     snapshot_04_calc = 0;
     snapshot_04_nextTime = 0;
     snapshot_04_count = 0;
     snapshot_04_lastValue = 0;
+    ip_13_lastIndex = 0;
+    ip_13_lastValue = 0;
+    ip_13_resetCount = 0;
+    ip_13_sigbuf = nullptr;
+    ip_13_setupDone = false;
+    snapshot_05_calc = 0;
+    snapshot_05_nextTime = 0;
+    snapshot_05_count = 0;
+    snapshot_05_lastValue = 0;
     numbertilde_01_currentInterval = 0;
     numbertilde_01_currentIntervalInSamples = 0;
     numbertilde_01_lastValue = 0;
@@ -167812,10 +169406,6 @@ void assign_defaults()
     numbertilde_05_smooth_increment = 0;
     numbertilde_05_setupDone = false;
     param_300_lastValue = 0;
-    snapshot_05_calc = 0;
-    snapshot_05_nextTime = 0;
-    snapshot_05_count = 0;
-    snapshot_05_lastValue = 0;
     snapshot_06_calc = 0;
     snapshot_06_nextTime = 0;
     snapshot_06_count = 0;
@@ -167836,6 +169426,10 @@ void assign_defaults()
     snapshot_10_nextTime = 0;
     snapshot_10_count = 0;
     snapshot_10_lastValue = 0;
+    snapshot_11_calc = 0;
+    snapshot_11_nextTime = 0;
+    snapshot_11_count = 0;
+    snapshot_11_lastValue = 0;
     gen_03_param_renderer_algo_lastValue = 0;
     gen_03_param_renderer_spkAtk_lastValue = 0;
     gen_03_param_renderer_spread_lastValue = 0;
@@ -167915,6 +169509,7 @@ void assign_defaults()
 
     number p_09_target;
     number p_10_target;
+    number p_11_target;
     number gen_03_in1;
     number gen_03_in2;
     number gen_03_in3;
@@ -167938,7 +169533,7 @@ void assign_defaults()
     number gen_03_driftdeg;
     number gen_03_stmode;
     number gen_03_sphmode;
-    number p_11_target;
+    number p_12_target;
     number gen_04_in1;
     number gen_04_in2;
     number gen_04_in3;
@@ -167989,65 +169584,63 @@ void assign_defaults()
     number gen_04_rndon;
     number gen_04_sweepmode;
     number gen_04_tilt;
-    number p_12_target;
-    number receive_09_output_number;
-    list receive_09_output_list;
     number p_13_target;
+    number receive_10_output_number;
+    list receive_10_output_list;
     number p_14_target;
     number p_15_target;
+    number p_16_target;
     number gen_05_in1;
     number gen_05_in2;
     number gen_05_in3;
-    number p_16_target;
-    number receive_10_output_number;
-    list receive_10_output_list;
     number p_17_target;
-    number snapshot_03_interval;
-    number snapshot_03_out;
-    number ip_12_value;
-    number ip_12_impulse;
+    number receive_11_output_number;
+    list receive_11_output_list;
     number p_18_target;
-    number p_19_target;
-    number p_20_target;
-    number change_05_input;
-    number change_05_out;
-    number send_06_input_number;
-    list send_06_input_list;
     number snapshot_04_interval;
     number snapshot_04_out;
+    number ip_13_value;
+    number ip_13_impulse;
+    number p_19_target;
+    number p_20_target;
     number p_21_target;
-    number numbertilde_01_input_number;
-    number numbertilde_01_ramp;
-    number p_22_target;
-    number numbertilde_02_input_number;
-    number numbertilde_02_ramp;
-    number p_23_target;
-    number numbertilde_03_input_number;
-    number numbertilde_03_ramp;
+    number change_05_input;
+    number change_05_out;
     number send_07_input_number;
     list send_07_input_list;
-    number param_299_value;
+    number snapshot_05_interval;
+    number snapshot_05_out;
+    number p_22_target;
+    number numbertilde_01_input_number;
+    number numbertilde_01_ramp;
+    number p_23_target;
+    number numbertilde_02_input_number;
+    number numbertilde_02_ramp;
     number p_24_target;
+    number numbertilde_03_input_number;
+    number numbertilde_03_ramp;
+    number send_08_input_number;
+    list send_08_input_list;
+    number param_299_value;
+    number p_25_target;
     number numbertilde_04_input_number;
     number numbertilde_04_ramp;
     number numbertilde_05_input_number;
     number numbertilde_05_ramp;
-    number send_08_input_number;
-    list send_08_input_list;
+    number send_09_input_number;
+    list send_09_input_list;
     number param_300_value;
-    number p_25_target;
+    number p_26_target;
     number change_06_input;
     number change_06_out;
-    number snapshot_05_interval;
-    number snapshot_05_out;
+    number snapshot_06_interval;
+    number snapshot_06_out;
     number pak_03_in1;
     number pak_03_in2;
     number pak_03_in3;
     number pak_03_in4;
     number pak_03_in5;
     number pak_03_in6;
-    number snapshot_06_interval;
-    number snapshot_06_out;
     number snapshot_07_interval;
     number snapshot_07_out;
     number snapshot_08_interval;
@@ -168056,8 +169649,10 @@ void assign_defaults()
     number snapshot_09_out;
     number snapshot_10_interval;
     number snapshot_10_out;
-    number receive_11_output_number;
-    list receive_11_output_list;
+    number snapshot_11_interval;
+    number snapshot_11_out;
+    number receive_12_output_number;
+    list receive_12_output_list;
     number gen_03_param_renderer_algo_value;
     number gen_03_param_renderer_spkAtk_value;
     number gen_03_param_renderer_spread_value;
@@ -168137,12 +169732,16 @@ void assign_defaults()
     Float32BufferRef gen_03_hoa_deg;
     Float32BufferRef gen_03_hoa_q;
     Float32BufferRef gen_03_spk_meta;
+    Float32BufferRef gen_03_subflag;
     Float64BufferRef gen_03_gains;
     Float64BufferRef gen_03_gdir;
     Float64BufferRef gen_03_gains_sm;
     Float64BufferRef gen_03_outacc;
     Float64BufferRef gen_03_encY;
     Float64BufferRef gen_03_atrail;
+    Float64BufferRef gen_03_adep;
+    Float64BufferRef gen_03_eprev;
+    Float64BufferRef gen_03_hmw;
     Float64BufferRef gen_03_encT;
     Float64BufferRef gen_03_gsh;
     Float64BufferRef gen_03_pdir;
@@ -168171,6 +169770,15 @@ void assign_defaults()
     number gen_03_cfs1_value;
     number gen_03_cfs2_value;
     number gen_03_cfs3_value;
+    number gen_03_phd_value;
+    number gen_03_hfn0_value;
+    number gen_03_hfn1_value;
+    number gen_03_hfn2_value;
+    number gen_03_hfn3_value;
+    number gen_03_hfs0_value;
+    number gen_03_hfs1_value;
+    number gen_03_hfs2_value;
+    number gen_03_hfs3_value;
     Float32BufferRef gen_04_diffusori;
     Float32BufferRef gen_04_active_idx;
     Float32BufferRef gen_04_subset_meta;
@@ -168202,20 +169810,20 @@ void assign_defaults()
     number gen_05_cA_value;
     number gen_05_cB_value;
     number gen_05_cnt_value;
-    number snapshot_03_calc;
-    number snapshot_03_nextTime;
-    SampleIndex snapshot_03_count;
-    number snapshot_03_lastValue;
-    SampleIndex ip_12_lastIndex;
-    number ip_12_lastValue;
-    SampleIndex ip_12_resetCount;
-    signal ip_12_sigbuf;
-    bool ip_12_setupDone;
-    number change_05_prev;
     number snapshot_04_calc;
     number snapshot_04_nextTime;
     SampleIndex snapshot_04_count;
     number snapshot_04_lastValue;
+    SampleIndex ip_13_lastIndex;
+    number ip_13_lastValue;
+    SampleIndex ip_13_resetCount;
+    signal ip_13_sigbuf;
+    bool ip_13_setupDone;
+    number change_05_prev;
+    number snapshot_05_calc;
+    number snapshot_05_nextTime;
+    SampleIndex snapshot_05_count;
+    number snapshot_05_lastValue;
     SampleIndex numbertilde_01_currentInterval;
     SampleIndex numbertilde_01_currentIntervalInSamples;
     number numbertilde_01_lastValue;
@@ -168290,10 +169898,6 @@ void assign_defaults()
     bool numbertilde_05_setupDone;
     number param_300_lastValue;
     number change_06_prev;
-    number snapshot_05_calc;
-    number snapshot_05_nextTime;
-    SampleIndex snapshot_05_count;
-    number snapshot_05_lastValue;
     number snapshot_06_calc;
     number snapshot_06_nextTime;
     SampleIndex snapshot_06_count;
@@ -168314,6 +169918,10 @@ void assign_defaults()
     number snapshot_10_nextTime;
     SampleIndex snapshot_10_count;
     number snapshot_10_lastValue;
+    number snapshot_11_calc;
+    number snapshot_11_nextTime;
+    SampleIndex snapshot_11_count;
+    number snapshot_11_lastValue;
     number gen_03_param_renderer_algo_lastValue;
     number gen_03_param_renderer_spkAtk_lastValue;
     number gen_03_param_renderer_spread_lastValue;
@@ -168384,6 +169992,7 @@ void assign_defaults()
     number globaltransport_bbuBase;
     bool globaltransport_setupDone;
     number stackprotect_count;
+    DataRef subflag;
     DataRef tri_idx;
     DataRef tri_inv;
     DataRef pair_idx;
@@ -168400,6 +170009,9 @@ void assign_defaults()
     DataRef outacc;
     DataRef encY;
     DataRef atrail;
+    DataRef adep;
+    DataRef eprev;
+    DataRef hmw;
     DataRef encT;
     DataRef gsh;
     DataRef pdir;
@@ -168425,23 +170037,24 @@ void assign_defaults()
     Index isMuted;
     indexlist paramInitIndices;
     indexlist paramInitOrder;
-    RNBOSubpatcher_59* p_09;
-    RNBOSubpatcher_60* p_10;
-    RNBOSubpatcher_61* p_11;
-    RNBOSubpatcher_62* p_12;
-    RNBOSubpatcher_63* p_13;
-    RNBOSubpatcher_64* p_14;
-    RNBOSubpatcher_65* p_15;
-    RNBOSubpatcher_66* p_16[1];
-    RNBOSubpatcher_67* p_17;
-    RNBOSubpatcher_68* p_18;
-    RNBOSubpatcher_69* p_19;
-    RNBOSubpatcher_70* p_20;
-    RNBOSubpatcher_71* p_21[1];
-    RNBOSubpatcher_72* p_22;
-    RNBOSubpatcher_73* p_23;
-    RNBOSubpatcher_74* p_24[1];
-    RNBOSubpatcher_75* p_25[1];
+    RNBOSubpatcher_61* p_09;
+    RNBOSubpatcher_62* p_10;
+    RNBOSubpatcher_63* p_11;
+    RNBOSubpatcher_64* p_12;
+    RNBOSubpatcher_65* p_13;
+    RNBOSubpatcher_66* p_14;
+    RNBOSubpatcher_67* p_15;
+    RNBOSubpatcher_68* p_16;
+    RNBOSubpatcher_69* p_17[1];
+    RNBOSubpatcher_70* p_18;
+    RNBOSubpatcher_71* p_19;
+    RNBOSubpatcher_72* p_20;
+    RNBOSubpatcher_73* p_21;
+    RNBOSubpatcher_74* p_22[1];
+    RNBOSubpatcher_75* p_23;
+    RNBOSubpatcher_76* p_24;
+    RNBOSubpatcher_77* p_25[1];
+    RNBOSubpatcher_78* p_26[1];
 
 };
 

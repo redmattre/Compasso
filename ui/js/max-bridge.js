@@ -73,12 +73,12 @@
 
     /* Sessione (vedi session.js): quello che il ponte ricorda per conto
        suo — se si sta suonando, la memoria dei pannelli dei paradigmi non
-       a schermo, l'uscita ambisonica e l'ordine corrente. */
+       a schermo e l'uscita ambisonica. L'ordine ambisonico non c'e':
+       si ricalcola da Max Order e Spread, che sono gia' salvati altrove. */
     getSession() {
       return {
         playing:    playing,
         uscitaAmbi: uscitaAmbi,
-        hoaordCorr: hoaordCorr,
         pannelli:   JSON.parse(JSON.stringify(memoriaPannelli)),
       };
     },
@@ -90,13 +90,6 @@
       }
       pannelloCorrente = paradigmaCorrente();
       if (s.uscitaAmbi) uscitaAmbi = s.uscitaAmbi;
-      if (typeof s.hoaordCorr === 'number') hoaordCorr = s.hoaordCorr;
-      /* L'ordine ambisonico lo scrive "chi e' stato mosso per ultimo" fra
-         Spread e Order. Appena ripristinati nessuno dei due e' stato mosso:
-         dichiaro i valori attuali come gia' visti, altrimenti al primo giro
-         lo Spread si crederebbe appena toccato e riscriverebbe l'ordine. */
-      prevSpread = (window.SpreadAPI && window.SpreadAPI.getValue) ? num(window.SpreadAPI.getValue(), 0) : null;
-      prevOrdine = rng('au-order');
       playing = !!s.playing;
       const btn = document.getElementById('transport-toggle');
       if (btn) btn.dataset.state = playing ? 'playing' : 'paused';
@@ -194,6 +187,24 @@
     pushAll();
   }
 
+  /* In uscita ambiX il sub non esiste: le 64 uscite sono i canali
+     ambisonici, e il motore lo chiude da solo (lo fa il patcher RNBO, non
+     l'interfaccia). Qui si BLOCCANO soltanto i due controlli, perche' non
+     sembri che facciano qualcosa: il livello nell'intestazione e Sub Channel
+     nelle impostazioni diventano grigi e non si possono toccare. I valori
+     restano quelli che erano, e continuano ad andare al motore come sempre.
+     Il grigio e il blocco del mouse li fa components.css su `sub-bloccato`;
+     il campo delle impostazioni viene anche disabilitato, per la tastiera. */
+  function bloccaSub(si) {
+    if (si !== subBloccato) {
+      subBloccato = si;
+      document.documentElement.classList.toggle('sub-bloccato', si);
+    }
+    // il campo esiste solo a pannello Audio aperto, e viene ricreato ogni volta
+    const can = document.getElementById('au-sub-chan');
+    if (can && can.disabled !== si) can.disabled = si;
+  }
+
   /* =======================================================================
      3. TRANSPORT — via l'animazione finta, play accende il paradigma
      ======================================================================= */
@@ -268,8 +279,9 @@
        in play   -> Max comanda la UI (serve il ritorno, vedi sotto)
      ======================================================================= */
   let uscitaAmbi = 'decoder';      // decoder (AllRAD) | bformat (ambiX)
-  let hoaordCorr = 7;              // ordine ambisonico corrente
-  let prevSpread = null, prevOrdine = null;   // per capire chi e' stato mosso
+  let hoaordCorr = 7;              // ordine ambisonico mandato al motore (lo ricalcola pushAll)
+  let spatCorr = null;             // algoritmo corrente: 'vbap' | 'ambisonics' | 'direct'
+  let subBloccato = null;          // i controlli del sub sono bloccati? (vedi bloccaSub)
   const EPS = 0.0005;
   let lastA = -1, lastH = -1, raf = null;
 
@@ -304,6 +316,7 @@
     /* --- sempre validi: intestazione e algoritmo --- */
     const spat = (document.querySelector('#spat-menu .spat-choice.active') || {}).dataset;
     const spatKey = spat ? spat.spat : null;
+    spatCorr = spatKey;
     if (spatKey === 'vbap' || spatKey === 'direct') {
       MaxBridge.send('renderer/algo', 1);
     } else if (spatKey === 'ambisonics') {
@@ -328,25 +341,24 @@
        omni, cioe' la sfocatura massima. Quindi lo stesso cursore pilota
        `hoaord`, che e' gia' un float rampato, da intero a 0.
 
-       Lo Spread copre tutta la scala: 0 -> ordine 7, 100 -> ordine 0.
-       Su `hoaord` scrive anche `au-order` nel pannello Audio: sono due
-       controlli sulla stessa destinazione, e se li mandassi tutti e due a
-       ogni frame si sovrascriverebbero a vicenda. Mando quindi solo
-       quello che e' stato MOSSO; l'altro resta dov'e' finche' non lo
-       tocchi. */
+       Max Order, nel pannello Audio, e' il tetto in uscita ambiX: un
+       intero. Lo Spread scende da li' a 0 in modo continuo: 0 -> Max
+       Order, 100 -> ordine 0. Con Max Order 3 lo Spread copre quindi da 3
+       a 0. Col decoder interno il tetto e' sempre 7. L'ordine mandato e'
+       sempre calcolato da questi due valori, e non c'e' piu' niente da
+       ricordare su chi dei due e' stato mosso per ultimo. */
     const sprd = (window.SpreadAPI && window.SpreadAPI.getValue)
       ? num(window.SpreadAPI.getValue(), 0) : 0;            // 0..100
     MaxBridge.send('renderer/spread', sprd * 0.9);          // 0..100 -> 0..90 gradi (MDAP)
 
-    const ordUI = rng('au-order');                          // null se il pannello non c'e'
-    if (spatKey === 'ambisonics') {
-      if (sprd !== prevSpread)            hoaordCorr = 7 * (1 - sprd / 100);
-      else if (ordUI !== null && ordUI !== prevOrdine) hoaordCorr = ordUI;
-    } else if (ordUI !== null) {
-      hoaordCorr = ordUI;                 // in VBAP l'ordine non lo sfoca nessuno
-    }
-    prevSpread = sprd;
-    if (ordUI !== null) prevOrdine = ordUI;
+    const ordUI = rng('au-order');                          // null solo se manca app.js
+    /* Max Order vale per l'uscita ambiX, dove deve combaciare con chi c'e'
+       dopo. Col decoder interno il tetto e' sempre 7: non c'e' niente a
+       valle a cui adeguarsi, e l'ordine piu' alto e' il piu' preciso. */
+    const ordMax = (uscitaAmbi === 'bformat' && ordUI !== null)
+      ? Math.max(0, Math.min(7, Math.round(ordUI))) : 7;
+    // in VBAP l'ordine non lo sfoca nessuno: resta al tetto
+    hoaordCorr = spatKey === 'ambisonics' ? ordMax * (1 - sprd / 100) : ordMax;
     MaxBridge.send('renderer/hoaord', hoaordCorr);
 
     /* --- velocita': lo stesso doppio slider pilota generatori diversi --- */
@@ -408,6 +420,8 @@
     if (window.SubAPI && window.SubAPI.getGain) {
       MaxBridge.send('sub/sub_send', window.SubAPI.getGain());
     }
+
+    bloccaSub(spatKey === 'ambisonics' && uscitaAmbi === 'bformat');
 
     /* --- scalespeed: il moltiplicatore accanto al nome nel transport.
            E' un parametro globale di rnbo~, senza prefisso. --- */
@@ -804,11 +818,6 @@
         VIZ.flipDur = (typeof gapms === 'number' && gapms > 1) ? gapms : msTrasf;
         VIZ.flips++;              // quanti travasi ho visto: serve a capire
         VIZ.ultimoDur = VIZ.flipDur;
-        /* La scia NON si azzera al travaso: nell'audio non c'e' nessuna
-           interruzione, la voce vecchia decade dov'e' mentre la nuova
-           parte, quindi il suono e' nei due posti insieme. La coda deve
-           attraversare, collegando il punto di partenza a quello di
-           arrivo. */
       }
       if (typeof gapms === 'number') VIZ.gapms = gapms;
       VIZ.azA = azA;  VIZ.elA = elA;
@@ -922,38 +931,29 @@
       g.setAttribute('pointer-events', 'none');
       svg.appendChild(g);
     }
-    /* La sfocatura dello Spread si applica al GRUPPO, una volta, e non a
-       ogni pallino e a ogni tratto della coda: e' un filtro SVG vero (vedi
-       #globo-blur in index.html), e ogni elemento filtrato costa una
-       passata fuori schermo. Con centocinquanta tratti di coda sarebbero
-       centocinquanta passate a fotogramma; cosi' sono una per strato. */
-    // letta dallo stile scritto da app.js sulla radice: nessun ricalcolo di stile
-    const filtro = document.documentElement.style.getPropertyValue('--spread-filter').trim();
-    const vuole = (filtro && filtro !== 'none') ? 'url(#globo-blur)' : null;
-    if (vuole) { if (g.getAttribute('filter') !== vuole) g.setAttribute('filter', vuole); }
-    else if (g.hasAttribute('filter')) g.removeAttribute('filter');
-    /* NIENTE riordino qui: ci sono due strati, la scia e i punti, e
+    /* NIENTE riordino qui: ci sono due strati, l'impronta e i punti, e
        rimetterli in fondo a turno li farebbe scambiare di posto a ogni
        frame. Quando la vista si ridisegna azzerando innerHTML spariscono
-       entrambi e vengono ricreati nell'ordine giusto, scia prima e punti
-       dopo, quindi i punti restano sopra. */
+       entrambi e vengono ricreati nell'ordine giusto, impronta prima e
+       punti dopo, quindi i punti restano sopra. */
     return g;
   }
 
-  function pallino(g, i, x, y, opacita, raggio) {
+  function pallino(g, i, x, y, opacita, raggio, colore) {
     let c = g.childNodes[i];
     if (!c) {
       c = document.createElementNS(NS, 'circle');
-      c.setAttribute('fill', '#0F0E0D');
-      /* Lo Spread sfoca e ingrossa il punto: in app.js (initSpreadSelect)
-         vengono scritte --spread-blur e --spread-scale sulla radice, e
-         components.css le applica a .position-dot. Nascondendo il pallino
-         nativo l'effetto si era perso: qui me lo riprendo riusando le
-         stesse variabili, senza toccare il CSS. */
-      c.style.transform = 'scale(var(--spread-scale, 1))';
-      c.style.transformBox = 'fill-box';
-      c.style.transformOrigin = 'center';
       g.appendChild(c);
+    }
+    /* Nero pieno di norma. Con un colore suo (la maniglia dello stereo)
+       prende anche un filo bianco attorno, cosi' si stacca sia dalla carta
+       sia dal nero di un'impronta o di un pallino che ha sotto. */
+    const tinta = colore || '#0F0E0D';
+    if (c.__tinta !== tinta) {
+      c.__tinta = tinta;
+      c.setAttribute('fill', tinta);
+      if (colore) { c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '0.9'); }
+      else { c.removeAttribute('stroke'); c.removeAttribute('stroke-width'); }
     }
     c.setAttribute('r', (raggio || 4.5).toFixed(2));
     c.setAttribute('cx', x.toFixed(2));
@@ -969,257 +969,187 @@
     return { x: 100 + r * Math.sin(a), y: 100 - r * Math.cos(a) };
   };
 
-  /* La scia come TRATTO continuo che si assottiglia, non come collana di
-     pallini: segmenti consecutivi che condividono gli estremi, con
-     linecap tondo, larghezza e opacita' crescenti verso la testa. Un
-     salto grosso (travaso) spezza il tratto invece di tirare una corda
-     dritta attraverso il cerchio. */
-  function segmento(g, i, x1, y1, x2, y2, op, larg) {
-    let l = g.childNodes[i];
-    if (!l) {
-      l = document.createElementNS(NS, 'line');
-      l.setAttribute('stroke', '#0F0E0D');
-      l.setAttribute('stroke-linecap', 'round');
-      g.appendChild(l);
-    }
-    l.setAttribute('x1', x1.toFixed(2)); l.setAttribute('y1', y1.toFixed(2));
-    l.setAttribute('x2', x2.toFixed(2)); l.setAttribute('y2', y2.toFixed(2));
-    l.setAttribute('stroke-width', larg.toFixed(2));
-    l.setAttribute('opacity', String(op));
-    l.style.display = '';
-  }
-
-  /* Nessun taglio sui salti: il tratto che collega i due punti di un
-     travaso E' l'informazione, non un artefatto. Durante il trasferimento
-     il suono sta davvero in tutti e due i posti. */
-
   /** Differenza fra due azimut per la via breve, in -180..180. */
   function dAz(a, b) { let d = b - a; return d - Math.round(d / 360) * 360; }
 
-  /* --- La coda seguiva le CORDE, non il cerchio -------------------------
-     I campioni arrivano dal patcher ogni 60 ms (cinque snapshot~ 60), e
-     la coda univa due campioni consecutivi con un segmento dritto. A
-     rotazione veloce fra un campione e l'altro ci sono decine di gradi, e
-     una corda che taglia dentro al cerchio non e' la strada che
-     l'oggetto ha fatto: da qui i poligoni. Irregolari per giunta, perche'
-     i 60 ms del patcher battono contro i 16 della coda e i vertici
-     cadono a distanze diverse.
-
-     La via d'uscita non e' campionare piu' fitto — non si puo', piu'
-     spesso di cosi' il dato non arriva — ma RICOSTRUIRE il percorso fra
-     due campioni, che e' noto: azimut ed elevazione si interpolano, e i
-     punti intermedi cadono esattamente sul cerchio. Il passo si adatta
-     a quanto e' larga la coda, con un tetto ai segmenti disegnati, cosi'
-     a oggetto lento non cambia niente e a oggetto veloce non esplode il
-     numero di nodi SVG.
-
-     Un travaso resta una corda: li' l'oggetto non ha percorso niente, e'
-     saltato, e il segmento dritto e' proprio l'informazione da dare. */
-  const SCIA_PASSO_MIN = 3;    // gradi per segmento, quando c'e' spazio
-  const SCIA_SEG_MAX   = 150;  // tetto ai segmenti disegnati, per vista
-
-  function disegnaScia(svg, verso, opBase, rBase) {
-    const g = strato(svg, svg.id === 'nav-circle' ? 'viz-scia' : 'viz-scia-iso');
-    if (!g) return;
-    /* i punti memorizzati, piu' quello dove sta il pallino adesso */
-    const u0 = scia.length ? scia[scia.length - 1] : null;
-    const pts = (sciaTesta && u0 && (u0.az !== sciaTesta.az || u0.el !== sciaTesta.el))
-      ? scia.concat([sciaTesta]) : scia;
-    const n = pts.length;
-
-    /* Quanto arco copre la coda: decide la finezza. A coda corta si va di
-       3 gradi; a coda lunghissima (giri su giri) il passo si allarga da
-       solo per restare dentro al tetto. */
-    let arco = 0;
-    for (let i = 1; i < n; i++) {
-      if (pts[i].salto) continue;
-      arco += Math.max(Math.abs(dAz(pts[i - 1].az, pts[i].az)),
-                       Math.abs(pts[i].el - pts[i - 1].el));
-    }
-    const passo = Math.max(SCIA_PASSO_MIN, arco / SCIA_SEG_MAX);
-
-    let k = 0;
-    for (let i = 1; i < n; i++) {
-      const s0 = pts[i - 1], s1 = pts[i];
-      const p0 = (i - 1) / (n - 1 || 1), p1 = i / (n - 1 || 1);   // 1 = la testa
-      const dz = s1.salto ? 0 : dAz(s0.az, s1.az);
-      const de = s1.salto ? 0 : s1.el - s0.el;
-      const sub = s1.salto ? 1
-        : Math.max(1, Math.ceil(Math.max(Math.abs(dz), Math.abs(de)) / passo));
-      let a = verso(s0);
-      for (let j = 1; j <= sub; j++) {
-        const t = j / sub;
-        const c0 = s1.salto ? verso(s1)
-          : verso({ az: s0.az + dz * t, el: s0.el + de * t });
-        if (a && c0) {
-          let c = c0;
-          /* Quando l'oggetto sta fermo (aleatorio fra due sorteggi, punto
-             parcheggiato) i campioni coincidono e il segmento ha lunghezza
-             zero: con il capo tondo DOVREBBE rendere come punto, ma non
-             tutti i motori lo fanno, ed e' il motivo per cui la scia a
-             volte si vedeva e a volte no. Un epsilon lo rende sempre. */
-          if (Math.hypot(c.x - a.x, c.y - a.y) < 0.01) c = { x: a.x + 0.01, y: a.y };
-          const peso = p0 + (p1 - p0) * t;
-          /* Con SOLO_SCIA la testa deve arrivare a piena opacita', perche'
-             e' lei l'oggetto; l'esponente concentra la sfumatura sulla
-             coda invece di spalmarla su tutta la lunghezza. */
-          const opP = SOLO_SCIA ? Math.pow(peso, 2) : peso * 0.55;
-          segmento(g, k++, a.x, a.y, c.x, c.y,
-                   opBase * opP, rBase * 2 * (0.2 + 0.8 * peso));
-        }
-        a = c0;
-      }
-    }
-    for (let i = k; i < g.childNodes.length; i++) g.childNodes[i].style.display = 'none';
+  /* Le due viste come proiezioni: dove finiscono il centro e i tre assi
+     (x = destra, y = fronte, z = alto). La pianta e' fissa; la 3D ruota,
+     quindi si chiede alla vista stessa dove manda tre punti e da li' si
+     ricava tutto, senza rifare qui i suoi conti. */
+  const VISTA_PIATTA = { ox: 100, oy: 100, xx: 80, xy: 0, yx: 0, yy: -80, zx: 0, zy: 0 };
+  function vistaIso(API) {
+    const R0 = API.floorRadius ? API.floorRadius() : 1;
+    const o = API.worldToScreen(0, 0, 0);
+    const x = API.worldToScreen(90, 0, R0), y = API.worldToScreen(0, 0, R0), z = API.worldToScreen(0, 90, R0);
+    return { ox: o.x, oy: o.y, xx: x.x - o.x, xy: x.y - o.y,
+             yx: y.x - o.x, yy: y.y - o.y, zx: z.x - o.x, zy: z.y - o.y };
   }
 
-  let sciaOp = 1, sciaR = 4.5;
-  function disegnaExtra(punti) {
-    const svgP = document.getElementById('nav-circle');
-    if (svgP) disegnaScia(svgP, s => puntoPiatto(s.az, s.el), sciaOp, sciaR);
-    const piatto = strato(svgP, 'viz-extra');
-    if (piatto) {
-      punti.forEach((p, i) => { const q = puntoPiatto(p.az, p.el); pallino(piatto, i, q.x, q.y, p.op, p.r); });
-      for (let i = punti.length; i < piatto.childNodes.length; i++) piatto.childNodes[i].style.display = 'none';
-    }
+  /* Un fotogramma: prima l'impronta, poi (se accesi) i pallini sopra.
+     Si disegna solo nella vista che si vede: l'altra e' nascosta, e quando
+     torna a schermo si ridisegna da sola al primo fotogramma. */
+  function disegnaExtra(sorgenti, punti) {
+    const IMPRONTA = window.GloboFootprint;
+    const ora = adesso();
+    if (IMPRONTA) IMPRONTA.aggiorna(sorgenti, decaySec(), ora);
+
     const API = window.CircleIsoAPI;
-    if (API && API.isActive && API.isActive() && API.worldToScreen) {
-      const svg = document.getElementById('nav-circle-iso');
-      const R0 = API.floorRadius ? API.floorRadius() : 1;
-      if (svg) disegnaScia(svg, s => API.worldToScreen(s.az, s.el, R0), sciaOp, sciaR);
-      const iso = strato(svg, 'viz-extra-iso');
-      if (iso) {
-        const R = R0;
-        punti.forEach((p, i) => { const q = API.worldToScreen(p.az, p.el, R); pallino(iso, i, q.x, q.y, p.op, p.r); });
-        for (let i = punti.length; i < iso.childNodes.length; i++) iso.childNodes[i].style.display = 'none';
-      }
+    const in3D = !!(API && API.isActive && API.isActive() && API.worldToScreen);
+    const svg = document.getElementById(in3D ? 'nav-circle-iso' : 'nav-circle');
+    if (!svg) return;
+    if (IMPRONTA) {
+      IMPRONTA.disegna(strato(svg, in3D ? 'viz-impronta-iso' : 'viz-impronta'),
+                       in3D ? vistaIso(API) : VISTA_PIATTA, soloEmisfero(), ora);
     }
+    const g = strato(svg, in3D ? 'viz-extra-iso' : 'viz-extra');
+    const R0 = in3D && API.floorRadius ? API.floorRadius() : 1;
+    punti.forEach((p, i) => {
+      const q = in3D ? API.worldToScreen(p.az, p.el, R0) : puntoPiatto(p.az, p.el);
+      pallino(g, i, q.x, q.y, p.op, p.r, p.colore);
+    });
+    for (let i = punti.length; i < g.childNodes.length; i++) g.childNodes[i].style.display = 'none';
   }
 
   /* =======================================================================
-     LA SCIA (speaker decay)
-     Le casse non si spengono di colpo quando la sorgente se ne va: ci
-     mettono spkDecay. La coda mostra quello, quindi la costruisco con le
-     posizioni DAVVERO passate dell'oggetto, campionate nel tempo, non con
-     una catena di pallini che si inseguono: quelli starebbero dove la
-     sorgente non e' mai stata.
-     Il campionamento e' uno ogni decay/N, cosi' la coda copre esattamente
-     la finestra del decay con N punti, qualunque sia la durata.
+     L'IMPRONTA (spread + decay)
+     Niente piu' coda e niente piu' sfocatura: la sorgente e' una macchia
+     larga quanto lo spread, che lascia un alone lungo quanto il decay.
+     La geometria e il disegno stanno in footprint.js; qui si decide solo
+     COSA mostrare: dove sono le sorgenti e quanto sono larghe.
      ======================================================================= */
-  /* SOLO_SCIA = true: niente pallino pieno, c'e' solo la coda e la sua
-     testa fa da oggetto. Piu' pulito, ma la coda esiste solo se l'oggetto
-     si muove: quando sta fermo (aleatorio fra due sorteggi, punto
-     parcheggiato, decay a zero) il pallino torna, altrimenti sparirebbe.
-     In stereo restano i due laterali piccoli, che la coda da sola non
-     saprebbe dire. Mettilo a false per tornare a coda + pallini. */
-  const SOLO_SCIA = false;
-
-  /* 96 campioni, non piu' 64. Ora che si registra solo quando la
-     posizione CAMBIA (vedi aggiornaScia) un campione vale 60 ms invece di
-     16, quindi 64 bastavano appena per un secondo di coda: con il decay
-     portato a 5 secondi la coda sarebbe rimasta corta un quinto di quello
-     che doveva rappresentare. 96 coprono i 5 secondi pieni. */
-  const SCIA_MAX = 96;     // campioni tenuti in memoria
-  const SCIA_MS  = 16;     // non piu' spesso di cosi', anche se il dato arrivasse
-  let scia = [];           // [{az, el, t, salto}] dal piu' vecchio al piu' recente
-  let sciaT = 0;
-  /* Quale delle due voci stava guidando all'ultimo campione. Serve solo a
-     riconoscere il travaso: li' l'oggetto non ha percorso la strada fra i
-     due punti, e' saltato, quindi quel tratto non va ricostruito come arco
-     ma lasciato dritto (vedi disegnaScia). */
-  let sciaVoce = null;
-  /* Dove sta il pallino in questo fotogramma. La coda memorizza un punto
-     ogni tanto, ma si disegna fino a QUI: senza, fra l'ultimo punto
-     memorizzato e il pallino resterebbe un buco che si apre e si chiude. */
-  let sciaTesta = null;
-
   const decaySec = () => (window.SpreadAPI && window.SpreadAPI.getDecay)
     ? num(window.SpreadAPI.getDecay(), 0) : 0;
 
-  function aggiornaScia(p, voce) {
-    const dec = decaySec();
-    if (dec <= 0.02) { scia.length = 0; sciaVoce = null; sciaTesta = null; return; }  // decay a zero: niente coda
-    const ora = adesso();
-    /* Si registra solo quando la posizione e' DAVVERO cambiata. Il dato
-       dal patcher arriva ogni 60 ms e nel frattempo resta fermo, quindi
-       senza questo controllo su quattro campioni tre erano copie esatte
-       del precedente: riempivano la memoria con niente, accorciavano la
-       coda, e sullo stesso punto si sovrapponevano quattro tratti di
-       spessore diverso, perche' la sfumatura va per indice. Ora ogni
-       campione e' un dato vero e il percorso fra due campioni lo
-       ricostruisce disegnaScia. */
-    /* Ora che il pallino si muove a ogni fotogramma la posizione cambia
-       sempre: il passo fra due punti memorizzati lo decide il tempo, e
-       si allarga con il decay perche' i punti a disposizione coprano
-       tutta la finestra (5 secondi in 96 punti = uno ogni 54 ms). */
-    const passoMs = Math.max(SCIA_MS, dec * 1000 / (SCIA_MAX - 4));
-    sciaTesta = { az: p.az, el: p.el, t: ora, salto: sciaVoce !== null && voce !== sciaVoce };
-    const u = scia.length ? scia[scia.length - 1] : null;
-    if (sciaTesta.salto) sciaT = -1e9;                 // un travaso si registra subito
-    if (ora - sciaT >= passoMs && (!u || u.az !== p.az || u.el !== p.el)) {
-      sciaT = ora;
-      scia.push({ az: p.az, el: p.el, t: ora,
-                  salto: sciaVoce !== null && voce !== sciaVoce });
-      sciaVoce = voce;
-      if (scia.length > SCIA_MAX) scia.shift();
+  /* Quanto e' larga l'impronta, in gradi di raggio sulla sfera.
+     VBAP: sono i gradi dello spread (MDAP), gli stessi mandati al motore.
+     Ambisonic: lo spread li' e' l'ordine. La larghezza del lobo a un dato
+     ordine e' una STIMA (la formula del max-rE, 137.9/(N+1.51)): a ordine
+     7 sono 16 gradi, a ordine 1 sono 55. Sotto l'ordine 1 si allarga fino
+     a 180, cioe' tutta la sfera: a ordine 0 resta solo il canale omni. */
+  function larghezza() {
+    if (spatCorr === 'ambisonics') {
+      const N = Math.max(0, Math.min(7, hoaordCorr));
+      return N >= 1 ? 137.9 / (N + 1.51) : 55 + (1 - N) * 125;
     }
-    // via i campioni piu' vecchi della finestra del decay
-    const limite = ora - dec * 1000;
-    while (scia.length && scia[0].t < limite) scia.shift();
+    const s = (window.SpreadAPI && window.SpreadAPI.getValue) ? num(window.SpreadAPI.getValue(), 0) : 0;
+    return s * 0.9;
+  }
+  /* Lo spread come lo vede chi guarda, 0..100: il cursore, in tutti e due
+     gli algoritmi. In ambisonic 0 vuol dire "al Max Order", qualunque sia. */
+  function spreadPercento() {
+    return (window.SpreadAPI && window.SpreadAPI.getValue) ? num(window.SpreadAPI.getValue(), 0) : 0;
+  }
+  /* Il pallino pieno. Di norma c'e' solo a spread basso: pieno a 0, poi
+     svanisce e resta l'impronta (`solidoFinoA` in footprint.js). Se in
+     footprint.js `pallino` e' true c'e' sempre; in ambisonic sparisce
+     comunque fra ordine 1 e ordine 0, dove non c'e' una direzione. */
+  function opacitaPallino(sempre) {
+    if (!sempre) return window.GloboFootprint ? window.GloboFootprint.nucleo(spreadPercento()) : 1;
+    return spatCorr === 'ambisonics' ? Math.max(0, Math.min(1, hoaordCorr)) : 1;
+  }
+
+  /* In VBAP, quando la sorgente sta sull'equatore il renderer usa il
+     calcolo a due dimensioni: lo spread allarga il suono solo lungo
+     l'anello, non verso l'alto. L'impronta deve dire la stessa cosa: un
+     arco sull'equatore e non una calotta. La soglia e' quella del codebox
+     del renderer (`e_thr = 5` gradi, `use2d = abs(el) < e_thr`): se cambia
+     la', va cambiata qui. In ambisonic non succede mai: e' sempre sferico. */
+  const VBAP_2D_GRADI = 5;
+  const sulPiano = el => spatCorr !== 'ambisonics' && Math.abs(el) < VBAP_2D_GRADI;
+
+  /* Sotto l'orizzonte si disegna solo se qualche zona e' in modalita'
+     sfera; altrimenti l'impronta viene tagliata all'orizzonte. */
+  function soloEmisfero() {
+    const cs = window.CircleState;
+    if (!cs || !cs.arcs) return true;
+    return !cs.arcs.some(a => a.left !== a.right && a.heightMode === 'sphere');
   }
 
   function mostraViz() {
+    const IMPRONTA = window.GloboFootprint;
+    const sempre = !IMPRONTA || IMPRONTA.regolazioni.pallino;   // pallino a ogni spread
+    const opP = opacitaPallino(sempre);
+    const R_PALLINO = IMPRONTA ? IMPRONTA.regolazioni.pallinoMinimo : 4.5;
+    /* La maniglia: il pallino piccolo e grigio che segna il punto da
+       prendere. In stereo, dove i punti sono due, c'e' sempre. In mono
+       compare man mano che il pallino nero svanisce (`quanto` = 1 - opP):
+       a spread 0 non c'e', perche' li' il punto da prendere e' il pallino
+       nero stesso; quando resta solo l'impronta c'e' lei.
+       Va messa per ULTIMA fra i pallini, cosi' resta sopra. */
+    const maniglia = (p, k, quanto) => {
+      const r = IMPRONTA ? +IMPRONTA.regolazioni.manigliaRaggio || 0 : 0;
+      if (r > 0 && quanto > 0.01)
+        punti.push({ az: p.az, el: p.el, op: quanto, r: r * k, colore: IMPRONTA.regolazioni.manigliaColore });
+    };
+    const manigliaMono = !IMPRONTA || IMPRONTA.regolazioni.manigliaMono !== false;
+    const th = larghezza();
+    const sorgenti = [];        // per l'impronta: [{ id, az, el, th, k }]
+    const punti = [];           // i pallini pieni
+
     if (!motore()) {
-      scia.length = 0; sciaVoce = null; sciaTesta = null;
+      /* Comanda la mano: la sorgente e' dove l'ha messa l'interfaccia. In
+         stereo i punti resi sono due anche qui, e l'impronta li mostra. */
       tracciaA.viva = false; tracciaB.viva = false;
-      disegnaExtra([]); nativo(true); return;
+      const cs = window.CircleState, CA = window.CircleAPI;
+      if (cs && cs.module !== 'diretto' && CA && CA.positionAzEl) {
+        const p = CA.positionAzEl();
+        const c2 = coppia(p.az, p.el);
+        c2.forEach((c, i) => {
+          sorgenti.push({ id: 'mano' + i, az: c.az, el: c.el, th: th, k: 1, piano: sulPiano(c.el) });
+          /* un pallino per ogni punto reso, sopra la sua impronta. Con
+             `pallino: true` invece resta quello nativo dell'interfaccia. */
+          if (!sempre && opP > 0.01) punti.push({ az: c.az, el: c.el, op: opP, r: R_PALLINO });
+        });
+        if (!sempre) {
+          if (c2.length > 1) maniglia(p, 1, 1);
+          else if (manigliaMono) maniglia(p, 1, 1 - opP);
+        }
+      }
+      nativo(sempre ? opP : 0);
+      disegnaExtra(sorgenti, punti);
+      return;
     }
 
     /* Le due voci, ognuna nel punto in cui si trova in QUESTO fotogramma
        lungo la strada fra il penultimo dato e l'ultimo (vedi "il movimento
-       fra un dato e l'altro", sopra). A regime la viva sta a scala 1 e
-       l'altra a 0, quindi la voce parcheggiata non si vede. */
+       fra un dato e l'altro", sopra). A regime la viva sta a 1 e l'altra a
+       0, quindi la voce parcheggiata non si vede. */
     const vivaA = VIZ.toggle < 0.5;
     const oraViz = adesso();
     const A = dove(tracciaA, oraViz);
     const B = dove(tracciaB, oraViz);
 
-    /* Il travaso si vede come RIMPICCIOLIMENTO, non come dissolvenza: la
-       voce che se ne va si stringe fino a sparire, quella nuova cresce da
-       zero. Molto piu' pulito di due fantasmi semitrasparenti. L'opacita'
-       resta piena per entrambe. */
+    /* Il travaso: la voce che se ne va cala fino a sparire, quella nuova
+       cresce da zero. Nell'impronta `k` e' quanto la voce e' presente:
+       calando si stringe e schiarisce; dove stava resta l'alone, perche'
+       le casse ci mettono tutto il decay a spegnersi. */
     let q = (adesso() - VIZ.flipT) / Math.max(1, VIZ.flipDur);
     if (!(q >= 0)) q = 1;
     if (q > 1) q = 1;
-    const kViva = q, kAltra = 1 - q;     // fattori di SCALA, non di opacita'
+    const kViva = q, kAltra = 1 - q;
 
-    /* La coda segue il centro della sorgente viva, e si disegna per
-       prima cosi' finisce sotto ai punti veri. */
-    aggiornaScia(vivaA ? A : B, vivaA);
-    sciaOp = 1; sciaR = 4.5 * kViva;
-    const punti = [];
     /* In stereo i punti resi sono due, ma il CENTRO della coppia e' dove
-       sta davvero la sorgente: lo disegno piu' grande e pieno, e i due
-       laterali piu' piccoli e sbiaditi, cosi' si legge subito chi e' cosa.
-       In mono c'e' solo il punto, con la misura di sempre. */
+       sta davvero la sorgente: il pallino del centro e' piu' grande e
+       pieno, i due laterali piu' piccoli e sbiaditi. L'impronta invece e'
+       una per canale, perche' e' li' che il suono esce davvero. */
     const R_CENTRO = 5.5, R_LATO = 3, OP_LATO = 0.5;
-    // `k` e' il fattore di scala del travaso: 1 = a pieno, 0 = sparita
-    // con SOLO_SCIA il centro lo fa la testa della coda, tranne quando la
-    // coda non c'e' (oggetto fermo o decay a zero): li' serve il pallino
-    const codaViva = SOLO_SCIA && scia.length > 2;
-    const metti = (p, k, conCoda) => {
-      if (k <= 0.02) return;             // sotto questa scala non si vede piu'
+    const metti = (p, k, voce) => {
+      if (k <= 0.02) return;             // sotto questa presenza non si vede piu'
       const c = coppia(p.az, p.el);
-      if (c.length < 2) {
-        if (!conCoda) punti.push({ az: c[0].az, el: c[0].el, op: 1, r: 4.5 * k });
+      c.forEach((x, i) => sorgenti.push({ id: voce + i, az: x.az, el: x.el, th: th, k: k, piano: sulPiano(x.el) }));
+      if (!sempre) {
+        // un pallino per ogni punto reso; nel travaso si stringe con la voce
+        if (opP > 0.01) c.forEach(x => punti.push({ az: x.az, el: x.el, op: opP, r: R_PALLINO * k }));
+        if (c.length > 1) maniglia(p, k, 1);
+        else if (manigliaMono) maniglia(p, k, 1 - opP);
         return;
       }
-      if (!conCoda) punti.push({ az: p.az, el: p.el, op: 1, r: R_CENTRO * k });
-      c.forEach(x => punti.push({ az: x.az, el: x.el, op: OP_LATO, r: R_LATO * k }));
+      if (c.length < 2) { punti.push({ az: c[0].az, el: c[0].el, op: opP, r: 4.5 * k }); return; }
+      punti.push({ az: p.az, el: p.el, op: opP, r: R_CENTRO * k });
+      c.forEach(x => punti.push({ az: x.az, el: x.el, op: OP_LATO * opP, r: R_LATO * k }));
     };
-    metti(vivaA ? A : B, kViva, codaViva);
-    // la voce che se ne va non ha coda propria: si stringe e basta
-    metti(vivaA ? B : A, kAltra, false);
+    metti(vivaA ? A : B, kViva,  vivaA ? 'A' : 'B');
+    metti(vivaA ? B : A, kAltra, vivaA ? 'B' : 'A');
 
     /* Gli slider delle testine seguono l'oggetto. Li muovo con
        scrubSoundObject, che sposta anche il pallino nativo: ma quello e'
@@ -1243,20 +1173,24 @@
       }
     }
 
-    nativo(false);          // il pallino dell'interfaccia si toglie di mezzo
-    disegnaExtra(punti);
+    nativo(0);              // il pallino dell'interfaccia si toglie di mezzo
+    disegnaExtra(sorgenti, punti);
   }
 
-  /** Il pallino nativo dell'interfaccia: lo nascondo mentre comanda il
-      motore, perche' quello passa per la mappatura sugli archi e per
-      l'easing della testina, e non sta ai gradi veri. */
-  function nativo(visibile) {
-    ['nav-circle', 'nav-circle-iso'].forEach(id => {
-      const svg = document.getElementById(id);
-      const d = svg && svg.querySelector('.position-dot');
-      if (d) d.setAttribute('opacity', visibile ? '1' : '0');
-    });
+  /** Il pallino nativo dell'interfaccia (.position-dot). Mentre comanda il
+      motore va nascosto: passa per la mappatura sugli archi e per l'easing
+      della testina, e non sta ai gradi veri. Va nascosto anche quando il
+      pallino e' spento del tutto. Non lo si cerca nel disegno a ogni
+      fotogramma (le viste lo ricreano di continuo): si scrive una variabile
+      sulla radice, e components.css la applica. */
+  let nativoOp = null;
+  function nativo(opacita) {
+    const v = String(Math.round(opacita * 100) / 100);
+    if (v === nativoOp) return;
+    nativoOp = v;
+    document.documentElement.style.setProperty('--pallino-op', v);
   }
+
 
   /* =======================================================================
      7. AVVIO
@@ -1278,6 +1212,8 @@
     // quello che e' "global" ha l'ultima parola su quello che era salvato qui
     if (window.GloboGroups) window.GloboGroups.avvia();
     applicaStato(ripreso);
+    // solo adesso, a stato iniziale mandato: vedi `pronta` in groups.js
+    if (window.GloboGroups && window.GloboGroups.pronta) window.GloboGroups.pronta();
     if (!raf) raf = requestAnimationFrame(tick);
     console.log('[max-bridge] attivo' + (inMax ? ' (dentro Max)' : ' (fuori da Max: non manda niente)'));
   }

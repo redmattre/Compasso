@@ -7183,6 +7183,11 @@
   "transportUsed": true,
   "externalDataRefs": [
     {
+      "id": "subflag",
+      "type": "Float32Buffer",
+      "tag": "buffer~"
+    },
+    {
       "id": "tri_idx",
       "type": "Float32Buffer",
       "tag": "buffer~"

@@ -1,0 +1,59 @@
+# Pubblica il manuale su GitHub Pages: https://redmattre.github.io/smov2/
+#
+# Parte da solo quando su main cambia qualcosa del manuale (docs/, mkdocs.yml,
+# docs-tools/), oppure a mano dal bottone "Run workflow" nella scheda Actions.
+#
+# UNA VOLTA SOLA, prima del primo giro: sul sito di GitHub, nel repository,
+# Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: docs
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'docs/**'
+      - 'docs-tools/**'
+      - 'mkdocs.yml'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# una pubblicazione alla volta; se ne arriva una nuova mentre l'altra gira,
+# quella in corso finisce
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Strumenti
+        run: pip install -r docs-tools/requirements.txt
+      # --strict: un link rotto o una pagina fuori dal menu fermano la build,
+      # invece di finire online
+      - name: Costruisci il sito
+        run: mkdocs build --strict
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pubblica
+        id: deployment
+        uses: actions/deploy-pages@v4

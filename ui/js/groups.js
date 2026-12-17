@@ -74,6 +74,14 @@
     if (!m || m.state === undefined) return;
 
     var ponte = window.MaxBridge;
+    /* E' gia' cosi' (succede a ogni apertura della finestra, quando il
+       plugin riconsegna i gruppi che la pagina ha gia' letto): non c'e'
+       niente da riscrivere ne' da ridisegnare. */
+    if (JSON.stringify(m.state) === fotografa(nome)) {
+      if (ponte && ponte.seed && m.params) ponte.seed(m.params);
+      ultimo[nome] = fotografa(nome);
+      return;
+    }
     // niente verso il motore mentre l'interfaccia cambia: i valori li ha
     // gia' scritti il plugin, direttamente
     if (ponte && ponte.hold) ponte.hold(true);
@@ -120,6 +128,19 @@
     setInterval(controlla, OGNI_MS);
   }
 
+  /** La pagina ha finito di partire (lo chiama max-bridge.js, DOPO aver
+      mandato al motore il suo stato iniziale): si chiede al plugin di
+      riconsegnare i gruppi condivisi. Un'istanza appena aggiunta al
+      progetto li riceve dalle altre pochi istanti dopo essere nata, cioe'
+      mentre la sua pagina si sta ancora caricando: senza questa domanda
+      resterebbe con l'impianto di default finche' qualcuno non ne modifica
+      uno. L'ordine conta: se la domanda partisse prima dello stato
+      iniziale, quello arriverebbe dopo la risposta e la sovrascriverebbe
+      nel motore. */
+  function pronta() {
+    if (host && host.pronta) host.pronta();
+  }
+
   /** L'interruttore global / stray di una scheda e' stato toccato. */
   function gsCambiato(scheda, valore) {
     if (!host) return;
@@ -132,5 +153,5 @@
     });
   }
 
-  window.GloboGroups = { avvia: avvia, riparti: riparti, gsCambiato: gsCambiato };
+  window.GloboGroups = { avvia: avvia, riparti: riparti, gsCambiato: gsCambiato, pronta: pronta };
 })();

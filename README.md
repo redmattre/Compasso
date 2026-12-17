@@ -39,6 +39,30 @@ contrassegno di "scaricato da internet":
 xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Globo.vst3
 ```
 
+## Il manuale
+
+Il manuale per chi usa il plugin (in inglese e in italiano) è pubblicato su
+GitHub Pages: <https://redmattre.github.io/smov2/>.
+
+- Le pagine sono file Markdown in `docs/en/` e `docs/it/`, con gli stessi nomi;
+  le immagini in `docs/assets/`. Il menu e le traduzioni dei suoi titoli sono
+  in `mkdocs.yml`.
+- **Il nome del prodotto** si cambia in un punto solo: `extra` in `mkdocs.yml`
+  (`product`, e `plugin` per il nome nella DAW). Nelle pagine compaiono come
+  `{{ product }}` e `{{ plugin }}`.
+- Si pubblica da solo a ogni push su `main` che tocca il manuale
+  (`.github/workflows/docs.yml`). La prima volta va attivato su GitHub:
+  *Settings → Pages → Build and deployment → Source: GitHub Actions*.
+- Per vederlo sul proprio computer mentre lo si modifica:
+
+  ```
+  pip install -r docs-tools/requirements.txt
+  mkdocs serve
+  ```
+
+  poi <http://127.0.0.1:8000>. Un link o un'ancora rotti fermano la
+  pubblicazione: `mkdocs build --strict` li trova prima.
+
 ## Compilare sul proprio computer
 
 ### Cosa serve, una volta sola
@@ -286,6 +310,51 @@ Chi apre la finestra di dialogo dipende da dove gira l'interfaccia:
 Il codice è in `ui/js/rig.js` (`parseLayout`, `loadLayout`, `buildLayout`,
 `saveLayout`).
 
+## L'impronta: come si vedono spread e decay
+
+Sul cerchio la sorgente non è un pallino ma un'**impronta**: la porzione di
+sfera che il suono occupa.
+
+- **Spread** è quanto è larga. In VBAP sono i gradi dello spread, gli stessi
+  mandati al motore. In ambisonic lo spread è l'ordine: più basso l'ordine,
+  più larga l'impronta, fino a tutta la sfera a ordine 0 (resta solo il
+  canale omni, quindi nessuna direzione). La larghezza in ambisonic è una
+  stima, non un dato del motore.
+- **Decay** è quanto resta dopo che la sorgente è passata: un alone che si
+  stringe e si spegne. Se la sorgente salta da un punto a un altro, l'alone
+  vecchio muore dov'è; fra i due punti non viene disegnato niente.
+- A spread 0 la sorgente è un pallino nero pieno, con dietro il suo alone.
+  Salendo con lo spread il pallino svanisce e resta l'impronta.
+- In stereo le impronte sono due, una per canale, e un pallino grigio più
+  piccolo segna il punto da prendere e trascinare. In mono lo stesso pallino
+  grigio compare man mano che quello nero svanisce.
+- In VBAP, quando la sorgente è sull'equatore (meno di 5° di elevazione) il
+  renderer lavora a due dimensioni e lo spread allarga il suono solo lungo
+  l'anello: l'impronta diventa un arco sull'equatore invece di una calotta.
+  La soglia è `VBAP_2D_GRADI` in `ui/js/max-bridge.js` e deve restare uguale
+  a `e_thr` nel codebox del renderer. In ambisonic l'impronta è sempre una
+  calotta.
+
+Il disegno è lo stesso nella vista piatta e in quella 3D: la forma si
+calcola una volta sola sulla sfera e ogni vista la proietta a modo suo.
+
+Per cambiarne l'aspetto a mano si tocca solo il blocco `REGOLAZIONI` in cima
+a `ui/js/footprint.js`:
+
+| Voce | Cosa fa |
+| --- | --- |
+| `pallino` | `true` tiene il pallino nero pieno a qualunque spread (e in stereo aggiunge centro e laterali) |
+| `manigliaRaggio`, `manigliaColore` | il pallino grigio che segna il punto da prendere (raggio 0 = niente) |
+| `manigliaMono` | `false` toglie la maniglia in mono, dove compare quando il pallino nero svanisce |
+| `solidoFinoA` | fino a che spread (in %) si vede il pallino pieno: a 0 è nero, poi svanisce e resta l'impronta |
+| `opacita` | quanto è scura ogni fascia, dall'esterna all'interna, per un'impronta larga |
+| `centroStretto` | quanto è scuro il centro quando l'impronta è al minimo |
+| `pallinoMinimo` | sotto questa grandezza l'impronta non scende mai |
+| `curva` | quanto in fretta si spegne l'alone a parità di decay |
+
+Dove sono le sorgenti e quanto sono larghe lo decide `mostraViz` in
+`ui/js/max-bridge.js`; `footprint.js` disegna e basta.
+
 ## Chiudere e riaprire la finestra del plugin
 
 La finestra di un plugin viene distrutta quando la chiudi e ricostruita
@@ -347,8 +416,7 @@ cambio di porta.
   `description.json` e la sottocartella `rnbo/`.
 - **CMake dice che trova due file .cpp.** Hai esportato due volte con nomi
   diversi: cancella quello vecchio.
-- **Il blur non si vede, o un effetto grafico funziona nel browser e non nel
-  plugin.** Su Mac la finestra del plugin usa il motore di Safari, non
+- **Un effetto grafico funziona nel browser e non nel plugin.** Su Mac la finestra del plugin usa il motore di Safari, non
   quello di Chrome: va provato lì.
 
 ## Limiti noti
@@ -358,9 +426,22 @@ cambio di porta.
   lo riporta al valore che ricordava.
 - Il morph fra preset gira nella pagina: a finestra chiusa non avanza.
 - La DAW vede tutti i parametri RNBO come automabili, casse e subset compresi.
-- Sincronizzazione: il valore di *Order* del pannello Audio arriva alle altre
-  istanze come impostazione, ma l'ordine ambisonico effettivo di ciascuna
-  resta legato al suo Spread finché non se ne apre la finestra.
+- *Max Order* vale solo in uscita ambiX: lì lo Spread porta l'ordine da Max
+  Order a 0. Col decoder interno il tetto è sempre il settimo ordine.
+- Sincronizzazione: *Max Order* del pannello Audio arriva alle altre istanze
+  come impostazione, ma l'ordine ambisonico effettivo di ciascuna dipende
+  anche dal suo Spread, e viene ricalcolato solo quando se ne apre la
+  finestra.
+- **Uscita 64 muta.** In RNBO 1.3.5 un gen~ fa uscire solo le prime 63 uscite
+  di segnale; il renderer ne ha 64, e la sessantaquattresima resta a zero
+  (verificato con tre costanti su `out63`, `out64`, `out65`: esce solo la
+  63). Quindi una cassa sull'uscita 64 non suona, e in uscita ambiX manca
+  l'ultimo canale del settimo ordine. Fino al sesto ordine (49 canali)
+  l'uscita ambiX è completa: con *Max Order* a 6 il difetto non si incontra.
+  Il codice è lasciato com'è, in attesa che Cycling '74 lo corregga.
+- In uscita ambiX lo Spread fa scendere l'ordine senza compensare il
+  livello: con un decoder esterno il volume cala agli ordini bassi. Con il
+  decoder interno resta costante.
 - Un'istanza la cui finestra non è mai stata aperta, in una sessione dove
   nessuno ha ancora modificato l'impianto, ha l'impianto di default del
   patcher RNBO e non quello di default dell'interfaccia.

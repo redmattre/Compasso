@@ -412,29 +412,11 @@
       </div>
       <div class="brand-menu-row">
         <span class="brand-menu-lbl">Build</span>
-        <span class="brand-menu-val mono">0.3.2</span>
+        <span class="brand-menu-val mono">0.3.8</span>
       </div>
     </div>
 
   </div><!-- /plugin-window -->
-
-  <!-- La sfocatura dello Spread. E' un filtro SVG vero e non un
-       `filter: blur()` in CSS perche' WebKit (Safari, e quindi la finestra
-       del plugin su Mac) applica i filtri CSS solo all'<svg> intero, non
-       alle forme al suo interno: li' il pallino si ingrandiva ma restava
-       nitido. Un <filter> richiamato con url(#...) funziona ovunque.
-       L'intensita' (stdDeviation) la scrive initSpreadSelect in app.js.
-       La regione e' in coordinate del disegno (userSpaceOnUse) e larga
-       quanto tutto il cerchio: con la regione di default, relativa alla
-       forma, una linea orizzontale ha altezza zero e sparirebbe. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="globo-blur" filterUnits="userSpaceOnUse" x="-100" y="-100" width="400" height="400"
-              color-interpolation-filters="sRGB">
-        <feGaussianBlur id="globo-blur-fe" stdDeviation="0"/>
-      </filter>
-    </defs>
-  </svg>
 
   <script src="js/circle.js"></script>
   <script src="js/circle-iso.js"></script>
@@ -446,6 +428,8 @@
   <script src="js/session.js"></script>
   <!-- groups.js: le impostazioni "global", tenute uguali fra le istanze -->
   <script src="js/groups.js"></script>
+  <!-- footprint.js: l'impronta della sorgente (spread + decay), la usa max-bridge -->
+  <script src="js/footprint.js"></script>
   <!-- host-bridge PRIMA di max-bridge: dentro il plugin ricrea window.max -->
   <script src="js/host-bridge.js"></script>
   <script src="js/max-bridge.js"></script>
