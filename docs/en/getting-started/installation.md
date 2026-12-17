@@ -13,18 +13,13 @@ Reale). It has a stereo input and **64 outputs**.
 
 ## 1. Download
 
-Every time the project changes, GitHub builds the plugin for both systems.
+Every build is published on the repository's **Releases** page, named after
+its build number.
 
-1. Open the repository page: [{{ repo }}]({{ repo }}).
-2. Go to the **Actions** tab and open the most recent run of the **build**
-   workflow with a green tick.
-3. At the bottom of the page, under **Artifacts**, download
-   **{{ plugin }}-mac** or **{{ plugin }}-windows**.
-
-!!! note
-    GitHub only lets you download artifacts when you are signed in, and keeps
-    them for a limited time. Later versions will also be published as
-    *Releases*, which anyone can download.
+1. Open the [latest release]({{ repo }}/releases/latest) (all versions are
+   in [Releases]({{ repo }}/releases)).
+2. Under **Assets**, download **{{ plugin }}-mac.zip** or
+   **{{ plugin }}-windows.zip**.
 
 ## 2. Install
 
@@ -72,6 +67,6 @@ on: the order is set in [Settings: Rig](../interface/settings-rig.md).
 
 ## Updating
 
-Download the new build and replace the old **{{ plugin }}.vst3** with it (on
+Download the new release and replace the old **{{ plugin }}.vst3** with it (on
 macOS, run the `xattr` command again). Your projects keep their settings:
 everything is saved inside the DAW project.

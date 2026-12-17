@@ -27,10 +27,16 @@ C++. Si riesporta e si ricompila.
 
 ## Il plugin già compilato
 
-A ogni modifica caricata su GitHub il plugin viene compilato da solo per Mac
-e per Windows. Si scarica dalla scheda **Actions** del repository: si apre
-l'ultima esecuzione e in fondo, alla voce *Artifacts*, c'è uno zip per
-sistema.
+A ogni push su `main` il plugin viene compilato da solo per Mac e per
+Windows e pubblicato nella pagina **Releases** del repository
+(<https://github.com/redmattre/smov2/releases/latest>), uno zip per sistema.
+
+La release prende il nome dal **numero di build scritto nell'interfaccia**:
+`ui/index.html`, elemento `id="build-number"` (la finestra dei crediti).
+Per pubblicare una versione nuova basta cambiare quel numero e fare push. Se
+il numero non cambia la compilazione gira lo stesso, ma la release esistente
+non viene toccata. Se uno dei due sistemi non compila, non si pubblica
+niente.
 
 Su Mac un plugin scaricato così viene bloccato finché non gli togli il
 contrassegno di "scaricato da internet":

@@ -13,18 +13,13 @@ Ha un ingresso stereo e **64 uscite**.
 
 ## 1. Scaricare
 
-A ogni modifica del progetto GitHub compila il plugin per entrambi i sistemi.
+Ogni build viene pubblicata nella pagina **Releases** del repository, con il
+suo numero di build.
 
-1. Apri la pagina del repository: [{{ repo }}]({{ repo }}).
-2. Vai alla scheda **Actions** e apri l'esecuzione più recente del workflow
-   **build** con la spunta verde.
-3. In fondo alla pagina, sotto **Artifacts**, scarica
-   **{{ plugin }}-mac** oppure **{{ plugin }}-windows**.
-
-!!! note
-    GitHub permette di scaricare gli artifact solo a chi ha fatto l'accesso, e
-    li conserva per un tempo limitato. Le versioni successive saranno
-    pubblicate anche come *Releases*, scaricabili da chiunque.
+1. Apri l'[ultima release]({{ repo }}/releases/latest) (tutte le versioni
+   sono in [Releases]({{ repo }}/releases)).
+2. Sotto **Assets**, scarica **{{ plugin }}-mac.zip** oppure
+   **{{ plugin }}-windows.zip**.
 
 ## 2. Installare
 
@@ -73,6 +68,6 @@ l'altoparlante 2, e così via: l'ordine si imposta in
 
 ## Aggiornare
 
-Scarica la nuova versione e sostituisci il vecchio **{{ plugin }}.vst3** (su
+Scarica la nuova release e sostituisci il vecchio **{{ plugin }}.vst3** (su
 macOS esegui di nuovo il comando `xattr`). I tuoi progetti mantengono le loro
 impostazioni: tutto è salvato dentro il progetto della DAW.

@@ -1,6 +1,8 @@
-# Compila il plugin per Mac e per Windows a ogni push su main.
-# Il risultato si scarica dalla pagina della singola esecuzione, in fondo,
-# alla voce "Artifacts": uno zip per sistema, con dentro Globo.vst3.
+# Compila il plugin per Mac e per Windows a ogni push su main e lo pubblica
+# nella pagina Releases del repository, con il numero di build scritto
+# nell'interfaccia (ui/index.html, elemento id="build-number").
+# Una release per numero: se il numero non cambia, la build gira lo stesso
+# (serve a vedere che compila) ma la release esistente non viene toccata.
 name: build
 
 on:
@@ -48,21 +50,74 @@ jobs:
       - name: Compila
         run: cmake --build build --config Release --parallel
 
-      # --- pacchetto --------------------------------------------------------
+      # --- pacchetto: uno zip per sistema, con dentro Globo.vst3 ------------
       - name: Firma e impacchetta (Mac)
         if: runner.os == 'macOS'
         run: |
           codesign --force --deep --sign - build/GloboPlugin_artefacts/Release/VST3/Globo.vst3
           ditto -c -k --keepParent build/GloboPlugin_artefacts/Release/VST3/Globo.vst3 Globo-mac.zip
 
-      - uses: actions/upload-artifact@v4
-        if: runner.os == 'macOS'
-        with:
-          name: Globo-mac
-          path: Globo-mac.zip
-
-      - uses: actions/upload-artifact@v4
+      - name: Impacchetta (Windows)
         if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path build/GloboPlugin_artefacts/Release/VST3/Globo.vst3 -DestinationPath Globo-windows.zip
+
+      # passaggio interno verso il job "release" (non serve scaricarlo da qui)
+      - uses: actions/upload-artifact@v4
         with:
-          name: Globo-windows
-          path: build/GloboPlugin_artefacts/Release/VST3/
+          name: Globo-${{ matrix.nome }}
+          path: Globo-${{ matrix.nome }}.zip
+          retention-days: 1
+
+  # --- pubblicazione nella pagina Releases ----------------------------------
+  # Solo per i push su main (non per le pull request) e solo se entrambi i
+  # sistemi hanno compilato.
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Numero di build dall'interfaccia
+        id: ver
+        run: |
+          v=$(grep -oP 'id="build-number"[^>]*>\K[^<]+' ui/index.html | head -n1 | tr -d '[:space:]')
+          if [ -z "$v" ]; then
+            echo "::error::Numero di build non trovato in ui/index.html (id=\"build-number\")"
+            exit 1
+          fi
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Esiste già una release con questo numero?
+        id: c
+        env:
+          V: ${{ steps.ver.outputs.v }}
+        run: |
+          if gh release view "v$V" >/dev/null 2>&1; then
+            echo "nuova=0" >> "$GITHUB_OUTPUT"
+            echo "::notice::La release v$V esiste già: non la tocco. Cambia il numero di build nell'interfaccia per pubblicarne una nuova."
+          else
+            echo "nuova=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/download-artifact@v4
+        if: steps.c.outputs.nuova == '1'
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Pubblica
+        if: steps.c.outputs.nuova == '1'
+        env:
+          V: ${{ steps.ver.outputs.v }}
+          MANUALE: https://redmattre.github.io/smov2/getting-started/installation/
+        run: |
+          gh release create "v$V" dist/Globo-mac.zip dist/Globo-windows.zip \
+            --target "$GITHUB_SHA" \
+            --title "Build $V" \
+            --notes "Build $V. Install instructions / Istruzioni di installazione: $MANUALE"
