@@ -12,7 +12,7 @@ Here's the list:
 
 | # | Element | Page |
 |---|---|---|
-| 1 | Logo: credits and build number | [Top bar](top-bar.md#credits) |
+| 1 | Logo: credits and build number | [Top bar](top-bar.md#version-and-credits) |
 | 2 | **Play / Pause** | [Top bar](top-bar.md#play-pause) |
 | 3 | Movement type menu (**Perimetro**, **Aleatorio**) | [Top bar](top-bar.md#movement-type) |
 | 4 | Speed multiplier (**1.00x**) | [Top bar](top-bar.md#speed-multiplier) |
