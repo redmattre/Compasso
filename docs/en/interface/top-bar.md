@@ -2,11 +2,13 @@
 
 From left to right.
 
-## Credits
+## Version and Credits
 
 The logo on the left opens a small window with the name, the developer and
 the **build number**. Please include the build number when you
 [report a problem](../feedback.md).
+
+![Map of the main window](../assets/img/version.png)
 
 ## Play / Pause
 
@@ -105,5 +107,3 @@ The button with three small sliders opens the settings window, with the tabs
 [**Network**](settings-network.md). Close it with the same button or with
 **Esc**.
 
-The **#1** next to it is an instance label; in this version it always reads
-#1.

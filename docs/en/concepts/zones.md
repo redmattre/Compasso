@@ -46,11 +46,9 @@ instantaneous.
   next zone and waits there until the rotation catches up: one turn always
   lasts the time you set, gaps included.
 
-Height works the same way in every zone: the height of the sound is a
-**fraction of the band of the zone it is in**. 0 means the bottom of the
-band, 1 the top. The same height setting therefore gives different elevations
-in zones with different bands: in the example above, a height of 0.5 means
-20° in the blue zone and 60° in the purple one.
+Height works the same way in every zone: 0 means the bottom of the
+band, 1 the top. Keep in mind that the same height setting therefore gives different elevations
+in zones with different bands.
 
 ## The readheads
 
@@ -72,16 +70,16 @@ When a movement is playing, the readheads follow it and **the movement has
 priority**: dragging the dot does not move the sound until you stop the
 transport (see [Known issues](../reference/known-issues.md)).
 
-## Zones and speakers
+## Position and speakers
 
-Zones describe directions, not loudspeakers: the same zones work on any rig.
-Two things connect them to the speakers:
+Sound Object position (Readheads) and Zones describe geometrical abstractions of the sphere, never referred to loudspeakers: the same zones and positions work on any rig (of course the definition of the rig depends on the number and density of loudspeakers).
 
-- **Lock on Speaker** (Aleatorio) pulls every random point onto the nearest
-  speaker that lies inside the current zone;
-- the **subset** selected in the top bar decides which speakers play, and
+ Still there are two exeptions that connect them to the speakers:
+
+- **Lock on Speaker** (works only in Aleatorio paradigm) pulls every random point onto the nearest speaker that lies inside the current zone;
+- the **subset** selected decides which group of speakers is considered by the rendering algo, and
   therefore what a zone actually sounds like. Elsewhere a zone over an area
   with no active speakers is reproduced by the nearest ones, but **in VBAP a
   sound on the horizon (within 5°) uses only the speakers of the ring**: if
   the subset has no speakers there (a dome-only subset, for instance) the
-  sound goes silent or freezes.
+  sound could go silent.

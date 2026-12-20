@@ -3,6 +3,8 @@
 The circle is where you see the space and edit it. It has two views: from
 above (**2D**, the default) and in perspective (**3D**).
 
+![Map of the main window](../assets/img/thecircle.png)
+
 ## Reading the 2D view
 
 The 2D view is the sphere seen **from above**:

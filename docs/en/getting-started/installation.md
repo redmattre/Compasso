@@ -60,10 +60,10 @@ Output 1 of the plugin feeds speaker 1 of your rig, output 2 speaker 2, and so
 on: the order is set in [Settings: Rig](../interface/settings-rig.md).
 
 !!! tip "No speakers at hand?"
-    Choose **AMBI** as the algorithm and **ambiX** as the output (see
+    Choose **AMBI** as the algorithm and **ambiX** as the output type in Settings>Audio>Ambi (see
     [Ambisonic output](../workflows/ambisonic.md)): you can then listen on
-    headphones through a binaural decoder, or watch the result with an
-    energy visualiser.
+    headphones through an ambisonic to binaural decoder, or watch the result with an
+    energy visualiser ([you can find both here](https://plugins.iem.at/){:target="_blank"}).
 
 ## Updating
 

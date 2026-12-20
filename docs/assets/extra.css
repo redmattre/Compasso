@@ -28,3 +28,50 @@
   color: var(--md-default-fg-color--light);
   font-size: 0.8em;
 }
+
+/* Indice a sinistra (schermi larghi): le categorie si aprono e chiudono,
+   e si distinguono bene dai capitoli: maiuscoletto scuro, i capitoli sotto
+   rientrati con una linea a sinistra. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item--nested > .md-nav__link {
+    margin-top: 1em;
+    color: var(--md-default-fg-color);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .md-nav--primary > .md-nav__list > .md-nav__item--nested > .md-nav__link:hover {
+    color: var(--md-accent-fg-color);
+  }
+  .md-nav--primary > .md-nav__list > .md-nav__item--nested > .md-nav > .md-nav__list {
+    margin: .2em 0 .4em .6rem;
+    border-left: 1px solid var(--md-default-fg-color--lightest);
+  }
+}
+
+/* Indice della pagina a destra, coerente con quello a sinistra: i titoli
+   principali (##) in maiuscoletto scuro, i sottotitoli (###) rientrati con
+   la linea a sinistra. I sottotitoli si vedono solo per la sezione che stai
+   leggendo: si aprono da soli mentre scorri o quando clicchi il titolo. */
+@media screen and (min-width: 60em) {
+  .md-nav--secondary > .md-nav__list > .md-nav__item > .md-nav__link {
+    margin-top: .9em;
+    color: var(--md-default-fg-color);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .md-nav--secondary > .md-nav__list > .md-nav__item > .md-nav__link:hover,
+  .md-nav--secondary > .md-nav__list > .md-nav__item > .md-nav__link--active {
+    color: var(--md-accent-fg-color);
+  }
+  .md-nav--secondary > .md-nav__list > .md-nav__item > .md-nav > .md-nav__list {
+    margin: .2em 0 .4em .6rem;
+    border-left: 1px solid var(--md-default-fg-color--lightest);
+  }
+  .md-nav--secondary > .md-nav__list > .md-nav__item:not(:has(.md-nav__link--active)) > .md-nav {
+    display: none;
+  }
+}

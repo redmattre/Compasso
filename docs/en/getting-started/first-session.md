@@ -1,16 +1,20 @@
 # Your first session
 
-Ten minutes, from an empty track to a sound moving over your speakers. Every
+Five minutes, from an empty track to a sound moving over your speakers. Every
 step links to the page that explains it in detail.
 
 ## 1. Tell the plugin where your speakers are
+
+![Top Bar for Settings](../assets/img/impostazioni.png)
 
 Open the plugin window and click the **settings** button (three sliders, top
 right). The **Rig** tab shows the loudspeaker list. The plugin starts with an
 example rig of 12 speakers: replace it with yours.
 
-- If you already have your layout as a JSON file from the IEM plug-in suite
-  (for example from AllRADecoder), click **Load** and choose it.
+![Rig Tab in Settings](../assets/img/speaker-rig.png)
+
+- If you already have your layout as a JSON file from the IEM plug-in suite's
+  AllRADecoder click **Load** and choose it.
 - Otherwise edit the list: **+** adds a speaker, then type its **Az**
   (azimuth: 0 = front, positive = to the right), **El** (elevation) and
   **Dist** (distance in metres).
@@ -22,8 +26,9 @@ More: [Setting up a rig](../workflows/rig.md).
 ## 2. Choose how to render
 
 In the top bar, the button that reads **VBAP** chooses the algorithm. Keep
-**VBAP** for now: it is the most direct way to place a sound between real
-loudspeakers. More: [Rendering, Spread and Decay](../concepts/rendering.md).
+**VBAP** for now. More: [Rendering, Spread and Decay](../concepts/rendering.md).
+
+![Rig Tab in Settings](../assets/img/algo.png)
 
 ## 3. Place the sound by hand
 
@@ -33,8 +38,7 @@ front, the rim is the horizon, the centre is straight up.
 
 ## 4. Choose a movement and press Play
 
-Next to the **Play** button, the menu that reads **Perimetro** chooses the
-movement type:
+Next to the **Play** button in the tranport-like UI element, the menu that reads **Perimetro** chooses the movement type:
 
 - **Perimetro**: a continuous rotation.
 - **Aleatorio**: random jumps from point to point.
@@ -44,15 +48,31 @@ Press **Play**. With **Perimetro** the sound goes round the circle; the
 Press **Play** again to stop: the sound stays where it is and you can grab it
 again.
 
-## 5. Limit where it can go: zones
+![Rig Tab in Settings](../assets/img/paradigma.png)
 
-By default there is one zone covering the whole circle, from the horizon to the top. Click the small
-triangle at the bottom edge of the circle to show the **zone buttons**, turn
-zone 1 off and click on two areas of the empty circle: you get two new zones
-(coloured slices). Press **Play**: the sound now only travels inside them,
+## 5. Parameters
+
+Every paradigm has a different set o parameters you can choose; for Perimetro try changing
+the rate of the circle and notice that it can modulate to audio rates. You also have
+more advanced controls, to shape the circular movement in more comples forms; modulating
+for example with the incorporated LFO the height of the sound object.
+
+![Rig Tab in Settings](../assets/img/example1.png)
+
+## 6. Limit where it can go: zones
+
+By default there is one zone covering the whole circle, from the horizon to the top.
+With the handles you can narrow and widen the single zone, and you can lower the height span
+with the slider on the right. You can do all this also in the 3D view, toggling between 2D
+and 3D from the button on the lower right. Keep in mind you can have multiple zones.
+Now press **Play**: the sound now only travels inside them,
 jumping across the gaps. More: [Zones and readheads](../concepts/zones.md).
 
-## 6. Make it wider, make it linger
+![Rig Tab in Settings](../assets/img/handles.png)
+
+## 7. Make it wider, make it linger
+
+You have also controls over the rendering of the sound object:
 
 - Drag the **Spread** slider (top bar, right of the dB and ms values): the
   sound gets wider, and the shape on the circle grows with it.
@@ -60,10 +80,12 @@ jumping across the gaps. More: [Zones and readheads](../concepts/zones.md).
   sounding for a while after the sound has left them, and a trail appears
   behind it on the circle.
 
-## 7. Save it
+  ![Rig Tab in Settings](../assets/img/spreaddecay.png)
+
+## 8. Save it
 
 Everything is saved with your DAW project automatically. To keep several
-versions within the same project, open the **presets** strip (the small
+versions within the same istance of the plugin, open the **presets** strip (the small
 triangle on the left edge of the circle) and click an empty slot.
 More: [Presets](../interface/presets.md).
 

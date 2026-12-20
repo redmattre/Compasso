@@ -60,7 +60,6 @@ theme:
         icon: material/weather-sunny
         name: Light mode
   features:
-    - navigation.sections
     - navigation.footer
     - navigation.top
     - navigation.indexes

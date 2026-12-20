@@ -1,12 +1,14 @@
 # The main window
 
-![Map of the main window](../assets/img/main-window.svg)
-
 The window has three parts: the **top bar**, the **circle** on the left
 (where you see and edit space) and the **movement panel** on the right (the
 parameters of the selected movement type). The divider between circle and
 panel can be dragged. The window can be resized from its corner; its size is
 remembered.
+
+![Map of the main window](../assets/img/legenda.png)
+
+Here's the list:
 
 | # | Element | Page |
 |---|---|---|
@@ -30,8 +32,9 @@ remembered.
 | 18 | Readhead **A** (position along the zones) | [The circle](circle.md#readheads) |
 | 19 | Readhead **H** (height inside the zone) | [The circle](circle.md#readheads) |
 | 20 | Height band of the selected zone, hemisphere / sphere | [The circle](circle.md#height-band) |
-| 21 | **Rate**: speed of the movement | [Movement panel](movement-panel.md#rate) |
-| 22 | Parameters of the movement type | [Movement panel](movement-panel.md) |
+| 21 | Sphere/Semisphere visualization | [The circle](circle.md#height-band) |
+| 22 | **Rate**: speed of the movement | [Movement panel](movement-panel.md#rate) |
+| 23 | Parameters of the movement type | [Movement panel](movement-panel.md) |
 
 ## General conventions
 

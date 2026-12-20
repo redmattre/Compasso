@@ -3,16 +3,17 @@
 The renderer turns the position of the sound into signals for your
 loudspeakers. You choose the algorithm with the button in the top bar
 (**VBAP** or **AMBI**); for AMBI, the output type is chosen in
-[Settings: Audio](../interface/settings-audio.md).
+[Settings: Audio](../interface/settings-audio.md). The idea is that you can artistically choose between different algorithms inside the same project so that you'll be able
+to precisely build the sound space you are
+aiming for, with different flavours of spatialization at your disposal.
 
 ## The three algorithms
 
 | | **VBAP** | **AMBI**, Output **Decoder** | **AMBI**, Output **ambiX** |
 |---|---|---|---|
-| What comes out | one signal per speaker | one signal per speaker | 64 ambisonic channels |
+| Output Ch | one signal per speaker (64) | one signal per speaker (64) | ambisonic channels (64) |
 | How | panning between the nearest 2 or 3 speakers | 7th-order Ambisonics decoded on your rig (AllRAD) | the ambisonic signal itself: ACN order, SN3D normalisation, up to 7th order |
-| Character | precise, the sound sits on the speakers | smoother and more even, less tied to single speakers | depends on the decoder you use afterwards |
-| Use it for | most situations with a real rig | large or irregular rigs, even movement | external decoders, binaural, recording |
+| Character | precise panning technique, the sound sits on the speakers | smoother and more even, less tied to single speakers | depends on the decoder you use afterwards |
 
 ### VBAP
 
@@ -23,8 +24,7 @@ loudspeakers closest to its direction, with a constant total power.
   plugin pans **between two neighbouring speakers of the ring**, as in a
   classic 2D setup.
 - Higher up it uses **triangles of three speakers** covering the dome.
-- If the top of your rig has no speaker, the sound aimed straight up leans on
-  the highest speakers instead of producing random gains.
+- If the sound object has no speakers to reproduce the space (ex: the sound object is in the lower side of the sphere and you have no speakers there) the system falls back to the nearest reproducibile position.
 
 ### Ambisonics with the internal decoder
 
@@ -41,16 +41,16 @@ binaural, or to record a scene and decode it later. See
 [Ambisonic output for an external decoder](../workflows/ambisonic.md).
 
 !!! warning "Output 64"
-    In this version the plugin's 64th output is always silent (a limitation of
-    the tool the engine is built with, see [Known issues](../reference/known-issues.md)).
+    In this version (0.3.8) the plugin's 64th output is always silent (a limitation of
+    the RNBO exporter is built with, see [Known issues](../reference/known-issues.md)).
     In ambiX that is the last channel of the 7th order: up to the 6th order
     (49 channels) the signal is complete.
 
 ## Spread: how wide the source is
 
 **Spread** is the slider in the top bar. It has no number: you read its value
-from the shape drawn on the circle. It means two different things depending
-on the algorithm, because the two families widen a sound in different ways.
+from the shape drawn on the circle. It means three different things depending
+on the algorithm, because the three implementations of the renderer widen a sound in different ways.
 
 **In VBAP** the sound is spread over a cap of directions around its position,
 from 0° (a point) to **90°** of radius at the end of the slider. The total
@@ -64,9 +64,9 @@ omnidirectional component remains, and the sound has no direction at all.
 The order changes continuously, through fractional values, without steps.
 
 - With the internal **Decoder** the order goes from 7 down to 0, and the
-  level is compensated: the volume stays the same at any Spread.
-- With **ambiX** output the order goes from **Max Order** (a setting, 1 to 7)
-  down to 0, and the level is **not** compensated: with an external decoder
+  ambisonic weights are compensated: the volume stays coherent throuhg fractional values of the order.
+- With **ambiX** output the order goes from **Max Order** (a setting in the audio tab, 1 to 7)
+  down to 0, and the level of the weights is **not** compensated: with an external decoder
   the volume drops as the order goes down.
 
 Spread is remembered separately for each movement type and each algorithm.
@@ -94,11 +94,9 @@ you grab the sound).*
 5 s). When the sound leaves a direction, Decay decides how long that direction
 keeps sounding.
 
-**In VBAP and with the AMBI Decoder** Decay is the **release time of each
+**In VBAP and AMBI with direct output** Decay represents the **release time of each
 loudspeaker**: when the sound moves on, the speakers it leaves fade out over
-the Decay time instead of switching off. With a few speakers in a dry room,
-a short Decay already turns the "switching" from speaker to speaker into a
-smooth movement; long values leave a trail behind the sound. The opposite
+the Decay time instead of switching off. This parameter can be interpreted as a correction for sound projection in a dry room with people seated near the speakers, the asymmetrical envelope decreases the "switching" from speaker to speaker effect for listeners that are not centered in the sweet spot, increasing the readability of the movements; longer values can also be used as a creative effect, leaving a trail behind the sound. (You can read an article about this [here](https://temporeale.it/attivita-scientifica/asymmetrical-envelope-shapes-in-sound-spatialization/)). The opposite
 time, how fast a speaker comes in, is **Speakers Attack** in Settings
 (5 ms by default).
 The plugin keeps the overall level under control: the trail does not make
@@ -108,21 +106,23 @@ the sound louder.
 the ambisonic signal: the directions the sound has passed through stay in the
 signal and fade out over the Decay time. Any decoder downstream reproduces the
 trail. This "harmonic decay" is active from 20 ms upwards; below that, the
-output is the plain encoding. The omnidirectional channel (W) is kept exactly
-at the level of the source, so it never clips; in exchange, while the sound
-moves fast with a long Decay, the decoded volume drops by a few dB (up to about 10 dB in extreme cases), because
+output is the plain encoding. The omnidirectional channel (W) is normalized exactly
+at the level of the source, so it never clips with energy accumulation that it might have; in exchange, while the sound
+moves fast with a long Decay, the decoded volume drops by a few dB, because
 the same energy is spread over many directions. It comes back as soon as the
 sound slows down or stops.
 
 ![Decay trail](../assets/img/fp-trail.png){ width="200" align="right" }
 
-On the circle, Decay is drawn as a halo that follows the sound and fades over
-the same time, whatever the algorithm.
+On the UI, Decay is drawn as a halo that follows the sound and fades over
+the same time, the visual **does not** come from the signal but it matches the behaviours of the different algorithms theoretically.
 
 ## Stereo sources
 
 The plugin has a stereo input. The **stereo mode** button (top-left corner of
 the circle) decides what to do with the two channels:
+
+![Top Bar for Settings](../assets/img/stereo.png)
 
 | Mode | What happens |
 |---|---|
@@ -139,25 +139,25 @@ centre of the pair: that is where you grab it.
 
 **Stereo Sphere Mode** (Settings, Audio, General) only affects **Double
 mirrored** and **Double opposite**: when on, the right channel also goes to the
-opposite *height* (below the horizon when the left is above). Use it only with
-a full sphere of speakers; on a dome leave it off.
+opposite *height* (below the horizon when the left is above).
 
 ![Stereo](../assets/img/fp-stereo.png){ width="200" }
 
 ## The sub send
 
-Independently of the algorithm, the plugin can send the sound to one extra
-output for a subwoofer: the **SUB** level in the top bar and the
+Independently of the algorithm, the plugin can send a copy of the mono sum of the stereo input directly to one extra
+output. This is designed to work mainly as an indipendent subwoofer channel. You can find the **SUB** level control in the top bar and the
 **Sub Channel** setting. Two things to know:
 
 - the send is a **full-band copy** of the input (left and right summed): the
   plugin does no low-pass filtering, do it after the plugin or in the
   subwoofer;
-- it is **added** to whatever the renderer puts on that output: choose an
-  output that has no speaker in the rig.
+- it is **added** on top of whatever the renderer puts on that output: choose an
+  output that has no speaker in the renderer rig.
 
-With **ambiX** output the sub is closed automatically, because there all
-64 outputs are ambisonic channels.
+!!! tip "No Decoder?  "
+    With **ambiX** output the sub is closed automatically, because there all
+    64 outputs are ambisonic channels.
 
 ## Which control acts where
 
@@ -167,5 +167,4 @@ With **ambiX** output the sub is closed automatically, because there all
 | **Decay** | speaker release | speaker release | harmonic decay (≥ 20 ms) |
 | **Speakers Attack** | yes | yes | no |
 | **Max Order** | no | no | yes |
-| Stereo mode | yes | yes | yes |
 | **SUB** / **Sub Channel** | yes | yes | closed |
