@@ -1,14 +1,8 @@
 # {{ product }}
 
-**{{ product }}** is a 3D spatial panner built around *movement*. Instead of
-drawing a trajectory point by point, you describe **where** a sound is allowed
-to go (zones on a sphere of loudspeakers) and **how** it should move there (a
-movement type: a rotation, random jumps…). The plugin then plays that
-movement in real time over your speaker rig, or as an ambisonic signal.
+**{{ product }}** is a 3D spatial panner built around *movement paradigms*. Rather than drawing trajectories point by point, you define **how a sound can move** within specific spherical sectors (i.e. zones), choosing from different movement types such as rotation, random movement across space, and their variations. The plugin then renders these movements in real time through your speaker system, or outputs them as an ambisonic signal to be decoded.
 
-It runs as a VST3 plugin (it shows up in your DAW as **{{ plugin }}**), on
-macOS and Windows, with up to 64 outputs. It is developed in collaboration
-with Tempo Reale.
+It runs as a VST3 plugin (appearing in your DAW as **{{ plugin }}**) on macOS and Windows, supporting up to 64 output channels. Developed in collaboration with Tempo Reale, it builds on a legacy of research, experimentation, and technological development spanning over 40 years at the research centre, bringing together the knowledge and experience accumulated through decades of work in electronic music and sound spatialization.
 
 !!! warning "Beta"
     This is an early version, given to the first testers. Some functions are
@@ -21,14 +15,13 @@ with Tempo Reale.
 
 <div class="grid cards" markdown>
 
-- **New here?** Install the plugin and make your first sound move in a few
-  minutes: [Installation](getting-started/installation.md), then
+- **New here?** Install the plugin and make your first sound move: [Installation](getting-started/installation.md), then
   [Your first session](getting-started/first-session.md).
 - **Want to understand the logic?** Read [How it works](concepts/how-it-works.md):
-  it explains the ideas the whole interface is built on, in five minutes.
+  it explains the ideas the whole interface is built on.
 - **Looking for one control?** The [Interface](interface/main-window.md)
   section describes every button and parameter, and the
-  [Parameter list](reference/parameters.md) has them all in one table.
+  [Parameter list](reference/parameters.md) puts them all in one table.
 - **Found a problem or have an idea?** See
   [Feedback and contributing](feedback.md).
 
@@ -36,21 +29,13 @@ with Tempo Reale.
 
 ## What it can do
 
-- Move a mono or stereo source over **up to 64 loudspeakers**, in 2D (a ring)
-  or 3D (a dome or a full sphere).
-- Two **movement types** in this version: **Perimetro** (a continuous rotation)
-  and **Aleatorio** (random jumps, with probabilities per zone). With the
-  movement stopped you place the sound by hand.
-- Up to **8 zones**, each with its own azimuth range and height band: the
-  sound only goes where you allow it.
-- Three ways to render: **VBAP** on your speakers, **Ambisonics** decoded on
-  your speakers, or a raw **ambiX** signal (up to 7th order) for an external
-  decoder or a recording.
-- **Spread** (how wide the source is) and **Decay** (how long it lingers
-  where it has been), shown live on the circle.
-- **16 presets** per instance, with morphing between them.
-- Several instances in the same project can **share** the speaker rig and the
-  audio settings.
+- Move a mono or stereo source across up to 64 loudspeakers, arranged in a ring, dome, or sphere. You can define different speaker subsets for spatialization, or use the entire rig.
+- Two movement types are currently available: Perimetro, for continuous rotation, and Aleatorio, for random jumps governed by probability values assigned to each zone. You can also stop the internal transport and position the sound manually or modulate the azimuth and elevation positioning heads.
+- Define up to 8 zones, each with its own azimuth range and elevation band, determining where the chosen paradigm will be moving in space.
+- Choose between three rendering modes: VBAP or Ambisonics (7th order) decoded directly over the speaker system, or a raw ambiX signal (up to 7th order) for external decoding or recording.
+- Control Spread (the apparent width of the sound source) and Decay (the duration of its spatial trail). Both parameters are visualized in real time and available in different implementations across all three rendering modes.
+- Store up to 16 presets per instance and morph between them in various ways.
+- Multiple instances running in the same project automatically share the speaker configuration and audio settings.
 
 ## This manual
 
