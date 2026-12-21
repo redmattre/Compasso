@@ -36,7 +36,7 @@ C++. Si riesporta e si ricompila.
 
 A ogni push su `main` il plugin viene compilato da solo per Mac e per
 Windows e pubblicato nella pagina **Releases** del repository
-(<https://github.com/redmattre/compasso/releases/latest>), uno zip per sistema.
+(<https://github.com/redmattre/Compasso/releases/latest>), uno zip per sistema.
 
 La release prende il nome dal **numero di build scritto nell'interfaccia**:
 `ui/index.html`, elemento `id="build-number"` (la finestra dei crediti).
@@ -55,7 +55,7 @@ xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Compasso.vst3
 ## Il manuale
 
 Il manuale per chi usa il plugin (in inglese) è pubblicato su
-GitHub Pages: <https://redmattre.github.io/compasso/>.
+GitHub Pages: <https://redmattre.github.io/Compasso/>.
 
 - Le pagine sono file Markdown in `docs/`, le immagini in `docs/assets/`.
   Il menu è in `mkdocs.yml`.
