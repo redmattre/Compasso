@@ -47,12 +47,11 @@ xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Globo.vst3
 
 ## Il manuale
 
-Il manuale per chi usa il plugin (in inglese e in italiano) è pubblicato su
+Il manuale per chi usa il plugin (in inglese) è pubblicato su
 GitHub Pages: <https://redmattre.github.io/smov2/>.
 
-- Le pagine sono file Markdown in `docs/en/` e `docs/it/`, con gli stessi nomi;
-  le immagini in `docs/assets/`. Il menu e le traduzioni dei suoi titoli sono
-  in `mkdocs.yml`.
+- Le pagine sono file Markdown in `docs/`, le immagini in `docs/assets/`.
+  Il menu è in `mkdocs.yml`.
 - **Il nome del prodotto** si cambia in un punto solo: `extra` in `mkdocs.yml`
   (`product`, e `plugin` per il nome nella DAW). Nelle pagine compaiono come
   `{{ product }}` e `{{ plugin }}`.

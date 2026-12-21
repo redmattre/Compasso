@@ -1,8 +1,8 @@
 # ============================================================================
 #  Il sito del manuale (GitHub Pages)
 #
-#  Pagine:      docs/en/  (inglese)   e   docs/it/  (italiano), stessi nomi
-#  Immagini:    docs/assets/          (in comune fra le due lingue)
+#  Pagine:      docs/  (in inglese)
+#  Immagini:    docs/assets/
 #  Pubblicato:  .github/workflows/docs.yml, a ogni push su main
 #  Provarlo sul proprio computer:
 #      pip install -r docs-tools/requirements.txt
@@ -91,51 +91,6 @@ markdown_extensions:
 
 plugins:
   - search
-  - i18n:
-      docs_structure: folder
-      reconfigure_material: true
-      reconfigure_search: true
-      languages:
-        - locale: en
-          name: English
-          default: true
-          build: true
-        - locale: it
-          name: Italiano
-          build: true
-          copyright: Sviluppato con Tempo Reale
-          theme:
-            language: it
-          nav_translations:
-            Home: Home
-            Getting started: Primi passi
-            Installation: Installazione
-            Your first session: La prima sessione
-            Concepts: Concetti
-            How it works: Come funziona
-            Zones and readheads: Zone e testine
-            Rendering, Spread and Decay: Rendering, Spread e Decay
-            Interface: Interfaccia
-            The main window: La finestra principale
-            Top bar: Barra superiore
-            The circle: Il cerchio
-            Movement panel: Pannello del movimento
-            Presets: Preset
-            "Settings: Rig": "Impostazioni: Rig"
-            "Settings: Audio": "Impostazioni: Audio"
-            "Settings: Network": "Impostazioni: Network"
-            Workflows: Procedure
-            Setting up a rig: Configurare l'impianto
-            Rotations with Perimetro: Rotazioni con Perimetro
-            Random movement with Aleatorio: Movimento casuale con Aleatorio
-            Ambisonic output for an external decoder: Uscita ambisonica per un decoder esterno
-            Several instances: Più istanze
-            Presets and morphing: Preset e morph
-            Reference: Riferimento
-            Parameter list: Elenco dei parametri
-            Known issues: Problemi noti
-            Glossary: Glossario
-            Feedback and contributing: Segnalazioni e contributi
 
 nav:
   - Home: index.md

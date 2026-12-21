@@ -58,8 +58,8 @@ an issue first to discuss the idea.
 
 Each page has an **edit** button (the pencil at the top right) that opens the
 page's source on GitHub: you can propose a correction directly from there.
-The pages are Markdown files in `docs/en/` (English) and `docs/it/`
-(Italian). To see the site on your computer while you edit:
+The pages are Markdown files in `docs/`. To see the site on your computer
+while you edit:
 
 ```
 pip install -r docs-tools/requirements.txt

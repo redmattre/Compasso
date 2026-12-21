@@ -3,5 +3,4 @@
 # correzioni, e un aggiornamento non voluto potrebbe rompere la build.
 mkdocs==1.6.1
 mkdocs-material==9.7.7
-mkdocs-static-i18n==1.3.1
 pymdown-extensions==12.3

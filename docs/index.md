@@ -39,6 +39,5 @@ It runs as a VST3 plugin (appearing in your DAW as **{{ plugin }}**) on macOS an
 
 ## This manual
 
-The manual exists in English and Italian (language selector at the top of the
-page). Names of buttons and parameters are always written as they appear in
-the interface, in **bold**.
+Names of buttons and parameters are always written as they appear in the
+interface, in **bold**.
