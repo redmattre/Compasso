@@ -2,7 +2,7 @@
 
 **{{ product }}** is a 3D spatial panner built around *movement paradigms*. Rather than drawing trajectories point by point, you define **how a sound can move** within specific spherical sectors (i.e. zones), choosing from different movement types such as rotation, random movement across space, and their variations. The plugin then renders these movements in real time through your speaker system, or outputs them as an ambisonic signal to be decoded.
 
-It runs as a VST3 plugin (appearing in your DAW as **{{ plugin }}**) on macOS and Windows, supporting up to 64 output channels. Developed in collaboration with Tempo Reale, it builds on a legacy of research, experimentation, and technological development spanning over 40 years at the research centre, bringing together the knowledge and experience accumulated through decades of work in electronic music and sound spatialization.
+It runs as a VST3 plugin (appearing in your DAW as **{{ plugin }}**) on macOS and Windows, supporting up to 64 output channels. Produced by Tempo Reale and developed by Pierpaolo Ovarini, it builds on a legacy of research, experimentation, and technological development spanning over 40 years at the research centre, bringing together the knowledge and experience accumulated through decades of work in electronic music and sound spatialization.
 
 !!! warning "Beta"
     This is an early version, given to the first testers. Some functions are

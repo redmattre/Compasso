@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   IN-GLOBO  —  app.js
+   COMPASSO  —  app.js
    Application state, navigation, overlay panel, readhead, height slider,
    slave indicator, secondary-panel content renderers.
    ═══════════════════════════════════════════════════════════════════════════ */

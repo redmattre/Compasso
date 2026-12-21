@@ -3,7 +3,7 @@
 
 namespace
 {
-   #if defined (GLOBO_UI_DEV)
+   #if defined (COMPASSO_UI_DEV)
     // Solo sviluppo: la pagina arriva da un server locale, cosi' si modifica
     // l'interfaccia a plugin aperto senza ricompilare. Per esempio, dalla
     // cartella user-interface:   python3 -m http.server 3000
@@ -38,7 +38,7 @@ bool GloboEditor::Browser::pageAboutToLoad (const juce::String& url)
     // la pagina e' una sola: niente navigazione verso l'esterno
     if (url.startsWith (getResourceProviderRoot()))
         return true;
-   #if defined (GLOBO_UI_DEV)
+   #if defined (COMPASSO_UI_DEV)
     if (url.startsWith (devServer))
         return true;
    #endif
@@ -65,7 +65,7 @@ GloboEditor::GloboEditor (GloboProcessor& p)
                    .withBackend (juce::WebBrowserComponent::Options::Backend::webview2)
                    .withWinWebView2Options (juce::WebBrowserComponent::Options::WinWebView2{}
                        .withUserDataFolder (juce::File::getSpecialLocation (juce::File::tempDirectory)
-                                                .getChildFile ("GloboWebView")))
+                                                .getChildFile ("CompassoWebView")))
                    .withNativeIntegrationEnabled()
                    .withKeepPageLoadedWhenBrowserIsHidden()
                    .withInitialisationData ("globo", currentStateFor (p))
@@ -130,7 +130,7 @@ GloboEditor::GloboEditor (GloboProcessor& p)
     setResizeLimits (560, 400, 2600, 1800);
     setSize (width, height);
 
-   #if defined (GLOBO_UI_DEV)
+   #if defined (COMPASSO_UI_DEV)
     browser.goToURL (devServer);
    #else
     browser.goToURL (juce::WebBrowserComponent::getResourceProviderRoot());

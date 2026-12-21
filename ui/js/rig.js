@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   IN-GLOBO  —  rig.js
+   COMPASSO  —  rig.js
    Rig settings tab: speaker roster (inline position editor, polar <->
    cartesian, drag-to-scrub numboxes, drag-to-reorder, rename/renumber,
    multi-tag subset assignment), isometric placement preview.
@@ -717,9 +717,12 @@
       };
     });
 
-    // i nomi dati ai subset: solo nei file salvati da qui
-    var subsetNames = (data.Smov2 && data.Smov2.SubsetNames && typeof data.Smov2.SubsetNames === 'object')
-      ? data.Smov2.SubsetNames : null;
+    // i nomi dati ai subset: solo nei file salvati da qui. Il blocco si
+    // chiamava "Smov2" prima che il plugin diventasse Compasso: si legge
+    // anche quello, cosi' i file salvati prima continuano a funzionare.
+    var blocco = data.Compasso || data.Smov2;
+    var subsetNames = (blocco && blocco.SubsetNames && typeof blocco.SubsetNames === 'object')
+      ? blocco.SubsetNames : null;
 
     return { speakers: result, subsetNames: subsetNames, imaginary: imaginary, invalid: invalid,
              gaps: gaps, dropped: dropped, clamped: clamped };
@@ -763,7 +766,8 @@
 
      In piu', tre cose che il formato IEM non prevede e che qui servono per
      ritrovare l'impianto identico: il nome di ogni altoparlante ("Name"),
-     i suoi gruppi ("Groups") e i nomi dati ai subset (nel blocco "Smov2").
+     i suoi gruppi ("Groups") e i nomi dati ai subset (nel blocco "Compasso";
+     nei file salvati prima si chiamava "Smov2", e Load legge anche quello).
      Chi non le conosce le ignora; Load, qui sopra, le rilegge.
 
      DOVE va a finire il file lo chiede una finestra di dialogo, e chi la
@@ -776,10 +780,10 @@
     var subsetNames = {};
     subsets.forEach(function (su) { subsetNames[su.id] = su.name; });
     return {
-      Name: 'Smov2 loudspeaker layout',
-      Description: 'Loudspeaker layout saved from Smov2. Readable by the IEM plug-ins (LoudspeakerLayout).',
+      Name: 'Compasso loudspeaker layout',
+      Description: 'Loudspeaker layout saved from Compasso. Readable by the IEM plug-ins (LoudspeakerLayout).',
       LoudspeakerLayout: {
-        Name: 'Smov2 loudspeaker layout',
+        Name: 'Compasso loudspeaker layout',
         Loudspeakers: speakers.map(function (sp, i) {
           var az = -azToDisplay(sp.az);              // antiorario, fra -180 e 180
           return {
@@ -794,13 +798,13 @@
           };
         })
       },
-      Smov2: { SubsetNames: subsetNames }
+      Compasso: { SubsetNames: subsetNames }
     };
   }
 
   function saveLayout() {
     var text = JSON.stringify(buildLayout(), null, 2);
-    var name = 'smov2-layout.json';
+    var name = 'compasso-layout.json';
     function done(ok, where) {
       loadStatus = ok ? ('Salvato' + (where ? ' in ' + where : '')) : (where || 'Salvataggio annullato');
       refreshRight();

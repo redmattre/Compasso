@@ -14,19 +14,19 @@
 # ============================================================================
 
 extra:
-  product: &product smov2          # il nome del progetto, nel testo e nel titolo del sito
-  plugin: Globo                    # il nome con cui il plugin compare nella DAW (Globo.vst3)
-  repo: &repo https://github.com/redmattre/smov2
+  product: &product Compasso         # il nome del progetto, nel testo e nel titolo del sito
+  plugin: Compasso                 # il nome con cui il plugin compare nella DAW (Compasso.vst3)
+  repo: &repo https://github.com/redmattre/compasso
   social:
     - icon: fontawesome/brands/github
       link: *repo
 
 site_name: *product
-site_url: https://redmattre.github.io/smov2/
+site_url: https://redmattre.github.io/compasso/
 repo_url: *repo
-repo_name: redmattre/smov2
+repo_name: redmattre/compasso
 edit_uri: edit/main/docs/
-copyright: Developed with Tempo Reale
+copyright: Produced by Tempo Reale · Developed by Pierpaolo Ovarini
 
 docs_dir: docs
 # link e ancore rotte fermano la build (con --strict, come fa la pubblicazione)

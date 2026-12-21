@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   IN-GLOBO  —  circle.js  (multi-arc, hover-to-select)
+   COMPASSO  —  circle.js  (multi-arc, hover-to-select)
    Each arc's visual + handles live inside a <g data-arc-hover="i"> group.
    This means closest('[data-arc-hover]') works even when hovering a handle,
    while closest('[data-handle]') still works for drag detection.

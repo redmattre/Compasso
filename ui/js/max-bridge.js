@@ -1,5 +1,5 @@
 /* =========================================================================
-   max-bridge.js — ponte fra l'interfaccia Globo e l'oggetto rnbo~ in Max.
+   max-bridge.js — ponte fra l'interfaccia di Compasso e l'oggetto rnbo~ in Max.
 
    NON MODIFICA NESSUN ALTRO FILE. Tutto quello che serve lo fa a runtime:
    sostituisce il comportamento del transport, campiona le testine e gli

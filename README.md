@@ -1,9 +1,16 @@
-# Smov2 / Globo
+# Compasso
+
+Prodotto da Tempo Reale, sviluppato da Pierpaolo Ovarini.
 
 Panner 3D perifonico con paradigmi di movimento. Il motore audio è un patcher
 RNBO, l'interfaccia è una pagina web, e da queste due cose si ottiene un
 plugin VST3. Un device Max for Live costruito sulle stesse due cose esiste
 come prova, ma non è ancora in questo progetto (vedi *Limiti noti*).
+
+Il progetto si chiamava *Smov2*, e il plugin *Globo*. Nel codice alcuni
+nomi interni sono rimasti (le classi `GloboProcessor`, `GloboEditor`,
+`GloboSync`, gli oggetti `Globo...` e gli eventi `globo...` della pagina):
+non si vedono da fuori e cambiarli non serve.
 
 ## Cosa c'è qui dentro
 
@@ -29,7 +36,7 @@ C++. Si riesporta e si ricompila.
 
 A ogni push su `main` il plugin viene compilato da solo per Mac e per
 Windows e pubblicato nella pagina **Releases** del repository
-(<https://github.com/redmattre/smov2/releases/latest>), uno zip per sistema.
+(<https://github.com/redmattre/compasso/releases/latest>), uno zip per sistema.
 
 La release prende il nome dal **numero di build scritto nell'interfaccia**:
 `ui/index.html`, elemento `id="build-number"` (la finestra dei crediti).
@@ -42,13 +49,13 @@ Su Mac un plugin scaricato così viene bloccato finché non gli togli il
 contrassegno di "scaricato da internet":
 
 ```
-xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Globo.vst3
+xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Compasso.vst3
 ```
 
 ## Il manuale
 
 Il manuale per chi usa il plugin (in inglese) è pubblicato su
-GitHub Pages: <https://redmattre.github.io/smov2/>.
+GitHub Pages: <https://redmattre.github.io/compasso/>.
 
 - Le pagine sono file Markdown in `docs/`, le immagini in `docs/assets/`.
   Il menu è in `mkdocs.yml`.
@@ -101,7 +108,7 @@ cmake --build build --config Release --parallel
 ```
 
 La prima riga serve solo la prima volta. Il plugin esce in
-`build/GloboPlugin_artefacts/Release/VST3/Globo.vst3` e va copiato in:
+`build/CompassoPlugin_artefacts/Release/VST3/Compasso.vst3` e va copiato in:
 
 - Mac: `~/Library/Audio/Plug-Ins/VST3/`
 - Windows: `C:\Program Files\Common Files\VST3\`
@@ -109,7 +116,7 @@ La prima riga serve solo la prima volta. Il plugin esce in
 Su Mac, dopo la copia:
 
 ```
-codesign --force --deep --sign - ~/Library/Audio/Plug-Ins/VST3/Globo.vst3
+codesign --force --deep --sign - ~/Library/Audio/Plug-Ins/VST3/Compasso.vst3
 ```
 
 Poi in REAPER: *Preferences → Plug-ins → VST → Re-scan*.
@@ -131,13 +138,13 @@ Se cambi il nome dell'export, cancella prima il vecchio file `.cpp` da
 **Voglio modificare l'interfaccia senza ricompilare ogni volta.**
 
 ```
-cmake -S plugin -B build -DGLOBO_UI_DEV=ON
+cmake -S plugin -B build -DCOMPASSO_UI_DEV=ON
 cmake --build build --config Release
 ```
 
 Così il plugin carica la pagina da `http://localhost:3000`. Dalla cartella
 `ui/`: `python3 -m http.server 3000`. Prima di dare il plugin a qualcuno
-torna a `-DGLOBO_UI_DEV=OFF`.
+torna a `-DCOMPASSO_UI_DEV=OFF`.
 
 ## Come si parlano pagina e motore
 
@@ -299,7 +306,7 @@ i plugin IEM.
 
 In più ci sono tre cose che il formato IEM non prevede, per ritrovare
 l'impianto identico quando lo ricarichi qui: `Name` e `Groups` su ogni
-altoparlante, e i nomi dati ai subset nel blocco `Smov2` in fondo al file.
+altoparlante, e i nomi dati ai subset nel blocco `Compasso` in fondo al file (nei file salvati prima si chiamava `Smov2`, e si legge ancora).
 Sono campi aggiunti da noi: Load li rilegge se ci sono, e se mancano o sono
 scritti male li ignora.
 
@@ -310,7 +317,7 @@ Chi apre la finestra di dialogo dipende da dove gira l'interfaccia:
   non arriverebbe da nessuna parte
 - **in Chrome o Edge** la apre il browser
 - **negli altri browser** il file finisce nella cartella dei download, con
-  il nome `smov2-layout.json`
+  il nome `compasso-layout.json`
 
 Il codice è in `ui/js/rig.js` (`parseLayout`, `loadLayout`, `buildLayout`,
 `saveLayout`).
@@ -415,7 +422,7 @@ cambio di porta.
   cmake -S plugin -B build -DCMAKE_BUILD_TYPE=Debug
   cmake --build build --config Debug --parallel
   ```
-  Il plugin esce in `build/GloboPlugin_artefacts/Debug/VST3/`. Finito, torna
+  Il plugin esce in `build/CompassoPlugin_artefacts/Debug/VST3/`. Finito, torna
   a Release ripetendo i due comandi con `Release` al posto di `Debug`.
 - **CMake dice che non trova l'export.** `export/` deve contenere
   `description.json` e la sottocartella `rnbo/`.

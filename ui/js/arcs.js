@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   IN-GLOBO  —  arcs.js
+   COMPASSO  —  arcs.js
    Multi-arc management: 8 color-coded slots, non-overlapping constraint,
    pattern presets (32 slots), multi-arc readhead path (0→1 proportional).
    ═══════════════════════════════════════════════════════════════════════════ */

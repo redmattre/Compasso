@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   IN-GLOBO  —  circle-iso.js
+   COMPASSO  —  circle-iso.js
    Toggleable isometric ("3/4 view") rendering of the SAME arcs as circle.js's
    flat 2D circle, plus two new draggable handles per arc for elevation
    (heightMin/heightMax) — so height gets the same direct-manipulation power

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   IN-GLOBO  —  modules.js
+   COMPASSO  —  modules.js
    Renders the parameter panel for each movement module.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
