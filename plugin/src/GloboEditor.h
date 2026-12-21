@@ -31,8 +31,21 @@
     "Salva con nome" e si scrive. Cosa ci sia nel testo non riguarda il C++.
 
         "globoSaveFile"   { name, text }              la pagina chiede
-        "globoFileSaved"  { ok, name }                com'e' andata */
-class GloboEditor : public juce::AudioProcessorEditor
+        "globoFileSaved"  { ok, name }                com'e' andata
+
+    I parametri che cambiano senza passare dalla pagina (automazione della
+    DAW, cursori generici dell'host, setparam nel patcher). RNBO non avvisa
+    di questi cambi chi li ha scritti dall'esterno, quindi qui li si
+    CONTROLLA: l'elenco lo manda la pagina, e sessanta volte al
+    secondo si confronta il valore del motore con l'ultimo noto. Quelli
+    scritti dalla pagina aggiornano l'ultimo noto, quindi non tornano
+    indietro. Anche qui nessun parametro e' nominato.
+
+        "globoWatch"    { names: [ ... ] }            la pagina dice cosa guardare
+        "globoParams"   { changed: [[nome, valore]] } cosa e' cambiato
+        "globoGesture"  { name, on }                  inizio/fine di un gesto */
+class GloboEditor : public juce::AudioProcessorEditor,
+                    private juce::Timer
 {
 public:
     explicit GloboEditor (GloboProcessor&);
@@ -45,6 +58,8 @@ private:
     using Resource = juce::WebBrowserComponent::Resource;
 
     void fromPage (const juce::var& payload);
+    void watchFromPage (const juce::var& request);
+    void timerCallback() override;
     void toPage (const juce::String& tag, const juce::Array<juce::var>& values);
     static juce::var currentStateFor (GloboProcessor&);
     void saveFileFromPage (const juce::var& request);
@@ -63,6 +78,9 @@ private:
     juce::ZipFile uiZip;
 
     Browser browser;
+
+    // i parametri da tenere d'occhio, con l'ultimo valore noto
+    std::map<juce::String, double> watched;
 
     // la finestra "Salva con nome": deve restare viva finche' e' aperta
     std::unique_ptr<juce::FileChooser> fileChooser;

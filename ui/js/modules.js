@@ -10,10 +10,22 @@
   /** Slider row with label, range input, and live value display. The unit
    *  is its own tight suffix after the number (see .unit-suffix in
    *  components.css) rather than appended straight onto the value text. */
-  function sliderRow(id, name, min, max, val, unit, tooltip, step) {
+  function sliderRow(id, name, min, max, val, unit, tooltip, step, curve) {
     unit = unit || '';
     step = step || 1;
     const decimals = (String(step).split('.')[1] || '').length;
+    if (curve) {
+      // cursore a curva: il range lavora sulla posizione, vedi "CURSORI A CURVA"
+      const pos = posizioneDi(val, min, max, curve);
+      return `
+      <div class="param-row">
+        <span class="param-name"${tooltip ? ` title="${tooltip}"` : ''}>${name}</span>
+        <input type="range" class="param-slider" id="${id}"
+               min="0" max="${POS_MAX}" value="${pos}" step="1"
+               data-curve="${curve}" data-vmin="${min}" data-vmax="${max}" data-unit="${unit}">
+        <span class="param-value mono"><span id="${id}-val">${testoCurva(val)}</span><span class="unit-suffix">${unit}</span></span>
+      </div>`;
+    }
     return `
       <div class="param-row">
         <span class="param-name"${tooltip ? ` title="${tooltip}"` : ''}>${name}</span>
@@ -24,8 +36,43 @@
       </div>`;
   }
 
+  /* ── CURSORI A CURVA ──────────────────────────────────────────────────────
+     Per i valori che vanno regolati fini in basso e grossi in alto (LFO
+     Freq: tra 0 e 1 Hz serve precisione, sopra i 4 Hz no). Il range vero
+     lavora su una POSIZIONE 0..POS_MAX e il valore e'
+         min + (max - min) * (pos / POS_MAX) ^ curva
+     Con curva 4 e 0..40 Hz: 1 Hz cade a circa il 40% della corsa, 4 Hz al
+     56%, 10 Hz al 71%. Fuori dal cursore (memoria dei pannelli, preset,
+     sessione, motore) gira sempre il valore vero, mai la posizione: per
+     questo snapshot/apply e il ponte leggono e scrivono con rangeValue e
+     setRangeValue, e i valori salvati prima restano validi. */
+  const POS_MAX = 10000;
+  function posizioneDi(v, lo, hi, k) {
+    const t = hi > lo ? (Number(v) - lo) / (hi - lo) : 0;
+    return Math.round(Math.pow(Math.max(0, Math.min(1, t)), 1 / k) * POS_MAX);
+  }
+  const curvaDi = el => parseFloat((el && el.dataset && el.dataset.curve) || '0');
+  function rangeValue(el) {
+    const k = curvaDi(el);
+    if (!k) return Number(el.value);
+    const lo = parseFloat(el.dataset.vmin), hi = parseFloat(el.dataset.vmax);
+    const t = Math.max(0, Math.min(1, Number(el.value) / POS_MAX));
+    return Math.round((lo + (hi - lo) * Math.pow(t, k)) * 1000) / 1000;
+  }
+  function setRangeValue(el, v) {
+    const k = curvaDi(el);
+    if (!k) { el.value = v; return; }
+    el.value = posizioneDi(v, parseFloat(el.dataset.vmin), parseFloat(el.dataset.vmax), k);
+  }
+  // due decimali sotto 1, uno fino a 10, interi sopra
+  function testoCurva(v) {
+    v = Number(v);
+    return v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : v.toFixed(0);
+  }
+
   /** Slider value as displayed: fixed decimals for fractional sliders. */
   function fmtSlider(slider, v) {
+    if (curvaDi(slider)) return testoCurva(v === undefined ? rangeValue(slider) : v);
     return Number(v === undefined ? slider.value : v).toFixed(parseInt(slider.dataset.decimals || '0', 10));
   }
 
@@ -168,7 +215,7 @@
             { key: 'on',  label: 'On'  },
           ], 'off')}
           <div class="lfo-controls">
-            ${sliderRow('p-lfo-freq', 'LFO Freq', 0, 40, 1, 'Hz', undefined, 0.1)}
+            ${sliderRow('p-lfo-freq', 'LFO Freq', 0, 40, 1, 'Hz', undefined, 0.01, 4)}
             ${toggleRow('LFO Wave', 'p-lfo-wave', [
               { key: 'sine', label: 'Sine' },
               { key: 'tri',  label: 'Tri'  },
@@ -516,7 +563,7 @@
     const snap = {};
     if (!container) return snap;
     container.querySelectorAll('input[type="range"]').forEach(el => {
-      snap[el.id] = el.value;
+      snap[el.id] = curvaDi(el) ? rangeValue(el) : el.value;   // il valore vero, non la posizione
     });
     container.querySelectorAll('.zw-input').forEach(el => {
       snap[el.id] = clampWeight(el.value);
@@ -547,7 +594,7 @@
         return;
       }
       if (el && el.tagName === 'INPUT' && el.type === 'range') {
-        el.value = snap[key];
+        setRangeValue(el, snap[key]);
         // Unit lives in its own static .unit-suffix sibling now, not here.
         const valEl = document.getElementById(key + '-val');
         if (valEl) valEl.textContent = fmtSlider(el, snap[key]);
@@ -639,7 +686,7 @@
   }
 
   /* ── Public API ────────────────────────────────────────────────────────── */
-  window.ModulesAPI = { renderModule, snapshotModuleParams, applyModuleParams, refreshZoneWeights };
+  window.ModulesAPI = { renderModule, snapshotModuleParams, applyModuleParams, refreshZoneWeights, rangeValue };
 
   document.addEventListener('DOMContentLoaded', () => {
     window.ModulesAPI.renderModule('perimetro');

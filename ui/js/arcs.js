@@ -530,7 +530,30 @@
   }
 
   /* ── Multi-arc readhead path ────────────────────────────────────────────── */
-  // Active arcs sorted clockwise by left angle (ascending 0°→359°).
+  /* LE ZONE IN FILA COME LE LEGGE IL MOTORE (test_zones_perimetro, "ordine
+     di concatenazione"): per inizio zona riportato in 0..360, a parita' per
+     numero di zona. Una zona larga quasi un giro (>= 359.5°) il motore la
+     riceve come 0..360 (vedi pushZones in max-bridge.js), quindi anche qui
+     parte da 0 ed e' larga 360. Se cambia la', va cambiata qui: la testina
+     A e la posizione che il motore rimanda devono parlare della stessa fila. */
+  var GIRO_INTERO = 359.5;
+  function zoneInFila() {
+    var cs = window.CircleState;
+    var norm = function (a) { return ((a % 360) + 360) % 360; };
+    var fila = [];
+    if (!cs || !window.CircleAPI) return fila;
+    cs.arcs.forEach(function (a, i) {
+      if (!window.CircleAPI.isArcOn(a)) return;
+      var left = norm(a.left);
+      var span = norm(a.right - a.left);
+      if (span < 0.01) span = 359.5;
+      if (span >= GIRO_INTERO) { left = 0; span = 360; }
+      fila.push({ idx: i, left: left, right: norm(left + span), span: span, hMin: a.heightMin, hMax: a.heightMax });
+    });
+    fila.sort(function (a, b) { return (a.left - b.left) || (a.idx - b.idx); });
+    return fila;
+  }
+  // Active arcs in the engine's order (see zoneInFila above).
   // The 0→1 range covers ONLY active arcs proportionally.
   // Gaps are NOT part of the 0→1 space — the position dot jumps across them.
   /** Zones can stack vertically (same azimuth, different elevation bands),
@@ -541,18 +564,10 @@
     var cs = window.CircleState;
     if (!cs) return { angle: 0, arcIdx: -1 };
 
-    var active = [];
-    cs.arcs.forEach(function (a, i) {
-      if (window.CircleAPI && window.CircleAPI.isArcOn(a)) active.push({ idx: i, left: a.left, right: a.right });
-    });
-    active.sort(function (a, b) { return a.left - b.left; });
-
+    var active = zoneInFila();
     if (active.length === 0) return { angle: 0, arcIdx: -1 };
 
-    var spans = active.map(function (a) {
-      var s = ((a.right - a.left) + 360) % 360;
-      return s < 0.01 ? 359.5 : s;
-    });
+    var spans = active.map(function (a) { return a.span; });
     var total = spans.reduce(function (sum, v) { return sum + v; }, 0);
     if (total === 0) return { angle: active[0].left, arcIdx: active[0].idx };
 
@@ -592,17 +607,8 @@
     var cs = window.CircleState;
     if (!cs || !window.CircleAPI) return null;
     var norm = function (a) { return ((a % 360) + 360) % 360; };
-    var active = [];
-    cs.arcs.forEach(function (a, i) {
-      if (window.CircleAPI.isArcOn(a)) active.push({ idx: i, left: a.left, right: a.right, hMin: a.heightMin, hMax: a.heightMax });
-    });
+    var active = zoneInFila();
     if (active.length === 0) return null;
-    active.sort(function (a, b) { return a.left - b.left; });
-
-    active.forEach(function (a) {
-      var s = norm(a.right - a.left);
-      a.span = s < 0.01 ? 359.5 : s;
-    });
     var total = active.reduce(function (sum, a) { return sum + a.span; }, 0);
 
     var best = null;

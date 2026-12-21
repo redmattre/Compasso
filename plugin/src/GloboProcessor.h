@@ -64,6 +64,15 @@ public:
         Da chiamare sul thread dei messaggi.                                */
     bool setParameterByName (const juce::String& name, double value);
 
+    /** Il valore che un parametro ha adesso nel motore, nelle sue unita'.
+        Ritorna false se un parametro con quel nome non esiste.            */
+    bool getParameterByName (const juce::String& name, double& value);
+
+    /** La pagina comincia (begin = true) o finisce di toccare un parametro:
+        lo si dice alla DAW, che in Touch/Latch scrive la curva solo fra
+        l'inizio e la fine di un gesto. Da chiamare sul thread dei messaggi. */
+    bool setParameterGesture (const juce::String& name, bool begin);
+
     /** Chiamata, sul thread dei messaggi, per ogni messaggio che esce da un
         [outport] o da un [out] del patcher. tag e' il nome della porta
         ("out66", oppure il nome dato a [outport]).                         */

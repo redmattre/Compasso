@@ -73,6 +73,12 @@ GloboEditor::GloboEditor (GloboProcessor& p)
                    .withEventListener ("globoState", [this] (juce::var text)    { processor.setUiState (text.toString()); })
                    .withEventListener ("globoSaveFile", [this] (juce::var m) { saveFileFromPage (m); })
                    .withEventListener ("globoPageReady", [this] (juce::var) { processor.resendSharedGroups(); })
+                   .withEventListener ("globoWatch", [this] (juce::var m) { watchFromPage (m); })
+                   .withEventListener ("globoGesture", [this] (juce::var m)
+                   {
+                       processor.setParameterGesture (m.getProperty ("name", {}).toString(),
+                                                      static_cast<bool> (m.getProperty ("on", false)));
+                   })
                    .withEventListener ("globoShare", [this] (juce::var m)
                    {
                        processor.shareGroup (m.getProperty ("group", {}).toString(),
@@ -133,6 +139,7 @@ GloboEditor::GloboEditor (GloboProcessor& p)
 
 GloboEditor::~GloboEditor()
 {
+    stopTimer();
     processor.onPatcherMessage  = nullptr;
     processor.onStateReplaced   = nullptr;
     processor.onSharedGroup     = nullptr;
@@ -168,7 +175,54 @@ void GloboEditor::fromPage (const juce::var& payload)
         // nome sconosciuto: lo dico alla pagina, che lo scrive nella console.
         // E' il primo posto dove guardare dopo aver rinominato un parametro.
         toPage ("__sconosciuto", { juce::var (name) });
+        return;
     }
+
+    // l'ha scritto la pagina: non glielo si rimanda come "cambiato"
+    const auto it = watched.find (name);
+    if (it != watched.end())
+        processor.getParameterByName (name, it->second);
+}
+
+// La pagina dice quali parametri vuole sapere quando cambiano da soli.
+void GloboEditor::watchFromPage (const juce::var& request)
+{
+    watched.clear();
+    const auto names = request.getProperty ("names", {});
+    if (names.isArray())
+        for (const auto& n : *names.getArray())
+        {
+            double value = 0.0;
+            const auto name = n.toString();
+            if (processor.getParameterByName (name, value))
+                watched[name] = value;
+        }
+
+    if (watched.empty())
+        stopTimer();
+    else
+        startTimerHz (60);
+}
+
+void GloboEditor::timerCallback()
+{
+    juce::Array<juce::var> changed;
+    for (auto& [name, last] : watched)
+    {
+        double value = 0.0;
+        if (processor.getParameterByName (name, value) && value != last)
+        {
+            last = value;
+            changed.add (juce::Array<juce::var> { juce::var (name), juce::var (value) });
+        }
+    }
+
+    if (changed.isEmpty())
+        return;
+
+    juce::DynamicObject::Ptr message (new juce::DynamicObject());
+    message->setProperty ("changed", juce::var (changed));
+    browser.emitEventIfBrowserIsVisible ("globoParams", juce::var (message.get()));
 }
 
 // La pagina chiede di salvare un testo in un file scelto dall'utente.

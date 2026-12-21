@@ -2000,6 +2000,7 @@
       applyReadheadToCircle(state.readheadPos);
     },
     setScrubbing(on) { state.scrubbing = !!on; },
+    isScrubbing() { return !!state.scrubbing; },
     computePositionAngle(pos) {
       return window.ArcsAPI ? window.ArcsAPI.computePositionAngle(pos) : 0;
     },

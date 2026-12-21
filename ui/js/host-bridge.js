@@ -89,6 +89,22 @@
        pagina si stava ancora caricando non lo sentiva nessuno. */
     pronta:     function () { juce.backend.emitEvent('globoPageReady', {}); },
 
+    /* --- i parametri che cambiano senza passare dalla pagina --------------
+       watch: l'elenco dei parametri da tenere d'occhio. Il plugin li
+       controlla sessanta volte al secondo e manda quelli cambiati
+       (automazione della DAW, cursori generici dell'host, setparam nel
+       patcher) come [[nome, valore], ...]. Quelli scritti dalla pagina non
+       tornano indietro.
+       gesture: la pagina comincia o finisce di toccare un parametro, perche'
+       la DAW in Touch/Latch scriva la curva intera. */
+    watch:      function (nomi) { juce.backend.emitEvent('globoWatch', { names: nomi || [] }); },
+    onParams:   function (cb) {
+      juce.backend.addEventListener('globoParams', function (m) { cb(m && m.changed); });
+    },
+    gesture:    function (nome, inizio) {
+      juce.backend.emitEvent('globoGesture', { name: String(nome), on: !!inizio });
+    },
+
     /* --- salvare un file --------------------------------------------------
        Dentro la finestra web di un plugin un "download" non va da nessuna
        parte. Il file lo scrive quindi il plugin, dopo aver aperto la sua

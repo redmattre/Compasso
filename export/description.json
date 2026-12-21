@@ -29,7 +29,7 @@
       "maximum": 45,
       "exponent": 1,
       "steps": 0,
-      "initialValue": 5,
+      "initialValue": 10,
       "isEnum": false,
       "enumValues": [],
       "displayName": "",
@@ -43,6 +43,26 @@
     {
       "type": "ParameterTypeNumber",
       "index": 2,
+      "name": "perimetralElevation",
+      "paramId": "perimetralElevation",
+      "minimum": 0,
+      "maximum": 1,
+      "exponent": 1,
+      "steps": 0,
+      "initialValue": 0,
+      "isEnum": false,
+      "enumValues": [],
+      "displayName": "",
+      "unit": "",
+      "order": 0,
+      "debug": false,
+      "visible": true,
+      "signalIndex": null,
+      "ioType": "IOTypeUndefined"
+    },
+    {
+      "type": "ParameterTypeNumber",
+      "index": 3,
       "name": "renderer/algo",
       "paramId": "renderer/algo",
       "minimum": 0,
@@ -62,7 +82,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 3,
+      "index": 4,
       "name": "renderer/spkAtk",
       "paramId": "renderer/spkAtk",
       "minimum": 0.05,
@@ -82,7 +102,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 4,
+      "index": 5,
       "name": "renderer/spread",
       "paramId": "renderer/spread",
       "minimum": 0,
@@ -102,7 +122,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 5,
+      "index": 6,
       "name": "renderer/hoaord",
       "paramId": "renderer/hoaord",
       "minimum": 0,
@@ -122,7 +142,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 6,
+      "index": 7,
       "name": "renderer/inphase",
       "paramId": "renderer/inphase",
       "minimum": 0,
@@ -142,7 +162,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 7,
+      "index": 8,
       "name": "renderer/spkDecay",
       "paramId": "renderer/spkDecay",
       "minimum": 0.05,
@@ -162,7 +182,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 8,
+      "index": 9,
       "name": "renderer/reach",
       "paramId": "renderer/reach",
       "minimum": 0,
@@ -182,7 +202,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 9,
+      "index": 10,
       "name": "renderer/shape",
       "paramId": "renderer/shape",
       "minimum": 0.1,
@@ -202,7 +222,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 10,
+      "index": 11,
       "name": "renderer/driftdeg",
       "paramId": "renderer/driftdeg",
       "minimum": 0,
@@ -222,7 +242,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 11,
+      "index": 12,
       "name": "renderer/stmode",
       "paramId": "renderer/stmode",
       "minimum": 0,
@@ -242,7 +262,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 12,
+      "index": 13,
       "name": "renderer/sphmode",
       "paramId": "renderer/sphmode",
       "minimum": 0,
@@ -262,7 +282,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 13,
+      "index": 14,
       "name": "test_zones/z1min",
       "paramId": "test_zones/z1min",
       "minimum": 0,
@@ -282,7 +302,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 14,
+      "index": 15,
       "name": "test_zones/z1max",
       "paramId": "test_zones/z1max",
       "minimum": 0,
@@ -302,7 +322,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 15,
+      "index": 16,
       "name": "test_zones/z2min",
       "paramId": "test_zones/z2min",
       "minimum": 0,
@@ -322,7 +342,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 16,
+      "index": 17,
       "name": "test_zones/z2max",
       "paramId": "test_zones/z2max",
       "minimum": 0,
@@ -342,7 +362,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 17,
+      "index": 18,
       "name": "test_zones/z3min",
       "paramId": "test_zones/z3min",
       "minimum": 0,
@@ -362,7 +382,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 18,
+      "index": 19,
       "name": "test_zones/z3max",
       "paramId": "test_zones/z3max",
       "minimum": 0,
@@ -382,7 +402,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 19,
+      "index": 20,
       "name": "test_zones/z4min",
       "paramId": "test_zones/z4min",
       "minimum": 0,
@@ -402,7 +422,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 20,
+      "index": 21,
       "name": "test_zones/z4max",
       "paramId": "test_zones/z4max",
       "minimum": 0,
@@ -422,7 +442,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 21,
+      "index": 22,
       "name": "test_zones/z5min",
       "paramId": "test_zones/z5min",
       "minimum": 0,
@@ -442,7 +462,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 22,
+      "index": 23,
       "name": "test_zones/z5max",
       "paramId": "test_zones/z5max",
       "minimum": 0,
@@ -462,7 +482,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 23,
+      "index": 24,
       "name": "test_zones/z6min",
       "paramId": "test_zones/z6min",
       "minimum": 0,
@@ -482,7 +502,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 24,
+      "index": 25,
       "name": "test_zones/z6max",
       "paramId": "test_zones/z6max",
       "minimum": 0,
@@ -502,7 +522,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 25,
+      "index": 26,
       "name": "test_zones/z7min",
       "paramId": "test_zones/z7min",
       "minimum": 0,
@@ -522,7 +542,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 26,
+      "index": 27,
       "name": "test_zones/z7max",
       "paramId": "test_zones/z7max",
       "minimum": 0,
@@ -542,7 +562,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 27,
+      "index": 28,
       "name": "test_zones/z8min",
       "paramId": "test_zones/z8min",
       "minimum": 0,
@@ -562,7 +582,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 28,
+      "index": 29,
       "name": "test_zones/z8max",
       "paramId": "test_zones/z8max",
       "minimum": 0,
@@ -582,7 +602,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 29,
+      "index": 30,
       "name": "test_zones/z1elmin",
       "paramId": "test_zones/z1elmin",
       "minimum": -90,
@@ -602,7 +622,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 30,
+      "index": 31,
       "name": "test_zones/z1elmax",
       "paramId": "test_zones/z1elmax",
       "minimum": -90,
@@ -622,7 +642,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 31,
+      "index": 32,
       "name": "test_zones/z2elmin",
       "paramId": "test_zones/z2elmin",
       "minimum": -90,
@@ -642,7 +662,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 32,
+      "index": 33,
       "name": "test_zones/z2elmax",
       "paramId": "test_zones/z2elmax",
       "minimum": -90,
@@ -662,7 +682,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 33,
+      "index": 34,
       "name": "test_zones/z3elmin",
       "paramId": "test_zones/z3elmin",
       "minimum": -90,
@@ -682,7 +702,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 34,
+      "index": 35,
       "name": "test_zones/z3elmax",
       "paramId": "test_zones/z3elmax",
       "minimum": -90,
@@ -702,7 +722,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 35,
+      "index": 36,
       "name": "test_zones/z4elmin",
       "paramId": "test_zones/z4elmin",
       "minimum": -90,
@@ -722,7 +742,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 36,
+      "index": 37,
       "name": "test_zones/z4elmax",
       "paramId": "test_zones/z4elmax",
       "minimum": -90,
@@ -742,7 +762,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 37,
+      "index": 38,
       "name": "test_zones/z5elmin",
       "paramId": "test_zones/z5elmin",
       "minimum": -90,
@@ -762,7 +782,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 38,
+      "index": 39,
       "name": "test_zones/z5elmax",
       "paramId": "test_zones/z5elmax",
       "minimum": -90,
@@ -782,7 +802,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 39,
+      "index": 40,
       "name": "test_zones/z6elmin",
       "paramId": "test_zones/z6elmin",
       "minimum": -90,
@@ -802,7 +822,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 40,
+      "index": 41,
       "name": "test_zones/z6elmax",
       "paramId": "test_zones/z6elmax",
       "minimum": -90,
@@ -822,7 +842,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 41,
+      "index": 42,
       "name": "test_zones/z7elmin",
       "paramId": "test_zones/z7elmin",
       "minimum": -90,
@@ -842,7 +862,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 42,
+      "index": 43,
       "name": "test_zones/z7elmax",
       "paramId": "test_zones/z7elmax",
       "minimum": -90,
@@ -862,7 +882,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 43,
+      "index": 44,
       "name": "test_zones/z8elmin",
       "paramId": "test_zones/z8elmin",
       "minimum": -90,
@@ -882,7 +902,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 44,
+      "index": 45,
       "name": "test_zones/z8elmax",
       "paramId": "test_zones/z8elmax",
       "minimum": -90,
@@ -902,7 +922,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 45,
+      "index": 46,
       "name": "test_zones/lockspk",
       "paramId": "test_zones/lockspk",
       "minimum": 0,
@@ -922,7 +942,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 46,
+      "index": 47,
       "name": "test_zones/thrdeg",
       "paramId": "test_zones/thrdeg",
       "minimum": 0.001,
@@ -942,7 +962,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 47,
+      "index": 48,
       "name": "test_zones/swapon",
       "paramId": "test_zones/swapon",
       "minimum": 0,
@@ -962,7 +982,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 48,
+      "index": 49,
       "name": "test_zones/z1wgt",
       "paramId": "test_zones/z1wgt",
       "minimum": 0,
@@ -982,7 +1002,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 49,
+      "index": 50,
       "name": "test_zones/z2wgt",
       "paramId": "test_zones/z2wgt",
       "minimum": 0,
@@ -1002,7 +1022,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 50,
+      "index": 51,
       "name": "test_zones/z3wgt",
       "paramId": "test_zones/z3wgt",
       "minimum": 0,
@@ -1022,7 +1042,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 51,
+      "index": 52,
       "name": "test_zones/z4wgt",
       "paramId": "test_zones/z4wgt",
       "minimum": 0,
@@ -1042,7 +1062,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 52,
+      "index": 53,
       "name": "test_zones/z5wgt",
       "paramId": "test_zones/z5wgt",
       "minimum": 0,
@@ -1062,7 +1082,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 53,
+      "index": 54,
       "name": "test_zones/z6wgt",
       "paramId": "test_zones/z6wgt",
       "minimum": 0,
@@ -1082,7 +1102,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 54,
+      "index": 55,
       "name": "test_zones/z7wgt",
       "paramId": "test_zones/z7wgt",
       "minimum": 0,
@@ -1102,7 +1122,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 55,
+      "index": 56,
       "name": "test_zones/z8wgt",
       "paramId": "test_zones/z8wgt",
       "minimum": 0,
@@ -1122,7 +1142,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 56,
+      "index": 57,
       "name": "test_zones/rndmode",
       "paramId": "test_zones/rndmode",
       "minimum": 1,
@@ -1142,7 +1162,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 57,
+      "index": 58,
       "name": "test_zones/rndon",
       "paramId": "test_zones/rndon",
       "minimum": 0,
@@ -1162,7 +1182,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 58,
+      "index": 59,
       "name": "test_zones/sweepmode",
       "paramId": "test_zones/sweepmode",
       "minimum": 0,
@@ -1182,7 +1202,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 59,
+      "index": 60,
       "name": "test_zones/tilt",
       "paramId": "test_zones/tilt",
       "minimum": -90,
@@ -1202,7 +1222,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 60,
+      "index": 61,
       "name": "sub_send",
       "paramId": "sub/sub_send",
       "minimum": 0,
@@ -1222,7 +1242,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 61,
+      "index": 62,
       "name": "sub_chan",
       "paramId": "sub/sub_chan",
       "minimum": 0,
@@ -1242,7 +1262,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 62,
+      "index": 63,
       "name": "msTrasferimento",
       "paramId": "interp/msTrasferimento",
       "minimum": 0,
@@ -1262,7 +1282,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 63,
+      "index": 64,
       "name": "factorTrasferimento",
       "paramId": "interp/factorTrasferimento",
       "minimum": 1,
@@ -1282,7 +1302,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 64,
+      "index": 65,
       "name": "testinaA",
       "paramId": "testine/testinaA",
       "minimum": 0,
@@ -1302,7 +1322,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 65,
+      "index": 66,
       "name": "testinaH",
       "paramId": "testine/testinaH",
       "minimum": 0,
@@ -1322,7 +1342,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 66,
+      "index": 67,
       "name": "active",
       "paramId": "perimetro/active",
       "minimum": 0,
@@ -1345,7 +1365,7 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 67,
+      "index": 68,
       "name": "velMax",
       "paramId": "perimetro/velMax",
       "minimum": 0,
@@ -1365,33 +1385,13 @@
     },
     {
       "type": "ParameterTypeNumber",
-      "index": 68,
+      "index": 69,
       "name": "heightMod",
       "paramId": "perimetro/heightMod",
       "minimum": 0,
       "maximum": 1,
       "exponent": 1,
       "steps": 1,
-      "initialValue": 0,
-      "isEnum": false,
-      "enumValues": [],
-      "displayName": "",
-      "unit": "",
-      "order": 0,
-      "debug": false,
-      "visible": true,
-      "signalIndex": null,
-      "ioType": "IOTypeUndefined"
-    },
-    {
-      "type": "ParameterTypeNumber",
-      "index": 69,
-      "name": "perimetralElevation",
-      "paramId": "perimetro/perimetralElevation",
-      "minimum": 0,
-      "maximum": 1,
-      "exponent": 1,
-      "steps": 0,
       "initialValue": 0,
       "isEnum": false,
       "enumValues": [],

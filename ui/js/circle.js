@@ -592,6 +592,12 @@
   function draw() {
     var svg = document.getElementById('nav-circle');
     if (!svg) return;
+    /* Gli strati dell'impronta e dei pallini (data-viz, li crea
+       max-bridge.js) sopravvivono al ridisegno: si staccano qui e si
+       rimettono in cima alla fine. Senza, ogni draw() chiamato nello
+       stesso fotogramma DOPO il loro disegno (hover col "+", modifica di
+       una zona) li cancellava e l'oggetto spariva finche' durava il gesto. */
+    var vizLayers = Array.prototype.slice.call(svg.querySelectorAll(':scope > [data-viz]'));
     svg.innerHTML = '';
 
     var cs     = window.CircleState;
@@ -812,6 +818,9 @@
         class: 'position-dot', 'pointer-events': 'none',
       }));
     }
+
+    /* 6 ── Impronta e pallini di max-bridge.js, sempre sopra (vedi in cima) */
+    vizLayers.forEach(function (n) { svg.appendChild(n); });
   }
 
   /* Coalesce redraws to at most once per animation frame — mousemove can

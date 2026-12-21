@@ -36,6 +36,7 @@
      questa bandiera non parte niente e non si ricorda niente: a ripristino
      finito parte, una volta sola, lo stato finale. */
   let trattenuto = false;
+  const inviatoIl = Object.create(null);   // quando la pagina ha mandato ogni parametro
 
   const MaxBridge = {
     available: inMax,
@@ -49,6 +50,8 @@
       if (trattenuto) return;
       if (!force && last[name] === v) return;
       last[name] = v;
+      inviatoIl[name] = adesso();
+      apriGesto(name);
       if (MaxBridge.debug) console.log('[max]', name, v);
       if (inMax) window.max.outlet(name, v);
     },
@@ -98,6 +101,11 @@
     /** Vedi `trattenuto` in cima al file. */
     hold(on) { trattenuto = !!on; },
 
+    /** La pagina e' ripartita da uno stato salvato: per i parametri che
+        il motore puo' aver cambiato da solo (automazione della DAW) vale
+        il motore, non lo stato salvato. Vedi "dal motore all'interfaccia". */
+    adotta(valori) { adottaDalMotore(valori); },
+
     /** I parametri del motore che appartengono a un gruppo condiviso, per
         mandarli alle altre istanze (vedi groups.js). */
     groupParams(gruppo) {
@@ -133,6 +141,9 @@
   };
   const rng = id => {
     const e = document.getElementById(id);
+    // cursori a curva (LFO Freq): il range tiene la posizione, il valore lo da' ModulesAPI
+    if (e && e.dataset && e.dataset.curve && window.ModulesAPI && window.ModulesAPI.rangeValue)
+      return window.ModulesAPI.rangeValue(e);
     if (e) return num(e.value, 0);
     const v = window.AudioParamsAPI ? window.AudioParamsAPI.get(id) : null;
     return (typeof v === 'number' && isFinite(v)) ? v : null;
@@ -286,7 +297,7 @@
   let lastA = -1, lastH = -1, raf = null;
 
   function tick() {
-    if (trascinando || (!playing && !motore())) {   // la mano batte il motore
+    if (trascinaSuono() || (!playing && !motore())) {   // la mano batte il motore
       const a = (window.AppBridge && window.AppBridge.getReadheadPos)
         ? window.AppBridge.getReadheadPos() : null;
       const h = window.CircleState ? window.CircleState.heightReadPos : null;
@@ -374,7 +385,7 @@
     /* --- PERIMETRO --- */
     if (nome === 'perimetro') {
       const d = seg('p-direction');  if (d) MaxBridge.send('perimetro/direction', d === 'clk' ? 0 : 1);
-      const e = rng('p-elevation');  if (e !== null) MaxBridge.send('perimetro/perimetralElevation', e);
+      const e = rng('p-elevation');  if (e !== null) MaxBridge.send('perimetralElevation', e);   // sta nel main: vedi DAL_MOTORE
       const t = rng('p-tilt');       if (t !== null) MaxBridge.send('test_zones/tilt', t);
       const lf = seg('p-lfo');       if (lf) MaxBridge.send('perimetro/heightMod', lf === 'on' ? 1 : 0);
       const lfq = rng('p-lfo-freq'); if (lfq !== null) MaxBridge.send('perimetro/lfo/lfoFrequency', lfq);
@@ -561,6 +572,142 @@
   }
 
   /* =======================================================================
+     6-ter-bis. DAL MOTORE ALL'INTERFACCIA (automazione della DAW)
+     Un parametro puo' cambiare senza passare dalla pagina: l'automazione
+     della DAW, i cursori generici dell'host, un setparam nel patcher. Il
+     plugin guarda i parametri elencati qui (DAL_MOTORE) e manda alla pagina
+     quelli che cambiano; la pagina aggiorna il controllo SENZA rimandarlo.
+     Alla riapertura della finestra gli stessi parametri vengono presi dal
+     motore e non dallo stato salvato, altrimenti la pagina rimandava i suoi
+     valori vecchi e cancellava l'automazione.
+
+     Fuori dall'elenco, apposta:
+       - testine/testinaA e testinaH, test_zones/sweepmode e rndon: li
+         scrive il motore stesso, di continuo o dal trasporto
+       - interp/msTrasferimento: lo riscrivono Perimetro e Aleatorio
+       - i parametri active dei paradigmi: il trasporto lo decide la pagina
+       - casse e subset: li gestiscono la scheda Rig e la sincronizzazione
+       - renderer/hoaord: lo calcola la pagina da Spread e Max Order
+       - renderer/algo, renderer/stmode, le zone: per ora no
+
+     E nell'altro verso, i GESTI: mentre trascini un controllo la DAW deve
+     sapere che lo stai toccando, altrimenti in Touch/Latch scrive a pezzi
+     (un punto tuo, poi torna a leggere la curva, poi un altro punto tuo:
+     la curva frastagliata). Il gesto si apre al primo invio di un
+     parametro con il puntatore premuto e si chiude quando lo rilasci.
+     ======================================================================= */
+  const ECO_MS = 300;        // un valore appena mandato dalla pagina non torna indietro
+
+  /* Un controllo di un pannello di paradigma: se il pannello e' a schermo
+     si scrive li', altrimenti nella sua memoria, e lo ritrovera' quando
+     torna a schermo (vedi la memoria dei pannelli, sopra). */
+  function nelPannello(mod, id, val) {
+    if (paradigmaCorrente() === mod) {
+      if (window.ModulesAPI && window.ModulesAPI.applyModuleParams)
+        window.ModulesAPI.applyModuleParams({ [id]: val });
+    } else {
+      memoriaPannelli[mod] = Object.assign({}, memoriaPannelli[mod], { [id]: val });
+    }
+  }
+  const nellAudio = (id, val) => {
+    if (window.AppBridge && window.AppBridge.setAudioSession) window.AppBridge.setAudioSession({ [id]: val });
+  };
+  const rate = (mod, quale, v) => {
+    if (paradigmaCorrente() !== mod || !window.SpeedRangeAPI) return;   // il Rate e' uno per tutti
+    const r = window.SpeedRangeAPI.getValues();
+    window.SpeedRangeAPI.setValues(quale === 'min' ? { min: v, max: r.max } : { min: r.min, max: v });
+  };
+  const ONDE = ['sine', 'tri', 'up', 'down', 'bin'];
+
+  const DAL_MOTORE = {
+    // intestazione
+    'scalespeed':          v => { if (window.ScaleSpeedAPI) window.ScaleSpeedAPI.set(v); },
+    'renderer/spread':     v => { if (window.SpreadAPI) window.SpreadAPI.setValue(v / 0.9); },
+    'renderer/spkDecay':   v => { if (window.SpreadAPI) window.SpreadAPI.setDecay(v / 1000); },
+    'sub/sub_send':        v => { if (window.SubAPI) window.SubAPI.setDb(v > 0 ? 20 * Math.log10(v) : -60); },
+    // Rate
+    'perimetro/velMax':    v => rate('perimetro', 'max', v),
+    'aleatorio/velMin':    v => rate('aleatorio', 'min', v),
+    'aleatorio/velMax':    v => rate('aleatorio', 'max', v),
+    // Perimetro
+    /* Elevation sta nel main e non nel perimetro: un subpatcher polifonico
+       non puo' scriversi i suoi param (RNBO: "Disabling incoming attachment(s)
+       to param ... in polyphonic subpatcher"), e al Play il main la porta
+       all'altezza della testina H. */
+    'perimetralElevation':           v => nelPannello('perimetro', 'p-elevation', v),
+    'test_zones/tilt':               v => nelPannello('perimetro', 'p-tilt', v),
+    'perimetro/direction':           v => nelPannello('perimetro', 'p-direction', v >= 0.5 ? 'anticlk' : 'clk'),
+    'perimetro/heightMod':           v => nelPannello('perimetro', 'p-lfo', v >= 0.5 ? 'on' : 'off'),
+    'perimetro/lfo/lfoFrequency':    v => nelPannello('perimetro', 'p-lfo-freq', v),
+    'perimetro/lfo/lfoDepth':        v => nelPannello('perimetro', 'p-lfo-depth', v),
+    'perimetro/lfo/lfoWave':         v => nelPannello('perimetro', 'p-lfo-wave', ONDE[Math.max(0, Math.min(4, Math.round(v)))]),
+    // Aleatorio
+    'aleatorio/smooth':    v => nelPannello('aleatorio', 'a-smooth', v * 100),
+    /* fuori dall'aleatorio la pagina tiene il magnete a 0 nel motore, ma
+       l'interruttore del pannello ricorda com'era: non va toccato */
+    'test_zones/lockspk':  v => { if (paradigmaCorrente() === 'aleatorio') nelPannello('aleatorio', 'a-lock-speaker-toggle', v >= 0.5 ? 'on' : 'off'); },
+    'test_zones/rndmode':  v => nelPannello('aleatorio', 'a-mode', v >= 1.5 ? 'distributed' : 'simple'),
+    // impostazioni Audio
+    'renderer/spkAtk':            v => nellAudio('au-speakers-attack', v),
+    'test_zones/thrdeg':          v => nellAudio('au-jump-threshold', v),
+    'interp/factorTrasferimento': v => nellAudio('au-interp-factor', v),
+    'sub/sub_chan':               v => nellAudio('au-sub-chan', Math.round(v)),
+    'renderer/sphmode':           v => nellAudio('au-sphere-mode', v >= 0.5 ? 'on' : 'off'),
+  };
+  for (let i = 1; i <= 8; i++)
+    DAL_MOTORE['test_zones/z' + i + 'wgt'] = v => nelPannello('aleatorio', 'a-zone-weight-' + (i - 1), Math.round(v));
+
+  /** Un valore arrivato dal motore. `ancheSeRecente`: alla riapertura non
+      c'e' nessun invio in corso, si prende tutto. */
+  function dalMotore(nome, v, ancheSeRecente) {
+    const applica = DAL_MOTORE[nome];
+    if (!applica || typeof v !== 'number' || !isFinite(v)) return;
+    if (!ancheSeRecente) {
+      if (gesti.has(nome)) return;                                   // lo stai toccando tu
+      if (adesso() - (inviatoIl[nome] || -1e9) < ECO_MS) return;     // l'hai appena mandato tu
+      if (last[nome] === v) return;                                  // la pagina lo sa gia'
+    }
+    try { applica(v); } catch (e) { console.warn('[max-bridge] ' + nome + ': ' + e.message); }
+    last[nome] = v;          // e' gia' il valore del motore: pushAll non lo rimanda
+  }
+
+  function adottaDalMotore(valori) {
+    if (!valori) return;
+    Object.keys(DAL_MOTORE).forEach(n => { if (n in valori) dalMotore(n, Number(valori[n]), true); });
+  }
+
+  /* --- i gesti ---
+     Per i parametri guardati qui sopra, e per le due testine: non tornano
+     dal motore (le scrive anche il motore, di continuo, mentre suona un
+     movimento), ma muovere il suono a mano serve proprio a scriverne
+     l'automazione, quindi la DAW deve sapere quando le stai toccando. */
+  const SOLO_GESTO = { 'testine/testinaA': 1, 'testine/testinaH': 1 };
+  const gesti = new Set();
+  let puntatoreGiu = false;
+  function apriGesto(nome) {
+    if (!puntatoreGiu || gesti.has(nome) || !(DAL_MOTORE[nome] || SOLO_GESTO[nome])) return;
+    const H = window.GloboHost;
+    if (!H || !H.gesture) return;
+    gesti.add(nome);
+    H.gesture(nome, true);
+  }
+  function chiudiGesti() {
+    puntatoreGiu = false;
+    const H = window.GloboHost;
+    gesti.forEach(n => { if (H && H.gesture) H.gesture(n, false); });
+    gesti.clear();
+  }
+  function agganciaMotore() {
+    document.addEventListener('pointerdown', () => { puntatoreGiu = true; }, true);
+    ['pointerup', 'pointercancel'].forEach(e => document.addEventListener(e, chiudiGesti, true));
+    window.addEventListener('blur', chiudiGesti);
+    const H = window.GloboHost;
+    if (!H || !H.watch || !H.onParams) return;
+    H.onParams(coppie => (coppie || []).forEach(c => dalMotore(String(c[0]), Number(c[1]), false)));
+    H.watch(Object.keys(DAL_MOTORE));
+  }
+
+  /* =======================================================================
      6-quater. ALTOPARLANTI E SOTTOGRUPPI
 
      La catena nella patch, verificata sui collegamenti di main.rnbopat:
@@ -734,7 +881,7 @@
   const VIZ_RAFFICA_MS = 8;
 
   function nuovaTraccia() {
-    return { viva: false, az0: 0, el0: 0, az1: 0, el1: 0, t1: -1e9, periodo: 60 };
+    return { viva: false, az0: 0, el0: 0, az1: 0, el1: 0, t1: -1e9, periodo: 60, saltaFino: -1 };
   }
   const tracciaA = nuovaTraccia(), tracciaB = nuovaTraccia();
 
@@ -745,6 +892,19 @@
     return { az: n360(tr.az0 + dAz(tr.az0, tr.az1) * a), el: tr.el0 + (tr.el1 - tr.el0) * a };
   }
 
+  /* Una voce che ricomincia a suonare dopo un travaso non ci "arriva": e'
+     comparsa li'. Il suo dato precedente era il punto dove stava
+     parcheggiata, e interpolando da li' il pallino (e l'alone dietro di
+     lui) disegnava una curva che il suono non ha mai fatto: e' quello che
+     si vedeva con l'aleatorio a rate alti, dove i travasi sono fitti.
+     I numeri di una stessa posizione arrivano in piu' messaggi ravvicinati,
+     e il toggle puo' arrivare prima o dopo le coordinate nuove: quindi la
+     voce resta "da far saltare" anche per i messaggi della stessa raffica. */
+  function salta(tr, ora) {
+    tr.az0 = tr.az1;  tr.el0 = tr.el1;
+    tr.saltaFino = ora + 2 * VIZ_RAFFICA_MS;
+  }
+
   function nuovoDato(tr, az, el, ora) {
     if (!tr.viva) {
       tr.viva = true;
@@ -752,6 +912,10 @@
       return;
     }
     if (az === tr.az1 && el === tr.el1) return;                 // niente di nuovo
+    if (ora <= tr.saltaFino) {                                  // appena dopo un travaso: appare
+      tr.az0 = tr.az1 = az;  tr.el0 = tr.el1 = el;  tr.t1 = ora;
+      return;
+    }
     if (ora - tr.t1 < VIZ_RAFFICA_MS) { tr.az1 = az; tr.el1 = el; return; }
     const qui = dove(tr, ora);
     const dt = ora - tr.t1;
@@ -777,22 +941,29 @@
      miei pallini sparivano e tornava quello nativo dell'interfaccia, fermo
      dove l'aveva lasciato la testina. Era quello il punto in mezzo al
      cerchio. Lo stallo che temevo non serve piu' evitarlo cosi': se ne
-     occupa `trascinando`, che da' sempre la precedenza alla mano. */
-  const motore = () => VIZ.vivo && (adesso() - VIZ.ultimoMsg) < 500 && !trascinando;
+     occupa `trascinaSuono`, che da' sempre la precedenza alla mano. */
+  const motore = () => VIZ.vivo && (adesso() - VIZ.ultimoMsg) < 500 && !trascinaSuono();
 
   /* CHI COMANDA LA TESTINA
      Prima avevo legato tutto a "il motore si muove", e si chiudeva un
      circolo: se l'interfaccia teneva ferma la sorgente, il motore non si
      muoveva, quindi l'interfaccia continuava a tenerla ferma. L'arbitro
-     giusto e' piu' semplice: mentre TRASCINI comandi tu, punto. Appena
-     lasci, se il motore si sta muovendo da solo riprende lui. */
-  let trascinando = false;
+     giusto e' piu' semplice: mentre TRASCINI IL SUONO comandi tu, punto.
+     Appena lasci, se il motore si sta muovendo da solo riprende lui.
+     Conta solo il gesto sul suono: il pallino nel cerchio (circle.js lo
+     segnala con setScrubbing) o i due cursori delle testine. Un clic
+     qualunque nel cerchio no: modificare una zona o ruotare la vista 3D
+     non deve togliere il comando al motore, altrimenti il pallino si
+     fermava sulla posizione manuale finche' durava il gesto. */
+  let suiCursori = false;
+  const trascinaSuono = () => suiCursori ||
+    !!(window.AppBridge && window.AppBridge.isScrubbing && window.AppBridge.isScrubbing());
   function agganciaTrascinamento() {
     const dentro = ev => !!(ev.target && ev.target.closest &&
-      ev.target.closest('#nav-circle, #nav-circle-iso, #az-slider-track, #el-slider-track'));
-    document.addEventListener('pointerdown', ev => { if (dentro(ev)) trascinando = true; }, true);
+      ev.target.closest('#az-slider-track, #el-slider-track'));
+    document.addEventListener('pointerdown', ev => { if (dentro(ev)) suiCursori = true; }, true);
     ['pointerup', 'pointercancel'].forEach(e =>
-      document.addEventListener(e, () => { trascinando = false; }, true));
+      document.addEventListener(e, () => { suiCursori = false; }, true));
   }
 
   function riceviViz() {
@@ -822,10 +993,12 @@
       if (typeof gapms === 'number') VIZ.gapms = gapms;
       VIZ.azA = azA;  VIZ.elA = elA;
       VIZ.azB = azB;  VIZ.elB = elB;
+      const flip = VIZ.conta > 1 && tg !== VIZ.toggle;
       VIZ.toggle = tg;
       VIZ.vivo = true;
       nuovoDato(tracciaA, azA, elA, VIZ.ultimoMsg);
       nuovoDato(tracciaB, azB, elB, VIZ.ultimoMsg);
+      if (flip) salta(tg < 0.5 ? tracciaA : tracciaB, VIZ.ultimoMsg);   // la voce nuova appare, non scivola
     });
   }
 
@@ -929,6 +1102,7 @@
       g = document.createElementNS(NS, 'g');
       g.setAttribute('id', id);
       g.setAttribute('pointer-events', 'none');
+      g.setAttribute('data-viz', '');     // circle.js lo conserva quando ridisegna
       svg.appendChild(g);
     }
     /* NIENTE riordino qui: ci sono due strati, l'impronta e i punti, e
@@ -1202,6 +1376,7 @@
     agganciaTransport();
     agganciaControlli();
     riceviViz();
+    agganciaMotore();
     /* Prima di mandare qualsiasi cosa: se chi ospita la pagina ha uno stato
        da restituire (il plugin, a ogni apertura della finestra), lo si
        ripristina QUI. Un attimo dopo applicaStato() manderebbe i default,

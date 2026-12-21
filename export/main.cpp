@@ -75,17 +75,17 @@ namespace RNBO {
 class rnbomatic : public PatcherInterfaceImpl {
 public:
 
-class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_35 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_61()
+    RNBOSubpatcher_35()
     {
     }
     
-    ~RNBOSubpatcher_61()
+    ~RNBOSubpatcher_35()
     {
     }
     
@@ -917,17 +917,17 @@ class RNBOSubpatcher_61 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_36 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_62()
+    RNBOSubpatcher_36()
     {
     }
     
-    ~RNBOSubpatcher_62()
+    ~RNBOSubpatcher_36()
     {
     }
     
@@ -1031,7 +1031,7 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         this->dspexpr_02_perform(in1, this->dspexpr_02_in2, this->signals[0], n);
         this->dspexpr_03_perform(in2, this->dspexpr_03_in2, this->signals[1], n);
         this->ip_02_perform(this->signals[2], n);
-        this->signaladder_70_perform(this->signals[0], this->signals[1], this->signals[1], n);
+        this->signaladder_69_perform(this->signals[0], this->signals[1], this->signals[1], n);
         this->dspexpr_01_perform(this->signals[1], this->signals[2], this->signals[3], n);
     
         this->signalgate_01_perform(
@@ -1635,7 +1635,7 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
         this->ip_02_lastIndex = __ip_02_lastIndex;
     }
     
-    void signaladder_70_perform(
+    void signaladder_69_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -6133,17 +6133,17 @@ class RNBOSubpatcher_62 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_37 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_63()
+    RNBOSubpatcher_37()
     {
     }
     
-    ~RNBOSubpatcher_63()
+    ~RNBOSubpatcher_37()
     {
     }
     
@@ -7929,17 +7929,17 @@ class RNBOSubpatcher_63 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_38 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_64()
+    RNBOSubpatcher_38()
     {
     }
     
-    ~RNBOSubpatcher_64()
+    ~RNBOSubpatcher_38()
     {
     }
     
@@ -8461,11 +8461,11 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
     {
         change_01_input = 0;
         change_01_out = 0;
-        snapshot_02_interval = 40;
+        snapshot_02_interval = 10;
         snapshot_02_out = 0;
         change_02_input = 0;
         change_02_out = 0;
-        snapshot_03_interval = 40;
+        snapshot_03_interval = 10;
         snapshot_03_out = 0;
         _currentTime = 0;
         audioProcessSampleCount = 0;
@@ -8530,17 +8530,17 @@ class RNBOSubpatcher_64 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_39 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_65()
+    RNBOSubpatcher_39()
     {
     }
     
-    ~RNBOSubpatcher_65()
+    ~RNBOSubpatcher_39()
     {
     }
     
@@ -9727,17 +9727,17 @@ class RNBOSubpatcher_65 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_40 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_66()
+    RNBOSubpatcher_40()
     {
     }
     
-    ~RNBOSubpatcher_66()
+    ~RNBOSubpatcher_40()
     {
     }
     
@@ -10404,17 +10404,17 @@ class RNBOSubpatcher_66 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_67 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_41 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_67()
+    RNBOSubpatcher_41()
     {
     }
     
-    ~RNBOSubpatcher_67()
+    ~RNBOSubpatcher_41()
     {
     }
     
@@ -11151,17 +11151,17 @@ class RNBOSubpatcher_67 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_68 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_42 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_68()
+    RNBOSubpatcher_42()
     {
     }
     
-    ~RNBOSubpatcher_68()
+    ~RNBOSubpatcher_42()
     {
     }
     
@@ -11447,7 +11447,7 @@ class RNBOSubpatcher_68 : public PatcherInterfaceImpl {
             this->data_12_bufferUpdated();
         }
     
-        if (index == 38) {
+        if (index == 39) {
             this->data_13_buffer = new Float32Buffer(this->getPatcher()->spk_active);
             this->data_13_bufferUpdated();
         }
@@ -11898,29 +11898,29 @@ class RNBOSubpatcher_68 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_43 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    class RNBOSubpatcher_53 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_27 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_69;
+            friend class RNBOSubpatcher_43;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_53()
+            RNBOSubpatcher_27()
             {
             }
             
-            ~RNBOSubpatcher_53()
+            ~RNBOSubpatcher_27()
             {
             }
             
-            virtual RNBOSubpatcher_69* getPatcher() const {
-                return static_cast<RNBOSubpatcher_69 *>(_parentPatcher);
+            virtual RNBOSubpatcher_43* getPatcher() const {
+                return static_cast<RNBOSubpatcher_43 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -12376,23 +12376,23 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             
     };
     
-    class RNBOSubpatcher_54 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_28 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_69;
+            friend class RNBOSubpatcher_43;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_54()
+            RNBOSubpatcher_28()
             {
             }
             
-            ~RNBOSubpatcher_54()
+            ~RNBOSubpatcher_28()
             {
             }
             
-            virtual RNBOSubpatcher_69* getPatcher() const {
-                return static_cast<RNBOSubpatcher_69 *>(_parentPatcher);
+            virtual RNBOSubpatcher_43* getPatcher() const {
+                return static_cast<RNBOSubpatcher_43 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -12508,7 +12508,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             
                 this->ip_06_perform(this->signals[5], n);
                 this->dspexpr_24_perform(this->signals[3], this->signals[5], this->signals[0], n);
-                this->signaladder_74_perform(this->signals[0], out1, out1, n);
+                this->signaladder_73_perform(this->signals[0], out1, out1, n);
                 this->stackprotect_perform(n);
                 this->audioProcessSampleCount += this->vs;
             }
@@ -13031,7 +13031,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
                 this->updateTime(time);
             
-                if (index == 39) {
+                if (index == 40) {
                     this->cycle_tilde_01_buffer = new Float64Buffer(this->getPatcher()->getPatcher()->RNBODefaultSinus);
                     this->cycle_tilde_01_bufferUpdated();
                 }
@@ -13487,7 +13487,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
                 }
             }
             
-            void signaladder_74_perform(
+            void signaladder_73_perform(
                 const SampleValue * in1,
                 const SampleValue * in2,
                 SampleValue * out,
@@ -14021,11 +14021,11 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             
     };
     
-    RNBOSubpatcher_69()
+    RNBOSubpatcher_43()
     {
     }
     
-    ~RNBOSubpatcher_69()
+    ~RNBOSubpatcher_43()
     {
         delete this->p_01;
         for (int i = 0; i < 1; i++) {
@@ -14089,7 +14089,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     
         this->p_01_perform(n);
         this->phasor_05_perform(this->phasor_05_freq, this->signals[0], n);
-        this->signaladder_71_perform(this->signals[0], out1, out1, n);
+        this->signaladder_70_perform(this->signals[0], out1, out1, n);
         this->ip_07_perform(this->signals[0], n);
     
         this->rampsmooth_tilde_05_perform(
@@ -14110,9 +14110,9 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             n
         );
     
-        this->signaladder_72_perform(this->signals[2], out2, out2, n);
+        this->signaladder_71_perform(this->signals[2], out2, out2, n);
         this->ip_08_perform(this->signals[2], n);
-        this->signaladder_73_perform(this->signals[2], out3, out3, n);
+        this->signaladder_72_perform(this->signals[2], out3, out3, n);
         this->stackprotect_perform(n);
         this->audioProcessSampleCount += this->vs;
     }
@@ -14202,13 +14202,13 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     void getState(PatcherStateInterface& ) {}
     
     void setState() {
-        this->p_01 = new RNBOSubpatcher_53();
+        this->p_01 = new RNBOSubpatcher_27();
         this->p_01->setEngineAndPatcher(this->getEngine(), this);
         this->p_01->initialize();
         this->p_01->setParameterOffset(this->getParameterOffset(this->p_01));
     
         for (Index i = 0; i < 1; i++) {
-            this->p_02[(Index)i] = new RNBOSubpatcher_54();
+            this->p_02[(Index)i] = new RNBOSubpatcher_28();
             this->p_02[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
             this->p_02[(Index)i]->initialize();
             this->p_02[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_02[0]));
@@ -14220,8 +14220,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         this->param_10_getPresetValue(getSubState(preset, "active"));
         this->param_11_getPresetValue(getSubState(preset, "velMax"));
         this->param_12_getPresetValue(getSubState(preset, "heightMod"));
-        this->param_13_getPresetValue(getSubState(preset, "perimetralElevation"));
-        this->param_14_getPresetValue(getSubState(preset, "direction"));
+        this->param_13_getPresetValue(getSubState(preset, "direction"));
         this->p_01->getPreset(getSubState(getSubState(preset, "__sps"), "scalespeed"));
     
         for (Index i = 0; i < 1; i++)
@@ -14252,14 +14251,9 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             this->param_13_value_set(v);
             break;
             }
-        case 4:
-            {
-            this->param_14_value_set(v);
-            break;
-            }
         default:
             {
-            index -= 5;
+            index -= 4;
     
             if (index < this->p_01->getNumParameters())
                 this->p_01->setParameterValue(index, v, time);
@@ -14304,13 +14298,9 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             {
             return this->param_13_value;
             }
-        case 4:
-            {
-            return this->param_14_value;
-            }
         default:
             {
-            index -= 5;
+            index -= 4;
     
             if (index < this->p_01->getNumParameters())
                 return this->p_01->getParameterValue(index);
@@ -14358,7 +14348,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     }
     
     ParameterIndex getNumParameters() const {
-        return 5 + this->p_01->getNumParameters() + this->p_02[0]->getNumParameters();
+        return 4 + this->p_01->getNumParameters() + this->p_02[0]->getNumParameters();
     }
     
     ConstCharPointer getParameterName(ParameterIndex index) const {
@@ -14377,15 +14367,11 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             }
         case 3:
             {
-            return "perimetralElevation";
-            }
-        case 4:
-            {
             return "direction";
             }
         default:
             {
-            index -= 5;
+            index -= 4;
     
             if (index < this->p_01->getNumParameters())
                 return this->p_01->getParameterName(index);
@@ -14419,15 +14405,11 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             }
         case 3:
             {
-            return "perimetro/perimetralElevation";
-            }
-        case 4:
-            {
             return "perimetro/direction";
             }
         default:
             {
-            index -= 5;
+            index -= 4;
     
             if (index < this->p_01->getNumParameters())
                 return this->p_01->getParameterId(index);
@@ -14514,25 +14496,6 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
                 info->min = 0;
                 info->max = 1;
                 info->exponent = 1;
-                info->steps = 0;
-                info->debug = false;
-                info->saveable = true;
-                info->transmittable = true;
-                info->initialized = true;
-                info->visible = true;
-                info->displayName = "";
-                info->unit = "";
-                info->ioType = IOTypeUndefined;
-                info->signalIndex = INVALID_INDEX;
-                break;
-                }
-            case 4:
-                {
-                info->type = ParameterTypeNumber;
-                info->initialValue = 0;
-                info->min = 0;
-                info->max = 1;
-                info->exponent = 1;
                 info->steps = 1;
                 info->debug = false;
                 info->saveable = true;
@@ -14547,7 +14510,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
                 }
             default:
                 {
-                index -= 5;
+                index -= 4;
     
                 if (index < this->p_01->getNumParameters())
                     this->p_01->getParameterInfo(index, info);
@@ -14577,10 +14540,10 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     
     ParameterIndex getParameterOffset(BaseInterface* subpatcher) const {
         if (subpatcher == this->p_01)
-            return 5;
+            return 4;
     
         if (subpatcher == this->p_02[0])
-            return 5 + this->p_01->getNumParameters();
+            return 4 + this->p_01->getNumParameters();
     
         return 0;
     }
@@ -14605,16 +14568,8 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     
     ParameterValue convertToNormalizedParameterValue(ParameterIndex index, ParameterValue value) const {
         switch (index) {
-        case 3:
-            {
-            {
-                value = (value < 0 ? 0 : (value > 1 ? 1 : value));
-                ParameterValue normalizedValue = (value - 0) / (1 - 0);
-                return normalizedValue;
-            }
-            }
         case 2:
-        case 4:
+        case 3:
             {
             {
                 value = (value < 0 ? 0 : (value > 1 ? 1 : value));
@@ -14650,7 +14605,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             }
         default:
             {
-            index -= 5;
+            index -= 4;
     
             if (index < this->p_01->getNumParameters())
                 return this->p_01->convertToNormalizedParameterValue(index, value);
@@ -14672,16 +14627,8 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         value = (value < 0 ? 0 : (value > 1 ? 1 : value));
     
         switch (index) {
-        case 3:
-            {
-            {
-                {
-                    return 0 + value * (1 - 0);
-                }
-            }
-            }
         case 2:
-        case 4:
+        case 3:
             {
             {
                 {
@@ -14715,7 +14662,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             }
         default:
             {
-            index -= 5;
+            index -= 4;
     
             if (index < this->p_01->getNumParameters())
                 return this->p_01->convertFromNormalizedParameterValue(index, value);
@@ -14751,13 +14698,9 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             {
             return this->param_13_value_constrain(value);
             }
-        case 4:
-            {
-            return this->param_14_value_constrain(value);
-            }
         default:
             {
-            index -= 5;
+            index -= 4;
     
             if (index < this->p_01->getNumParameters())
                 return this->p_01->constrainParameterValue(index, value);
@@ -14968,6 +14911,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             this->param_10_lastValue = this->param_10_value;
         }
     
+        this->select_03_input_number_set(v);
         this->p_02_in1_number_set(v);
         this->trigger_05_input_number_set(v);
     }
@@ -14995,6 +14939,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
             this->param_12_lastValue = this->param_12_value;
         }
     
+        this->send_04_input_number_set(v);
         this->expr_09_in1_set(v);
     }
     
@@ -15006,19 +14951,6 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         if (this->param_13_value != this->param_13_lastValue) {
             this->getEngine()->presetTouched();
             this->param_13_lastValue = this->param_13_value;
-        }
-    
-        this->ip_07_value_set(v);
-    }
-    
-    void param_14_value_set(number v) {
-        v = this->param_14_value_constrain(v);
-        this->param_14_value = v;
-        this->sendParameter(4, false);
-    
-        if (this->param_14_value != this->param_14_lastValue) {
-            this->getEngine()->presetTouched();
-            this->param_14_lastValue = this->param_14_value;
         }
     
         this->select_02_input_number_set(v);
@@ -15108,10 +15040,6 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         {
             this->scheduleParamInit(3, 0);
         }
-    
-        {
-            this->scheduleParamInit(4, 0);
-        }
     }
     
     void allocateDataRefs() {
@@ -15155,6 +15083,17 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         this->p_01->receive_04_output_number_set(v);
     }
     
+    void ip_07_value_set(number v) {
+        this->ip_07_value = v;
+        this->ip_07_fillSigBuf();
+        this->ip_07_lastValue = v;
+    }
+    
+    void receive_05_output_number_set(number v) {
+        this->receive_05_output_number = v;
+        this->ip_07_value_set(v);
+    }
+    
     number param_10_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
@@ -15166,6 +15105,44 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         }
     
         return v;
+    }
+    
+    void trigger_09_out2_bang() {}
+    
+    void phasor_05_phase_set(number v) {
+        if (v >= 0 && (bool)(this->phasor_05_sigbuf)) {
+            this->phasor_05_sigbuf[(Index)this->sampleOffsetIntoNextAudioBuffer] = v;
+        }
+    }
+    
+    void floatnum_05_out_set(number v) {
+        this->phasor_05_phase_set(v);
+    }
+    
+    void floatnum_05_input_bang_bang() {
+        this->floatnum_05_out_set(this->floatnum_05_stored);
+    }
+    
+    void trigger_09_out1_bang() {
+        this->floatnum_05_input_bang_bang();
+    }
+    
+    void trigger_09_input_bang_bang() {
+        this->trigger_09_out2_bang();
+        this->trigger_09_out1_bang();
+    }
+    
+    void select_03_match1_bang() {
+        this->trigger_09_input_bang_bang();
+    }
+    
+    void select_03_nomatch_number_set(number ) {}
+    
+    void select_03_input_number_set(number v) {
+        if (v == this->select_03_test1)
+            this->select_03_match1_bang();
+        else
+            this->select_03_nomatch_number_set(v);
     }
     
     void p_02_voicestatus_set(const list& v) {
@@ -15344,6 +15321,12 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         return v;
     }
     
+    void send_04_input_number_set(number v) {
+        this->send_04_input_number = v;
+        this->getPatcher()->updateTime(this->_currentTime);
+        this->getPatcher()->p_17_source_perimLFO_number_set(v);
+    }
+    
     void selector_04_onoff_set(number v) {
         this->selector_04_onoff = v;
     }
@@ -15359,17 +15342,6 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     }
     
     number param_13_value_constrain(number v) const {
-        v = (v > 1 ? 1 : (v < 0 ? 0 : v));
-        return v;
-    }
-    
-    void ip_07_value_set(number v) {
-        this->ip_07_value = v;
-        this->ip_07_fillSigBuf();
-        this->ip_07_lastValue = v;
-    }
-    
-    number param_14_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -15460,12 +15432,6 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         }
     }
     
-    void phasor_05_phase_set(number v) {
-        if (v >= 0 && (bool)(this->phasor_05_sigbuf)) {
-            this->phasor_05_sigbuf[(Index)this->sampleOffsetIntoNextAudioBuffer] = v;
-        }
-    }
-    
     void loadmess_03_message_bang() {
         list v = this->loadmess_03_message;
     
@@ -15484,6 +15450,16 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
     
     void midiouthelper_midiout_set(number ) {}
     
+    void floatnum_05_value_set(number v) {
+        this->floatnum_05_value = v;
+        this->floatnum_05_stored = v;
+    }
+    
+    void receive_06_output_number_set(number v) {
+        this->receive_06_output_number = v;
+        this->floatnum_05_value_set(v);
+    }
+    
     void p_01_perform(Index n) {
         // subpatcher: scalespeed
         this->p_01->process(nullptr, 0, nullptr, 0, n);
@@ -15496,7 +15472,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         }
     }
     
-    void signaladder_71_perform(
+    void signaladder_70_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -15594,7 +15570,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         }
     }
     
-    void signaladder_72_perform(
+    void signaladder_71_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -15619,7 +15595,7 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         this->ip_08_lastIndex = __ip_08_lastIndex;
     }
     
-    void signaladder_73_perform(
+    void signaladder_72_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -15790,17 +15766,6 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         this->param_13_value_set(preset["value"]);
     }
     
-    void param_14_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_14_value;
-    }
-    
-    void param_14_setPresetValue(PatcherStateInterface& preset) {
-        if ((bool)(stateIsEmpty(preset)))
-            return;
-    
-        this->param_14_value_set(preset["value"]);
-    }
-    
     number p_02_calcActiveVoices() {
         {
             number activeVoices = 0;
@@ -15880,22 +15845,27 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         expr_09_out1 = 0;
         selector_04_onoff = 1;
         param_12_value = 0;
+        send_04_input_number = 0;
         rampsmooth_tilde_05_x = 0;
         rampsmooth_tilde_05_up = 100;
         rampsmooth_tilde_05_down = 0;
         ip_07_value = 0;
         ip_07_impulse = 0;
-        param_13_value = 0;
+        receive_05_output_number = 0;
         floatnum_03_input_number = 0;
         floatnum_03_value = 0;
         select_02_test1 = 0;
         select_02_test2 = 1;
-        param_14_value = 0;
+        param_13_value = 0;
         p_02_target = 0;
         floatnum_04_input_number = 0;
         floatnum_04_value = 0;
         ip_08_value = 1;
         ip_08_impulse = 0;
+        floatnum_05_input_number = 0;
+        floatnum_05_value = 0;
+        receive_06_output_number = 0;
+        select_03_test1 = 1;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -15930,15 +15900,15 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         ip_07_resetCount = 0;
         ip_07_sigbuf = nullptr;
         ip_07_setupDone = false;
-        param_13_lastValue = 0;
         floatnum_03_stored = 1;
-        param_14_lastValue = 0;
+        param_13_lastValue = 0;
         floatnum_04_stored = -1;
         ip_08_lastIndex = 0;
         ip_08_lastValue = 0;
         ip_08_resetCount = 0;
         ip_08_sigbuf = nullptr;
         ip_08_setupDone = false;
+        floatnum_05_stored = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -15974,22 +15944,30 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         number expr_09_out1;
         number selector_04_onoff;
         number param_12_value;
+        number send_04_input_number;
+        list send_04_input_list;
         number rampsmooth_tilde_05_x;
         number rampsmooth_tilde_05_up;
         number rampsmooth_tilde_05_down;
         number ip_07_value;
         number ip_07_impulse;
-        number param_13_value;
+        number receive_05_output_number;
+        list receive_05_output_list;
         number floatnum_03_input_number;
         number floatnum_03_value;
         number select_02_test1;
         number select_02_test2;
-        number param_14_value;
+        number param_13_value;
         number p_02_target;
         number floatnum_04_input_number;
         number floatnum_04_value;
         number ip_08_value;
         number ip_08_impulse;
+        number floatnum_05_input_number;
+        number floatnum_05_value;
+        number receive_06_output_number;
+        list receive_06_output_list;
+        number select_03_test1;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -16022,36 +16000,36 @@ class RNBOSubpatcher_69 : public PatcherInterfaceImpl {
         SampleIndex ip_07_resetCount;
         signal ip_07_sigbuf;
         bool ip_07_setupDone;
-        number param_13_lastValue;
         number floatnum_03_stored;
-        number param_14_lastValue;
+        number param_13_lastValue;
         number floatnum_04_stored;
         SampleIndex ip_08_lastIndex;
         number ip_08_lastValue;
         SampleIndex ip_08_resetCount;
         signal ip_08_sigbuf;
         bool ip_08_setupDone;
+        number floatnum_05_stored;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
         Index isMuted;
         ParameterIndex parameterOffset;
-        RNBOSubpatcher_53* p_01;
-        RNBOSubpatcher_54* p_02[1];
+        RNBOSubpatcher_27* p_01;
+        RNBOSubpatcher_28* p_02[1];
     
 };
 
-class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_44 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_70()
+    RNBOSubpatcher_44()
     {
     }
     
-    ~RNBOSubpatcher_70()
+    ~RNBOSubpatcher_44()
     {
     }
     
@@ -16065,6 +16043,8 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
     
     void cancelClockEvents()
     {
+        getEngine()->flushClockEvents(this, -1508480176, false);
+        getEngine()->flushClockEvents(this, 1646922831, false);
     }
     
     Index getNumMidiInputPorts() const {
@@ -16090,6 +16070,8 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
         this->updateTime(this->getEngine()->getCurrentTime());
         const SampleValue * in1 = (numInputs >= 1 && inputs[0] ? inputs[0] : this->zeroBuffer);
         const SampleValue * in2 = (numInputs >= 2 && inputs[1] ? inputs[1] : this->zeroBuffer);
+        this->snapshot_04_perform(in1, n);
+        this->snapshot_05_perform(in2, n);
         this->stackprotect_perform(n);
         this->audioProcessSampleCount += this->vs;
     }
@@ -16265,7 +16247,23 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
         this->getPatcher()->scheduleParamInit(index + this->parameterOffset, order);
     }
     
-    void processClockEvent(MillisecondTime , ClockId , bool , ParameterValue ) {}
+    void processClockEvent(MillisecondTime time, ClockId index, bool hasValue, ParameterValue value) {
+        RNBO_UNUSED(hasValue);
+        this->updateTime(time);
+    
+        switch (index) {
+        case -1508480176:
+            {
+            this->snapshot_04_out_set(value);
+            break;
+            }
+        case 1646922831:
+            {
+            this->snapshot_05_out_set(value);
+            break;
+            }
+        }
+    }
     
     void processOutletAtCurrentTime(EngineLink* , OutletIndex , ParameterValue ) {}
     
@@ -16317,6 +16315,16 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
     
     protected:
     
+    void snapshot_04_out_set(number v) {
+        this->snapshot_04_out = v;
+        this->change_05_input_set(v);
+    }
+    
+    void snapshot_05_out_set(number v) {
+        this->snapshot_05_out = v;
+        this->change_06_input_set(v);
+    }
+    
     number msToSamps(MillisecondTime ms, number sampleRate) {
         return ms * sampleRate * 0.001;
     }
@@ -16345,7 +16353,10 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
         return 0;
     }
     
-    void initializeObjects() {}
+    void initializeObjects() {
+        this->change_05_init();
+        this->change_06_init();
+    }
     
     void sendOutlet(OutletIndex index, ParameterValue value) {
         this->getEngine()->sendOutlet(this, index, value);
@@ -16355,11 +16366,165 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
     
     void allocateDataRefs() {}
     
+    void change_05_zero_set(number ) {}
+    
+    void change_05_nonzero_set(number ) {}
+    
+    void send_05_input_number_set(number v) {
+        this->send_05_input_number = v;
+        this->getPatcher()->updateTime(this->_currentTime);
+        this->getPatcher()->p_18_source_perimPhase_number_set(v);
+    }
+    
+    void change_05_out_set(number v) {
+        this->change_05_out = v;
+        this->send_05_input_number_set(v);
+    }
+    
+    void change_05_input_set(number v) {
+        this->change_05_input = v;
+    
+        if (v != this->change_05_prev) {
+            number prev = this->change_05_prev;
+            this->change_05_prev = v;
+    
+            if (v == 0) {
+                this->change_05_zero_set(1);
+            } else if (this->change_05_out == 0) {
+                this->change_05_nonzero_set(1);
+            }
+    
+            {
+                this->change_05_out_set(v);
+            }
+        } else {
+            this->change_05_prev = v;
+        }
+    }
+    
+    void change_06_zero_set(number ) {}
+    
+    void change_06_nonzero_set(number ) {}
+    
+    void send_06_input_number_set(number v) {
+        this->send_06_input_number = v;
+        this->getPatcher()->updateTime(this->_currentTime);
+        this->getPatcher()->p_18_source_perimH_number_set(v);
+    }
+    
+    void change_06_out_set(number v) {
+        this->change_06_out = v;
+        this->send_06_input_number_set(v);
+    }
+    
+    void change_06_input_set(number v) {
+        this->change_06_input = v;
+    
+        if (v != this->change_06_prev) {
+            number prev = this->change_06_prev;
+            this->change_06_prev = v;
+    
+            if (v == 0) {
+                this->change_06_zero_set(1);
+            } else if (this->change_06_out == 0) {
+                this->change_06_nonzero_set(1);
+            }
+    
+            {
+                this->change_06_out_set(v);
+            }
+        } else {
+            this->change_06_prev = v;
+        }
+    }
+    
+    void snapshot_04_perform(const SampleValue * input_signal, Index n) {
+        auto __snapshot_04_lastValue = this->snapshot_04_lastValue;
+        auto __snapshot_04_calc = this->snapshot_04_calc;
+        auto __snapshot_04_count = this->snapshot_04_count;
+        auto __snapshot_04_nextTime = this->snapshot_04_nextTime;
+        auto __snapshot_04_interval = this->snapshot_04_interval;
+        number timeInSamples = this->msToSamps(__snapshot_04_interval, this->sr);
+    
+        if (__snapshot_04_interval > 0) {
+            for (Index i = 0; i < n; i++) {
+                if (__snapshot_04_nextTime <= __snapshot_04_count + (SampleIndex)(i)) {
+                    {
+                        __snapshot_04_calc = input_signal[(Index)i];
+                    }
+    
+                    this->getEngine()->scheduleClockEventWithValue(
+                        this,
+                        -1508480176,
+                        this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
+                        __snapshot_04_calc
+                    );;
+    
+                    __snapshot_04_calc = 0;
+                    __snapshot_04_nextTime += timeInSamples;
+                }
+            }
+    
+            __snapshot_04_count += this->vs;
+        }
+    
+        __snapshot_04_lastValue = input_signal[(Index)(n - 1)];
+        this->snapshot_04_nextTime = __snapshot_04_nextTime;
+        this->snapshot_04_count = __snapshot_04_count;
+        this->snapshot_04_calc = __snapshot_04_calc;
+        this->snapshot_04_lastValue = __snapshot_04_lastValue;
+    }
+    
+    void snapshot_05_perform(const SampleValue * input_signal, Index n) {
+        auto __snapshot_05_lastValue = this->snapshot_05_lastValue;
+        auto __snapshot_05_calc = this->snapshot_05_calc;
+        auto __snapshot_05_count = this->snapshot_05_count;
+        auto __snapshot_05_nextTime = this->snapshot_05_nextTime;
+        auto __snapshot_05_interval = this->snapshot_05_interval;
+        number timeInSamples = this->msToSamps(__snapshot_05_interval, this->sr);
+    
+        if (__snapshot_05_interval > 0) {
+            for (Index i = 0; i < n; i++) {
+                if (__snapshot_05_nextTime <= __snapshot_05_count + (SampleIndex)(i)) {
+                    {
+                        __snapshot_05_calc = input_signal[(Index)i];
+                    }
+    
+                    this->getEngine()->scheduleClockEventWithValue(
+                        this,
+                        1646922831,
+                        this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
+                        __snapshot_05_calc
+                    );;
+    
+                    __snapshot_05_calc = 0;
+                    __snapshot_05_nextTime += timeInSamples;
+                }
+            }
+    
+            __snapshot_05_count += this->vs;
+        }
+    
+        __snapshot_05_lastValue = input_signal[(Index)(n - 1)];
+        this->snapshot_05_nextTime = __snapshot_05_nextTime;
+        this->snapshot_05_count = __snapshot_05_count;
+        this->snapshot_05_calc = __snapshot_05_calc;
+        this->snapshot_05_lastValue = __snapshot_05_lastValue;
+    }
+    
     void stackprotect_perform(Index n) {
         RNBO_UNUSED(n);
         auto __stackprotect_count = this->stackprotect_count;
         __stackprotect_count = 0;
         this->stackprotect_count = __stackprotect_count;
+    }
+    
+    void change_05_init() {
+        this->change_05_prev = this->change_05_input;
+    }
+    
+    void change_06_init() {
+        this->change_06_prev = this->change_06_input;
     }
     
     bool stackprotect_check() {
@@ -16386,6 +16551,16 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
     
     void assign_defaults()
     {
+        send_05_input_number = 0;
+        change_05_input = 0;
+        change_05_out = 0;
+        snapshot_04_interval = 10;
+        snapshot_04_out = 0;
+        send_06_input_number = 0;
+        change_06_input = 0;
+        change_06_out = 0;
+        snapshot_05_interval = 10;
+        snapshot_05_out = 0;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -16396,6 +16571,14 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
         maxvs = 0;
         sr = 44100;
         invsr = 0.00002267573696;
+        snapshot_04_calc = 0;
+        snapshot_04_nextTime = 0;
+        snapshot_04_count = 0;
+        snapshot_04_lastValue = 0;
+        snapshot_05_calc = 0;
+        snapshot_05_nextTime = 0;
+        snapshot_05_count = 0;
+        snapshot_05_lastValue = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -16405,6 +16588,18 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
     
     // member variables
     
+        number send_05_input_number;
+        list send_05_input_list;
+        number change_05_input;
+        number change_05_out;
+        number snapshot_04_interval;
+        number snapshot_04_out;
+        number send_06_input_number;
+        list send_06_input_list;
+        number change_06_input;
+        number change_06_out;
+        number snapshot_05_interval;
+        number snapshot_05_out;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -16415,6 +16610,16 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
         Index maxvs;
         number sr;
         number invsr;
+        number change_05_prev;
+        number snapshot_04_calc;
+        number snapshot_04_nextTime;
+        SampleIndex snapshot_04_count;
+        number snapshot_04_lastValue;
+        number change_06_prev;
+        number snapshot_05_calc;
+        number snapshot_05_nextTime;
+        SampleIndex snapshot_05_count;
+        number snapshot_05_lastValue;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
@@ -16423,17 +16628,17 @@ class RNBOSubpatcher_70 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_45 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_71()
+    RNBOSubpatcher_45()
     {
     }
     
-    ~RNBOSubpatcher_71()
+    ~RNBOSubpatcher_45()
     {
     }
     
@@ -16536,86 +16741,86 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     void setState() {}
     
     void getPreset(PatcherStateInterface& preset) {
-        this->param_15_getPresetValue(getSubState(preset, "grp_spk40"));
-        this->param_16_getPresetValue(getSubState(preset, "grp_spk50"));
-        this->param_17_getPresetValue(getSubState(preset, "grp_spk60"));
-        this->param_18_getPresetValue(getSubState(preset, "grp_spk7"));
-        this->param_19_getPresetValue(getSubState(preset, "grp_spk6"));
-        this->param_20_getPresetValue(getSubState(preset, "grp_spk5"));
-        this->param_21_getPresetValue(getSubState(preset, "grp_spk4"));
-        this->param_22_getPresetValue(getSubState(preset, "grp_spk3"));
-        this->param_23_getPresetValue(getSubState(preset, "grp_spk2"));
-        this->param_24_getPresetValue(getSubState(preset, "grp_spk1"));
-        this->param_25_getPresetValue(getSubState(preset, "grp_spk0"));
-        this->param_26_getPresetValue(getSubState(preset, "grp_spk41"));
-        this->param_27_getPresetValue(getSubState(preset, "grp_spk51"));
-        this->param_28_getPresetValue(getSubState(preset, "grp_spk61"));
-        this->param_29_getPresetValue(getSubState(preset, "grp_spk15"));
-        this->param_30_getPresetValue(getSubState(preset, "grp_spk14"));
-        this->param_31_getPresetValue(getSubState(preset, "grp_spk13"));
-        this->param_32_getPresetValue(getSubState(preset, "grp_spk12"));
-        this->param_33_getPresetValue(getSubState(preset, "grp_spk11"));
-        this->param_34_getPresetValue(getSubState(preset, "grp_spk10"));
-        this->param_35_getPresetValue(getSubState(preset, "grp_spk9"));
-        this->param_36_getPresetValue(getSubState(preset, "grp_spk8"));
-        this->param_37_getPresetValue(getSubState(preset, "grp_spk42"));
-        this->param_38_getPresetValue(getSubState(preset, "grp_spk52"));
-        this->param_39_getPresetValue(getSubState(preset, "grp_spk62"));
-        this->param_40_getPresetValue(getSubState(preset, "grp_spk43"));
-        this->param_41_getPresetValue(getSubState(preset, "grp_spk53"));
-        this->param_42_getPresetValue(getSubState(preset, "grp_spk63"));
-        this->param_43_getPresetValue(getSubState(preset, "grp_spk23"));
-        this->param_44_getPresetValue(getSubState(preset, "grp_spk22"));
-        this->param_45_getPresetValue(getSubState(preset, "grp_spk21"));
-        this->param_46_getPresetValue(getSubState(preset, "grp_spk20"));
-        this->param_47_getPresetValue(getSubState(preset, "grp_spk19"));
-        this->param_48_getPresetValue(getSubState(preset, "grp_spk18"));
-        this->param_49_getPresetValue(getSubState(preset, "grp_spk17"));
-        this->param_50_getPresetValue(getSubState(preset, "grp_spk16"));
-        this->param_51_getPresetValue(getSubState(preset, "grp_spk44"));
-        this->param_52_getPresetValue(getSubState(preset, "grp_spk54"));
-        this->param_53_getPresetValue(getSubState(preset, "tag8_on"));
-        this->param_54_getPresetValue(getSubState(preset, "tag7_on"));
-        this->param_55_getPresetValue(getSubState(preset, "tag6_on"));
-        this->param_56_getPresetValue(getSubState(preset, "tag5_on"));
-        this->param_57_getPresetValue(getSubState(preset, "tag4_on"));
-        this->param_58_getPresetValue(getSubState(preset, "tag3_on"));
-        this->param_59_getPresetValue(getSubState(preset, "tag2_on"));
-        this->param_60_getPresetValue(getSubState(preset, "tag1_on"));
-        this->param_61_getPresetValue(getSubState(preset, "grp_spk45"));
-        this->param_62_getPresetValue(getSubState(preset, "grp_spk55"));
-        this->param_63_getPresetValue(getSubState(preset, "grp_spk31"));
-        this->param_64_getPresetValue(getSubState(preset, "grp_spk30"));
-        this->param_65_getPresetValue(getSubState(preset, "grp_spk29"));
-        this->param_66_getPresetValue(getSubState(preset, "grp_spk28"));
-        this->param_67_getPresetValue(getSubState(preset, "grp_spk27"));
-        this->param_68_getPresetValue(getSubState(preset, "grp_spk26"));
-        this->param_69_getPresetValue(getSubState(preset, "grp_spk25"));
-        this->param_70_getPresetValue(getSubState(preset, "grp_spk24"));
-        this->param_71_getPresetValue(getSubState(preset, "tag16_on"));
-        this->param_72_getPresetValue(getSubState(preset, "tag15_on"));
-        this->param_73_getPresetValue(getSubState(preset, "tag14_on"));
-        this->param_74_getPresetValue(getSubState(preset, "tag13_on"));
-        this->param_75_getPresetValue(getSubState(preset, "tag12_on"));
-        this->param_76_getPresetValue(getSubState(preset, "tag11_on"));
-        this->param_77_getPresetValue(getSubState(preset, "tag10_on"));
-        this->param_78_getPresetValue(getSubState(preset, "tag9_on"));
-        this->param_79_getPresetValue(getSubState(preset, "grp_spk46"));
-        this->param_80_getPresetValue(getSubState(preset, "grp_spk56"));
-        this->param_81_getPresetValue(getSubState(preset, "grp_spk37"));
-        this->param_82_getPresetValue(getSubState(preset, "grp_spk47"));
-        this->param_83_getPresetValue(getSubState(preset, "grp_spk57"));
-        this->param_84_getPresetValue(getSubState(preset, "grp_spk32"));
-        this->param_85_getPresetValue(getSubState(preset, "grp_spk36"));
-        this->param_86_getPresetValue(getSubState(preset, "grp_spk35"));
-        this->param_87_getPresetValue(getSubState(preset, "grp_spk34"));
-        this->param_88_getPresetValue(getSubState(preset, "grp_spk33"));
-        this->param_89_getPresetValue(getSubState(preset, "grp_spk38"));
-        this->param_90_getPresetValue(getSubState(preset, "grp_spk48"));
-        this->param_91_getPresetValue(getSubState(preset, "grp_spk58"));
-        this->param_92_getPresetValue(getSubState(preset, "grp_spk39"));
-        this->param_93_getPresetValue(getSubState(preset, "grp_spk49"));
-        this->param_94_getPresetValue(getSubState(preset, "grp_spk59"));
+        this->param_14_getPresetValue(getSubState(preset, "grp_spk40"));
+        this->param_15_getPresetValue(getSubState(preset, "grp_spk50"));
+        this->param_16_getPresetValue(getSubState(preset, "grp_spk60"));
+        this->param_17_getPresetValue(getSubState(preset, "grp_spk7"));
+        this->param_18_getPresetValue(getSubState(preset, "grp_spk6"));
+        this->param_19_getPresetValue(getSubState(preset, "grp_spk5"));
+        this->param_20_getPresetValue(getSubState(preset, "grp_spk4"));
+        this->param_21_getPresetValue(getSubState(preset, "grp_spk3"));
+        this->param_22_getPresetValue(getSubState(preset, "grp_spk2"));
+        this->param_23_getPresetValue(getSubState(preset, "grp_spk1"));
+        this->param_24_getPresetValue(getSubState(preset, "grp_spk0"));
+        this->param_25_getPresetValue(getSubState(preset, "grp_spk41"));
+        this->param_26_getPresetValue(getSubState(preset, "grp_spk51"));
+        this->param_27_getPresetValue(getSubState(preset, "grp_spk61"));
+        this->param_28_getPresetValue(getSubState(preset, "grp_spk15"));
+        this->param_29_getPresetValue(getSubState(preset, "grp_spk14"));
+        this->param_30_getPresetValue(getSubState(preset, "grp_spk13"));
+        this->param_31_getPresetValue(getSubState(preset, "grp_spk12"));
+        this->param_32_getPresetValue(getSubState(preset, "grp_spk11"));
+        this->param_33_getPresetValue(getSubState(preset, "grp_spk10"));
+        this->param_34_getPresetValue(getSubState(preset, "grp_spk9"));
+        this->param_35_getPresetValue(getSubState(preset, "grp_spk8"));
+        this->param_36_getPresetValue(getSubState(preset, "grp_spk42"));
+        this->param_37_getPresetValue(getSubState(preset, "grp_spk52"));
+        this->param_38_getPresetValue(getSubState(preset, "grp_spk62"));
+        this->param_39_getPresetValue(getSubState(preset, "grp_spk43"));
+        this->param_40_getPresetValue(getSubState(preset, "grp_spk53"));
+        this->param_41_getPresetValue(getSubState(preset, "grp_spk63"));
+        this->param_42_getPresetValue(getSubState(preset, "grp_spk23"));
+        this->param_43_getPresetValue(getSubState(preset, "grp_spk22"));
+        this->param_44_getPresetValue(getSubState(preset, "grp_spk21"));
+        this->param_45_getPresetValue(getSubState(preset, "grp_spk20"));
+        this->param_46_getPresetValue(getSubState(preset, "grp_spk19"));
+        this->param_47_getPresetValue(getSubState(preset, "grp_spk18"));
+        this->param_48_getPresetValue(getSubState(preset, "grp_spk17"));
+        this->param_49_getPresetValue(getSubState(preset, "grp_spk16"));
+        this->param_50_getPresetValue(getSubState(preset, "grp_spk44"));
+        this->param_51_getPresetValue(getSubState(preset, "grp_spk54"));
+        this->param_52_getPresetValue(getSubState(preset, "tag8_on"));
+        this->param_53_getPresetValue(getSubState(preset, "tag7_on"));
+        this->param_54_getPresetValue(getSubState(preset, "tag6_on"));
+        this->param_55_getPresetValue(getSubState(preset, "tag5_on"));
+        this->param_56_getPresetValue(getSubState(preset, "tag4_on"));
+        this->param_57_getPresetValue(getSubState(preset, "tag3_on"));
+        this->param_58_getPresetValue(getSubState(preset, "tag2_on"));
+        this->param_59_getPresetValue(getSubState(preset, "tag1_on"));
+        this->param_60_getPresetValue(getSubState(preset, "grp_spk45"));
+        this->param_61_getPresetValue(getSubState(preset, "grp_spk55"));
+        this->param_62_getPresetValue(getSubState(preset, "grp_spk31"));
+        this->param_63_getPresetValue(getSubState(preset, "grp_spk30"));
+        this->param_64_getPresetValue(getSubState(preset, "grp_spk29"));
+        this->param_65_getPresetValue(getSubState(preset, "grp_spk28"));
+        this->param_66_getPresetValue(getSubState(preset, "grp_spk27"));
+        this->param_67_getPresetValue(getSubState(preset, "grp_spk26"));
+        this->param_68_getPresetValue(getSubState(preset, "grp_spk25"));
+        this->param_69_getPresetValue(getSubState(preset, "grp_spk24"));
+        this->param_70_getPresetValue(getSubState(preset, "tag16_on"));
+        this->param_71_getPresetValue(getSubState(preset, "tag15_on"));
+        this->param_72_getPresetValue(getSubState(preset, "tag14_on"));
+        this->param_73_getPresetValue(getSubState(preset, "tag13_on"));
+        this->param_74_getPresetValue(getSubState(preset, "tag12_on"));
+        this->param_75_getPresetValue(getSubState(preset, "tag11_on"));
+        this->param_76_getPresetValue(getSubState(preset, "tag10_on"));
+        this->param_77_getPresetValue(getSubState(preset, "tag9_on"));
+        this->param_78_getPresetValue(getSubState(preset, "grp_spk46"));
+        this->param_79_getPresetValue(getSubState(preset, "grp_spk56"));
+        this->param_80_getPresetValue(getSubState(preset, "grp_spk37"));
+        this->param_81_getPresetValue(getSubState(preset, "grp_spk47"));
+        this->param_82_getPresetValue(getSubState(preset, "grp_spk57"));
+        this->param_83_getPresetValue(getSubState(preset, "grp_spk32"));
+        this->param_84_getPresetValue(getSubState(preset, "grp_spk36"));
+        this->param_85_getPresetValue(getSubState(preset, "grp_spk35"));
+        this->param_86_getPresetValue(getSubState(preset, "grp_spk34"));
+        this->param_87_getPresetValue(getSubState(preset, "grp_spk33"));
+        this->param_88_getPresetValue(getSubState(preset, "grp_spk38"));
+        this->param_89_getPresetValue(getSubState(preset, "grp_spk48"));
+        this->param_90_getPresetValue(getSubState(preset, "grp_spk58"));
+        this->param_91_getPresetValue(getSubState(preset, "grp_spk39"));
+        this->param_92_getPresetValue(getSubState(preset, "grp_spk49"));
+        this->param_93_getPresetValue(getSubState(preset, "grp_spk59"));
     }
     
     void setParameterValue(ParameterIndex index, ParameterValue v, MillisecondTime time) {
@@ -16624,402 +16829,402 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            this->param_15_value_set(v);
+            this->param_14_value_set(v);
             break;
             }
         case 1:
             {
-            this->param_16_value_set(v);
+            this->param_15_value_set(v);
             break;
             }
         case 2:
             {
-            this->param_17_value_set(v);
+            this->param_16_value_set(v);
             break;
             }
         case 3:
             {
-            this->param_18_value_set(v);
+            this->param_17_value_set(v);
             break;
             }
         case 4:
             {
-            this->param_19_value_set(v);
+            this->param_18_value_set(v);
             break;
             }
         case 5:
             {
-            this->param_20_value_set(v);
+            this->param_19_value_set(v);
             break;
             }
         case 6:
             {
-            this->param_21_value_set(v);
+            this->param_20_value_set(v);
             break;
             }
         case 7:
             {
-            this->param_22_value_set(v);
+            this->param_21_value_set(v);
             break;
             }
         case 8:
             {
-            this->param_23_value_set(v);
+            this->param_22_value_set(v);
             break;
             }
         case 9:
             {
-            this->param_24_value_set(v);
+            this->param_23_value_set(v);
             break;
             }
         case 10:
             {
-            this->param_25_value_set(v);
+            this->param_24_value_set(v);
             break;
             }
         case 11:
             {
-            this->param_26_value_set(v);
+            this->param_25_value_set(v);
             break;
             }
         case 12:
             {
-            this->param_27_value_set(v);
+            this->param_26_value_set(v);
             break;
             }
         case 13:
             {
-            this->param_28_value_set(v);
+            this->param_27_value_set(v);
             break;
             }
         case 14:
             {
-            this->param_29_value_set(v);
+            this->param_28_value_set(v);
             break;
             }
         case 15:
             {
-            this->param_30_value_set(v);
+            this->param_29_value_set(v);
             break;
             }
         case 16:
             {
-            this->param_31_value_set(v);
+            this->param_30_value_set(v);
             break;
             }
         case 17:
             {
-            this->param_32_value_set(v);
+            this->param_31_value_set(v);
             break;
             }
         case 18:
             {
-            this->param_33_value_set(v);
+            this->param_32_value_set(v);
             break;
             }
         case 19:
             {
-            this->param_34_value_set(v);
+            this->param_33_value_set(v);
             break;
             }
         case 20:
             {
-            this->param_35_value_set(v);
+            this->param_34_value_set(v);
             break;
             }
         case 21:
             {
-            this->param_36_value_set(v);
+            this->param_35_value_set(v);
             break;
             }
         case 22:
             {
-            this->param_37_value_set(v);
+            this->param_36_value_set(v);
             break;
             }
         case 23:
             {
-            this->param_38_value_set(v);
+            this->param_37_value_set(v);
             break;
             }
         case 24:
             {
-            this->param_39_value_set(v);
+            this->param_38_value_set(v);
             break;
             }
         case 25:
             {
-            this->param_40_value_set(v);
+            this->param_39_value_set(v);
             break;
             }
         case 26:
             {
-            this->param_41_value_set(v);
+            this->param_40_value_set(v);
             break;
             }
         case 27:
             {
-            this->param_42_value_set(v);
+            this->param_41_value_set(v);
             break;
             }
         case 28:
             {
-            this->param_43_value_set(v);
+            this->param_42_value_set(v);
             break;
             }
         case 29:
             {
-            this->param_44_value_set(v);
+            this->param_43_value_set(v);
             break;
             }
         case 30:
             {
-            this->param_45_value_set(v);
+            this->param_44_value_set(v);
             break;
             }
         case 31:
             {
-            this->param_46_value_set(v);
+            this->param_45_value_set(v);
             break;
             }
         case 32:
             {
-            this->param_47_value_set(v);
+            this->param_46_value_set(v);
             break;
             }
         case 33:
             {
-            this->param_48_value_set(v);
+            this->param_47_value_set(v);
             break;
             }
         case 34:
             {
-            this->param_49_value_set(v);
+            this->param_48_value_set(v);
             break;
             }
         case 35:
             {
-            this->param_50_value_set(v);
+            this->param_49_value_set(v);
             break;
             }
         case 36:
             {
-            this->param_51_value_set(v);
+            this->param_50_value_set(v);
             break;
             }
         case 37:
             {
-            this->param_52_value_set(v);
+            this->param_51_value_set(v);
             break;
             }
         case 38:
             {
-            this->param_53_value_set(v);
+            this->param_52_value_set(v);
             break;
             }
         case 39:
             {
-            this->param_54_value_set(v);
+            this->param_53_value_set(v);
             break;
             }
         case 40:
             {
-            this->param_55_value_set(v);
+            this->param_54_value_set(v);
             break;
             }
         case 41:
             {
-            this->param_56_value_set(v);
+            this->param_55_value_set(v);
             break;
             }
         case 42:
             {
-            this->param_57_value_set(v);
+            this->param_56_value_set(v);
             break;
             }
         case 43:
             {
-            this->param_58_value_set(v);
+            this->param_57_value_set(v);
             break;
             }
         case 44:
             {
-            this->param_59_value_set(v);
+            this->param_58_value_set(v);
             break;
             }
         case 45:
             {
-            this->param_60_value_set(v);
+            this->param_59_value_set(v);
             break;
             }
         case 46:
             {
-            this->param_61_value_set(v);
+            this->param_60_value_set(v);
             break;
             }
         case 47:
             {
-            this->param_62_value_set(v);
+            this->param_61_value_set(v);
             break;
             }
         case 48:
             {
-            this->param_63_value_set(v);
+            this->param_62_value_set(v);
             break;
             }
         case 49:
             {
-            this->param_64_value_set(v);
+            this->param_63_value_set(v);
             break;
             }
         case 50:
             {
-            this->param_65_value_set(v);
+            this->param_64_value_set(v);
             break;
             }
         case 51:
             {
-            this->param_66_value_set(v);
+            this->param_65_value_set(v);
             break;
             }
         case 52:
             {
-            this->param_67_value_set(v);
+            this->param_66_value_set(v);
             break;
             }
         case 53:
             {
-            this->param_68_value_set(v);
+            this->param_67_value_set(v);
             break;
             }
         case 54:
             {
-            this->param_69_value_set(v);
+            this->param_68_value_set(v);
             break;
             }
         case 55:
             {
-            this->param_70_value_set(v);
+            this->param_69_value_set(v);
             break;
             }
         case 56:
             {
-            this->param_71_value_set(v);
+            this->param_70_value_set(v);
             break;
             }
         case 57:
             {
-            this->param_72_value_set(v);
+            this->param_71_value_set(v);
             break;
             }
         case 58:
             {
-            this->param_73_value_set(v);
+            this->param_72_value_set(v);
             break;
             }
         case 59:
             {
-            this->param_74_value_set(v);
+            this->param_73_value_set(v);
             break;
             }
         case 60:
             {
-            this->param_75_value_set(v);
+            this->param_74_value_set(v);
             break;
             }
         case 61:
             {
-            this->param_76_value_set(v);
+            this->param_75_value_set(v);
             break;
             }
         case 62:
             {
-            this->param_77_value_set(v);
+            this->param_76_value_set(v);
             break;
             }
         case 63:
             {
-            this->param_78_value_set(v);
+            this->param_77_value_set(v);
             break;
             }
         case 64:
             {
-            this->param_79_value_set(v);
+            this->param_78_value_set(v);
             break;
             }
         case 65:
             {
-            this->param_80_value_set(v);
+            this->param_79_value_set(v);
             break;
             }
         case 66:
             {
-            this->param_81_value_set(v);
+            this->param_80_value_set(v);
             break;
             }
         case 67:
             {
-            this->param_82_value_set(v);
+            this->param_81_value_set(v);
             break;
             }
         case 68:
             {
-            this->param_83_value_set(v);
+            this->param_82_value_set(v);
             break;
             }
         case 69:
             {
-            this->param_84_value_set(v);
+            this->param_83_value_set(v);
             break;
             }
         case 70:
             {
-            this->param_85_value_set(v);
+            this->param_84_value_set(v);
             break;
             }
         case 71:
             {
-            this->param_86_value_set(v);
+            this->param_85_value_set(v);
             break;
             }
         case 72:
             {
-            this->param_87_value_set(v);
+            this->param_86_value_set(v);
             break;
             }
         case 73:
             {
-            this->param_88_value_set(v);
+            this->param_87_value_set(v);
             break;
             }
         case 74:
             {
-            this->param_89_value_set(v);
+            this->param_88_value_set(v);
             break;
             }
         case 75:
             {
-            this->param_90_value_set(v);
+            this->param_89_value_set(v);
             break;
             }
         case 76:
             {
-            this->param_91_value_set(v);
+            this->param_90_value_set(v);
             break;
             }
         case 77:
             {
-            this->param_92_value_set(v);
+            this->param_91_value_set(v);
             break;
             }
         case 78:
             {
-            this->param_93_value_set(v);
+            this->param_92_value_set(v);
             break;
             }
         case 79:
             {
-            this->param_94_value_set(v);
+            this->param_93_value_set(v);
             break;
             }
         }
@@ -17041,323 +17246,323 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            return this->param_15_value;
+            return this->param_14_value;
             }
         case 1:
             {
-            return this->param_16_value;
+            return this->param_15_value;
             }
         case 2:
             {
-            return this->param_17_value;
+            return this->param_16_value;
             }
         case 3:
             {
-            return this->param_18_value;
+            return this->param_17_value;
             }
         case 4:
             {
-            return this->param_19_value;
+            return this->param_18_value;
             }
         case 5:
             {
-            return this->param_20_value;
+            return this->param_19_value;
             }
         case 6:
             {
-            return this->param_21_value;
+            return this->param_20_value;
             }
         case 7:
             {
-            return this->param_22_value;
+            return this->param_21_value;
             }
         case 8:
             {
-            return this->param_23_value;
+            return this->param_22_value;
             }
         case 9:
             {
-            return this->param_24_value;
+            return this->param_23_value;
             }
         case 10:
             {
-            return this->param_25_value;
+            return this->param_24_value;
             }
         case 11:
             {
-            return this->param_26_value;
+            return this->param_25_value;
             }
         case 12:
             {
-            return this->param_27_value;
+            return this->param_26_value;
             }
         case 13:
             {
-            return this->param_28_value;
+            return this->param_27_value;
             }
         case 14:
             {
-            return this->param_29_value;
+            return this->param_28_value;
             }
         case 15:
             {
-            return this->param_30_value;
+            return this->param_29_value;
             }
         case 16:
             {
-            return this->param_31_value;
+            return this->param_30_value;
             }
         case 17:
             {
-            return this->param_32_value;
+            return this->param_31_value;
             }
         case 18:
             {
-            return this->param_33_value;
+            return this->param_32_value;
             }
         case 19:
             {
-            return this->param_34_value;
+            return this->param_33_value;
             }
         case 20:
             {
-            return this->param_35_value;
+            return this->param_34_value;
             }
         case 21:
             {
-            return this->param_36_value;
+            return this->param_35_value;
             }
         case 22:
             {
-            return this->param_37_value;
+            return this->param_36_value;
             }
         case 23:
             {
-            return this->param_38_value;
+            return this->param_37_value;
             }
         case 24:
             {
-            return this->param_39_value;
+            return this->param_38_value;
             }
         case 25:
             {
-            return this->param_40_value;
+            return this->param_39_value;
             }
         case 26:
             {
-            return this->param_41_value;
+            return this->param_40_value;
             }
         case 27:
             {
-            return this->param_42_value;
+            return this->param_41_value;
             }
         case 28:
             {
-            return this->param_43_value;
+            return this->param_42_value;
             }
         case 29:
             {
-            return this->param_44_value;
+            return this->param_43_value;
             }
         case 30:
             {
-            return this->param_45_value;
+            return this->param_44_value;
             }
         case 31:
             {
-            return this->param_46_value;
+            return this->param_45_value;
             }
         case 32:
             {
-            return this->param_47_value;
+            return this->param_46_value;
             }
         case 33:
             {
-            return this->param_48_value;
+            return this->param_47_value;
             }
         case 34:
             {
-            return this->param_49_value;
+            return this->param_48_value;
             }
         case 35:
             {
-            return this->param_50_value;
+            return this->param_49_value;
             }
         case 36:
             {
-            return this->param_51_value;
+            return this->param_50_value;
             }
         case 37:
             {
-            return this->param_52_value;
+            return this->param_51_value;
             }
         case 38:
             {
-            return this->param_53_value;
+            return this->param_52_value;
             }
         case 39:
             {
-            return this->param_54_value;
+            return this->param_53_value;
             }
         case 40:
             {
-            return this->param_55_value;
+            return this->param_54_value;
             }
         case 41:
             {
-            return this->param_56_value;
+            return this->param_55_value;
             }
         case 42:
             {
-            return this->param_57_value;
+            return this->param_56_value;
             }
         case 43:
             {
-            return this->param_58_value;
+            return this->param_57_value;
             }
         case 44:
             {
-            return this->param_59_value;
+            return this->param_58_value;
             }
         case 45:
             {
-            return this->param_60_value;
+            return this->param_59_value;
             }
         case 46:
             {
-            return this->param_61_value;
+            return this->param_60_value;
             }
         case 47:
             {
-            return this->param_62_value;
+            return this->param_61_value;
             }
         case 48:
             {
-            return this->param_63_value;
+            return this->param_62_value;
             }
         case 49:
             {
-            return this->param_64_value;
+            return this->param_63_value;
             }
         case 50:
             {
-            return this->param_65_value;
+            return this->param_64_value;
             }
         case 51:
             {
-            return this->param_66_value;
+            return this->param_65_value;
             }
         case 52:
             {
-            return this->param_67_value;
+            return this->param_66_value;
             }
         case 53:
             {
-            return this->param_68_value;
+            return this->param_67_value;
             }
         case 54:
             {
-            return this->param_69_value;
+            return this->param_68_value;
             }
         case 55:
             {
-            return this->param_70_value;
+            return this->param_69_value;
             }
         case 56:
             {
-            return this->param_71_value;
+            return this->param_70_value;
             }
         case 57:
             {
-            return this->param_72_value;
+            return this->param_71_value;
             }
         case 58:
             {
-            return this->param_73_value;
+            return this->param_72_value;
             }
         case 59:
             {
-            return this->param_74_value;
+            return this->param_73_value;
             }
         case 60:
             {
-            return this->param_75_value;
+            return this->param_74_value;
             }
         case 61:
             {
-            return this->param_76_value;
+            return this->param_75_value;
             }
         case 62:
             {
-            return this->param_77_value;
+            return this->param_76_value;
             }
         case 63:
             {
-            return this->param_78_value;
+            return this->param_77_value;
             }
         case 64:
             {
-            return this->param_79_value;
+            return this->param_78_value;
             }
         case 65:
             {
-            return this->param_80_value;
+            return this->param_79_value;
             }
         case 66:
             {
-            return this->param_81_value;
+            return this->param_80_value;
             }
         case 67:
             {
-            return this->param_82_value;
+            return this->param_81_value;
             }
         case 68:
             {
-            return this->param_83_value;
+            return this->param_82_value;
             }
         case 69:
             {
-            return this->param_84_value;
+            return this->param_83_value;
             }
         case 70:
             {
-            return this->param_85_value;
+            return this->param_84_value;
             }
         case 71:
             {
-            return this->param_86_value;
+            return this->param_85_value;
             }
         case 72:
             {
-            return this->param_87_value;
+            return this->param_86_value;
             }
         case 73:
             {
-            return this->param_88_value;
+            return this->param_87_value;
             }
         case 74:
             {
-            return this->param_89_value;
+            return this->param_88_value;
             }
         case 75:
             {
-            return this->param_90_value;
+            return this->param_89_value;
             }
         case 76:
             {
-            return this->param_91_value;
+            return this->param_90_value;
             }
         case 77:
             {
-            return this->param_92_value;
+            return this->param_91_value;
             }
         case 78:
             {
-            return this->param_93_value;
+            return this->param_92_value;
             }
         case 79:
             {
-            return this->param_94_value;
+            return this->param_93_value;
             }
         default:
             {
@@ -19806,323 +20011,323 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            return this->param_15_value_constrain(value);
+            return this->param_14_value_constrain(value);
             }
         case 1:
             {
-            return this->param_16_value_constrain(value);
+            return this->param_15_value_constrain(value);
             }
         case 2:
             {
-            return this->param_17_value_constrain(value);
+            return this->param_16_value_constrain(value);
             }
         case 3:
             {
-            return this->param_18_value_constrain(value);
+            return this->param_17_value_constrain(value);
             }
         case 4:
             {
-            return this->param_19_value_constrain(value);
+            return this->param_18_value_constrain(value);
             }
         case 5:
             {
-            return this->param_20_value_constrain(value);
+            return this->param_19_value_constrain(value);
             }
         case 6:
             {
-            return this->param_21_value_constrain(value);
+            return this->param_20_value_constrain(value);
             }
         case 7:
             {
-            return this->param_22_value_constrain(value);
+            return this->param_21_value_constrain(value);
             }
         case 8:
             {
-            return this->param_23_value_constrain(value);
+            return this->param_22_value_constrain(value);
             }
         case 9:
             {
-            return this->param_24_value_constrain(value);
+            return this->param_23_value_constrain(value);
             }
         case 10:
             {
-            return this->param_25_value_constrain(value);
+            return this->param_24_value_constrain(value);
             }
         case 11:
             {
-            return this->param_26_value_constrain(value);
+            return this->param_25_value_constrain(value);
             }
         case 12:
             {
-            return this->param_27_value_constrain(value);
+            return this->param_26_value_constrain(value);
             }
         case 13:
             {
-            return this->param_28_value_constrain(value);
+            return this->param_27_value_constrain(value);
             }
         case 14:
             {
-            return this->param_29_value_constrain(value);
+            return this->param_28_value_constrain(value);
             }
         case 15:
             {
-            return this->param_30_value_constrain(value);
+            return this->param_29_value_constrain(value);
             }
         case 16:
             {
-            return this->param_31_value_constrain(value);
+            return this->param_30_value_constrain(value);
             }
         case 17:
             {
-            return this->param_32_value_constrain(value);
+            return this->param_31_value_constrain(value);
             }
         case 18:
             {
-            return this->param_33_value_constrain(value);
+            return this->param_32_value_constrain(value);
             }
         case 19:
             {
-            return this->param_34_value_constrain(value);
+            return this->param_33_value_constrain(value);
             }
         case 20:
             {
-            return this->param_35_value_constrain(value);
+            return this->param_34_value_constrain(value);
             }
         case 21:
             {
-            return this->param_36_value_constrain(value);
+            return this->param_35_value_constrain(value);
             }
         case 22:
             {
-            return this->param_37_value_constrain(value);
+            return this->param_36_value_constrain(value);
             }
         case 23:
             {
-            return this->param_38_value_constrain(value);
+            return this->param_37_value_constrain(value);
             }
         case 24:
             {
-            return this->param_39_value_constrain(value);
+            return this->param_38_value_constrain(value);
             }
         case 25:
             {
-            return this->param_40_value_constrain(value);
+            return this->param_39_value_constrain(value);
             }
         case 26:
             {
-            return this->param_41_value_constrain(value);
+            return this->param_40_value_constrain(value);
             }
         case 27:
             {
-            return this->param_42_value_constrain(value);
+            return this->param_41_value_constrain(value);
             }
         case 28:
             {
-            return this->param_43_value_constrain(value);
+            return this->param_42_value_constrain(value);
             }
         case 29:
             {
-            return this->param_44_value_constrain(value);
+            return this->param_43_value_constrain(value);
             }
         case 30:
             {
-            return this->param_45_value_constrain(value);
+            return this->param_44_value_constrain(value);
             }
         case 31:
             {
-            return this->param_46_value_constrain(value);
+            return this->param_45_value_constrain(value);
             }
         case 32:
             {
-            return this->param_47_value_constrain(value);
+            return this->param_46_value_constrain(value);
             }
         case 33:
             {
-            return this->param_48_value_constrain(value);
+            return this->param_47_value_constrain(value);
             }
         case 34:
             {
-            return this->param_49_value_constrain(value);
+            return this->param_48_value_constrain(value);
             }
         case 35:
             {
-            return this->param_50_value_constrain(value);
+            return this->param_49_value_constrain(value);
             }
         case 36:
             {
-            return this->param_51_value_constrain(value);
+            return this->param_50_value_constrain(value);
             }
         case 37:
             {
-            return this->param_52_value_constrain(value);
+            return this->param_51_value_constrain(value);
             }
         case 38:
             {
-            return this->param_53_value_constrain(value);
+            return this->param_52_value_constrain(value);
             }
         case 39:
             {
-            return this->param_54_value_constrain(value);
+            return this->param_53_value_constrain(value);
             }
         case 40:
             {
-            return this->param_55_value_constrain(value);
+            return this->param_54_value_constrain(value);
             }
         case 41:
             {
-            return this->param_56_value_constrain(value);
+            return this->param_55_value_constrain(value);
             }
         case 42:
             {
-            return this->param_57_value_constrain(value);
+            return this->param_56_value_constrain(value);
             }
         case 43:
             {
-            return this->param_58_value_constrain(value);
+            return this->param_57_value_constrain(value);
             }
         case 44:
             {
-            return this->param_59_value_constrain(value);
+            return this->param_58_value_constrain(value);
             }
         case 45:
             {
-            return this->param_60_value_constrain(value);
+            return this->param_59_value_constrain(value);
             }
         case 46:
             {
-            return this->param_61_value_constrain(value);
+            return this->param_60_value_constrain(value);
             }
         case 47:
             {
-            return this->param_62_value_constrain(value);
+            return this->param_61_value_constrain(value);
             }
         case 48:
             {
-            return this->param_63_value_constrain(value);
+            return this->param_62_value_constrain(value);
             }
         case 49:
             {
-            return this->param_64_value_constrain(value);
+            return this->param_63_value_constrain(value);
             }
         case 50:
             {
-            return this->param_65_value_constrain(value);
+            return this->param_64_value_constrain(value);
             }
         case 51:
             {
-            return this->param_66_value_constrain(value);
+            return this->param_65_value_constrain(value);
             }
         case 52:
             {
-            return this->param_67_value_constrain(value);
+            return this->param_66_value_constrain(value);
             }
         case 53:
             {
-            return this->param_68_value_constrain(value);
+            return this->param_67_value_constrain(value);
             }
         case 54:
             {
-            return this->param_69_value_constrain(value);
+            return this->param_68_value_constrain(value);
             }
         case 55:
             {
-            return this->param_70_value_constrain(value);
+            return this->param_69_value_constrain(value);
             }
         case 56:
             {
-            return this->param_71_value_constrain(value);
+            return this->param_70_value_constrain(value);
             }
         case 57:
             {
-            return this->param_72_value_constrain(value);
+            return this->param_71_value_constrain(value);
             }
         case 58:
             {
-            return this->param_73_value_constrain(value);
+            return this->param_72_value_constrain(value);
             }
         case 59:
             {
-            return this->param_74_value_constrain(value);
+            return this->param_73_value_constrain(value);
             }
         case 60:
             {
-            return this->param_75_value_constrain(value);
+            return this->param_74_value_constrain(value);
             }
         case 61:
             {
-            return this->param_76_value_constrain(value);
+            return this->param_75_value_constrain(value);
             }
         case 62:
             {
-            return this->param_77_value_constrain(value);
+            return this->param_76_value_constrain(value);
             }
         case 63:
             {
-            return this->param_78_value_constrain(value);
+            return this->param_77_value_constrain(value);
             }
         case 64:
             {
-            return this->param_79_value_constrain(value);
+            return this->param_78_value_constrain(value);
             }
         case 65:
             {
-            return this->param_80_value_constrain(value);
+            return this->param_79_value_constrain(value);
             }
         case 66:
             {
-            return this->param_81_value_constrain(value);
+            return this->param_80_value_constrain(value);
             }
         case 67:
             {
-            return this->param_82_value_constrain(value);
+            return this->param_81_value_constrain(value);
             }
         case 68:
             {
-            return this->param_83_value_constrain(value);
+            return this->param_82_value_constrain(value);
             }
         case 69:
             {
-            return this->param_84_value_constrain(value);
+            return this->param_83_value_constrain(value);
             }
         case 70:
             {
-            return this->param_85_value_constrain(value);
+            return this->param_84_value_constrain(value);
             }
         case 71:
             {
-            return this->param_86_value_constrain(value);
+            return this->param_85_value_constrain(value);
             }
         case 72:
             {
-            return this->param_87_value_constrain(value);
+            return this->param_86_value_constrain(value);
             }
         case 73:
             {
-            return this->param_88_value_constrain(value);
+            return this->param_87_value_constrain(value);
             }
         case 74:
             {
-            return this->param_89_value_constrain(value);
+            return this->param_88_value_constrain(value);
             }
         case 75:
             {
-            return this->param_90_value_constrain(value);
+            return this->param_89_value_constrain(value);
             }
         case 76:
             {
-            return this->param_91_value_constrain(value);
+            return this->param_90_value_constrain(value);
             }
         case 77:
             {
-            return this->param_92_value_constrain(value);
+            return this->param_91_value_constrain(value);
             }
         case 78:
             {
-            return this->param_93_value_constrain(value);
+            return this->param_92_value_constrain(value);
             }
         case 79:
             {
-            return this->param_94_value_constrain(value);
+            return this->param_93_value_constrain(value);
             }
         default:
             {
@@ -20187,1041 +20392,1041 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
     protected:
     
+    void param_14_value_set(number v) {
+        v = this->param_14_value_constrain(v);
+        this->param_14_value = v;
+        this->sendParameter(0, false);
+    
+        if (this->param_14_value != this->param_14_lastValue) {
+            this->getEngine()->presetTouched();
+            this->param_14_lastValue = this->param_14_value;
+        }
+    
+        this->pak_01_in41_set(v);
+    }
+    
     void param_15_value_set(number v) {
         v = this->param_15_value_constrain(v);
         this->param_15_value = v;
-        this->sendParameter(0, false);
+        this->sendParameter(1, false);
     
         if (this->param_15_value != this->param_15_lastValue) {
             this->getEngine()->presetTouched();
             this->param_15_lastValue = this->param_15_value;
         }
     
-        this->pak_01_in41_set(v);
+        this->pak_01_in51_set(v);
     }
     
     void param_16_value_set(number v) {
         v = this->param_16_value_constrain(v);
         this->param_16_value = v;
-        this->sendParameter(1, false);
+        this->sendParameter(2, false);
     
         if (this->param_16_value != this->param_16_lastValue) {
             this->getEngine()->presetTouched();
             this->param_16_lastValue = this->param_16_value;
         }
     
-        this->pak_01_in51_set(v);
+        this->pak_01_in61_set(v);
     }
     
     void param_17_value_set(number v) {
         v = this->param_17_value_constrain(v);
         this->param_17_value = v;
-        this->sendParameter(2, false);
+        this->sendParameter(3, false);
     
         if (this->param_17_value != this->param_17_lastValue) {
             this->getEngine()->presetTouched();
             this->param_17_lastValue = this->param_17_value;
         }
     
-        this->pak_01_in61_set(v);
+        this->pak_01_in8_set(v);
     }
     
     void param_18_value_set(number v) {
         v = this->param_18_value_constrain(v);
         this->param_18_value = v;
-        this->sendParameter(3, false);
+        this->sendParameter(4, false);
     
         if (this->param_18_value != this->param_18_lastValue) {
             this->getEngine()->presetTouched();
             this->param_18_lastValue = this->param_18_value;
         }
     
-        this->pak_01_in8_set(v);
+        this->pak_01_in7_set(v);
     }
     
     void param_19_value_set(number v) {
         v = this->param_19_value_constrain(v);
         this->param_19_value = v;
-        this->sendParameter(4, false);
+        this->sendParameter(5, false);
     
         if (this->param_19_value != this->param_19_lastValue) {
             this->getEngine()->presetTouched();
             this->param_19_lastValue = this->param_19_value;
         }
     
-        this->pak_01_in7_set(v);
+        this->pak_01_in6_set(v);
     }
     
     void param_20_value_set(number v) {
         v = this->param_20_value_constrain(v);
         this->param_20_value = v;
-        this->sendParameter(5, false);
+        this->sendParameter(6, false);
     
         if (this->param_20_value != this->param_20_lastValue) {
             this->getEngine()->presetTouched();
             this->param_20_lastValue = this->param_20_value;
         }
     
-        this->pak_01_in6_set(v);
+        this->pak_01_in5_set(v);
     }
     
     void param_21_value_set(number v) {
         v = this->param_21_value_constrain(v);
         this->param_21_value = v;
-        this->sendParameter(6, false);
+        this->sendParameter(7, false);
     
         if (this->param_21_value != this->param_21_lastValue) {
             this->getEngine()->presetTouched();
             this->param_21_lastValue = this->param_21_value;
         }
     
-        this->pak_01_in5_set(v);
+        this->pak_01_in4_set(v);
     }
     
     void param_22_value_set(number v) {
         v = this->param_22_value_constrain(v);
         this->param_22_value = v;
-        this->sendParameter(7, false);
+        this->sendParameter(8, false);
     
         if (this->param_22_value != this->param_22_lastValue) {
             this->getEngine()->presetTouched();
             this->param_22_lastValue = this->param_22_value;
         }
     
-        this->pak_01_in4_set(v);
+        this->pak_01_in3_set(v);
     }
     
     void param_23_value_set(number v) {
         v = this->param_23_value_constrain(v);
         this->param_23_value = v;
-        this->sendParameter(8, false);
+        this->sendParameter(9, false);
     
         if (this->param_23_value != this->param_23_lastValue) {
             this->getEngine()->presetTouched();
             this->param_23_lastValue = this->param_23_value;
         }
     
-        this->pak_01_in3_set(v);
+        this->pak_01_in2_set(v);
     }
     
     void param_24_value_set(number v) {
         v = this->param_24_value_constrain(v);
         this->param_24_value = v;
-        this->sendParameter(9, false);
+        this->sendParameter(10, false);
     
         if (this->param_24_value != this->param_24_lastValue) {
             this->getEngine()->presetTouched();
             this->param_24_lastValue = this->param_24_value;
         }
     
-        this->pak_01_in2_set(v);
+        this->pak_01_in1_set(v);
     }
     
     void param_25_value_set(number v) {
         v = this->param_25_value_constrain(v);
         this->param_25_value = v;
-        this->sendParameter(10, false);
+        this->sendParameter(11, false);
     
         if (this->param_25_value != this->param_25_lastValue) {
             this->getEngine()->presetTouched();
             this->param_25_lastValue = this->param_25_value;
         }
     
-        this->pak_01_in1_set(v);
+        this->pak_01_in42_set(v);
     }
     
     void param_26_value_set(number v) {
         v = this->param_26_value_constrain(v);
         this->param_26_value = v;
-        this->sendParameter(11, false);
+        this->sendParameter(12, false);
     
         if (this->param_26_value != this->param_26_lastValue) {
             this->getEngine()->presetTouched();
             this->param_26_lastValue = this->param_26_value;
         }
     
-        this->pak_01_in42_set(v);
+        this->pak_01_in52_set(v);
     }
     
     void param_27_value_set(number v) {
         v = this->param_27_value_constrain(v);
         this->param_27_value = v;
-        this->sendParameter(12, false);
+        this->sendParameter(13, false);
     
         if (this->param_27_value != this->param_27_lastValue) {
             this->getEngine()->presetTouched();
             this->param_27_lastValue = this->param_27_value;
         }
     
-        this->pak_01_in52_set(v);
+        this->pak_01_in62_set(v);
     }
     
     void param_28_value_set(number v) {
         v = this->param_28_value_constrain(v);
         this->param_28_value = v;
-        this->sendParameter(13, false);
+        this->sendParameter(14, false);
     
         if (this->param_28_value != this->param_28_lastValue) {
             this->getEngine()->presetTouched();
             this->param_28_lastValue = this->param_28_value;
         }
     
-        this->pak_01_in62_set(v);
+        this->pak_01_in16_set(v);
     }
     
     void param_29_value_set(number v) {
         v = this->param_29_value_constrain(v);
         this->param_29_value = v;
-        this->sendParameter(14, false);
+        this->sendParameter(15, false);
     
         if (this->param_29_value != this->param_29_lastValue) {
             this->getEngine()->presetTouched();
             this->param_29_lastValue = this->param_29_value;
         }
     
-        this->pak_01_in16_set(v);
+        this->pak_01_in15_set(v);
     }
     
     void param_30_value_set(number v) {
         v = this->param_30_value_constrain(v);
         this->param_30_value = v;
-        this->sendParameter(15, false);
+        this->sendParameter(16, false);
     
         if (this->param_30_value != this->param_30_lastValue) {
             this->getEngine()->presetTouched();
             this->param_30_lastValue = this->param_30_value;
         }
     
-        this->pak_01_in15_set(v);
+        this->pak_01_in14_set(v);
     }
     
     void param_31_value_set(number v) {
         v = this->param_31_value_constrain(v);
         this->param_31_value = v;
-        this->sendParameter(16, false);
+        this->sendParameter(17, false);
     
         if (this->param_31_value != this->param_31_lastValue) {
             this->getEngine()->presetTouched();
             this->param_31_lastValue = this->param_31_value;
         }
     
-        this->pak_01_in14_set(v);
+        this->pak_01_in13_set(v);
     }
     
     void param_32_value_set(number v) {
         v = this->param_32_value_constrain(v);
         this->param_32_value = v;
-        this->sendParameter(17, false);
+        this->sendParameter(18, false);
     
         if (this->param_32_value != this->param_32_lastValue) {
             this->getEngine()->presetTouched();
             this->param_32_lastValue = this->param_32_value;
         }
     
-        this->pak_01_in13_set(v);
+        this->pak_01_in12_set(v);
     }
     
     void param_33_value_set(number v) {
         v = this->param_33_value_constrain(v);
         this->param_33_value = v;
-        this->sendParameter(18, false);
+        this->sendParameter(19, false);
     
         if (this->param_33_value != this->param_33_lastValue) {
             this->getEngine()->presetTouched();
             this->param_33_lastValue = this->param_33_value;
         }
     
-        this->pak_01_in12_set(v);
+        this->pak_01_in11_set(v);
     }
     
     void param_34_value_set(number v) {
         v = this->param_34_value_constrain(v);
         this->param_34_value = v;
-        this->sendParameter(19, false);
+        this->sendParameter(20, false);
     
         if (this->param_34_value != this->param_34_lastValue) {
             this->getEngine()->presetTouched();
             this->param_34_lastValue = this->param_34_value;
         }
     
-        this->pak_01_in11_set(v);
+        this->pak_01_in10_set(v);
     }
     
     void param_35_value_set(number v) {
         v = this->param_35_value_constrain(v);
         this->param_35_value = v;
-        this->sendParameter(20, false);
+        this->sendParameter(21, false);
     
         if (this->param_35_value != this->param_35_lastValue) {
             this->getEngine()->presetTouched();
             this->param_35_lastValue = this->param_35_value;
         }
     
-        this->pak_01_in10_set(v);
+        this->pak_01_in9_set(v);
     }
     
     void param_36_value_set(number v) {
         v = this->param_36_value_constrain(v);
         this->param_36_value = v;
-        this->sendParameter(21, false);
+        this->sendParameter(22, false);
     
         if (this->param_36_value != this->param_36_lastValue) {
             this->getEngine()->presetTouched();
             this->param_36_lastValue = this->param_36_value;
         }
     
-        this->pak_01_in9_set(v);
+        this->pak_01_in43_set(v);
     }
     
     void param_37_value_set(number v) {
         v = this->param_37_value_constrain(v);
         this->param_37_value = v;
-        this->sendParameter(22, false);
+        this->sendParameter(23, false);
     
         if (this->param_37_value != this->param_37_lastValue) {
             this->getEngine()->presetTouched();
             this->param_37_lastValue = this->param_37_value;
         }
     
-        this->pak_01_in43_set(v);
+        this->pak_01_in53_set(v);
     }
     
     void param_38_value_set(number v) {
         v = this->param_38_value_constrain(v);
         this->param_38_value = v;
-        this->sendParameter(23, false);
+        this->sendParameter(24, false);
     
         if (this->param_38_value != this->param_38_lastValue) {
             this->getEngine()->presetTouched();
             this->param_38_lastValue = this->param_38_value;
         }
     
-        this->pak_01_in53_set(v);
+        this->pak_01_in63_set(v);
     }
     
     void param_39_value_set(number v) {
         v = this->param_39_value_constrain(v);
         this->param_39_value = v;
-        this->sendParameter(24, false);
+        this->sendParameter(25, false);
     
         if (this->param_39_value != this->param_39_lastValue) {
             this->getEngine()->presetTouched();
             this->param_39_lastValue = this->param_39_value;
         }
     
-        this->pak_01_in63_set(v);
+        this->pak_01_in44_set(v);
     }
     
     void param_40_value_set(number v) {
         v = this->param_40_value_constrain(v);
         this->param_40_value = v;
-        this->sendParameter(25, false);
+        this->sendParameter(26, false);
     
         if (this->param_40_value != this->param_40_lastValue) {
             this->getEngine()->presetTouched();
             this->param_40_lastValue = this->param_40_value;
         }
     
-        this->pak_01_in44_set(v);
+        this->pak_01_in54_set(v);
     }
     
     void param_41_value_set(number v) {
         v = this->param_41_value_constrain(v);
         this->param_41_value = v;
-        this->sendParameter(26, false);
+        this->sendParameter(27, false);
     
         if (this->param_41_value != this->param_41_lastValue) {
             this->getEngine()->presetTouched();
             this->param_41_lastValue = this->param_41_value;
         }
     
-        this->pak_01_in54_set(v);
+        this->pak_01_in64_set(v);
     }
     
     void param_42_value_set(number v) {
         v = this->param_42_value_constrain(v);
         this->param_42_value = v;
-        this->sendParameter(27, false);
+        this->sendParameter(28, false);
     
         if (this->param_42_value != this->param_42_lastValue) {
             this->getEngine()->presetTouched();
             this->param_42_lastValue = this->param_42_value;
         }
     
-        this->pak_01_in64_set(v);
+        this->pak_01_in24_set(v);
     }
     
     void param_43_value_set(number v) {
         v = this->param_43_value_constrain(v);
         this->param_43_value = v;
-        this->sendParameter(28, false);
+        this->sendParameter(29, false);
     
         if (this->param_43_value != this->param_43_lastValue) {
             this->getEngine()->presetTouched();
             this->param_43_lastValue = this->param_43_value;
         }
     
-        this->pak_01_in24_set(v);
+        this->pak_01_in23_set(v);
     }
     
     void param_44_value_set(number v) {
         v = this->param_44_value_constrain(v);
         this->param_44_value = v;
-        this->sendParameter(29, false);
+        this->sendParameter(30, false);
     
         if (this->param_44_value != this->param_44_lastValue) {
             this->getEngine()->presetTouched();
             this->param_44_lastValue = this->param_44_value;
         }
     
-        this->pak_01_in23_set(v);
+        this->pak_01_in22_set(v);
     }
     
     void param_45_value_set(number v) {
         v = this->param_45_value_constrain(v);
         this->param_45_value = v;
-        this->sendParameter(30, false);
+        this->sendParameter(31, false);
     
         if (this->param_45_value != this->param_45_lastValue) {
             this->getEngine()->presetTouched();
             this->param_45_lastValue = this->param_45_value;
         }
     
-        this->pak_01_in22_set(v);
+        this->pak_01_in21_set(v);
     }
     
     void param_46_value_set(number v) {
         v = this->param_46_value_constrain(v);
         this->param_46_value = v;
-        this->sendParameter(31, false);
+        this->sendParameter(32, false);
     
         if (this->param_46_value != this->param_46_lastValue) {
             this->getEngine()->presetTouched();
             this->param_46_lastValue = this->param_46_value;
         }
     
-        this->pak_01_in21_set(v);
+        this->pak_01_in20_set(v);
     }
     
     void param_47_value_set(number v) {
         v = this->param_47_value_constrain(v);
         this->param_47_value = v;
-        this->sendParameter(32, false);
+        this->sendParameter(33, false);
     
         if (this->param_47_value != this->param_47_lastValue) {
             this->getEngine()->presetTouched();
             this->param_47_lastValue = this->param_47_value;
         }
     
-        this->pak_01_in20_set(v);
+        this->pak_01_in19_set(v);
     }
     
     void param_48_value_set(number v) {
         v = this->param_48_value_constrain(v);
         this->param_48_value = v;
-        this->sendParameter(33, false);
+        this->sendParameter(34, false);
     
         if (this->param_48_value != this->param_48_lastValue) {
             this->getEngine()->presetTouched();
             this->param_48_lastValue = this->param_48_value;
         }
     
-        this->pak_01_in19_set(v);
+        this->pak_01_in18_set(v);
     }
     
     void param_49_value_set(number v) {
         v = this->param_49_value_constrain(v);
         this->param_49_value = v;
-        this->sendParameter(34, false);
+        this->sendParameter(35, false);
     
         if (this->param_49_value != this->param_49_lastValue) {
             this->getEngine()->presetTouched();
             this->param_49_lastValue = this->param_49_value;
         }
     
-        this->pak_01_in18_set(v);
+        this->pak_01_in17_set(v);
     }
     
     void param_50_value_set(number v) {
         v = this->param_50_value_constrain(v);
         this->param_50_value = v;
-        this->sendParameter(35, false);
+        this->sendParameter(36, false);
     
         if (this->param_50_value != this->param_50_lastValue) {
             this->getEngine()->presetTouched();
             this->param_50_lastValue = this->param_50_value;
         }
     
-        this->pak_01_in17_set(v);
+        this->pak_01_in45_set(v);
     }
     
     void param_51_value_set(number v) {
         v = this->param_51_value_constrain(v);
         this->param_51_value = v;
-        this->sendParameter(36, false);
+        this->sendParameter(37, false);
     
         if (this->param_51_value != this->param_51_lastValue) {
             this->getEngine()->presetTouched();
             this->param_51_lastValue = this->param_51_value;
         }
     
-        this->pak_01_in45_set(v);
+        this->pak_01_in55_set(v);
     }
     
     void param_52_value_set(number v) {
         v = this->param_52_value_constrain(v);
         this->param_52_value = v;
-        this->sendParameter(37, false);
+        this->sendParameter(38, false);
     
         if (this->param_52_value != this->param_52_lastValue) {
             this->getEngine()->presetTouched();
             this->param_52_lastValue = this->param_52_value;
         }
     
-        this->pak_01_in55_set(v);
+        this->pak_01_in72_set(v);
     }
     
     void param_53_value_set(number v) {
         v = this->param_53_value_constrain(v);
         this->param_53_value = v;
-        this->sendParameter(38, false);
+        this->sendParameter(39, false);
     
         if (this->param_53_value != this->param_53_lastValue) {
             this->getEngine()->presetTouched();
             this->param_53_lastValue = this->param_53_value;
         }
     
-        this->pak_01_in72_set(v);
+        this->pak_01_in71_set(v);
     }
     
     void param_54_value_set(number v) {
         v = this->param_54_value_constrain(v);
         this->param_54_value = v;
-        this->sendParameter(39, false);
+        this->sendParameter(40, false);
     
         if (this->param_54_value != this->param_54_lastValue) {
             this->getEngine()->presetTouched();
             this->param_54_lastValue = this->param_54_value;
         }
     
-        this->pak_01_in71_set(v);
+        this->pak_01_in70_set(v);
     }
     
     void param_55_value_set(number v) {
         v = this->param_55_value_constrain(v);
         this->param_55_value = v;
-        this->sendParameter(40, false);
+        this->sendParameter(41, false);
     
         if (this->param_55_value != this->param_55_lastValue) {
             this->getEngine()->presetTouched();
             this->param_55_lastValue = this->param_55_value;
         }
     
-        this->pak_01_in70_set(v);
+        this->pak_01_in69_set(v);
     }
     
     void param_56_value_set(number v) {
         v = this->param_56_value_constrain(v);
         this->param_56_value = v;
-        this->sendParameter(41, false);
+        this->sendParameter(42, false);
     
         if (this->param_56_value != this->param_56_lastValue) {
             this->getEngine()->presetTouched();
             this->param_56_lastValue = this->param_56_value;
         }
     
-        this->pak_01_in69_set(v);
+        this->pak_01_in68_set(v);
     }
     
     void param_57_value_set(number v) {
         v = this->param_57_value_constrain(v);
         this->param_57_value = v;
-        this->sendParameter(42, false);
+        this->sendParameter(43, false);
     
         if (this->param_57_value != this->param_57_lastValue) {
             this->getEngine()->presetTouched();
             this->param_57_lastValue = this->param_57_value;
         }
     
-        this->pak_01_in68_set(v);
+        this->pak_01_in67_set(v);
     }
     
     void param_58_value_set(number v) {
         v = this->param_58_value_constrain(v);
         this->param_58_value = v;
-        this->sendParameter(43, false);
+        this->sendParameter(44, false);
     
         if (this->param_58_value != this->param_58_lastValue) {
             this->getEngine()->presetTouched();
             this->param_58_lastValue = this->param_58_value;
         }
     
-        this->pak_01_in67_set(v);
+        this->pak_01_in66_set(v);
     }
     
     void param_59_value_set(number v) {
         v = this->param_59_value_constrain(v);
         this->param_59_value = v;
-        this->sendParameter(44, false);
+        this->sendParameter(45, false);
     
         if (this->param_59_value != this->param_59_lastValue) {
             this->getEngine()->presetTouched();
             this->param_59_lastValue = this->param_59_value;
         }
     
-        this->pak_01_in66_set(v);
+        this->pak_01_in65_set(v);
     }
     
     void param_60_value_set(number v) {
         v = this->param_60_value_constrain(v);
         this->param_60_value = v;
-        this->sendParameter(45, false);
+        this->sendParameter(46, false);
     
         if (this->param_60_value != this->param_60_lastValue) {
             this->getEngine()->presetTouched();
             this->param_60_lastValue = this->param_60_value;
         }
     
-        this->pak_01_in65_set(v);
+        this->pak_01_in46_set(v);
     }
     
     void param_61_value_set(number v) {
         v = this->param_61_value_constrain(v);
         this->param_61_value = v;
-        this->sendParameter(46, false);
+        this->sendParameter(47, false);
     
         if (this->param_61_value != this->param_61_lastValue) {
             this->getEngine()->presetTouched();
             this->param_61_lastValue = this->param_61_value;
         }
     
-        this->pak_01_in46_set(v);
+        this->pak_01_in56_set(v);
     }
     
     void param_62_value_set(number v) {
         v = this->param_62_value_constrain(v);
         this->param_62_value = v;
-        this->sendParameter(47, false);
+        this->sendParameter(48, false);
     
         if (this->param_62_value != this->param_62_lastValue) {
             this->getEngine()->presetTouched();
             this->param_62_lastValue = this->param_62_value;
         }
     
-        this->pak_01_in56_set(v);
+        this->pak_01_in32_set(v);
     }
     
     void param_63_value_set(number v) {
         v = this->param_63_value_constrain(v);
         this->param_63_value = v;
-        this->sendParameter(48, false);
+        this->sendParameter(49, false);
     
         if (this->param_63_value != this->param_63_lastValue) {
             this->getEngine()->presetTouched();
             this->param_63_lastValue = this->param_63_value;
         }
     
-        this->pak_01_in32_set(v);
+        this->pak_01_in31_set(v);
     }
     
     void param_64_value_set(number v) {
         v = this->param_64_value_constrain(v);
         this->param_64_value = v;
-        this->sendParameter(49, false);
+        this->sendParameter(50, false);
     
         if (this->param_64_value != this->param_64_lastValue) {
             this->getEngine()->presetTouched();
             this->param_64_lastValue = this->param_64_value;
         }
     
-        this->pak_01_in31_set(v);
+        this->pak_01_in30_set(v);
     }
     
     void param_65_value_set(number v) {
         v = this->param_65_value_constrain(v);
         this->param_65_value = v;
-        this->sendParameter(50, false);
+        this->sendParameter(51, false);
     
         if (this->param_65_value != this->param_65_lastValue) {
             this->getEngine()->presetTouched();
             this->param_65_lastValue = this->param_65_value;
         }
     
-        this->pak_01_in30_set(v);
+        this->pak_01_in29_set(v);
     }
     
     void param_66_value_set(number v) {
         v = this->param_66_value_constrain(v);
         this->param_66_value = v;
-        this->sendParameter(51, false);
+        this->sendParameter(52, false);
     
         if (this->param_66_value != this->param_66_lastValue) {
             this->getEngine()->presetTouched();
             this->param_66_lastValue = this->param_66_value;
         }
     
-        this->pak_01_in29_set(v);
+        this->pak_01_in28_set(v);
     }
     
     void param_67_value_set(number v) {
         v = this->param_67_value_constrain(v);
         this->param_67_value = v;
-        this->sendParameter(52, false);
+        this->sendParameter(53, false);
     
         if (this->param_67_value != this->param_67_lastValue) {
             this->getEngine()->presetTouched();
             this->param_67_lastValue = this->param_67_value;
         }
     
-        this->pak_01_in28_set(v);
+        this->pak_01_in27_set(v);
     }
     
     void param_68_value_set(number v) {
         v = this->param_68_value_constrain(v);
         this->param_68_value = v;
-        this->sendParameter(53, false);
+        this->sendParameter(54, false);
     
         if (this->param_68_value != this->param_68_lastValue) {
             this->getEngine()->presetTouched();
             this->param_68_lastValue = this->param_68_value;
         }
     
-        this->pak_01_in27_set(v);
+        this->pak_01_in26_set(v);
     }
     
     void param_69_value_set(number v) {
         v = this->param_69_value_constrain(v);
         this->param_69_value = v;
-        this->sendParameter(54, false);
+        this->sendParameter(55, false);
     
         if (this->param_69_value != this->param_69_lastValue) {
             this->getEngine()->presetTouched();
             this->param_69_lastValue = this->param_69_value;
         }
     
-        this->pak_01_in26_set(v);
+        this->pak_01_in25_set(v);
     }
     
     void param_70_value_set(number v) {
         v = this->param_70_value_constrain(v);
         this->param_70_value = v;
-        this->sendParameter(55, false);
+        this->sendParameter(56, false);
     
         if (this->param_70_value != this->param_70_lastValue) {
             this->getEngine()->presetTouched();
             this->param_70_lastValue = this->param_70_value;
         }
     
-        this->pak_01_in25_set(v);
+        this->pak_01_in80_set(v);
     }
     
     void param_71_value_set(number v) {
         v = this->param_71_value_constrain(v);
         this->param_71_value = v;
-        this->sendParameter(56, false);
+        this->sendParameter(57, false);
     
         if (this->param_71_value != this->param_71_lastValue) {
             this->getEngine()->presetTouched();
             this->param_71_lastValue = this->param_71_value;
         }
     
-        this->pak_01_in80_set(v);
+        this->pak_01_in79_set(v);
     }
     
     void param_72_value_set(number v) {
         v = this->param_72_value_constrain(v);
         this->param_72_value = v;
-        this->sendParameter(57, false);
+        this->sendParameter(58, false);
     
         if (this->param_72_value != this->param_72_lastValue) {
             this->getEngine()->presetTouched();
             this->param_72_lastValue = this->param_72_value;
         }
     
-        this->pak_01_in79_set(v);
+        this->pak_01_in78_set(v);
     }
     
     void param_73_value_set(number v) {
         v = this->param_73_value_constrain(v);
         this->param_73_value = v;
-        this->sendParameter(58, false);
+        this->sendParameter(59, false);
     
         if (this->param_73_value != this->param_73_lastValue) {
             this->getEngine()->presetTouched();
             this->param_73_lastValue = this->param_73_value;
         }
     
-        this->pak_01_in78_set(v);
+        this->pak_01_in77_set(v);
     }
     
     void param_74_value_set(number v) {
         v = this->param_74_value_constrain(v);
         this->param_74_value = v;
-        this->sendParameter(59, false);
+        this->sendParameter(60, false);
     
         if (this->param_74_value != this->param_74_lastValue) {
             this->getEngine()->presetTouched();
             this->param_74_lastValue = this->param_74_value;
         }
     
-        this->pak_01_in77_set(v);
+        this->pak_01_in76_set(v);
     }
     
     void param_75_value_set(number v) {
         v = this->param_75_value_constrain(v);
         this->param_75_value = v;
-        this->sendParameter(60, false);
+        this->sendParameter(61, false);
     
         if (this->param_75_value != this->param_75_lastValue) {
             this->getEngine()->presetTouched();
             this->param_75_lastValue = this->param_75_value;
         }
     
-        this->pak_01_in76_set(v);
+        this->pak_01_in75_set(v);
     }
     
     void param_76_value_set(number v) {
         v = this->param_76_value_constrain(v);
         this->param_76_value = v;
-        this->sendParameter(61, false);
+        this->sendParameter(62, false);
     
         if (this->param_76_value != this->param_76_lastValue) {
             this->getEngine()->presetTouched();
             this->param_76_lastValue = this->param_76_value;
         }
     
-        this->pak_01_in75_set(v);
+        this->pak_01_in74_set(v);
     }
     
     void param_77_value_set(number v) {
         v = this->param_77_value_constrain(v);
         this->param_77_value = v;
-        this->sendParameter(62, false);
+        this->sendParameter(63, false);
     
         if (this->param_77_value != this->param_77_lastValue) {
             this->getEngine()->presetTouched();
             this->param_77_lastValue = this->param_77_value;
         }
     
-        this->pak_01_in74_set(v);
+        this->pak_01_in73_set(v);
     }
     
     void param_78_value_set(number v) {
         v = this->param_78_value_constrain(v);
         this->param_78_value = v;
-        this->sendParameter(63, false);
+        this->sendParameter(64, false);
     
         if (this->param_78_value != this->param_78_lastValue) {
             this->getEngine()->presetTouched();
             this->param_78_lastValue = this->param_78_value;
         }
     
-        this->pak_01_in73_set(v);
+        this->pak_01_in47_set(v);
     }
     
     void param_79_value_set(number v) {
         v = this->param_79_value_constrain(v);
         this->param_79_value = v;
-        this->sendParameter(64, false);
+        this->sendParameter(65, false);
     
         if (this->param_79_value != this->param_79_lastValue) {
             this->getEngine()->presetTouched();
             this->param_79_lastValue = this->param_79_value;
         }
     
-        this->pak_01_in47_set(v);
+        this->pak_01_in57_set(v);
     }
     
     void param_80_value_set(number v) {
         v = this->param_80_value_constrain(v);
         this->param_80_value = v;
-        this->sendParameter(65, false);
+        this->sendParameter(66, false);
     
         if (this->param_80_value != this->param_80_lastValue) {
             this->getEngine()->presetTouched();
             this->param_80_lastValue = this->param_80_value;
         }
     
-        this->pak_01_in57_set(v);
+        this->pak_01_in38_set(v);
     }
     
     void param_81_value_set(number v) {
         v = this->param_81_value_constrain(v);
         this->param_81_value = v;
-        this->sendParameter(66, false);
+        this->sendParameter(67, false);
     
         if (this->param_81_value != this->param_81_lastValue) {
             this->getEngine()->presetTouched();
             this->param_81_lastValue = this->param_81_value;
         }
     
-        this->pak_01_in38_set(v);
+        this->pak_01_in48_set(v);
     }
     
     void param_82_value_set(number v) {
         v = this->param_82_value_constrain(v);
         this->param_82_value = v;
-        this->sendParameter(67, false);
+        this->sendParameter(68, false);
     
         if (this->param_82_value != this->param_82_lastValue) {
             this->getEngine()->presetTouched();
             this->param_82_lastValue = this->param_82_value;
         }
     
-        this->pak_01_in48_set(v);
+        this->pak_01_in58_set(v);
     }
     
     void param_83_value_set(number v) {
         v = this->param_83_value_constrain(v);
         this->param_83_value = v;
-        this->sendParameter(68, false);
+        this->sendParameter(69, false);
     
         if (this->param_83_value != this->param_83_lastValue) {
             this->getEngine()->presetTouched();
             this->param_83_lastValue = this->param_83_value;
         }
     
-        this->pak_01_in58_set(v);
+        this->pak_01_in33_set(v);
     }
     
     void param_84_value_set(number v) {
         v = this->param_84_value_constrain(v);
         this->param_84_value = v;
-        this->sendParameter(69, false);
+        this->sendParameter(70, false);
     
         if (this->param_84_value != this->param_84_lastValue) {
             this->getEngine()->presetTouched();
             this->param_84_lastValue = this->param_84_value;
         }
     
-        this->pak_01_in33_set(v);
+        this->pak_01_in37_set(v);
     }
     
     void param_85_value_set(number v) {
         v = this->param_85_value_constrain(v);
         this->param_85_value = v;
-        this->sendParameter(70, false);
+        this->sendParameter(71, false);
     
         if (this->param_85_value != this->param_85_lastValue) {
             this->getEngine()->presetTouched();
             this->param_85_lastValue = this->param_85_value;
         }
     
-        this->pak_01_in37_set(v);
+        this->pak_01_in36_set(v);
     }
     
     void param_86_value_set(number v) {
         v = this->param_86_value_constrain(v);
         this->param_86_value = v;
-        this->sendParameter(71, false);
+        this->sendParameter(72, false);
     
         if (this->param_86_value != this->param_86_lastValue) {
             this->getEngine()->presetTouched();
             this->param_86_lastValue = this->param_86_value;
         }
     
-        this->pak_01_in36_set(v);
+        this->pak_01_in35_set(v);
     }
     
     void param_87_value_set(number v) {
         v = this->param_87_value_constrain(v);
         this->param_87_value = v;
-        this->sendParameter(72, false);
+        this->sendParameter(73, false);
     
         if (this->param_87_value != this->param_87_lastValue) {
             this->getEngine()->presetTouched();
             this->param_87_lastValue = this->param_87_value;
         }
     
-        this->pak_01_in35_set(v);
+        this->pak_01_in34_set(v);
     }
     
     void param_88_value_set(number v) {
         v = this->param_88_value_constrain(v);
         this->param_88_value = v;
-        this->sendParameter(73, false);
+        this->sendParameter(74, false);
     
         if (this->param_88_value != this->param_88_lastValue) {
             this->getEngine()->presetTouched();
             this->param_88_lastValue = this->param_88_value;
         }
     
-        this->pak_01_in34_set(v);
+        this->pak_01_in39_set(v);
     }
     
     void param_89_value_set(number v) {
         v = this->param_89_value_constrain(v);
         this->param_89_value = v;
-        this->sendParameter(74, false);
+        this->sendParameter(75, false);
     
         if (this->param_89_value != this->param_89_lastValue) {
             this->getEngine()->presetTouched();
             this->param_89_lastValue = this->param_89_value;
         }
     
-        this->pak_01_in39_set(v);
+        this->pak_01_in49_set(v);
     }
     
     void param_90_value_set(number v) {
         v = this->param_90_value_constrain(v);
         this->param_90_value = v;
-        this->sendParameter(75, false);
+        this->sendParameter(76, false);
     
         if (this->param_90_value != this->param_90_lastValue) {
             this->getEngine()->presetTouched();
             this->param_90_lastValue = this->param_90_value;
         }
     
-        this->pak_01_in49_set(v);
+        this->pak_01_in59_set(v);
     }
     
     void param_91_value_set(number v) {
         v = this->param_91_value_constrain(v);
         this->param_91_value = v;
-        this->sendParameter(76, false);
+        this->sendParameter(77, false);
     
         if (this->param_91_value != this->param_91_lastValue) {
             this->getEngine()->presetTouched();
             this->param_91_lastValue = this->param_91_value;
         }
     
-        this->pak_01_in59_set(v);
+        this->pak_01_in40_set(v);
     }
     
     void param_92_value_set(number v) {
         v = this->param_92_value_constrain(v);
         this->param_92_value = v;
-        this->sendParameter(77, false);
+        this->sendParameter(78, false);
     
         if (this->param_92_value != this->param_92_lastValue) {
             this->getEngine()->presetTouched();
             this->param_92_lastValue = this->param_92_value;
         }
     
-        this->pak_01_in40_set(v);
+        this->pak_01_in50_set(v);
     }
     
     void param_93_value_set(number v) {
         v = this->param_93_value_constrain(v);
         this->param_93_value = v;
-        this->sendParameter(78, false);
+        this->sendParameter(79, false);
     
         if (this->param_93_value != this->param_93_lastValue) {
             this->getEngine()->presetTouched();
             this->param_93_lastValue = this->param_93_value;
-        }
-    
-        this->pak_01_in50_set(v);
-    }
-    
-    void param_94_value_set(number v) {
-        v = this->param_94_value_constrain(v);
-        this->param_94_value = v;
-        this->sendParameter(79, false);
-    
-        if (this->param_94_value != this->param_94_lastValue) {
-            this->getEngine()->presetTouched();
-            this->param_94_lastValue = this->param_94_value;
         }
     
         this->pak_01_in60_set(v);
@@ -21587,7 +21792,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
     void allocateDataRefs() {}
     
-    number param_15_value_constrain(number v) const {
+    number param_14_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -21770,7 +21975,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_16_value_constrain(number v) const {
+    number param_15_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -21944,7 +22149,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_17_value_constrain(number v) const {
+    number param_16_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -22118,7 +22323,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_18_value_constrain(number v) const {
+    number param_17_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -22292,7 +22497,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_19_value_constrain(number v) const {
+    number param_18_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -22466,7 +22671,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_20_value_constrain(number v) const {
+    number param_19_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -22640,7 +22845,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_21_value_constrain(number v) const {
+    number param_20_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -22814,7 +23019,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_22_value_constrain(number v) const {
+    number param_21_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -22988,7 +23193,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_23_value_constrain(number v) const {
+    number param_22_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -23162,7 +23367,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_24_value_constrain(number v) const {
+    number param_23_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -23336,7 +23541,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_25_value_constrain(number v) const {
+    number param_24_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -23510,7 +23715,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_26_value_constrain(number v) const {
+    number param_25_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -23684,7 +23889,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_27_value_constrain(number v) const {
+    number param_26_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -23858,7 +24063,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_28_value_constrain(number v) const {
+    number param_27_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -24032,7 +24237,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_29_value_constrain(number v) const {
+    number param_28_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -24206,7 +24411,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_30_value_constrain(number v) const {
+    number param_29_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -24380,7 +24585,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_31_value_constrain(number v) const {
+    number param_30_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -24554,7 +24759,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_32_value_constrain(number v) const {
+    number param_31_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -24728,7 +24933,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_33_value_constrain(number v) const {
+    number param_32_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -24902,7 +25107,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_34_value_constrain(number v) const {
+    number param_33_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -25076,7 +25281,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_35_value_constrain(number v) const {
+    number param_34_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -25250,7 +25455,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_36_value_constrain(number v) const {
+    number param_35_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -25424,7 +25629,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_37_value_constrain(number v) const {
+    number param_36_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -25598,7 +25803,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_38_value_constrain(number v) const {
+    number param_37_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -25772,7 +25977,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_39_value_constrain(number v) const {
+    number param_38_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -25946,7 +26151,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_40_value_constrain(number v) const {
+    number param_39_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -26120,7 +26325,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_41_value_constrain(number v) const {
+    number param_40_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -26294,7 +26499,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_42_value_constrain(number v) const {
+    number param_41_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -26468,7 +26673,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_43_value_constrain(number v) const {
+    number param_42_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -26642,7 +26847,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_44_value_constrain(number v) const {
+    number param_43_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -26816,7 +27021,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_45_value_constrain(number v) const {
+    number param_44_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -26990,7 +27195,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_46_value_constrain(number v) const {
+    number param_45_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -27164,7 +27369,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_47_value_constrain(number v) const {
+    number param_46_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -27338,7 +27543,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_48_value_constrain(number v) const {
+    number param_47_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -27512,7 +27717,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_49_value_constrain(number v) const {
+    number param_48_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -27686,7 +27891,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_50_value_constrain(number v) const {
+    number param_49_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -27860,7 +28065,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_51_value_constrain(number v) const {
+    number param_50_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -28034,7 +28239,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_52_value_constrain(number v) const {
+    number param_51_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -28208,7 +28413,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_53_value_constrain(number v) const {
+    number param_52_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -28390,7 +28595,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_54_value_constrain(number v) const {
+    number param_53_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -28572,7 +28777,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_55_value_constrain(number v) const {
+    number param_54_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -28754,7 +28959,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_56_value_constrain(number v) const {
+    number param_55_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -28936,7 +29141,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_57_value_constrain(number v) const {
+    number param_56_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -29118,7 +29323,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_58_value_constrain(number v) const {
+    number param_57_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -29300,7 +29505,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_59_value_constrain(number v) const {
+    number param_58_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -29482,7 +29687,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_60_value_constrain(number v) const {
+    number param_59_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -29664,7 +29869,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_61_value_constrain(number v) const {
+    number param_60_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -29838,7 +30043,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_62_value_constrain(number v) const {
+    number param_61_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -30012,7 +30217,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_63_value_constrain(number v) const {
+    number param_62_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -30186,7 +30391,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_64_value_constrain(number v) const {
+    number param_63_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -30360,7 +30565,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_65_value_constrain(number v) const {
+    number param_64_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -30534,7 +30739,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_66_value_constrain(number v) const {
+    number param_65_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -30708,7 +30913,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_67_value_constrain(number v) const {
+    number param_66_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -30882,7 +31087,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_68_value_constrain(number v) const {
+    number param_67_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -31056,7 +31261,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_69_value_constrain(number v) const {
+    number param_68_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -31230,7 +31435,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_70_value_constrain(number v) const {
+    number param_69_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -31404,7 +31609,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_71_value_constrain(number v) const {
+    number param_70_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -31586,7 +31791,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_72_value_constrain(number v) const {
+    number param_71_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -31768,7 +31973,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_73_value_constrain(number v) const {
+    number param_72_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -31950,7 +32155,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_74_value_constrain(number v) const {
+    number param_73_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -32132,7 +32337,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_75_value_constrain(number v) const {
+    number param_74_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -32314,7 +32519,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_76_value_constrain(number v) const {
+    number param_75_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -32496,7 +32701,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_77_value_constrain(number v) const {
+    number param_76_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -32678,7 +32883,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_78_value_constrain(number v) const {
+    number param_77_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -32860,7 +33065,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_79_value_constrain(number v) const {
+    number param_78_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -33034,7 +33239,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_80_value_constrain(number v) const {
+    number param_79_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -33208,7 +33413,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_81_value_constrain(number v) const {
+    number param_80_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -33382,7 +33587,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_82_value_constrain(number v) const {
+    number param_81_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -33556,7 +33761,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_83_value_constrain(number v) const {
+    number param_82_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -33730,7 +33935,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_84_value_constrain(number v) const {
+    number param_83_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -33904,7 +34109,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_85_value_constrain(number v) const {
+    number param_84_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -34078,7 +34283,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_86_value_constrain(number v) const {
+    number param_85_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -34252,7 +34457,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_87_value_constrain(number v) const {
+    number param_86_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -34426,7 +34631,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_88_value_constrain(number v) const {
+    number param_87_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -34600,7 +34805,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_89_value_constrain(number v) const {
+    number param_88_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -34774,7 +34979,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_90_value_constrain(number v) const {
+    number param_89_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -34948,7 +35153,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_91_value_constrain(number v) const {
+    number param_90_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -35122,7 +35327,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_92_value_constrain(number v) const {
+    number param_91_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -35296,7 +35501,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_93_value_constrain(number v) const {
+    number param_92_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -35470,7 +35675,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->pak_01_out_set(array);
     }
     
-    number param_94_value_constrain(number v) const {
+    number param_93_value_constrain(number v) const {
         v = (v > 65535 ? 65535 : (v < 0 ? 0 : v));
         return v;
     }
@@ -35649,6 +35854,17 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         auto __stackprotect_count = this->stackprotect_count;
         __stackprotect_count = 0;
         this->stackprotect_count = __stackprotect_count;
+    }
+    
+    void param_14_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_14_value;
+    }
+    
+    void param_14_setPresetValue(PatcherStateInterface& preset) {
+        if ((bool)(stateIsEmpty(preset)))
+            return;
+    
+        this->param_14_value_set(preset["value"]);
     }
     
     void param_15_getPresetValue(PatcherStateInterface& preset) {
@@ -36520,17 +36736,6 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         this->param_93_value_set(preset["value"]);
     }
     
-    void param_94_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_94_value;
-    }
-    
-    void param_94_setPresetValue(PatcherStateInterface& preset) {
-        if ((bool)(stateIsEmpty(preset)))
-            return;
-    
-        this->param_94_value_set(preset["value"]);
-    }
-    
     bool stackprotect_check() {
         this->stackprotect_count++;
     
@@ -36555,6 +36760,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
     void assign_defaults()
     {
+        param_14_value = 0;
         param_15_value = 0;
         param_16_value = 0;
         param_17_value = 0;
@@ -36565,7 +36771,6 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         param_22_value = 0;
         param_23_value = 0;
         param_24_value = 0;
-        param_25_value = 0;
         pak_01_in1 = 0;
         pak_01_in2 = 0;
         pak_01_in3 = 0;
@@ -36646,6 +36851,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         pak_01_in78 = 0;
         pak_01_in79 = 0;
         pak_01_in80 = 0;
+        param_25_value = 0;
         param_26_value = 0;
         param_27_value = 0;
         param_28_value = 0;
@@ -36714,7 +36920,6 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         param_91_value = 0;
         param_92_value = 0;
         param_93_value = 0;
-        param_94_value = 0;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -36725,6 +36930,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         maxvs = 0;
         sr = 44100;
         invsr = 0.00002267573696;
+        param_14_lastValue = 0;
         param_15_lastValue = 0;
         param_16_lastValue = 0;
         param_17_lastValue = 0;
@@ -36804,7 +37010,6 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         param_91_lastValue = 0;
         param_92_lastValue = 0;
         param_93_lastValue = 0;
-        param_94_lastValue = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -36814,6 +37019,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
     // member variables
     
+        number param_14_value;
         number param_15_value;
         number param_16_value;
         number param_17_value;
@@ -36824,7 +37030,6 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         number param_22_value;
         number param_23_value;
         number param_24_value;
-        number param_25_value;
         number pak_01_in1;
         number pak_01_in2;
         number pak_01_in3;
@@ -36905,6 +37110,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         number pak_01_in78;
         number pak_01_in79;
         number pak_01_in80;
+        number param_25_value;
         number param_26_value;
         number param_27_value;
         number param_28_value;
@@ -36973,7 +37179,6 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         number param_91_value;
         number param_92_value;
         number param_93_value;
-        number param_94_value;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -36984,6 +37189,7 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         Index maxvs;
         number sr;
         number invsr;
+        number param_14_lastValue;
         number param_15_lastValue;
         number param_16_lastValue;
         number param_17_lastValue;
@@ -37063,7 +37269,6 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
         number param_91_lastValue;
         number param_92_lastValue;
         number param_93_lastValue;
-        number param_94_lastValue;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
@@ -37072,17 +37277,17 @@ class RNBOSubpatcher_71 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_72 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_46 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_72()
+    RNBOSubpatcher_46()
     {
     }
     
-    ~RNBOSubpatcher_72()
+    ~RNBOSubpatcher_46()
     {
     }
     
@@ -37455,7 +37660,7 @@ class RNBOSubpatcher_72 : public PatcherInterfaceImpl {
     void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
         this->updateTime(time);
     
-        if (index == 38) {
+        if (index == 39) {
             this->codebox_01_spk_active = new Float32Buffer(this->getPatcher()->spk_active);
         }
     
@@ -40402,17 +40607,17 @@ class RNBOSubpatcher_72 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_73 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_47 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_73()
+    RNBOSubpatcher_47()
     {
     }
     
-    ~RNBOSubpatcher_73()
+    ~RNBOSubpatcher_47()
     {
     }
     
@@ -41786,29 +41991,29 @@ class RNBOSubpatcher_73 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_48 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    class RNBOSubpatcher_55 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_29 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_74;
+            friend class RNBOSubpatcher_48;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_55()
+            RNBOSubpatcher_29()
             {
             }
             
-            ~RNBOSubpatcher_55()
+            ~RNBOSubpatcher_29()
             {
             }
             
-            virtual RNBOSubpatcher_74* getPatcher() const {
-                return static_cast<RNBOSubpatcher_74 *>(_parentPatcher);
+            virtual RNBOSubpatcher_48* getPatcher() const {
+                return static_cast<RNBOSubpatcher_48 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -42128,13 +42333,13 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             }
             
             void eventinlet_10_out1_number_set(number v) {
-                this->floatnum_05_input_number_set(v);
+                this->floatnum_06_input_number_set(v);
             }
             
             void eventinlet_10_out1_list_set(const list& v) {
                 {
                     number converted = (v->length > 0 ? v[0] : 0);
-                    this->floatnum_05_input_number_set(converted);
+                    this->floatnum_06_input_number_set(converted);
                 }
             }
             
@@ -42186,35 +42391,35 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 this->getPatcher()->p_03_out1_number_set(v);
             }
             
-            void floatnum_05_out_set(number v) {
+            void floatnum_06_out_set(number v) {
                 this->intnum_03_value_set(v);
                 this->eventoutlet_07_in1_number_set(v);
             }
             
-            void floatnum_05_input_bang_bang() {
-                this->floatnum_05_out_set(this->floatnum_05_stored);
+            void floatnum_06_input_bang_bang() {
+                this->floatnum_06_out_set(this->floatnum_06_stored);
             }
             
             void eventinlet_10_out1_bang_bang() {
-                this->floatnum_05_input_bang_bang();
+                this->floatnum_06_input_bang_bang();
             }
             
-            void trigger_09_out2_set(number v) {
+            void trigger_10_out2_set(number v) {
                 this->intnum_03_value_set(v);
             }
             
-            void trigger_09_out1_set(number v) {
+            void trigger_10_out1_set(number v) {
                 this->eventoutlet_07_in1_number_set(v);
             }
             
-            void trigger_09_input_number_set(number v) {
-                this->trigger_09_out2_set(trunc(v));
-                this->trigger_09_out1_set(trunc(v));
+            void trigger_10_input_number_set(number v) {
+                this->trigger_10_out2_set(trunc(v));
+                this->trigger_10_out1_set(trunc(v));
             }
             
             void expr_10_out1_set(number v) {
                 this->expr_10_out1 = v;
-                this->trigger_09_input_number_set(this->expr_10_out1);
+                this->trigger_10_input_number_set(this->expr_10_out1);
             }
             
             void expr_10_in1_set(number in1) {
@@ -42250,10 +42455,10 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 this->intnum_03_out_set(trunc(v));
             }
             
-            void floatnum_05_input_number_set(number v) {
-                this->floatnum_05_input_number = v;
-                this->floatnum_05_stored = v;
-                this->floatnum_05_out_set(v);
+            void floatnum_06_input_number_set(number v) {
+                this->floatnum_06_input_number = v;
+                this->floatnum_06_stored = v;
+                this->floatnum_06_out_set(v);
             }
             
             void stackprotect_perform(Index n) {
@@ -42295,8 +42500,8 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 expr_11_out1 = 0;
                 intnum_03_input_number = 0;
                 intnum_03_value = 0;
-                floatnum_05_input_number = 0;
-                floatnum_05_value = 0;
+                floatnum_06_input_number = 0;
+                floatnum_06_value = 0;
                 _currentTime = 0;
                 audioProcessSampleCount = 0;
                 sampleOffsetIntoNextAudioBuffer = 0;
@@ -42308,7 +42513,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 sr = 44100;
                 invsr = 0.00002267573696;
                 intnum_03_stored = 0;
-                floatnum_05_stored = 0;
+                floatnum_06_stored = 0;
                 stackprotect_count = 0;
                 _voiceIndex = 0;
                 _noteNumber = 0;
@@ -42326,8 +42531,8 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 number expr_11_out1;
                 number intnum_03_input_number;
                 number intnum_03_value;
-                number floatnum_05_input_number;
-                number floatnum_05_value;
+                number floatnum_06_input_number;
+                number floatnum_06_value;
                 MillisecondTime _currentTime;
                 UInt64 audioProcessSampleCount;
                 SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -42339,7 +42544,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 number sr;
                 number invsr;
                 number intnum_03_stored;
-                number floatnum_05_stored;
+                number floatnum_06_stored;
                 number stackprotect_count;
                 Index _voiceIndex;
                 Int _noteNumber;
@@ -42348,23 +42553,23 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
     };
     
-    class RNBOSubpatcher_56 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_30 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_74;
+            friend class RNBOSubpatcher_48;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_56()
+            RNBOSubpatcher_30()
             {
             }
             
-            ~RNBOSubpatcher_56()
+            ~RNBOSubpatcher_30()
             {
             }
             
-            virtual RNBOSubpatcher_74* getPatcher() const {
-                return static_cast<RNBOSubpatcher_74 *>(_parentPatcher);
+            virtual RNBOSubpatcher_48* getPatcher() const {
+                return static_cast<RNBOSubpatcher_48 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -42634,13 +42839,13 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             protected:
             
             void eventinlet_11_out1_bang_bang() {
-                this->floatnum_06_input_bang_bang();
+                this->floatnum_07_input_bang_bang();
             }
             
             void eventinlet_11_out1_list_set(const list& v) {
                 {
                     number converted = (v->length > 0 ? v[0] : 0);
-                    this->floatnum_06_input_number_set(converted);
+                    this->floatnum_07_input_number_set(converted);
                 }
             }
             
@@ -42686,7 +42891,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 this->expr_12_in2 = v;
             }
             
-            void trigger_10_out2_set(number v) {
+            void trigger_11_out2_set(number v) {
                 this->expr_12_in2_set(v);
             }
             
@@ -42708,36 +42913,36 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 );//#map:aleatorio/scalespeed[1]//_obj-3:1
             }
             
-            void floatnum_06_out_set(number v) {
+            void floatnum_07_out_set(number v) {
                 this->expr_12_in1_set(v);
             }
             
-            void floatnum_06_input_bang_bang() {
-                this->floatnum_06_out_set(this->floatnum_06_stored);
+            void floatnum_07_input_bang_bang() {
+                this->floatnum_07_out_set(this->floatnum_07_stored);
             }
             
-            void trigger_10_out1_bang() {
-                this->floatnum_06_input_bang_bang();
+            void trigger_11_out1_bang() {
+                this->floatnum_07_input_bang_bang();
             }
             
-            void trigger_10_input_number_set(number v) {
-                this->trigger_10_out2_set(v);
-                this->trigger_10_out1_bang();
+            void trigger_11_input_number_set(number v) {
+                this->trigger_11_out2_set(v);
+                this->trigger_11_out1_bang();
             }
             
-            void receive_05_output_number_set(number v) {
-                this->receive_05_output_number = v;
-                this->trigger_10_input_number_set(v);
+            void receive_07_output_number_set(number v) {
+                this->receive_07_output_number = v;
+                this->trigger_11_input_number_set(v);
             }
             
-            void floatnum_06_input_number_set(number v) {
-                this->floatnum_06_input_number = v;
-                this->floatnum_06_stored = v;
-                this->floatnum_06_out_set(v);
+            void floatnum_07_input_number_set(number v) {
+                this->floatnum_07_input_number = v;
+                this->floatnum_07_stored = v;
+                this->floatnum_07_out_set(v);
             }
             
             void eventinlet_11_out1_number_set(number v) {
-                this->floatnum_06_input_number_set(v);
+                this->floatnum_07_input_number_set(v);
             }
             
             void stackprotect_perform(Index n) {
@@ -42771,9 +42976,9 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
             void assign_defaults()
             {
-                floatnum_06_input_number = 0;
-                floatnum_06_value = 0;
-                receive_05_output_number = 0;
+                floatnum_07_input_number = 0;
+                floatnum_07_value = 0;
+                receive_07_output_number = 0;
                 expr_12_in1 = 0;
                 expr_12_in2 = 1;
                 expr_12_out1 = 0;
@@ -42787,7 +42992,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 maxvs = 0;
                 sr = 44100;
                 invsr = 0.00002267573696;
-                floatnum_06_stored = 0;
+                floatnum_07_stored = 0;
                 stackprotect_count = 0;
                 _voiceIndex = 0;
                 _noteNumber = 0;
@@ -42797,10 +43002,10 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
             // member variables
             
-                number floatnum_06_input_number;
-                number floatnum_06_value;
-                number receive_05_output_number;
-                list receive_05_output_list;
+                number floatnum_07_input_number;
+                number floatnum_07_value;
+                number receive_07_output_number;
+                list receive_07_output_list;
                 number expr_12_in1;
                 number expr_12_in2;
                 number expr_12_out1;
@@ -42814,7 +43019,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 Index maxvs;
                 number sr;
                 number invsr;
-                number floatnum_06_stored;
+                number floatnum_07_stored;
                 number stackprotect_count;
                 Index _voiceIndex;
                 Int _noteNumber;
@@ -42823,23 +43028,23 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
     };
     
-    class RNBOSubpatcher_57 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_31 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_74;
+            friend class RNBOSubpatcher_48;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_57()
+            RNBOSubpatcher_31()
             {
             }
             
-            ~RNBOSubpatcher_57()
+            ~RNBOSubpatcher_31()
             {
             }
             
-            virtual RNBOSubpatcher_74* getPatcher() const {
-                return static_cast<RNBOSubpatcher_74 *>(_parentPatcher);
+            virtual RNBOSubpatcher_48* getPatcher() const {
+                return static_cast<RNBOSubpatcher_48 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -43109,13 +43314,13 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             protected:
             
             void eventinlet_12_out1_bang_bang() {
-                this->floatnum_07_input_bang_bang();
+                this->floatnum_08_input_bang_bang();
             }
             
             void eventinlet_12_out1_list_set(const list& v) {
                 {
                     number converted = (v->length > 0 ? v[0] : 0);
-                    this->floatnum_07_input_number_set(converted);
+                    this->floatnum_08_input_number_set(converted);
                 }
             }
             
@@ -43161,7 +43366,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 this->expr_13_in2 = v;
             }
             
-            void trigger_11_out2_set(number v) {
+            void trigger_12_out2_set(number v) {
                 this->expr_13_in2_set(v);
             }
             
@@ -43183,36 +43388,36 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 );//#map:aleatorio/scalespeed//_obj-3:1
             }
             
-            void floatnum_07_out_set(number v) {
+            void floatnum_08_out_set(number v) {
                 this->expr_13_in1_set(v);
             }
             
-            void floatnum_07_input_bang_bang() {
-                this->floatnum_07_out_set(this->floatnum_07_stored);
+            void floatnum_08_input_bang_bang() {
+                this->floatnum_08_out_set(this->floatnum_08_stored);
             }
             
-            void trigger_11_out1_bang() {
-                this->floatnum_07_input_bang_bang();
+            void trigger_12_out1_bang() {
+                this->floatnum_08_input_bang_bang();
             }
             
-            void trigger_11_input_number_set(number v) {
-                this->trigger_11_out2_set(v);
-                this->trigger_11_out1_bang();
+            void trigger_12_input_number_set(number v) {
+                this->trigger_12_out2_set(v);
+                this->trigger_12_out1_bang();
             }
             
-            void receive_06_output_number_set(number v) {
-                this->receive_06_output_number = v;
-                this->trigger_11_input_number_set(v);
+            void receive_08_output_number_set(number v) {
+                this->receive_08_output_number = v;
+                this->trigger_12_input_number_set(v);
             }
             
-            void floatnum_07_input_number_set(number v) {
-                this->floatnum_07_input_number = v;
-                this->floatnum_07_stored = v;
-                this->floatnum_07_out_set(v);
+            void floatnum_08_input_number_set(number v) {
+                this->floatnum_08_input_number = v;
+                this->floatnum_08_stored = v;
+                this->floatnum_08_out_set(v);
             }
             
             void eventinlet_12_out1_number_set(number v) {
-                this->floatnum_07_input_number_set(v);
+                this->floatnum_08_input_number_set(v);
             }
             
             void stackprotect_perform(Index n) {
@@ -43246,9 +43451,9 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
             void assign_defaults()
             {
-                floatnum_07_input_number = 0;
-                floatnum_07_value = 0;
-                receive_06_output_number = 0;
+                floatnum_08_input_number = 0;
+                floatnum_08_value = 0;
+                receive_08_output_number = 0;
                 expr_13_in1 = 0;
                 expr_13_in2 = 1;
                 expr_13_out1 = 0;
@@ -43262,7 +43467,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 maxvs = 0;
                 sr = 44100;
                 invsr = 0.00002267573696;
-                floatnum_07_stored = 0;
+                floatnum_08_stored = 0;
                 stackprotect_count = 0;
                 _voiceIndex = 0;
                 _noteNumber = 0;
@@ -43272,10 +43477,10 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
             // member variables
             
-                number floatnum_07_input_number;
-                number floatnum_07_value;
-                number receive_06_output_number;
-                list receive_06_output_list;
+                number floatnum_08_input_number;
+                number floatnum_08_value;
+                number receive_08_output_number;
+                list receive_08_output_list;
                 number expr_13_in1;
                 number expr_13_in2;
                 number expr_13_out1;
@@ -43289,7 +43494,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
                 Index maxvs;
                 number sr;
                 number invsr;
-                number floatnum_07_stored;
+                number floatnum_08_stored;
                 number stackprotect_count;
                 Index _voiceIndex;
                 Int _noteNumber;
@@ -43298,11 +43503,11 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             
     };
     
-    RNBOSubpatcher_74()
+    RNBOSubpatcher_48()
     {
     }
     
-    ~RNBOSubpatcher_74()
+    ~RNBOSubpatcher_48()
     {
         delete this->p_03;
         delete this->p_04;
@@ -43400,16 +43605,16 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
             return;
     
         this->ip_09_perform(this->signals[0], n);
-        this->signaladder_75_perform(this->signals[0], out1, out1, n);
+        this->signaladder_74_perform(this->signals[0], out1, out1, n);
         this->p_03_perform(n);
         this->p_04_perform(n);
         this->ip_10_perform(this->signals[0], n);
-        this->signaladder_76_perform(this->signals[0], out2, out2, n);
+        this->signaladder_75_perform(this->signals[0], out2, out2, n);
         this->click_01_perform(this->signals[0], n);
-        this->signaladder_77_perform(this->signals[0], out3, out3, n);
+        this->signaladder_76_perform(this->signals[0], out3, out3, n);
         this->p_05_perform(n);
         this->ip_11_perform(this->signals[0], n);
-        this->signaladder_78_perform(this->signals[0], out4, out4, n);
+        this->signaladder_77_perform(this->signals[0], out4, out4, n);
         this->stackprotect_perform(n);
         this->audioProcessSampleCount += this->vs;
     }
@@ -43538,25 +43743,25 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     void getState(PatcherStateInterface& ) {}
     
     void setState() {
-        this->p_03 = new RNBOSubpatcher_55();
+        this->p_03 = new RNBOSubpatcher_29();
         this->p_03->setEngineAndPatcher(this->getEngine(), this);
         this->p_03->initialize();
         this->p_03->setParameterOffset(this->getParameterOffset(this->p_03));
-        this->p_04 = new RNBOSubpatcher_56();
+        this->p_04 = new RNBOSubpatcher_30();
         this->p_04->setEngineAndPatcher(this->getEngine(), this);
         this->p_04->initialize();
         this->p_04->setParameterOffset(this->getParameterOffset(this->p_04));
-        this->p_05 = new RNBOSubpatcher_57();
+        this->p_05 = new RNBOSubpatcher_31();
         this->p_05->setEngineAndPatcher(this->getEngine(), this);
         this->p_05->initialize();
         this->p_05->setParameterOffset(this->getParameterOffset(this->p_05));
     }
     
     void getPreset(PatcherStateInterface& preset) {
-        this->param_95_getPresetValue(getSubState(preset, "active"));
-        this->param_96_getPresetValue(getSubState(preset, "velMin"));
-        this->param_97_getPresetValue(getSubState(preset, "velMax"));
-        this->param_98_getPresetValue(getSubState(preset, "smooth"));
+        this->param_94_getPresetValue(getSubState(preset, "active"));
+        this->param_95_getPresetValue(getSubState(preset, "velMin"));
+        this->param_96_getPresetValue(getSubState(preset, "velMax"));
+        this->param_97_getPresetValue(getSubState(preset, "smooth"));
         this->p_03->getPreset(getSubState(getSubState(preset, "__sps"), "inc"));
         this->p_04->getPreset(getSubState(getSubState(preset, "__sps"), "scalespeed[1]"));
         this->p_05->getPreset(getSubState(getSubState(preset, "__sps"), "scalespeed"));
@@ -43568,22 +43773,22 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            this->param_95_value_set(v);
+            this->param_94_value_set(v);
             break;
             }
         case 1:
             {
-            this->param_96_value_set(v);
+            this->param_95_value_set(v);
             break;
             }
         case 2:
             {
-            this->param_97_value_set(v);
+            this->param_96_value_set(v);
             break;
             }
         case 3:
             {
-            this->param_98_value_set(v);
+            this->param_97_value_set(v);
             break;
             }
         default:
@@ -43624,19 +43829,19 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            return this->param_95_value;
+            return this->param_94_value;
             }
         case 1:
             {
-            return this->param_96_value;
+            return this->param_95_value;
             }
         case 2:
             {
-            return this->param_97_value;
+            return this->param_96_value;
             }
         case 3:
             {
-            return this->param_98_value;
+            return this->param_97_value;
             }
         default:
             {
@@ -44033,19 +44238,19 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            return this->param_95_value_constrain(value);
+            return this->param_94_value_constrain(value);
             }
         case 1:
             {
-            return this->param_96_value_constrain(value);
+            return this->param_95_value_constrain(value);
             }
         case 2:
             {
-            return this->param_97_value_constrain(value);
+            return this->param_96_value_constrain(value);
             }
         case 3:
             {
-            return this->param_98_value_constrain(value);
+            return this->param_97_value_constrain(value);
             }
         default:
             {
@@ -44200,56 +44405,56 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     
     protected:
     
+    void param_94_value_set(number v) {
+        v = this->param_94_value_constrain(v);
+        this->param_94_value = v;
+        this->sendParameter(0, false);
+    
+        if (this->param_94_value != this->param_94_lastValue) {
+            this->getEngine()->presetTouched();
+            this->param_94_lastValue = this->param_94_value;
+        }
+    
+        this->metro_01_on_set(v);
+        this->send_08_input_number_set(v);
+        this->select_04_input_number_set(v);
+        this->expr_14_in1_set(v);
+    }
+    
     void param_95_value_set(number v) {
         v = this->param_95_value_constrain(v);
         this->param_95_value = v;
-        this->sendParameter(0, false);
+        this->sendParameter(1, false);
     
         if (this->param_95_value != this->param_95_lastValue) {
             this->getEngine()->presetTouched();
             this->param_95_lastValue = this->param_95_value;
         }
     
-        this->metro_01_on_set(v);
-        this->send_05_input_number_set(v);
-        this->select_03_input_number_set(v);
-        this->expr_14_in1_set(v);
+        this->p_04_in1_number_set(v);
     }
     
     void param_96_value_set(number v) {
         v = this->param_96_value_constrain(v);
         this->param_96_value = v;
-        this->sendParameter(1, false);
+        this->sendParameter(2, false);
     
         if (this->param_96_value != this->param_96_lastValue) {
             this->getEngine()->presetTouched();
             this->param_96_lastValue = this->param_96_value;
         }
     
-        this->p_04_in1_number_set(v);
+        this->p_05_in1_number_set(v);
     }
     
     void param_97_value_set(number v) {
         v = this->param_97_value_constrain(v);
         this->param_97_value = v;
-        this->sendParameter(2, false);
+        this->sendParameter(3, false);
     
         if (this->param_97_value != this->param_97_lastValue) {
             this->getEngine()->presetTouched();
             this->param_97_lastValue = this->param_97_value;
-        }
-    
-        this->p_05_in1_number_set(v);
-    }
-    
-    void param_98_value_set(number v) {
-        v = this->param_98_value_constrain(v);
-        this->param_98_value = v;
-        this->sendParameter(3, false);
-    
-        if (this->param_98_value != this->param_98_lastValue) {
-            this->getEngine()->presetTouched();
-            this->param_98_lastValue = this->param_98_value;
         }
     
         this->expr_15_in2_set(v);
@@ -44359,7 +44564,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     
     void p_04_target_scalespeed_number_set(number v) {
         this->p_04->updateTime(this->_currentTime);
-        this->p_04->receive_05_output_number_set(v);
+        this->p_04->receive_07_output_number_set(v);
     }
     
     void scale_01_outhigh_set(number v) {
@@ -44372,10 +44577,10 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
     
     void p_05_target_scalespeed_number_set(number v) {
         this->p_05->updateTime(this->_currentTime);
-        this->p_05->receive_06_output_number_set(v);
+        this->p_05->receive_08_output_number_set(v);
     }
     
-    number param_95_value_constrain(number v) const {
+    number param_94_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -44399,8 +44604,8 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         }
     }
     
-    void send_05_input_number_set(number v) {
-        this->send_05_input_number = v;
+    void send_08_input_number_set(number v) {
+        this->send_08_input_number = v;
         this->getPatcher()->updateTime(this->_currentTime);
         this->getPatcher()->p_22_source_aleaOnOff_number_set(v);
     }
@@ -44433,29 +44638,29 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->random_01_result_set(rnbo_abs(this->random_01_nz_next()) * this->random_01_limit);
     }
     
-    void select_04_match1_bang() {
+    void select_05_match1_bang() {
         this->random_03_trigger_bang();
         this->random_01_trigger_bang();
     }
     
-    void select_04_match2_bang() {
+    void select_05_match2_bang() {
         this->random_03_trigger_bang();
         this->random_01_trigger_bang();
     }
     
-    void select_04_nomatch_number_set(number ) {}
+    void select_05_nomatch_number_set(number ) {}
     
-    void select_04_input_number_set(number v) {
-        if (v == this->select_04_test1)
-            this->select_04_match1_bang();
-        else if (v == this->select_04_test2)
-            this->select_04_match2_bang();
+    void select_05_input_number_set(number v) {
+        if (v == this->select_05_test1)
+            this->select_05_match1_bang();
+        else if (v == this->select_05_test2)
+            this->select_05_match2_bang();
         else
-            this->select_04_nomatch_number_set(v);
+            this->select_05_nomatch_number_set(v);
     }
     
     void p_03_out1_number_set(number v) {
-        this->select_04_input_number_set(v);
+        this->select_05_input_number_set(v);
     }
     
     void p_03_in2_bang_bang() {
@@ -44463,25 +44668,25 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->p_03->eventinlet_10_out1_bang_bang();
     }
     
-    void receive_07_output_bang_bang() {
+    void receive_09_output_bang_bang() {
         this->p_03_in2_bang_bang();
     }
     
-    void send_04_input_bang_bang() {
-        this->receive_07_output_bang_bang();
+    void send_07_input_bang_bang() {
+        this->receive_09_output_bang_bang();
     }
     
-    void select_03_match1_bang() {
-        this->send_04_input_bang_bang();
+    void select_04_match1_bang() {
+        this->send_07_input_bang_bang();
     }
     
-    void select_03_nomatch_number_set(number ) {}
+    void select_04_nomatch_number_set(number ) {}
     
-    void select_03_input_number_set(number v) {
-        if (v == this->select_03_test1)
-            this->select_03_match1_bang();
+    void select_04_input_number_set(number v) {
+        if (v == this->select_04_test1)
+            this->select_04_match1_bang();
         else
-            this->select_03_nomatch_number_set(v);
+            this->select_04_nomatch_number_set(v);
     }
     
     void toggle_03_output_set(number ) {}
@@ -44515,7 +44720,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->voice_03_muteout_set({this->voice(), v});
     }
     
-    void trigger_12_out2_set(number v) {
+    void trigger_13_out2_set(number v) {
         this->voice_03_mute_number_set(v);
     }
     
@@ -44528,18 +44733,18 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->voice_03_voicenumber_set(this->voice());
     }
     
-    void trigger_12_out1_bang() {
+    void trigger_13_out1_bang() {
         this->voice_03_voicebang_bang();
     }
     
-    void trigger_12_input_number_set(number v) {
-        this->trigger_12_out2_set(trunc(v));
-        this->trigger_12_out1_bang();
+    void trigger_13_input_number_set(number v) {
+        this->trigger_13_out2_set(trunc(v));
+        this->trigger_13_out1_bang();
     }
     
     void expr_14_out1_set(number v) {
         this->expr_14_out1 = v;
-        this->trigger_12_input_number_set(this->expr_14_out1);
+        this->trigger_13_input_number_set(this->expr_14_out1);
     }
     
     void expr_14_in1_set(number in1) {
@@ -44547,7 +44752,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->expr_14_out1_set(this->expr_14_in2 - this->expr_14_in1);//#map:aleatorio/!-_obj-6:1
     }
     
-    number param_96_value_constrain(number v) const {
+    number param_95_value_constrain(number v) const {
         v = (v > 10000 ? 10000 : (v < 0 ? 0 : v));
         return v;
     }
@@ -44557,7 +44762,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->p_04->eventinlet_11_out1_number_set(v);
     }
     
-    number param_97_value_constrain(number v) const {
+    number param_96_value_constrain(number v) const {
         v = (v > 10000 ? 10000 : (v < 0 ? 0 : v));
         return v;
     }
@@ -44567,7 +44772,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->p_05->eventinlet_12_out1_number_set(v);
     }
     
-    number param_98_value_constrain(number v) const {
+    number param_97_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
         return v;
     }
@@ -44589,15 +44794,15 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->click_01_click_number_set(1);
     }
     
-    void send_06_input_number_set(number v) {
-        this->send_06_input_number = v;
+    void send_09_input_number_set(number v) {
+        this->send_09_input_number = v;
         this->getPatcher()->updateTime(this->_currentTime);
         this->getPatcher()->p_22_source_msTrasferimento_number_set(v);
     }
     
     void expr_15_out1_set(number v) {
         this->expr_15_out1 = v;
-        this->send_06_input_number_set(this->expr_15_out1);
+        this->send_09_input_number_set(this->expr_15_out1);
     }
     
     void expr_15_in1_set(number in1) {
@@ -44656,7 +44861,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->random_02_result_set(rnbo_abs(this->random_02_nz_next()) * this->random_02_limit);
     }
     
-    void trigger_13_out3_bang() {
+    void trigger_14_out3_bang() {
         this->random_02_trigger_bang();
     }
     
@@ -44665,21 +44870,21 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->p_03->eventinlet_09_out1_bang_bang();
     }
     
-    void trigger_13_out2_bang() {
+    void trigger_14_out2_bang() {
         this->p_03_in1_bang_bang();
     }
     
-    void trigger_13_out1_bang() {}
+    void trigger_14_out1_bang() {}
     
-    void trigger_13_input_bang_bang() {
-        this->trigger_13_out3_bang();
-        this->trigger_13_out2_bang();
-        this->trigger_13_out1_bang();
+    void trigger_14_input_bang_bang() {
+        this->trigger_14_out3_bang();
+        this->trigger_14_out2_bang();
+        this->trigger_14_out1_bang();
     }
     
     void metro_01_tickout_bang() {
         this->click_01_click_bang_bang();
-        this->trigger_13_input_bang_bang();
+        this->trigger_14_input_bang_bang();
     }
     
     void midiouthelper_midiout_set(number ) {}
@@ -44696,7 +44901,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->ip_09_lastIndex = __ip_09_lastIndex;
     }
     
-    void signaladder_75_perform(
+    void signaladder_74_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -44731,7 +44936,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->ip_10_lastIndex = __ip_10_lastIndex;
     }
     
-    void signaladder_76_perform(
+    void signaladder_75_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -44759,7 +44964,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->click_01_lastclick = __click_01_lastclick;
     }
     
-    void signaladder_77_perform(
+    void signaladder_76_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -44789,7 +44994,7 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->ip_11_lastIndex = __ip_11_lastIndex;
     }
     
-    void signaladder_78_perform(
+    void signaladder_77_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -44894,15 +45099,15 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->ip_09_setupDone = true;
     }
     
-    void param_95_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_95_value;
+    void param_94_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_94_value;
     }
     
-    void param_95_setPresetValue(PatcherStateInterface& preset) {
+    void param_94_setPresetValue(PatcherStateInterface& preset) {
         if ((bool)(stateIsEmpty(preset)))
             return;
     
-        this->param_95_value_set(preset["value"]);
+        this->param_94_value_set(preset["value"]);
     }
     
     void metro_01_onTransportChanged(number ) {}
@@ -44928,15 +45133,15 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         return xoshiro_next(this->random_02_nz_state);
     }
     
-    void param_96_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_96_value;
+    void param_95_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_95_value;
     }
     
-    void param_96_setPresetValue(PatcherStateInterface& preset) {
+    void param_95_setPresetValue(PatcherStateInterface& preset) {
         if ((bool)(stateIsEmpty(preset)))
             return;
     
-        this->param_96_value_set(preset["value"]);
+        this->param_95_value_set(preset["value"]);
     }
     
     void random_03_nz_reset() {
@@ -44990,15 +45195,15 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->ip_10_setupDone = true;
     }
     
-    void param_97_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_97_value;
+    void param_96_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_96_value;
     }
     
-    void param_97_setPresetValue(PatcherStateInterface& preset) {
+    void param_96_setPresetValue(PatcherStateInterface& preset) {
         if ((bool)(stateIsEmpty(preset)))
             return;
     
-        this->param_97_value_set(preset["value"]);
+        this->param_96_value_set(preset["value"]);
     }
     
     void ip_11_init() {
@@ -45013,15 +45218,15 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         this->ip_11_setupDone = true;
     }
     
-    void param_98_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_98_value;
+    void param_97_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_97_value;
     }
     
-    void param_98_setPresetValue(PatcherStateInterface& preset) {
+    void param_97_setPresetValue(PatcherStateInterface& preset) {
         if ((bool)(stateIsEmpty(preset)))
             return;
     
-        this->param_98_value_set(preset["value"]);
+        this->param_97_value_set(preset["value"]);
     }
     
     void midiouthelper_sendMidi(number v) {
@@ -45058,22 +45263,22 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         expr_14_out1 = 0;
         toggle_03_value_number = 0;
         toggle_03_value_number_setter(toggle_03_value_number);
-        send_04_input_number = 0;
-        select_03_test1 = 0;
-        send_05_input_number = 0;
+        send_07_input_number = 0;
+        select_04_test1 = 0;
+        send_08_input_number = 0;
         random_01_limit = 1;
         random_01_limit_setter(random_01_limit);
         random_01_seed = 0;
         ip_09_value = 0;
         ip_09_impulse = 0;
-        select_04_test1 = 0;
-        select_04_test2 = 1;
+        select_05_test1 = 0;
+        select_05_test2 = 1;
         p_03_target = 0;
-        param_95_value = 0;
+        param_94_value = 0;
         metro_01_on = 0;
         metro_01_interval = 500;
         metro_01_interval_setter(metro_01_interval);
-        receive_07_output_number = 0;
+        receive_09_output_number = 0;
         scale_01_inlow = 0;
         scale_01_inhigh = 1;
         scale_01_outlow = 0;
@@ -45083,21 +45288,21 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         random_02_limit_setter(random_02_limit);
         random_02_seed = 0;
         p_04_target = 0;
-        param_96_value = 100;
+        param_95_value = 100;
         random_03_limit = 1;
         random_03_limit_setter(random_03_limit);
         random_03_seed = 0;
         ip_10_value = 0;
         ip_10_impulse = 0;
         p_05_target = 0;
-        param_97_value = 200;
+        param_96_value = 200;
         ip_11_value = 1;
         ip_11_impulse = 0;
         expr_15_in1 = 0;
         expr_15_in2 = 1;
         expr_15_out1 = 0;
-        send_06_input_number = 0;
-        param_98_value = 0.5;
+        send_09_input_number = 0;
+        param_97_value = 0.5;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -45115,10 +45320,10 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         ip_09_resetCount = 0;
         ip_09_sigbuf = nullptr;
         ip_09_setupDone = false;
-        param_95_lastValue = 0;
+        param_94_lastValue = 0;
         metro_01_last = -1;
         metro_01_next = -1;
-        param_96_lastValue = 0;
+        param_95_lastValue = 0;
         ip_10_lastIndex = 0;
         ip_10_lastValue = 0;
         ip_10_resetCount = 0;
@@ -45126,13 +45331,13 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         ip_10_setupDone = false;
         click_01_lastclick = -1;
         click_01_buf = nullptr;
-        param_97_lastValue = 0;
+        param_96_lastValue = 0;
         ip_11_lastIndex = 0;
         ip_11_lastValue = 0;
         ip_11_resetCount = 0;
         ip_11_sigbuf = nullptr;
         ip_11_setupDone = false;
-        param_98_lastValue = 0;
+        param_97_lastValue = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -45147,23 +45352,23 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         number expr_14_in2;
         number expr_14_out1;
         number toggle_03_value_number;
-        number send_04_input_number;
-        list send_04_input_list;
-        number select_03_test1;
-        number send_05_input_number;
-        list send_05_input_list;
+        number send_07_input_number;
+        list send_07_input_list;
+        number select_04_test1;
+        number send_08_input_number;
+        list send_08_input_list;
         number random_01_limit;
         number random_01_seed;
         number ip_09_value;
         number ip_09_impulse;
-        number select_04_test1;
-        number select_04_test2;
+        number select_05_test1;
+        number select_05_test2;
         number p_03_target;
-        number param_95_value;
+        number param_94_value;
         number metro_01_on;
         number metro_01_interval;
-        number receive_07_output_number;
-        list receive_07_output_list;
+        number receive_09_output_number;
+        list receive_09_output_list;
         list scale_01_input;
         number scale_01_inlow;
         number scale_01_inhigh;
@@ -45174,21 +45379,21 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         number random_02_limit;
         number random_02_seed;
         number p_04_target;
-        number param_96_value;
+        number param_95_value;
         number random_03_limit;
         number random_03_seed;
         number ip_10_value;
         number ip_10_impulse;
         number p_05_target;
-        number param_97_value;
+        number param_96_value;
         number ip_11_value;
         number ip_11_impulse;
         number expr_15_in1;
         number expr_15_in2;
         number expr_15_out1;
-        number send_06_input_number;
-        list send_06_input_list;
-        number param_98_value;
+        number send_09_input_number;
+        list send_09_input_list;
+        number param_97_value;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -45207,11 +45412,11 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         SampleIndex ip_09_resetCount;
         signal ip_09_sigbuf;
         bool ip_09_setupDone;
-        number param_95_lastValue;
+        number param_94_lastValue;
         MillisecondTime metro_01_last;
         MillisecondTime metro_01_next;
         UInt random_02_nz_state[4] = { };
-        number param_96_lastValue;
+        number param_95_lastValue;
         UInt random_03_nz_state[4] = { };
         SampleIndex ip_10_lastIndex;
         number ip_10_lastValue;
@@ -45220,35 +45425,35 @@ class RNBOSubpatcher_74 : public PatcherInterfaceImpl {
         bool ip_10_setupDone;
         SampleIndex click_01_lastclick;
         signal click_01_buf;
-        number param_97_lastValue;
+        number param_96_lastValue;
         SampleIndex ip_11_lastIndex;
         number ip_11_lastValue;
         SampleIndex ip_11_resetCount;
         signal ip_11_sigbuf;
         bool ip_11_setupDone;
-        number param_98_lastValue;
+        number param_97_lastValue;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
         Index isMuted;
         ParameterIndex parameterOffset;
-        RNBOSubpatcher_55* p_03;
-        RNBOSubpatcher_56* p_04;
-        RNBOSubpatcher_57* p_05;
+        RNBOSubpatcher_29* p_03;
+        RNBOSubpatcher_30* p_04;
+        RNBOSubpatcher_31* p_05;
     
 };
 
-class RNBOSubpatcher_75 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_49 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_75()
+    RNBOSubpatcher_49()
     {
     }
     
-    ~RNBOSubpatcher_75()
+    ~RNBOSubpatcher_49()
     {
     }
     
@@ -52883,17 +53088,17 @@ class RNBOSubpatcher_75 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_50 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_76()
+    RNBOSubpatcher_50()
     {
     }
     
-    ~RNBOSubpatcher_76()
+    ~RNBOSubpatcher_50()
     {
     }
     
@@ -52996,198 +53201,198 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
     void setState() {}
     
     void getPreset(PatcherStateInterface& preset) {
-        this->param_99_getPresetValue(getSubState(preset, "spk15_az"));
-        this->param_100_getPresetValue(getSubState(preset, "spk14_az"));
-        this->param_101_getPresetValue(getSubState(preset, "spk13_az"));
-        this->param_102_getPresetValue(getSubState(preset, "spk12_az"));
-        this->param_103_getPresetValue(getSubState(preset, "spk11_az"));
-        this->param_104_getPresetValue(getSubState(preset, "spk10_az"));
-        this->param_105_getPresetValue(getSubState(preset, "spk9_az"));
-        this->param_106_getPresetValue(getSubState(preset, "spk8_az"));
-        this->param_107_getPresetValue(getSubState(preset, "spk7_az"));
-        this->param_108_getPresetValue(getSubState(preset, "spk6_az"));
-        this->param_109_getPresetValue(getSubState(preset, "spk5_az"));
-        this->param_110_getPresetValue(getSubState(preset, "spk4_az"));
-        this->param_111_getPresetValue(getSubState(preset, "spk3_az"));
-        this->param_112_getPresetValue(getSubState(preset, "spk2_az"));
-        this->param_113_getPresetValue(getSubState(preset, "spk1_az"));
-        this->param_114_getPresetValue(getSubState(preset, "spk0_az"));
-        this->param_115_getPresetValue(getSubState(preset, "spk15_el"));
-        this->param_116_getPresetValue(getSubState(preset, "spk14_el"));
-        this->param_117_getPresetValue(getSubState(preset, "spk13_el"));
-        this->param_118_getPresetValue(getSubState(preset, "spk12_el"));
-        this->param_119_getPresetValue(getSubState(preset, "spk11_el"));
-        this->param_120_getPresetValue(getSubState(preset, "spk10_el"));
-        this->param_121_getPresetValue(getSubState(preset, "spk9_el"));
-        this->param_122_getPresetValue(getSubState(preset, "spk8_el"));
-        this->param_123_getPresetValue(getSubState(preset, "spk7_el"));
-        this->param_124_getPresetValue(getSubState(preset, "spk6_el"));
-        this->param_125_getPresetValue(getSubState(preset, "spk5_el"));
-        this->param_126_getPresetValue(getSubState(preset, "spk4_el"));
-        this->param_127_getPresetValue(getSubState(preset, "spk3_el"));
-        this->param_128_getPresetValue(getSubState(preset, "spk2_el"));
-        this->param_129_getPresetValue(getSubState(preset, "spk1_el"));
-        this->param_130_getPresetValue(getSubState(preset, "spk0_el"));
-        this->param_131_getPresetValue(getSubState(preset, "spk15_d"));
-        this->param_132_getPresetValue(getSubState(preset, "spk14_d"));
-        this->param_133_getPresetValue(getSubState(preset, "spk13_d"));
-        this->param_134_getPresetValue(getSubState(preset, "spk12_d"));
-        this->param_135_getPresetValue(getSubState(preset, "spk11_d"));
-        this->param_136_getPresetValue(getSubState(preset, "spk10_d"));
-        this->param_137_getPresetValue(getSubState(preset, "spk9_d"));
-        this->param_138_getPresetValue(getSubState(preset, "spk8_d"));
-        this->param_139_getPresetValue(getSubState(preset, "spk7_d"));
-        this->param_140_getPresetValue(getSubState(preset, "spk6_d"));
-        this->param_141_getPresetValue(getSubState(preset, "spk5_d"));
-        this->param_142_getPresetValue(getSubState(preset, "spk4_d"));
-        this->param_143_getPresetValue(getSubState(preset, "spk3_d"));
-        this->param_144_getPresetValue(getSubState(preset, "spk2_d"));
-        this->param_145_getPresetValue(getSubState(preset, "spk1_d"));
-        this->param_146_getPresetValue(getSubState(preset, "spk0_d"));
-        this->param_147_getPresetValue(getSubState(preset, "spk31_az"));
-        this->param_148_getPresetValue(getSubState(preset, "spk30_az"));
-        this->param_149_getPresetValue(getSubState(preset, "spk29_az"));
-        this->param_150_getPresetValue(getSubState(preset, "spk28_az"));
-        this->param_151_getPresetValue(getSubState(preset, "spk27_az"));
-        this->param_152_getPresetValue(getSubState(preset, "spk26_az"));
-        this->param_153_getPresetValue(getSubState(preset, "spk25_az"));
-        this->param_154_getPresetValue(getSubState(preset, "spk24_az"));
-        this->param_155_getPresetValue(getSubState(preset, "spk23_az"));
-        this->param_156_getPresetValue(getSubState(preset, "spk22_az"));
-        this->param_157_getPresetValue(getSubState(preset, "spk21_az"));
-        this->param_158_getPresetValue(getSubState(preset, "spk20_az"));
-        this->param_159_getPresetValue(getSubState(preset, "spk19_az"));
-        this->param_160_getPresetValue(getSubState(preset, "spk18_az"));
-        this->param_161_getPresetValue(getSubState(preset, "spk17_az"));
-        this->param_162_getPresetValue(getSubState(preset, "spk16_az"));
-        this->param_163_getPresetValue(getSubState(preset, "spk31_el"));
-        this->param_164_getPresetValue(getSubState(preset, "spk30_el"));
-        this->param_165_getPresetValue(getSubState(preset, "spk29_el"));
-        this->param_166_getPresetValue(getSubState(preset, "spk28_el"));
-        this->param_167_getPresetValue(getSubState(preset, "spk27_el"));
-        this->param_168_getPresetValue(getSubState(preset, "spk26_el"));
-        this->param_169_getPresetValue(getSubState(preset, "spk25_el"));
-        this->param_170_getPresetValue(getSubState(preset, "spk24_el"));
-        this->param_171_getPresetValue(getSubState(preset, "spk23_el"));
-        this->param_172_getPresetValue(getSubState(preset, "spk22_el"));
-        this->param_173_getPresetValue(getSubState(preset, "spk21_el"));
-        this->param_174_getPresetValue(getSubState(preset, "spk20_el"));
-        this->param_175_getPresetValue(getSubState(preset, "spk19_el"));
-        this->param_176_getPresetValue(getSubState(preset, "spk18_el"));
-        this->param_177_getPresetValue(getSubState(preset, "spk17_el"));
-        this->param_178_getPresetValue(getSubState(preset, "spk16_el"));
-        this->param_179_getPresetValue(getSubState(preset, "spk31_d"));
-        this->param_180_getPresetValue(getSubState(preset, "spk30_d"));
-        this->param_181_getPresetValue(getSubState(preset, "spk29_d"));
-        this->param_182_getPresetValue(getSubState(preset, "spk28_d"));
-        this->param_183_getPresetValue(getSubState(preset, "spk27_d"));
-        this->param_184_getPresetValue(getSubState(preset, "spk26_d"));
-        this->param_185_getPresetValue(getSubState(preset, "spk25_d"));
-        this->param_186_getPresetValue(getSubState(preset, "spk24_d"));
-        this->param_187_getPresetValue(getSubState(preset, "spk23_d"));
-        this->param_188_getPresetValue(getSubState(preset, "spk22_d"));
-        this->param_189_getPresetValue(getSubState(preset, "spk21_d"));
-        this->param_190_getPresetValue(getSubState(preset, "spk20_d"));
-        this->param_191_getPresetValue(getSubState(preset, "spk19_d"));
-        this->param_192_getPresetValue(getSubState(preset, "spk18_d"));
-        this->param_193_getPresetValue(getSubState(preset, "spk17_d"));
-        this->param_194_getPresetValue(getSubState(preset, "spk16_d"));
-        this->param_195_getPresetValue(getSubState(preset, "spk36_az"));
-        this->param_196_getPresetValue(getSubState(preset, "spk35_az"));
-        this->param_197_getPresetValue(getSubState(preset, "spk34_az"));
-        this->param_198_getPresetValue(getSubState(preset, "spk33_az"));
-        this->param_199_getPresetValue(getSubState(preset, "spk32_az"));
-        this->param_200_getPresetValue(getSubState(preset, "spk37_az"));
-        this->param_201_getPresetValue(getSubState(preset, "spk38_az"));
-        this->param_202_getPresetValue(getSubState(preset, "spk39_az"));
-        this->param_203_getPresetValue(getSubState(preset, "spk40_az"));
-        this->param_204_getPresetValue(getSubState(preset, "spk41_az"));
-        this->param_205_getPresetValue(getSubState(preset, "spk42_az"));
-        this->param_206_getPresetValue(getSubState(preset, "spk43_az"));
-        this->param_207_getPresetValue(getSubState(preset, "spk44_az"));
-        this->param_208_getPresetValue(getSubState(preset, "spk45_az"));
-        this->param_209_getPresetValue(getSubState(preset, "spk46_az"));
-        this->param_210_getPresetValue(getSubState(preset, "spk47_az"));
-        this->param_211_getPresetValue(getSubState(preset, "spk36_el"));
-        this->param_212_getPresetValue(getSubState(preset, "spk35_el"));
-        this->param_213_getPresetValue(getSubState(preset, "spk34_el"));
-        this->param_214_getPresetValue(getSubState(preset, "spk33_el"));
-        this->param_215_getPresetValue(getSubState(preset, "spk32_el"));
-        this->param_216_getPresetValue(getSubState(preset, "spk37_el"));
-        this->param_217_getPresetValue(getSubState(preset, "spk38_el"));
-        this->param_218_getPresetValue(getSubState(preset, "spk39_el"));
-        this->param_219_getPresetValue(getSubState(preset, "spk40_el"));
-        this->param_220_getPresetValue(getSubState(preset, "spk41_el"));
-        this->param_221_getPresetValue(getSubState(preset, "spk42_el"));
-        this->param_222_getPresetValue(getSubState(preset, "spk43_el"));
-        this->param_223_getPresetValue(getSubState(preset, "spk44_el"));
-        this->param_224_getPresetValue(getSubState(preset, "spk45_el"));
-        this->param_225_getPresetValue(getSubState(preset, "spk46_el"));
-        this->param_226_getPresetValue(getSubState(preset, "spk47_el"));
-        this->param_227_getPresetValue(getSubState(preset, "spk36_d"));
-        this->param_228_getPresetValue(getSubState(preset, "spk35_d"));
-        this->param_229_getPresetValue(getSubState(preset, "spk34_d"));
-        this->param_230_getPresetValue(getSubState(preset, "spk33_d"));
-        this->param_231_getPresetValue(getSubState(preset, "spk32_d"));
-        this->param_232_getPresetValue(getSubState(preset, "spk37_d"));
-        this->param_233_getPresetValue(getSubState(preset, "spk38_d"));
-        this->param_234_getPresetValue(getSubState(preset, "spk39_d"));
-        this->param_235_getPresetValue(getSubState(preset, "spk40_d"));
-        this->param_236_getPresetValue(getSubState(preset, "spk41_d"));
-        this->param_237_getPresetValue(getSubState(preset, "spk42_d"));
-        this->param_238_getPresetValue(getSubState(preset, "spk43_d"));
-        this->param_239_getPresetValue(getSubState(preset, "spk44_d"));
-        this->param_240_getPresetValue(getSubState(preset, "spk45_d"));
-        this->param_241_getPresetValue(getSubState(preset, "spk46_d"));
-        this->param_242_getPresetValue(getSubState(preset, "spk47_d"));
-        this->param_243_getPresetValue(getSubState(preset, "spk48_az"));
-        this->param_244_getPresetValue(getSubState(preset, "spk49_az"));
-        this->param_245_getPresetValue(getSubState(preset, "spk50_az"));
-        this->param_246_getPresetValue(getSubState(preset, "spk51_az"));
-        this->param_247_getPresetValue(getSubState(preset, "spk52_az"));
-        this->param_248_getPresetValue(getSubState(preset, "spk53_az"));
-        this->param_249_getPresetValue(getSubState(preset, "spk54_az"));
-        this->param_250_getPresetValue(getSubState(preset, "spk55_az"));
-        this->param_251_getPresetValue(getSubState(preset, "spk56_az"));
-        this->param_252_getPresetValue(getSubState(preset, "spk57_az"));
-        this->param_253_getPresetValue(getSubState(preset, "spk58_az"));
-        this->param_254_getPresetValue(getSubState(preset, "spk59_az"));
-        this->param_255_getPresetValue(getSubState(preset, "spk60_az"));
-        this->param_256_getPresetValue(getSubState(preset, "spk61_az"));
-        this->param_257_getPresetValue(getSubState(preset, "spk62_az"));
-        this->param_258_getPresetValue(getSubState(preset, "spk63_az"));
-        this->param_259_getPresetValue(getSubState(preset, "spk48_el"));
-        this->param_260_getPresetValue(getSubState(preset, "spk49_el"));
-        this->param_261_getPresetValue(getSubState(preset, "spk50_el"));
-        this->param_262_getPresetValue(getSubState(preset, "spk51_el"));
-        this->param_263_getPresetValue(getSubState(preset, "spk52_el"));
-        this->param_264_getPresetValue(getSubState(preset, "spk53_el"));
-        this->param_265_getPresetValue(getSubState(preset, "spk54_el"));
-        this->param_266_getPresetValue(getSubState(preset, "spk55_el"));
-        this->param_267_getPresetValue(getSubState(preset, "spk56_el"));
-        this->param_268_getPresetValue(getSubState(preset, "spk57_el"));
-        this->param_269_getPresetValue(getSubState(preset, "spk58_el"));
-        this->param_270_getPresetValue(getSubState(preset, "spk59_el"));
-        this->param_271_getPresetValue(getSubState(preset, "spk60_el"));
-        this->param_272_getPresetValue(getSubState(preset, "spk61_el"));
-        this->param_273_getPresetValue(getSubState(preset, "spk62_el"));
-        this->param_274_getPresetValue(getSubState(preset, "spk63_el"));
-        this->param_275_getPresetValue(getSubState(preset, "spk48_d"));
-        this->param_276_getPresetValue(getSubState(preset, "spk49_d"));
-        this->param_277_getPresetValue(getSubState(preset, "spk50_d"));
-        this->param_278_getPresetValue(getSubState(preset, "spk51_d"));
-        this->param_279_getPresetValue(getSubState(preset, "spk52_d"));
-        this->param_280_getPresetValue(getSubState(preset, "spk53_d"));
-        this->param_281_getPresetValue(getSubState(preset, "spk54_d"));
-        this->param_282_getPresetValue(getSubState(preset, "spk55_d"));
-        this->param_283_getPresetValue(getSubState(preset, "spk56_d"));
-        this->param_284_getPresetValue(getSubState(preset, "spk57_d"));
-        this->param_285_getPresetValue(getSubState(preset, "spk58_d"));
-        this->param_286_getPresetValue(getSubState(preset, "spk59_d"));
-        this->param_287_getPresetValue(getSubState(preset, "spk60_d"));
-        this->param_288_getPresetValue(getSubState(preset, "spk61_d"));
-        this->param_289_getPresetValue(getSubState(preset, "spk62_d"));
-        this->param_290_getPresetValue(getSubState(preset, "spk63_d"));
+        this->param_98_getPresetValue(getSubState(preset, "spk15_az"));
+        this->param_99_getPresetValue(getSubState(preset, "spk14_az"));
+        this->param_100_getPresetValue(getSubState(preset, "spk13_az"));
+        this->param_101_getPresetValue(getSubState(preset, "spk12_az"));
+        this->param_102_getPresetValue(getSubState(preset, "spk11_az"));
+        this->param_103_getPresetValue(getSubState(preset, "spk10_az"));
+        this->param_104_getPresetValue(getSubState(preset, "spk9_az"));
+        this->param_105_getPresetValue(getSubState(preset, "spk8_az"));
+        this->param_106_getPresetValue(getSubState(preset, "spk7_az"));
+        this->param_107_getPresetValue(getSubState(preset, "spk6_az"));
+        this->param_108_getPresetValue(getSubState(preset, "spk5_az"));
+        this->param_109_getPresetValue(getSubState(preset, "spk4_az"));
+        this->param_110_getPresetValue(getSubState(preset, "spk3_az"));
+        this->param_111_getPresetValue(getSubState(preset, "spk2_az"));
+        this->param_112_getPresetValue(getSubState(preset, "spk1_az"));
+        this->param_113_getPresetValue(getSubState(preset, "spk0_az"));
+        this->param_114_getPresetValue(getSubState(preset, "spk15_el"));
+        this->param_115_getPresetValue(getSubState(preset, "spk14_el"));
+        this->param_116_getPresetValue(getSubState(preset, "spk13_el"));
+        this->param_117_getPresetValue(getSubState(preset, "spk12_el"));
+        this->param_118_getPresetValue(getSubState(preset, "spk11_el"));
+        this->param_119_getPresetValue(getSubState(preset, "spk10_el"));
+        this->param_120_getPresetValue(getSubState(preset, "spk9_el"));
+        this->param_121_getPresetValue(getSubState(preset, "spk8_el"));
+        this->param_122_getPresetValue(getSubState(preset, "spk7_el"));
+        this->param_123_getPresetValue(getSubState(preset, "spk6_el"));
+        this->param_124_getPresetValue(getSubState(preset, "spk5_el"));
+        this->param_125_getPresetValue(getSubState(preset, "spk4_el"));
+        this->param_126_getPresetValue(getSubState(preset, "spk3_el"));
+        this->param_127_getPresetValue(getSubState(preset, "spk2_el"));
+        this->param_128_getPresetValue(getSubState(preset, "spk1_el"));
+        this->param_129_getPresetValue(getSubState(preset, "spk0_el"));
+        this->param_130_getPresetValue(getSubState(preset, "spk15_d"));
+        this->param_131_getPresetValue(getSubState(preset, "spk14_d"));
+        this->param_132_getPresetValue(getSubState(preset, "spk13_d"));
+        this->param_133_getPresetValue(getSubState(preset, "spk12_d"));
+        this->param_134_getPresetValue(getSubState(preset, "spk11_d"));
+        this->param_135_getPresetValue(getSubState(preset, "spk10_d"));
+        this->param_136_getPresetValue(getSubState(preset, "spk9_d"));
+        this->param_137_getPresetValue(getSubState(preset, "spk8_d"));
+        this->param_138_getPresetValue(getSubState(preset, "spk7_d"));
+        this->param_139_getPresetValue(getSubState(preset, "spk6_d"));
+        this->param_140_getPresetValue(getSubState(preset, "spk5_d"));
+        this->param_141_getPresetValue(getSubState(preset, "spk4_d"));
+        this->param_142_getPresetValue(getSubState(preset, "spk3_d"));
+        this->param_143_getPresetValue(getSubState(preset, "spk2_d"));
+        this->param_144_getPresetValue(getSubState(preset, "spk1_d"));
+        this->param_145_getPresetValue(getSubState(preset, "spk0_d"));
+        this->param_146_getPresetValue(getSubState(preset, "spk31_az"));
+        this->param_147_getPresetValue(getSubState(preset, "spk30_az"));
+        this->param_148_getPresetValue(getSubState(preset, "spk29_az"));
+        this->param_149_getPresetValue(getSubState(preset, "spk28_az"));
+        this->param_150_getPresetValue(getSubState(preset, "spk27_az"));
+        this->param_151_getPresetValue(getSubState(preset, "spk26_az"));
+        this->param_152_getPresetValue(getSubState(preset, "spk25_az"));
+        this->param_153_getPresetValue(getSubState(preset, "spk24_az"));
+        this->param_154_getPresetValue(getSubState(preset, "spk23_az"));
+        this->param_155_getPresetValue(getSubState(preset, "spk22_az"));
+        this->param_156_getPresetValue(getSubState(preset, "spk21_az"));
+        this->param_157_getPresetValue(getSubState(preset, "spk20_az"));
+        this->param_158_getPresetValue(getSubState(preset, "spk19_az"));
+        this->param_159_getPresetValue(getSubState(preset, "spk18_az"));
+        this->param_160_getPresetValue(getSubState(preset, "spk17_az"));
+        this->param_161_getPresetValue(getSubState(preset, "spk16_az"));
+        this->param_162_getPresetValue(getSubState(preset, "spk31_el"));
+        this->param_163_getPresetValue(getSubState(preset, "spk30_el"));
+        this->param_164_getPresetValue(getSubState(preset, "spk29_el"));
+        this->param_165_getPresetValue(getSubState(preset, "spk28_el"));
+        this->param_166_getPresetValue(getSubState(preset, "spk27_el"));
+        this->param_167_getPresetValue(getSubState(preset, "spk26_el"));
+        this->param_168_getPresetValue(getSubState(preset, "spk25_el"));
+        this->param_169_getPresetValue(getSubState(preset, "spk24_el"));
+        this->param_170_getPresetValue(getSubState(preset, "spk23_el"));
+        this->param_171_getPresetValue(getSubState(preset, "spk22_el"));
+        this->param_172_getPresetValue(getSubState(preset, "spk21_el"));
+        this->param_173_getPresetValue(getSubState(preset, "spk20_el"));
+        this->param_174_getPresetValue(getSubState(preset, "spk19_el"));
+        this->param_175_getPresetValue(getSubState(preset, "spk18_el"));
+        this->param_176_getPresetValue(getSubState(preset, "spk17_el"));
+        this->param_177_getPresetValue(getSubState(preset, "spk16_el"));
+        this->param_178_getPresetValue(getSubState(preset, "spk31_d"));
+        this->param_179_getPresetValue(getSubState(preset, "spk30_d"));
+        this->param_180_getPresetValue(getSubState(preset, "spk29_d"));
+        this->param_181_getPresetValue(getSubState(preset, "spk28_d"));
+        this->param_182_getPresetValue(getSubState(preset, "spk27_d"));
+        this->param_183_getPresetValue(getSubState(preset, "spk26_d"));
+        this->param_184_getPresetValue(getSubState(preset, "spk25_d"));
+        this->param_185_getPresetValue(getSubState(preset, "spk24_d"));
+        this->param_186_getPresetValue(getSubState(preset, "spk23_d"));
+        this->param_187_getPresetValue(getSubState(preset, "spk22_d"));
+        this->param_188_getPresetValue(getSubState(preset, "spk21_d"));
+        this->param_189_getPresetValue(getSubState(preset, "spk20_d"));
+        this->param_190_getPresetValue(getSubState(preset, "spk19_d"));
+        this->param_191_getPresetValue(getSubState(preset, "spk18_d"));
+        this->param_192_getPresetValue(getSubState(preset, "spk17_d"));
+        this->param_193_getPresetValue(getSubState(preset, "spk16_d"));
+        this->param_194_getPresetValue(getSubState(preset, "spk36_az"));
+        this->param_195_getPresetValue(getSubState(preset, "spk35_az"));
+        this->param_196_getPresetValue(getSubState(preset, "spk34_az"));
+        this->param_197_getPresetValue(getSubState(preset, "spk33_az"));
+        this->param_198_getPresetValue(getSubState(preset, "spk32_az"));
+        this->param_199_getPresetValue(getSubState(preset, "spk37_az"));
+        this->param_200_getPresetValue(getSubState(preset, "spk38_az"));
+        this->param_201_getPresetValue(getSubState(preset, "spk39_az"));
+        this->param_202_getPresetValue(getSubState(preset, "spk40_az"));
+        this->param_203_getPresetValue(getSubState(preset, "spk41_az"));
+        this->param_204_getPresetValue(getSubState(preset, "spk42_az"));
+        this->param_205_getPresetValue(getSubState(preset, "spk43_az"));
+        this->param_206_getPresetValue(getSubState(preset, "spk44_az"));
+        this->param_207_getPresetValue(getSubState(preset, "spk45_az"));
+        this->param_208_getPresetValue(getSubState(preset, "spk46_az"));
+        this->param_209_getPresetValue(getSubState(preset, "spk47_az"));
+        this->param_210_getPresetValue(getSubState(preset, "spk36_el"));
+        this->param_211_getPresetValue(getSubState(preset, "spk35_el"));
+        this->param_212_getPresetValue(getSubState(preset, "spk34_el"));
+        this->param_213_getPresetValue(getSubState(preset, "spk33_el"));
+        this->param_214_getPresetValue(getSubState(preset, "spk32_el"));
+        this->param_215_getPresetValue(getSubState(preset, "spk37_el"));
+        this->param_216_getPresetValue(getSubState(preset, "spk38_el"));
+        this->param_217_getPresetValue(getSubState(preset, "spk39_el"));
+        this->param_218_getPresetValue(getSubState(preset, "spk40_el"));
+        this->param_219_getPresetValue(getSubState(preset, "spk41_el"));
+        this->param_220_getPresetValue(getSubState(preset, "spk42_el"));
+        this->param_221_getPresetValue(getSubState(preset, "spk43_el"));
+        this->param_222_getPresetValue(getSubState(preset, "spk44_el"));
+        this->param_223_getPresetValue(getSubState(preset, "spk45_el"));
+        this->param_224_getPresetValue(getSubState(preset, "spk46_el"));
+        this->param_225_getPresetValue(getSubState(preset, "spk47_el"));
+        this->param_226_getPresetValue(getSubState(preset, "spk36_d"));
+        this->param_227_getPresetValue(getSubState(preset, "spk35_d"));
+        this->param_228_getPresetValue(getSubState(preset, "spk34_d"));
+        this->param_229_getPresetValue(getSubState(preset, "spk33_d"));
+        this->param_230_getPresetValue(getSubState(preset, "spk32_d"));
+        this->param_231_getPresetValue(getSubState(preset, "spk37_d"));
+        this->param_232_getPresetValue(getSubState(preset, "spk38_d"));
+        this->param_233_getPresetValue(getSubState(preset, "spk39_d"));
+        this->param_234_getPresetValue(getSubState(preset, "spk40_d"));
+        this->param_235_getPresetValue(getSubState(preset, "spk41_d"));
+        this->param_236_getPresetValue(getSubState(preset, "spk42_d"));
+        this->param_237_getPresetValue(getSubState(preset, "spk43_d"));
+        this->param_238_getPresetValue(getSubState(preset, "spk44_d"));
+        this->param_239_getPresetValue(getSubState(preset, "spk45_d"));
+        this->param_240_getPresetValue(getSubState(preset, "spk46_d"));
+        this->param_241_getPresetValue(getSubState(preset, "spk47_d"));
+        this->param_242_getPresetValue(getSubState(preset, "spk48_az"));
+        this->param_243_getPresetValue(getSubState(preset, "spk49_az"));
+        this->param_244_getPresetValue(getSubState(preset, "spk50_az"));
+        this->param_245_getPresetValue(getSubState(preset, "spk51_az"));
+        this->param_246_getPresetValue(getSubState(preset, "spk52_az"));
+        this->param_247_getPresetValue(getSubState(preset, "spk53_az"));
+        this->param_248_getPresetValue(getSubState(preset, "spk54_az"));
+        this->param_249_getPresetValue(getSubState(preset, "spk55_az"));
+        this->param_250_getPresetValue(getSubState(preset, "spk56_az"));
+        this->param_251_getPresetValue(getSubState(preset, "spk57_az"));
+        this->param_252_getPresetValue(getSubState(preset, "spk58_az"));
+        this->param_253_getPresetValue(getSubState(preset, "spk59_az"));
+        this->param_254_getPresetValue(getSubState(preset, "spk60_az"));
+        this->param_255_getPresetValue(getSubState(preset, "spk61_az"));
+        this->param_256_getPresetValue(getSubState(preset, "spk62_az"));
+        this->param_257_getPresetValue(getSubState(preset, "spk63_az"));
+        this->param_258_getPresetValue(getSubState(preset, "spk48_el"));
+        this->param_259_getPresetValue(getSubState(preset, "spk49_el"));
+        this->param_260_getPresetValue(getSubState(preset, "spk50_el"));
+        this->param_261_getPresetValue(getSubState(preset, "spk51_el"));
+        this->param_262_getPresetValue(getSubState(preset, "spk52_el"));
+        this->param_263_getPresetValue(getSubState(preset, "spk53_el"));
+        this->param_264_getPresetValue(getSubState(preset, "spk54_el"));
+        this->param_265_getPresetValue(getSubState(preset, "spk55_el"));
+        this->param_266_getPresetValue(getSubState(preset, "spk56_el"));
+        this->param_267_getPresetValue(getSubState(preset, "spk57_el"));
+        this->param_268_getPresetValue(getSubState(preset, "spk58_el"));
+        this->param_269_getPresetValue(getSubState(preset, "spk59_el"));
+        this->param_270_getPresetValue(getSubState(preset, "spk60_el"));
+        this->param_271_getPresetValue(getSubState(preset, "spk61_el"));
+        this->param_272_getPresetValue(getSubState(preset, "spk62_el"));
+        this->param_273_getPresetValue(getSubState(preset, "spk63_el"));
+        this->param_274_getPresetValue(getSubState(preset, "spk48_d"));
+        this->param_275_getPresetValue(getSubState(preset, "spk49_d"));
+        this->param_276_getPresetValue(getSubState(preset, "spk50_d"));
+        this->param_277_getPresetValue(getSubState(preset, "spk51_d"));
+        this->param_278_getPresetValue(getSubState(preset, "spk52_d"));
+        this->param_279_getPresetValue(getSubState(preset, "spk53_d"));
+        this->param_280_getPresetValue(getSubState(preset, "spk54_d"));
+        this->param_281_getPresetValue(getSubState(preset, "spk55_d"));
+        this->param_282_getPresetValue(getSubState(preset, "spk56_d"));
+        this->param_283_getPresetValue(getSubState(preset, "spk57_d"));
+        this->param_284_getPresetValue(getSubState(preset, "spk58_d"));
+        this->param_285_getPresetValue(getSubState(preset, "spk59_d"));
+        this->param_286_getPresetValue(getSubState(preset, "spk60_d"));
+        this->param_287_getPresetValue(getSubState(preset, "spk61_d"));
+        this->param_288_getPresetValue(getSubState(preset, "spk62_d"));
+        this->param_289_getPresetValue(getSubState(preset, "spk63_d"));
     }
     
     void setParameterValue(ParameterIndex index, ParameterValue v, MillisecondTime time) {
@@ -53196,962 +53401,962 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            this->param_99_value_set(v);
+            this->param_98_value_set(v);
             break;
             }
         case 1:
             {
-            this->param_100_value_set(v);
+            this->param_99_value_set(v);
             break;
             }
         case 2:
             {
-            this->param_101_value_set(v);
+            this->param_100_value_set(v);
             break;
             }
         case 3:
             {
-            this->param_102_value_set(v);
+            this->param_101_value_set(v);
             break;
             }
         case 4:
             {
-            this->param_103_value_set(v);
+            this->param_102_value_set(v);
             break;
             }
         case 5:
             {
-            this->param_104_value_set(v);
+            this->param_103_value_set(v);
             break;
             }
         case 6:
             {
-            this->param_105_value_set(v);
+            this->param_104_value_set(v);
             break;
             }
         case 7:
             {
-            this->param_106_value_set(v);
+            this->param_105_value_set(v);
             break;
             }
         case 8:
             {
-            this->param_107_value_set(v);
+            this->param_106_value_set(v);
             break;
             }
         case 9:
             {
-            this->param_108_value_set(v);
+            this->param_107_value_set(v);
             break;
             }
         case 10:
             {
-            this->param_109_value_set(v);
+            this->param_108_value_set(v);
             break;
             }
         case 11:
             {
-            this->param_110_value_set(v);
+            this->param_109_value_set(v);
             break;
             }
         case 12:
             {
-            this->param_111_value_set(v);
+            this->param_110_value_set(v);
             break;
             }
         case 13:
             {
-            this->param_112_value_set(v);
+            this->param_111_value_set(v);
             break;
             }
         case 14:
             {
-            this->param_113_value_set(v);
+            this->param_112_value_set(v);
             break;
             }
         case 15:
             {
-            this->param_114_value_set(v);
+            this->param_113_value_set(v);
             break;
             }
         case 16:
             {
-            this->param_115_value_set(v);
+            this->param_114_value_set(v);
             break;
             }
         case 17:
             {
-            this->param_116_value_set(v);
+            this->param_115_value_set(v);
             break;
             }
         case 18:
             {
-            this->param_117_value_set(v);
+            this->param_116_value_set(v);
             break;
             }
         case 19:
             {
-            this->param_118_value_set(v);
+            this->param_117_value_set(v);
             break;
             }
         case 20:
             {
-            this->param_119_value_set(v);
+            this->param_118_value_set(v);
             break;
             }
         case 21:
             {
-            this->param_120_value_set(v);
+            this->param_119_value_set(v);
             break;
             }
         case 22:
             {
-            this->param_121_value_set(v);
+            this->param_120_value_set(v);
             break;
             }
         case 23:
             {
-            this->param_122_value_set(v);
+            this->param_121_value_set(v);
             break;
             }
         case 24:
             {
-            this->param_123_value_set(v);
+            this->param_122_value_set(v);
             break;
             }
         case 25:
             {
-            this->param_124_value_set(v);
+            this->param_123_value_set(v);
             break;
             }
         case 26:
             {
-            this->param_125_value_set(v);
+            this->param_124_value_set(v);
             break;
             }
         case 27:
             {
-            this->param_126_value_set(v);
+            this->param_125_value_set(v);
             break;
             }
         case 28:
             {
-            this->param_127_value_set(v);
+            this->param_126_value_set(v);
             break;
             }
         case 29:
             {
-            this->param_128_value_set(v);
+            this->param_127_value_set(v);
             break;
             }
         case 30:
             {
-            this->param_129_value_set(v);
+            this->param_128_value_set(v);
             break;
             }
         case 31:
             {
-            this->param_130_value_set(v);
+            this->param_129_value_set(v);
             break;
             }
         case 32:
             {
-            this->param_131_value_set(v);
+            this->param_130_value_set(v);
             break;
             }
         case 33:
             {
-            this->param_132_value_set(v);
+            this->param_131_value_set(v);
             break;
             }
         case 34:
             {
-            this->param_133_value_set(v);
+            this->param_132_value_set(v);
             break;
             }
         case 35:
             {
-            this->param_134_value_set(v);
+            this->param_133_value_set(v);
             break;
             }
         case 36:
             {
-            this->param_135_value_set(v);
+            this->param_134_value_set(v);
             break;
             }
         case 37:
             {
-            this->param_136_value_set(v);
+            this->param_135_value_set(v);
             break;
             }
         case 38:
             {
-            this->param_137_value_set(v);
+            this->param_136_value_set(v);
             break;
             }
         case 39:
             {
-            this->param_138_value_set(v);
+            this->param_137_value_set(v);
             break;
             }
         case 40:
             {
-            this->param_139_value_set(v);
+            this->param_138_value_set(v);
             break;
             }
         case 41:
             {
-            this->param_140_value_set(v);
+            this->param_139_value_set(v);
             break;
             }
         case 42:
             {
-            this->param_141_value_set(v);
+            this->param_140_value_set(v);
             break;
             }
         case 43:
             {
-            this->param_142_value_set(v);
+            this->param_141_value_set(v);
             break;
             }
         case 44:
             {
-            this->param_143_value_set(v);
+            this->param_142_value_set(v);
             break;
             }
         case 45:
             {
-            this->param_144_value_set(v);
+            this->param_143_value_set(v);
             break;
             }
         case 46:
             {
-            this->param_145_value_set(v);
+            this->param_144_value_set(v);
             break;
             }
         case 47:
             {
-            this->param_146_value_set(v);
+            this->param_145_value_set(v);
             break;
             }
         case 48:
             {
-            this->param_147_value_set(v);
+            this->param_146_value_set(v);
             break;
             }
         case 49:
             {
-            this->param_148_value_set(v);
+            this->param_147_value_set(v);
             break;
             }
         case 50:
             {
-            this->param_149_value_set(v);
+            this->param_148_value_set(v);
             break;
             }
         case 51:
             {
-            this->param_150_value_set(v);
+            this->param_149_value_set(v);
             break;
             }
         case 52:
             {
-            this->param_151_value_set(v);
+            this->param_150_value_set(v);
             break;
             }
         case 53:
             {
-            this->param_152_value_set(v);
+            this->param_151_value_set(v);
             break;
             }
         case 54:
             {
-            this->param_153_value_set(v);
+            this->param_152_value_set(v);
             break;
             }
         case 55:
             {
-            this->param_154_value_set(v);
+            this->param_153_value_set(v);
             break;
             }
         case 56:
             {
-            this->param_155_value_set(v);
+            this->param_154_value_set(v);
             break;
             }
         case 57:
             {
-            this->param_156_value_set(v);
+            this->param_155_value_set(v);
             break;
             }
         case 58:
             {
-            this->param_157_value_set(v);
+            this->param_156_value_set(v);
             break;
             }
         case 59:
             {
-            this->param_158_value_set(v);
+            this->param_157_value_set(v);
             break;
             }
         case 60:
             {
-            this->param_159_value_set(v);
+            this->param_158_value_set(v);
             break;
             }
         case 61:
             {
-            this->param_160_value_set(v);
+            this->param_159_value_set(v);
             break;
             }
         case 62:
             {
-            this->param_161_value_set(v);
+            this->param_160_value_set(v);
             break;
             }
         case 63:
             {
-            this->param_162_value_set(v);
+            this->param_161_value_set(v);
             break;
             }
         case 64:
             {
-            this->param_163_value_set(v);
+            this->param_162_value_set(v);
             break;
             }
         case 65:
             {
-            this->param_164_value_set(v);
+            this->param_163_value_set(v);
             break;
             }
         case 66:
             {
-            this->param_165_value_set(v);
+            this->param_164_value_set(v);
             break;
             }
         case 67:
             {
-            this->param_166_value_set(v);
+            this->param_165_value_set(v);
             break;
             }
         case 68:
             {
-            this->param_167_value_set(v);
+            this->param_166_value_set(v);
             break;
             }
         case 69:
             {
-            this->param_168_value_set(v);
+            this->param_167_value_set(v);
             break;
             }
         case 70:
             {
-            this->param_169_value_set(v);
+            this->param_168_value_set(v);
             break;
             }
         case 71:
             {
-            this->param_170_value_set(v);
+            this->param_169_value_set(v);
             break;
             }
         case 72:
             {
-            this->param_171_value_set(v);
+            this->param_170_value_set(v);
             break;
             }
         case 73:
             {
-            this->param_172_value_set(v);
+            this->param_171_value_set(v);
             break;
             }
         case 74:
             {
-            this->param_173_value_set(v);
+            this->param_172_value_set(v);
             break;
             }
         case 75:
             {
-            this->param_174_value_set(v);
+            this->param_173_value_set(v);
             break;
             }
         case 76:
             {
-            this->param_175_value_set(v);
+            this->param_174_value_set(v);
             break;
             }
         case 77:
             {
-            this->param_176_value_set(v);
+            this->param_175_value_set(v);
             break;
             }
         case 78:
             {
-            this->param_177_value_set(v);
+            this->param_176_value_set(v);
             break;
             }
         case 79:
             {
-            this->param_178_value_set(v);
+            this->param_177_value_set(v);
             break;
             }
         case 80:
             {
-            this->param_179_value_set(v);
+            this->param_178_value_set(v);
             break;
             }
         case 81:
             {
-            this->param_180_value_set(v);
+            this->param_179_value_set(v);
             break;
             }
         case 82:
             {
-            this->param_181_value_set(v);
+            this->param_180_value_set(v);
             break;
             }
         case 83:
             {
-            this->param_182_value_set(v);
+            this->param_181_value_set(v);
             break;
             }
         case 84:
             {
-            this->param_183_value_set(v);
+            this->param_182_value_set(v);
             break;
             }
         case 85:
             {
-            this->param_184_value_set(v);
+            this->param_183_value_set(v);
             break;
             }
         case 86:
             {
-            this->param_185_value_set(v);
+            this->param_184_value_set(v);
             break;
             }
         case 87:
             {
-            this->param_186_value_set(v);
+            this->param_185_value_set(v);
             break;
             }
         case 88:
             {
-            this->param_187_value_set(v);
+            this->param_186_value_set(v);
             break;
             }
         case 89:
             {
-            this->param_188_value_set(v);
+            this->param_187_value_set(v);
             break;
             }
         case 90:
             {
-            this->param_189_value_set(v);
+            this->param_188_value_set(v);
             break;
             }
         case 91:
             {
-            this->param_190_value_set(v);
+            this->param_189_value_set(v);
             break;
             }
         case 92:
             {
-            this->param_191_value_set(v);
+            this->param_190_value_set(v);
             break;
             }
         case 93:
             {
-            this->param_192_value_set(v);
+            this->param_191_value_set(v);
             break;
             }
         case 94:
             {
-            this->param_193_value_set(v);
+            this->param_192_value_set(v);
             break;
             }
         case 95:
             {
-            this->param_194_value_set(v);
+            this->param_193_value_set(v);
             break;
             }
         case 96:
             {
-            this->param_195_value_set(v);
+            this->param_194_value_set(v);
             break;
             }
         case 97:
             {
-            this->param_196_value_set(v);
+            this->param_195_value_set(v);
             break;
             }
         case 98:
             {
-            this->param_197_value_set(v);
+            this->param_196_value_set(v);
             break;
             }
         case 99:
             {
-            this->param_198_value_set(v);
+            this->param_197_value_set(v);
             break;
             }
         case 100:
             {
-            this->param_199_value_set(v);
+            this->param_198_value_set(v);
             break;
             }
         case 101:
             {
-            this->param_200_value_set(v);
+            this->param_199_value_set(v);
             break;
             }
         case 102:
             {
-            this->param_201_value_set(v);
+            this->param_200_value_set(v);
             break;
             }
         case 103:
             {
-            this->param_202_value_set(v);
+            this->param_201_value_set(v);
             break;
             }
         case 104:
             {
-            this->param_203_value_set(v);
+            this->param_202_value_set(v);
             break;
             }
         case 105:
             {
-            this->param_204_value_set(v);
+            this->param_203_value_set(v);
             break;
             }
         case 106:
             {
-            this->param_205_value_set(v);
+            this->param_204_value_set(v);
             break;
             }
         case 107:
             {
-            this->param_206_value_set(v);
+            this->param_205_value_set(v);
             break;
             }
         case 108:
             {
-            this->param_207_value_set(v);
+            this->param_206_value_set(v);
             break;
             }
         case 109:
             {
-            this->param_208_value_set(v);
+            this->param_207_value_set(v);
             break;
             }
         case 110:
             {
-            this->param_209_value_set(v);
+            this->param_208_value_set(v);
             break;
             }
         case 111:
             {
-            this->param_210_value_set(v);
+            this->param_209_value_set(v);
             break;
             }
         case 112:
             {
-            this->param_211_value_set(v);
+            this->param_210_value_set(v);
             break;
             }
         case 113:
             {
-            this->param_212_value_set(v);
+            this->param_211_value_set(v);
             break;
             }
         case 114:
             {
-            this->param_213_value_set(v);
+            this->param_212_value_set(v);
             break;
             }
         case 115:
             {
-            this->param_214_value_set(v);
+            this->param_213_value_set(v);
             break;
             }
         case 116:
             {
-            this->param_215_value_set(v);
+            this->param_214_value_set(v);
             break;
             }
         case 117:
             {
-            this->param_216_value_set(v);
+            this->param_215_value_set(v);
             break;
             }
         case 118:
             {
-            this->param_217_value_set(v);
+            this->param_216_value_set(v);
             break;
             }
         case 119:
             {
-            this->param_218_value_set(v);
+            this->param_217_value_set(v);
             break;
             }
         case 120:
             {
-            this->param_219_value_set(v);
+            this->param_218_value_set(v);
             break;
             }
         case 121:
             {
-            this->param_220_value_set(v);
+            this->param_219_value_set(v);
             break;
             }
         case 122:
             {
-            this->param_221_value_set(v);
+            this->param_220_value_set(v);
             break;
             }
         case 123:
             {
-            this->param_222_value_set(v);
+            this->param_221_value_set(v);
             break;
             }
         case 124:
             {
-            this->param_223_value_set(v);
+            this->param_222_value_set(v);
             break;
             }
         case 125:
             {
-            this->param_224_value_set(v);
+            this->param_223_value_set(v);
             break;
             }
         case 126:
             {
-            this->param_225_value_set(v);
+            this->param_224_value_set(v);
             break;
             }
         case 127:
             {
-            this->param_226_value_set(v);
+            this->param_225_value_set(v);
             break;
             }
         case 128:
             {
-            this->param_227_value_set(v);
+            this->param_226_value_set(v);
             break;
             }
         case 129:
             {
-            this->param_228_value_set(v);
+            this->param_227_value_set(v);
             break;
             }
         case 130:
             {
-            this->param_229_value_set(v);
+            this->param_228_value_set(v);
             break;
             }
         case 131:
             {
-            this->param_230_value_set(v);
+            this->param_229_value_set(v);
             break;
             }
         case 132:
             {
-            this->param_231_value_set(v);
+            this->param_230_value_set(v);
             break;
             }
         case 133:
             {
-            this->param_232_value_set(v);
+            this->param_231_value_set(v);
             break;
             }
         case 134:
             {
-            this->param_233_value_set(v);
+            this->param_232_value_set(v);
             break;
             }
         case 135:
             {
-            this->param_234_value_set(v);
+            this->param_233_value_set(v);
             break;
             }
         case 136:
             {
-            this->param_235_value_set(v);
+            this->param_234_value_set(v);
             break;
             }
         case 137:
             {
-            this->param_236_value_set(v);
+            this->param_235_value_set(v);
             break;
             }
         case 138:
             {
-            this->param_237_value_set(v);
+            this->param_236_value_set(v);
             break;
             }
         case 139:
             {
-            this->param_238_value_set(v);
+            this->param_237_value_set(v);
             break;
             }
         case 140:
             {
-            this->param_239_value_set(v);
+            this->param_238_value_set(v);
             break;
             }
         case 141:
             {
-            this->param_240_value_set(v);
+            this->param_239_value_set(v);
             break;
             }
         case 142:
             {
-            this->param_241_value_set(v);
+            this->param_240_value_set(v);
             break;
             }
         case 143:
             {
-            this->param_242_value_set(v);
+            this->param_241_value_set(v);
             break;
             }
         case 144:
             {
-            this->param_243_value_set(v);
+            this->param_242_value_set(v);
             break;
             }
         case 145:
             {
-            this->param_244_value_set(v);
+            this->param_243_value_set(v);
             break;
             }
         case 146:
             {
-            this->param_245_value_set(v);
+            this->param_244_value_set(v);
             break;
             }
         case 147:
             {
-            this->param_246_value_set(v);
+            this->param_245_value_set(v);
             break;
             }
         case 148:
             {
-            this->param_247_value_set(v);
+            this->param_246_value_set(v);
             break;
             }
         case 149:
             {
-            this->param_248_value_set(v);
+            this->param_247_value_set(v);
             break;
             }
         case 150:
             {
-            this->param_249_value_set(v);
+            this->param_248_value_set(v);
             break;
             }
         case 151:
             {
-            this->param_250_value_set(v);
+            this->param_249_value_set(v);
             break;
             }
         case 152:
             {
-            this->param_251_value_set(v);
+            this->param_250_value_set(v);
             break;
             }
         case 153:
             {
-            this->param_252_value_set(v);
+            this->param_251_value_set(v);
             break;
             }
         case 154:
             {
-            this->param_253_value_set(v);
+            this->param_252_value_set(v);
             break;
             }
         case 155:
             {
-            this->param_254_value_set(v);
+            this->param_253_value_set(v);
             break;
             }
         case 156:
             {
-            this->param_255_value_set(v);
+            this->param_254_value_set(v);
             break;
             }
         case 157:
             {
-            this->param_256_value_set(v);
+            this->param_255_value_set(v);
             break;
             }
         case 158:
             {
-            this->param_257_value_set(v);
+            this->param_256_value_set(v);
             break;
             }
         case 159:
             {
-            this->param_258_value_set(v);
+            this->param_257_value_set(v);
             break;
             }
         case 160:
             {
-            this->param_259_value_set(v);
+            this->param_258_value_set(v);
             break;
             }
         case 161:
             {
-            this->param_260_value_set(v);
+            this->param_259_value_set(v);
             break;
             }
         case 162:
             {
-            this->param_261_value_set(v);
+            this->param_260_value_set(v);
             break;
             }
         case 163:
             {
-            this->param_262_value_set(v);
+            this->param_261_value_set(v);
             break;
             }
         case 164:
             {
-            this->param_263_value_set(v);
+            this->param_262_value_set(v);
             break;
             }
         case 165:
             {
-            this->param_264_value_set(v);
+            this->param_263_value_set(v);
             break;
             }
         case 166:
             {
-            this->param_265_value_set(v);
+            this->param_264_value_set(v);
             break;
             }
         case 167:
             {
-            this->param_266_value_set(v);
+            this->param_265_value_set(v);
             break;
             }
         case 168:
             {
-            this->param_267_value_set(v);
+            this->param_266_value_set(v);
             break;
             }
         case 169:
             {
-            this->param_268_value_set(v);
+            this->param_267_value_set(v);
             break;
             }
         case 170:
             {
-            this->param_269_value_set(v);
+            this->param_268_value_set(v);
             break;
             }
         case 171:
             {
-            this->param_270_value_set(v);
+            this->param_269_value_set(v);
             break;
             }
         case 172:
             {
-            this->param_271_value_set(v);
+            this->param_270_value_set(v);
             break;
             }
         case 173:
             {
-            this->param_272_value_set(v);
+            this->param_271_value_set(v);
             break;
             }
         case 174:
             {
-            this->param_273_value_set(v);
+            this->param_272_value_set(v);
             break;
             }
         case 175:
             {
-            this->param_274_value_set(v);
+            this->param_273_value_set(v);
             break;
             }
         case 176:
             {
-            this->param_275_value_set(v);
+            this->param_274_value_set(v);
             break;
             }
         case 177:
             {
-            this->param_276_value_set(v);
+            this->param_275_value_set(v);
             break;
             }
         case 178:
             {
-            this->param_277_value_set(v);
+            this->param_276_value_set(v);
             break;
             }
         case 179:
             {
-            this->param_278_value_set(v);
+            this->param_277_value_set(v);
             break;
             }
         case 180:
             {
-            this->param_279_value_set(v);
+            this->param_278_value_set(v);
             break;
             }
         case 181:
             {
-            this->param_280_value_set(v);
+            this->param_279_value_set(v);
             break;
             }
         case 182:
             {
-            this->param_281_value_set(v);
+            this->param_280_value_set(v);
             break;
             }
         case 183:
             {
-            this->param_282_value_set(v);
+            this->param_281_value_set(v);
             break;
             }
         case 184:
             {
-            this->param_283_value_set(v);
+            this->param_282_value_set(v);
             break;
             }
         case 185:
             {
-            this->param_284_value_set(v);
+            this->param_283_value_set(v);
             break;
             }
         case 186:
             {
-            this->param_285_value_set(v);
+            this->param_284_value_set(v);
             break;
             }
         case 187:
             {
-            this->param_286_value_set(v);
+            this->param_285_value_set(v);
             break;
             }
         case 188:
             {
-            this->param_287_value_set(v);
+            this->param_286_value_set(v);
             break;
             }
         case 189:
             {
-            this->param_288_value_set(v);
+            this->param_287_value_set(v);
             break;
             }
         case 190:
             {
-            this->param_289_value_set(v);
+            this->param_288_value_set(v);
             break;
             }
         case 191:
             {
-            this->param_290_value_set(v);
+            this->param_289_value_set(v);
             break;
             }
         }
@@ -54173,771 +54378,771 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            return this->param_99_value;
+            return this->param_98_value;
             }
         case 1:
             {
-            return this->param_100_value;
+            return this->param_99_value;
             }
         case 2:
             {
-            return this->param_101_value;
+            return this->param_100_value;
             }
         case 3:
             {
-            return this->param_102_value;
+            return this->param_101_value;
             }
         case 4:
             {
-            return this->param_103_value;
+            return this->param_102_value;
             }
         case 5:
             {
-            return this->param_104_value;
+            return this->param_103_value;
             }
         case 6:
             {
-            return this->param_105_value;
+            return this->param_104_value;
             }
         case 7:
             {
-            return this->param_106_value;
+            return this->param_105_value;
             }
         case 8:
             {
-            return this->param_107_value;
+            return this->param_106_value;
             }
         case 9:
             {
-            return this->param_108_value;
+            return this->param_107_value;
             }
         case 10:
             {
-            return this->param_109_value;
+            return this->param_108_value;
             }
         case 11:
             {
-            return this->param_110_value;
+            return this->param_109_value;
             }
         case 12:
             {
-            return this->param_111_value;
+            return this->param_110_value;
             }
         case 13:
             {
-            return this->param_112_value;
+            return this->param_111_value;
             }
         case 14:
             {
-            return this->param_113_value;
+            return this->param_112_value;
             }
         case 15:
             {
-            return this->param_114_value;
+            return this->param_113_value;
             }
         case 16:
             {
-            return this->param_115_value;
+            return this->param_114_value;
             }
         case 17:
             {
-            return this->param_116_value;
+            return this->param_115_value;
             }
         case 18:
             {
-            return this->param_117_value;
+            return this->param_116_value;
             }
         case 19:
             {
-            return this->param_118_value;
+            return this->param_117_value;
             }
         case 20:
             {
-            return this->param_119_value;
+            return this->param_118_value;
             }
         case 21:
             {
-            return this->param_120_value;
+            return this->param_119_value;
             }
         case 22:
             {
-            return this->param_121_value;
+            return this->param_120_value;
             }
         case 23:
             {
-            return this->param_122_value;
+            return this->param_121_value;
             }
         case 24:
             {
-            return this->param_123_value;
+            return this->param_122_value;
             }
         case 25:
             {
-            return this->param_124_value;
+            return this->param_123_value;
             }
         case 26:
             {
-            return this->param_125_value;
+            return this->param_124_value;
             }
         case 27:
             {
-            return this->param_126_value;
+            return this->param_125_value;
             }
         case 28:
             {
-            return this->param_127_value;
+            return this->param_126_value;
             }
         case 29:
             {
-            return this->param_128_value;
+            return this->param_127_value;
             }
         case 30:
             {
-            return this->param_129_value;
+            return this->param_128_value;
             }
         case 31:
             {
-            return this->param_130_value;
+            return this->param_129_value;
             }
         case 32:
             {
-            return this->param_131_value;
+            return this->param_130_value;
             }
         case 33:
             {
-            return this->param_132_value;
+            return this->param_131_value;
             }
         case 34:
             {
-            return this->param_133_value;
+            return this->param_132_value;
             }
         case 35:
             {
-            return this->param_134_value;
+            return this->param_133_value;
             }
         case 36:
             {
-            return this->param_135_value;
+            return this->param_134_value;
             }
         case 37:
             {
-            return this->param_136_value;
+            return this->param_135_value;
             }
         case 38:
             {
-            return this->param_137_value;
+            return this->param_136_value;
             }
         case 39:
             {
-            return this->param_138_value;
+            return this->param_137_value;
             }
         case 40:
             {
-            return this->param_139_value;
+            return this->param_138_value;
             }
         case 41:
             {
-            return this->param_140_value;
+            return this->param_139_value;
             }
         case 42:
             {
-            return this->param_141_value;
+            return this->param_140_value;
             }
         case 43:
             {
-            return this->param_142_value;
+            return this->param_141_value;
             }
         case 44:
             {
-            return this->param_143_value;
+            return this->param_142_value;
             }
         case 45:
             {
-            return this->param_144_value;
+            return this->param_143_value;
             }
         case 46:
             {
-            return this->param_145_value;
+            return this->param_144_value;
             }
         case 47:
             {
-            return this->param_146_value;
+            return this->param_145_value;
             }
         case 48:
             {
-            return this->param_147_value;
+            return this->param_146_value;
             }
         case 49:
             {
-            return this->param_148_value;
+            return this->param_147_value;
             }
         case 50:
             {
-            return this->param_149_value;
+            return this->param_148_value;
             }
         case 51:
             {
-            return this->param_150_value;
+            return this->param_149_value;
             }
         case 52:
             {
-            return this->param_151_value;
+            return this->param_150_value;
             }
         case 53:
             {
-            return this->param_152_value;
+            return this->param_151_value;
             }
         case 54:
             {
-            return this->param_153_value;
+            return this->param_152_value;
             }
         case 55:
             {
-            return this->param_154_value;
+            return this->param_153_value;
             }
         case 56:
             {
-            return this->param_155_value;
+            return this->param_154_value;
             }
         case 57:
             {
-            return this->param_156_value;
+            return this->param_155_value;
             }
         case 58:
             {
-            return this->param_157_value;
+            return this->param_156_value;
             }
         case 59:
             {
-            return this->param_158_value;
+            return this->param_157_value;
             }
         case 60:
             {
-            return this->param_159_value;
+            return this->param_158_value;
             }
         case 61:
             {
-            return this->param_160_value;
+            return this->param_159_value;
             }
         case 62:
             {
-            return this->param_161_value;
+            return this->param_160_value;
             }
         case 63:
             {
-            return this->param_162_value;
+            return this->param_161_value;
             }
         case 64:
             {
-            return this->param_163_value;
+            return this->param_162_value;
             }
         case 65:
             {
-            return this->param_164_value;
+            return this->param_163_value;
             }
         case 66:
             {
-            return this->param_165_value;
+            return this->param_164_value;
             }
         case 67:
             {
-            return this->param_166_value;
+            return this->param_165_value;
             }
         case 68:
             {
-            return this->param_167_value;
+            return this->param_166_value;
             }
         case 69:
             {
-            return this->param_168_value;
+            return this->param_167_value;
             }
         case 70:
             {
-            return this->param_169_value;
+            return this->param_168_value;
             }
         case 71:
             {
-            return this->param_170_value;
+            return this->param_169_value;
             }
         case 72:
             {
-            return this->param_171_value;
+            return this->param_170_value;
             }
         case 73:
             {
-            return this->param_172_value;
+            return this->param_171_value;
             }
         case 74:
             {
-            return this->param_173_value;
+            return this->param_172_value;
             }
         case 75:
             {
-            return this->param_174_value;
+            return this->param_173_value;
             }
         case 76:
             {
-            return this->param_175_value;
+            return this->param_174_value;
             }
         case 77:
             {
-            return this->param_176_value;
+            return this->param_175_value;
             }
         case 78:
             {
-            return this->param_177_value;
+            return this->param_176_value;
             }
         case 79:
             {
-            return this->param_178_value;
+            return this->param_177_value;
             }
         case 80:
             {
-            return this->param_179_value;
+            return this->param_178_value;
             }
         case 81:
             {
-            return this->param_180_value;
+            return this->param_179_value;
             }
         case 82:
             {
-            return this->param_181_value;
+            return this->param_180_value;
             }
         case 83:
             {
-            return this->param_182_value;
+            return this->param_181_value;
             }
         case 84:
             {
-            return this->param_183_value;
+            return this->param_182_value;
             }
         case 85:
             {
-            return this->param_184_value;
+            return this->param_183_value;
             }
         case 86:
             {
-            return this->param_185_value;
+            return this->param_184_value;
             }
         case 87:
             {
-            return this->param_186_value;
+            return this->param_185_value;
             }
         case 88:
             {
-            return this->param_187_value;
+            return this->param_186_value;
             }
         case 89:
             {
-            return this->param_188_value;
+            return this->param_187_value;
             }
         case 90:
             {
-            return this->param_189_value;
+            return this->param_188_value;
             }
         case 91:
             {
-            return this->param_190_value;
+            return this->param_189_value;
             }
         case 92:
             {
-            return this->param_191_value;
+            return this->param_190_value;
             }
         case 93:
             {
-            return this->param_192_value;
+            return this->param_191_value;
             }
         case 94:
             {
-            return this->param_193_value;
+            return this->param_192_value;
             }
         case 95:
             {
-            return this->param_194_value;
+            return this->param_193_value;
             }
         case 96:
             {
-            return this->param_195_value;
+            return this->param_194_value;
             }
         case 97:
             {
-            return this->param_196_value;
+            return this->param_195_value;
             }
         case 98:
             {
-            return this->param_197_value;
+            return this->param_196_value;
             }
         case 99:
             {
-            return this->param_198_value;
+            return this->param_197_value;
             }
         case 100:
             {
-            return this->param_199_value;
+            return this->param_198_value;
             }
         case 101:
             {
-            return this->param_200_value;
+            return this->param_199_value;
             }
         case 102:
             {
-            return this->param_201_value;
+            return this->param_200_value;
             }
         case 103:
             {
-            return this->param_202_value;
+            return this->param_201_value;
             }
         case 104:
             {
-            return this->param_203_value;
+            return this->param_202_value;
             }
         case 105:
             {
-            return this->param_204_value;
+            return this->param_203_value;
             }
         case 106:
             {
-            return this->param_205_value;
+            return this->param_204_value;
             }
         case 107:
             {
-            return this->param_206_value;
+            return this->param_205_value;
             }
         case 108:
             {
-            return this->param_207_value;
+            return this->param_206_value;
             }
         case 109:
             {
-            return this->param_208_value;
+            return this->param_207_value;
             }
         case 110:
             {
-            return this->param_209_value;
+            return this->param_208_value;
             }
         case 111:
             {
-            return this->param_210_value;
+            return this->param_209_value;
             }
         case 112:
             {
-            return this->param_211_value;
+            return this->param_210_value;
             }
         case 113:
             {
-            return this->param_212_value;
+            return this->param_211_value;
             }
         case 114:
             {
-            return this->param_213_value;
+            return this->param_212_value;
             }
         case 115:
             {
-            return this->param_214_value;
+            return this->param_213_value;
             }
         case 116:
             {
-            return this->param_215_value;
+            return this->param_214_value;
             }
         case 117:
             {
-            return this->param_216_value;
+            return this->param_215_value;
             }
         case 118:
             {
-            return this->param_217_value;
+            return this->param_216_value;
             }
         case 119:
             {
-            return this->param_218_value;
+            return this->param_217_value;
             }
         case 120:
             {
-            return this->param_219_value;
+            return this->param_218_value;
             }
         case 121:
             {
-            return this->param_220_value;
+            return this->param_219_value;
             }
         case 122:
             {
-            return this->param_221_value;
+            return this->param_220_value;
             }
         case 123:
             {
-            return this->param_222_value;
+            return this->param_221_value;
             }
         case 124:
             {
-            return this->param_223_value;
+            return this->param_222_value;
             }
         case 125:
             {
-            return this->param_224_value;
+            return this->param_223_value;
             }
         case 126:
             {
-            return this->param_225_value;
+            return this->param_224_value;
             }
         case 127:
             {
-            return this->param_226_value;
+            return this->param_225_value;
             }
         case 128:
             {
-            return this->param_227_value;
+            return this->param_226_value;
             }
         case 129:
             {
-            return this->param_228_value;
+            return this->param_227_value;
             }
         case 130:
             {
-            return this->param_229_value;
+            return this->param_228_value;
             }
         case 131:
             {
-            return this->param_230_value;
+            return this->param_229_value;
             }
         case 132:
             {
-            return this->param_231_value;
+            return this->param_230_value;
             }
         case 133:
             {
-            return this->param_232_value;
+            return this->param_231_value;
             }
         case 134:
             {
-            return this->param_233_value;
+            return this->param_232_value;
             }
         case 135:
             {
-            return this->param_234_value;
+            return this->param_233_value;
             }
         case 136:
             {
-            return this->param_235_value;
+            return this->param_234_value;
             }
         case 137:
             {
-            return this->param_236_value;
+            return this->param_235_value;
             }
         case 138:
             {
-            return this->param_237_value;
+            return this->param_236_value;
             }
         case 139:
             {
-            return this->param_238_value;
+            return this->param_237_value;
             }
         case 140:
             {
-            return this->param_239_value;
+            return this->param_238_value;
             }
         case 141:
             {
-            return this->param_240_value;
+            return this->param_239_value;
             }
         case 142:
             {
-            return this->param_241_value;
+            return this->param_240_value;
             }
         case 143:
             {
-            return this->param_242_value;
+            return this->param_241_value;
             }
         case 144:
             {
-            return this->param_243_value;
+            return this->param_242_value;
             }
         case 145:
             {
-            return this->param_244_value;
+            return this->param_243_value;
             }
         case 146:
             {
-            return this->param_245_value;
+            return this->param_244_value;
             }
         case 147:
             {
-            return this->param_246_value;
+            return this->param_245_value;
             }
         case 148:
             {
-            return this->param_247_value;
+            return this->param_246_value;
             }
         case 149:
             {
-            return this->param_248_value;
+            return this->param_247_value;
             }
         case 150:
             {
-            return this->param_249_value;
+            return this->param_248_value;
             }
         case 151:
             {
-            return this->param_250_value;
+            return this->param_249_value;
             }
         case 152:
             {
-            return this->param_251_value;
+            return this->param_250_value;
             }
         case 153:
             {
-            return this->param_252_value;
+            return this->param_251_value;
             }
         case 154:
             {
-            return this->param_253_value;
+            return this->param_252_value;
             }
         case 155:
             {
-            return this->param_254_value;
+            return this->param_253_value;
             }
         case 156:
             {
-            return this->param_255_value;
+            return this->param_254_value;
             }
         case 157:
             {
-            return this->param_256_value;
+            return this->param_255_value;
             }
         case 158:
             {
-            return this->param_257_value;
+            return this->param_256_value;
             }
         case 159:
             {
-            return this->param_258_value;
+            return this->param_257_value;
             }
         case 160:
             {
-            return this->param_259_value;
+            return this->param_258_value;
             }
         case 161:
             {
-            return this->param_260_value;
+            return this->param_259_value;
             }
         case 162:
             {
-            return this->param_261_value;
+            return this->param_260_value;
             }
         case 163:
             {
-            return this->param_262_value;
+            return this->param_261_value;
             }
         case 164:
             {
-            return this->param_263_value;
+            return this->param_262_value;
             }
         case 165:
             {
-            return this->param_264_value;
+            return this->param_263_value;
             }
         case 166:
             {
-            return this->param_265_value;
+            return this->param_264_value;
             }
         case 167:
             {
-            return this->param_266_value;
+            return this->param_265_value;
             }
         case 168:
             {
-            return this->param_267_value;
+            return this->param_266_value;
             }
         case 169:
             {
-            return this->param_268_value;
+            return this->param_267_value;
             }
         case 170:
             {
-            return this->param_269_value;
+            return this->param_268_value;
             }
         case 171:
             {
-            return this->param_270_value;
+            return this->param_269_value;
             }
         case 172:
             {
-            return this->param_271_value;
+            return this->param_270_value;
             }
         case 173:
             {
-            return this->param_272_value;
+            return this->param_271_value;
             }
         case 174:
             {
-            return this->param_273_value;
+            return this->param_272_value;
             }
         case 175:
             {
-            return this->param_274_value;
+            return this->param_273_value;
             }
         case 176:
             {
-            return this->param_275_value;
+            return this->param_274_value;
             }
         case 177:
             {
-            return this->param_276_value;
+            return this->param_275_value;
             }
         case 178:
             {
-            return this->param_277_value;
+            return this->param_276_value;
             }
         case 179:
             {
-            return this->param_278_value;
+            return this->param_277_value;
             }
         case 180:
             {
-            return this->param_279_value;
+            return this->param_278_value;
             }
         case 181:
             {
-            return this->param_280_value;
+            return this->param_279_value;
             }
         case 182:
             {
-            return this->param_281_value;
+            return this->param_280_value;
             }
         case 183:
             {
-            return this->param_282_value;
+            return this->param_281_value;
             }
         case 184:
             {
-            return this->param_283_value;
+            return this->param_282_value;
             }
         case 185:
             {
-            return this->param_284_value;
+            return this->param_283_value;
             }
         case 186:
             {
-            return this->param_285_value;
+            return this->param_284_value;
             }
         case 187:
             {
-            return this->param_286_value;
+            return this->param_285_value;
             }
         case 188:
             {
-            return this->param_287_value;
+            return this->param_286_value;
             }
         case 189:
             {
-            return this->param_288_value;
+            return this->param_287_value;
             }
         case 190:
             {
-            return this->param_289_value;
+            return this->param_288_value;
             }
         case 191:
             {
-            return this->param_290_value;
+            return this->param_289_value;
             }
         default:
             {
@@ -60611,771 +60816,771 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            return this->param_99_value_constrain(value);
+            return this->param_98_value_constrain(value);
             }
         case 1:
             {
-            return this->param_100_value_constrain(value);
+            return this->param_99_value_constrain(value);
             }
         case 2:
             {
-            return this->param_101_value_constrain(value);
+            return this->param_100_value_constrain(value);
             }
         case 3:
             {
-            return this->param_102_value_constrain(value);
+            return this->param_101_value_constrain(value);
             }
         case 4:
             {
-            return this->param_103_value_constrain(value);
+            return this->param_102_value_constrain(value);
             }
         case 5:
             {
-            return this->param_104_value_constrain(value);
+            return this->param_103_value_constrain(value);
             }
         case 6:
             {
-            return this->param_105_value_constrain(value);
+            return this->param_104_value_constrain(value);
             }
         case 7:
             {
-            return this->param_106_value_constrain(value);
+            return this->param_105_value_constrain(value);
             }
         case 8:
             {
-            return this->param_107_value_constrain(value);
+            return this->param_106_value_constrain(value);
             }
         case 9:
             {
-            return this->param_108_value_constrain(value);
+            return this->param_107_value_constrain(value);
             }
         case 10:
             {
-            return this->param_109_value_constrain(value);
+            return this->param_108_value_constrain(value);
             }
         case 11:
             {
-            return this->param_110_value_constrain(value);
+            return this->param_109_value_constrain(value);
             }
         case 12:
             {
-            return this->param_111_value_constrain(value);
+            return this->param_110_value_constrain(value);
             }
         case 13:
             {
-            return this->param_112_value_constrain(value);
+            return this->param_111_value_constrain(value);
             }
         case 14:
             {
-            return this->param_113_value_constrain(value);
+            return this->param_112_value_constrain(value);
             }
         case 15:
             {
-            return this->param_114_value_constrain(value);
+            return this->param_113_value_constrain(value);
             }
         case 16:
             {
-            return this->param_115_value_constrain(value);
+            return this->param_114_value_constrain(value);
             }
         case 17:
             {
-            return this->param_116_value_constrain(value);
+            return this->param_115_value_constrain(value);
             }
         case 18:
             {
-            return this->param_117_value_constrain(value);
+            return this->param_116_value_constrain(value);
             }
         case 19:
             {
-            return this->param_118_value_constrain(value);
+            return this->param_117_value_constrain(value);
             }
         case 20:
             {
-            return this->param_119_value_constrain(value);
+            return this->param_118_value_constrain(value);
             }
         case 21:
             {
-            return this->param_120_value_constrain(value);
+            return this->param_119_value_constrain(value);
             }
         case 22:
             {
-            return this->param_121_value_constrain(value);
+            return this->param_120_value_constrain(value);
             }
         case 23:
             {
-            return this->param_122_value_constrain(value);
+            return this->param_121_value_constrain(value);
             }
         case 24:
             {
-            return this->param_123_value_constrain(value);
+            return this->param_122_value_constrain(value);
             }
         case 25:
             {
-            return this->param_124_value_constrain(value);
+            return this->param_123_value_constrain(value);
             }
         case 26:
             {
-            return this->param_125_value_constrain(value);
+            return this->param_124_value_constrain(value);
             }
         case 27:
             {
-            return this->param_126_value_constrain(value);
+            return this->param_125_value_constrain(value);
             }
         case 28:
             {
-            return this->param_127_value_constrain(value);
+            return this->param_126_value_constrain(value);
             }
         case 29:
             {
-            return this->param_128_value_constrain(value);
+            return this->param_127_value_constrain(value);
             }
         case 30:
             {
-            return this->param_129_value_constrain(value);
+            return this->param_128_value_constrain(value);
             }
         case 31:
             {
-            return this->param_130_value_constrain(value);
+            return this->param_129_value_constrain(value);
             }
         case 32:
             {
-            return this->param_131_value_constrain(value);
+            return this->param_130_value_constrain(value);
             }
         case 33:
             {
-            return this->param_132_value_constrain(value);
+            return this->param_131_value_constrain(value);
             }
         case 34:
             {
-            return this->param_133_value_constrain(value);
+            return this->param_132_value_constrain(value);
             }
         case 35:
             {
-            return this->param_134_value_constrain(value);
+            return this->param_133_value_constrain(value);
             }
         case 36:
             {
-            return this->param_135_value_constrain(value);
+            return this->param_134_value_constrain(value);
             }
         case 37:
             {
-            return this->param_136_value_constrain(value);
+            return this->param_135_value_constrain(value);
             }
         case 38:
             {
-            return this->param_137_value_constrain(value);
+            return this->param_136_value_constrain(value);
             }
         case 39:
             {
-            return this->param_138_value_constrain(value);
+            return this->param_137_value_constrain(value);
             }
         case 40:
             {
-            return this->param_139_value_constrain(value);
+            return this->param_138_value_constrain(value);
             }
         case 41:
             {
-            return this->param_140_value_constrain(value);
+            return this->param_139_value_constrain(value);
             }
         case 42:
             {
-            return this->param_141_value_constrain(value);
+            return this->param_140_value_constrain(value);
             }
         case 43:
             {
-            return this->param_142_value_constrain(value);
+            return this->param_141_value_constrain(value);
             }
         case 44:
             {
-            return this->param_143_value_constrain(value);
+            return this->param_142_value_constrain(value);
             }
         case 45:
             {
-            return this->param_144_value_constrain(value);
+            return this->param_143_value_constrain(value);
             }
         case 46:
             {
-            return this->param_145_value_constrain(value);
+            return this->param_144_value_constrain(value);
             }
         case 47:
             {
-            return this->param_146_value_constrain(value);
+            return this->param_145_value_constrain(value);
             }
         case 48:
             {
-            return this->param_147_value_constrain(value);
+            return this->param_146_value_constrain(value);
             }
         case 49:
             {
-            return this->param_148_value_constrain(value);
+            return this->param_147_value_constrain(value);
             }
         case 50:
             {
-            return this->param_149_value_constrain(value);
+            return this->param_148_value_constrain(value);
             }
         case 51:
             {
-            return this->param_150_value_constrain(value);
+            return this->param_149_value_constrain(value);
             }
         case 52:
             {
-            return this->param_151_value_constrain(value);
+            return this->param_150_value_constrain(value);
             }
         case 53:
             {
-            return this->param_152_value_constrain(value);
+            return this->param_151_value_constrain(value);
             }
         case 54:
             {
-            return this->param_153_value_constrain(value);
+            return this->param_152_value_constrain(value);
             }
         case 55:
             {
-            return this->param_154_value_constrain(value);
+            return this->param_153_value_constrain(value);
             }
         case 56:
             {
-            return this->param_155_value_constrain(value);
+            return this->param_154_value_constrain(value);
             }
         case 57:
             {
-            return this->param_156_value_constrain(value);
+            return this->param_155_value_constrain(value);
             }
         case 58:
             {
-            return this->param_157_value_constrain(value);
+            return this->param_156_value_constrain(value);
             }
         case 59:
             {
-            return this->param_158_value_constrain(value);
+            return this->param_157_value_constrain(value);
             }
         case 60:
             {
-            return this->param_159_value_constrain(value);
+            return this->param_158_value_constrain(value);
             }
         case 61:
             {
-            return this->param_160_value_constrain(value);
+            return this->param_159_value_constrain(value);
             }
         case 62:
             {
-            return this->param_161_value_constrain(value);
+            return this->param_160_value_constrain(value);
             }
         case 63:
             {
-            return this->param_162_value_constrain(value);
+            return this->param_161_value_constrain(value);
             }
         case 64:
             {
-            return this->param_163_value_constrain(value);
+            return this->param_162_value_constrain(value);
             }
         case 65:
             {
-            return this->param_164_value_constrain(value);
+            return this->param_163_value_constrain(value);
             }
         case 66:
             {
-            return this->param_165_value_constrain(value);
+            return this->param_164_value_constrain(value);
             }
         case 67:
             {
-            return this->param_166_value_constrain(value);
+            return this->param_165_value_constrain(value);
             }
         case 68:
             {
-            return this->param_167_value_constrain(value);
+            return this->param_166_value_constrain(value);
             }
         case 69:
             {
-            return this->param_168_value_constrain(value);
+            return this->param_167_value_constrain(value);
             }
         case 70:
             {
-            return this->param_169_value_constrain(value);
+            return this->param_168_value_constrain(value);
             }
         case 71:
             {
-            return this->param_170_value_constrain(value);
+            return this->param_169_value_constrain(value);
             }
         case 72:
             {
-            return this->param_171_value_constrain(value);
+            return this->param_170_value_constrain(value);
             }
         case 73:
             {
-            return this->param_172_value_constrain(value);
+            return this->param_171_value_constrain(value);
             }
         case 74:
             {
-            return this->param_173_value_constrain(value);
+            return this->param_172_value_constrain(value);
             }
         case 75:
             {
-            return this->param_174_value_constrain(value);
+            return this->param_173_value_constrain(value);
             }
         case 76:
             {
-            return this->param_175_value_constrain(value);
+            return this->param_174_value_constrain(value);
             }
         case 77:
             {
-            return this->param_176_value_constrain(value);
+            return this->param_175_value_constrain(value);
             }
         case 78:
             {
-            return this->param_177_value_constrain(value);
+            return this->param_176_value_constrain(value);
             }
         case 79:
             {
-            return this->param_178_value_constrain(value);
+            return this->param_177_value_constrain(value);
             }
         case 80:
             {
-            return this->param_179_value_constrain(value);
+            return this->param_178_value_constrain(value);
             }
         case 81:
             {
-            return this->param_180_value_constrain(value);
+            return this->param_179_value_constrain(value);
             }
         case 82:
             {
-            return this->param_181_value_constrain(value);
+            return this->param_180_value_constrain(value);
             }
         case 83:
             {
-            return this->param_182_value_constrain(value);
+            return this->param_181_value_constrain(value);
             }
         case 84:
             {
-            return this->param_183_value_constrain(value);
+            return this->param_182_value_constrain(value);
             }
         case 85:
             {
-            return this->param_184_value_constrain(value);
+            return this->param_183_value_constrain(value);
             }
         case 86:
             {
-            return this->param_185_value_constrain(value);
+            return this->param_184_value_constrain(value);
             }
         case 87:
             {
-            return this->param_186_value_constrain(value);
+            return this->param_185_value_constrain(value);
             }
         case 88:
             {
-            return this->param_187_value_constrain(value);
+            return this->param_186_value_constrain(value);
             }
         case 89:
             {
-            return this->param_188_value_constrain(value);
+            return this->param_187_value_constrain(value);
             }
         case 90:
             {
-            return this->param_189_value_constrain(value);
+            return this->param_188_value_constrain(value);
             }
         case 91:
             {
-            return this->param_190_value_constrain(value);
+            return this->param_189_value_constrain(value);
             }
         case 92:
             {
-            return this->param_191_value_constrain(value);
+            return this->param_190_value_constrain(value);
             }
         case 93:
             {
-            return this->param_192_value_constrain(value);
+            return this->param_191_value_constrain(value);
             }
         case 94:
             {
-            return this->param_193_value_constrain(value);
+            return this->param_192_value_constrain(value);
             }
         case 95:
             {
-            return this->param_194_value_constrain(value);
+            return this->param_193_value_constrain(value);
             }
         case 96:
             {
-            return this->param_195_value_constrain(value);
+            return this->param_194_value_constrain(value);
             }
         case 97:
             {
-            return this->param_196_value_constrain(value);
+            return this->param_195_value_constrain(value);
             }
         case 98:
             {
-            return this->param_197_value_constrain(value);
+            return this->param_196_value_constrain(value);
             }
         case 99:
             {
-            return this->param_198_value_constrain(value);
+            return this->param_197_value_constrain(value);
             }
         case 100:
             {
-            return this->param_199_value_constrain(value);
+            return this->param_198_value_constrain(value);
             }
         case 101:
             {
-            return this->param_200_value_constrain(value);
+            return this->param_199_value_constrain(value);
             }
         case 102:
             {
-            return this->param_201_value_constrain(value);
+            return this->param_200_value_constrain(value);
             }
         case 103:
             {
-            return this->param_202_value_constrain(value);
+            return this->param_201_value_constrain(value);
             }
         case 104:
             {
-            return this->param_203_value_constrain(value);
+            return this->param_202_value_constrain(value);
             }
         case 105:
             {
-            return this->param_204_value_constrain(value);
+            return this->param_203_value_constrain(value);
             }
         case 106:
             {
-            return this->param_205_value_constrain(value);
+            return this->param_204_value_constrain(value);
             }
         case 107:
             {
-            return this->param_206_value_constrain(value);
+            return this->param_205_value_constrain(value);
             }
         case 108:
             {
-            return this->param_207_value_constrain(value);
+            return this->param_206_value_constrain(value);
             }
         case 109:
             {
-            return this->param_208_value_constrain(value);
+            return this->param_207_value_constrain(value);
             }
         case 110:
             {
-            return this->param_209_value_constrain(value);
+            return this->param_208_value_constrain(value);
             }
         case 111:
             {
-            return this->param_210_value_constrain(value);
+            return this->param_209_value_constrain(value);
             }
         case 112:
             {
-            return this->param_211_value_constrain(value);
+            return this->param_210_value_constrain(value);
             }
         case 113:
             {
-            return this->param_212_value_constrain(value);
+            return this->param_211_value_constrain(value);
             }
         case 114:
             {
-            return this->param_213_value_constrain(value);
+            return this->param_212_value_constrain(value);
             }
         case 115:
             {
-            return this->param_214_value_constrain(value);
+            return this->param_213_value_constrain(value);
             }
         case 116:
             {
-            return this->param_215_value_constrain(value);
+            return this->param_214_value_constrain(value);
             }
         case 117:
             {
-            return this->param_216_value_constrain(value);
+            return this->param_215_value_constrain(value);
             }
         case 118:
             {
-            return this->param_217_value_constrain(value);
+            return this->param_216_value_constrain(value);
             }
         case 119:
             {
-            return this->param_218_value_constrain(value);
+            return this->param_217_value_constrain(value);
             }
         case 120:
             {
-            return this->param_219_value_constrain(value);
+            return this->param_218_value_constrain(value);
             }
         case 121:
             {
-            return this->param_220_value_constrain(value);
+            return this->param_219_value_constrain(value);
             }
         case 122:
             {
-            return this->param_221_value_constrain(value);
+            return this->param_220_value_constrain(value);
             }
         case 123:
             {
-            return this->param_222_value_constrain(value);
+            return this->param_221_value_constrain(value);
             }
         case 124:
             {
-            return this->param_223_value_constrain(value);
+            return this->param_222_value_constrain(value);
             }
         case 125:
             {
-            return this->param_224_value_constrain(value);
+            return this->param_223_value_constrain(value);
             }
         case 126:
             {
-            return this->param_225_value_constrain(value);
+            return this->param_224_value_constrain(value);
             }
         case 127:
             {
-            return this->param_226_value_constrain(value);
+            return this->param_225_value_constrain(value);
             }
         case 128:
             {
-            return this->param_227_value_constrain(value);
+            return this->param_226_value_constrain(value);
             }
         case 129:
             {
-            return this->param_228_value_constrain(value);
+            return this->param_227_value_constrain(value);
             }
         case 130:
             {
-            return this->param_229_value_constrain(value);
+            return this->param_228_value_constrain(value);
             }
         case 131:
             {
-            return this->param_230_value_constrain(value);
+            return this->param_229_value_constrain(value);
             }
         case 132:
             {
-            return this->param_231_value_constrain(value);
+            return this->param_230_value_constrain(value);
             }
         case 133:
             {
-            return this->param_232_value_constrain(value);
+            return this->param_231_value_constrain(value);
             }
         case 134:
             {
-            return this->param_233_value_constrain(value);
+            return this->param_232_value_constrain(value);
             }
         case 135:
             {
-            return this->param_234_value_constrain(value);
+            return this->param_233_value_constrain(value);
             }
         case 136:
             {
-            return this->param_235_value_constrain(value);
+            return this->param_234_value_constrain(value);
             }
         case 137:
             {
-            return this->param_236_value_constrain(value);
+            return this->param_235_value_constrain(value);
             }
         case 138:
             {
-            return this->param_237_value_constrain(value);
+            return this->param_236_value_constrain(value);
             }
         case 139:
             {
-            return this->param_238_value_constrain(value);
+            return this->param_237_value_constrain(value);
             }
         case 140:
             {
-            return this->param_239_value_constrain(value);
+            return this->param_238_value_constrain(value);
             }
         case 141:
             {
-            return this->param_240_value_constrain(value);
+            return this->param_239_value_constrain(value);
             }
         case 142:
             {
-            return this->param_241_value_constrain(value);
+            return this->param_240_value_constrain(value);
             }
         case 143:
             {
-            return this->param_242_value_constrain(value);
+            return this->param_241_value_constrain(value);
             }
         case 144:
             {
-            return this->param_243_value_constrain(value);
+            return this->param_242_value_constrain(value);
             }
         case 145:
             {
-            return this->param_244_value_constrain(value);
+            return this->param_243_value_constrain(value);
             }
         case 146:
             {
-            return this->param_245_value_constrain(value);
+            return this->param_244_value_constrain(value);
             }
         case 147:
             {
-            return this->param_246_value_constrain(value);
+            return this->param_245_value_constrain(value);
             }
         case 148:
             {
-            return this->param_247_value_constrain(value);
+            return this->param_246_value_constrain(value);
             }
         case 149:
             {
-            return this->param_248_value_constrain(value);
+            return this->param_247_value_constrain(value);
             }
         case 150:
             {
-            return this->param_249_value_constrain(value);
+            return this->param_248_value_constrain(value);
             }
         case 151:
             {
-            return this->param_250_value_constrain(value);
+            return this->param_249_value_constrain(value);
             }
         case 152:
             {
-            return this->param_251_value_constrain(value);
+            return this->param_250_value_constrain(value);
             }
         case 153:
             {
-            return this->param_252_value_constrain(value);
+            return this->param_251_value_constrain(value);
             }
         case 154:
             {
-            return this->param_253_value_constrain(value);
+            return this->param_252_value_constrain(value);
             }
         case 155:
             {
-            return this->param_254_value_constrain(value);
+            return this->param_253_value_constrain(value);
             }
         case 156:
             {
-            return this->param_255_value_constrain(value);
+            return this->param_254_value_constrain(value);
             }
         case 157:
             {
-            return this->param_256_value_constrain(value);
+            return this->param_255_value_constrain(value);
             }
         case 158:
             {
-            return this->param_257_value_constrain(value);
+            return this->param_256_value_constrain(value);
             }
         case 159:
             {
-            return this->param_258_value_constrain(value);
+            return this->param_257_value_constrain(value);
             }
         case 160:
             {
-            return this->param_259_value_constrain(value);
+            return this->param_258_value_constrain(value);
             }
         case 161:
             {
-            return this->param_260_value_constrain(value);
+            return this->param_259_value_constrain(value);
             }
         case 162:
             {
-            return this->param_261_value_constrain(value);
+            return this->param_260_value_constrain(value);
             }
         case 163:
             {
-            return this->param_262_value_constrain(value);
+            return this->param_261_value_constrain(value);
             }
         case 164:
             {
-            return this->param_263_value_constrain(value);
+            return this->param_262_value_constrain(value);
             }
         case 165:
             {
-            return this->param_264_value_constrain(value);
+            return this->param_263_value_constrain(value);
             }
         case 166:
             {
-            return this->param_265_value_constrain(value);
+            return this->param_264_value_constrain(value);
             }
         case 167:
             {
-            return this->param_266_value_constrain(value);
+            return this->param_265_value_constrain(value);
             }
         case 168:
             {
-            return this->param_267_value_constrain(value);
+            return this->param_266_value_constrain(value);
             }
         case 169:
             {
-            return this->param_268_value_constrain(value);
+            return this->param_267_value_constrain(value);
             }
         case 170:
             {
-            return this->param_269_value_constrain(value);
+            return this->param_268_value_constrain(value);
             }
         case 171:
             {
-            return this->param_270_value_constrain(value);
+            return this->param_269_value_constrain(value);
             }
         case 172:
             {
-            return this->param_271_value_constrain(value);
+            return this->param_270_value_constrain(value);
             }
         case 173:
             {
-            return this->param_272_value_constrain(value);
+            return this->param_271_value_constrain(value);
             }
         case 174:
             {
-            return this->param_273_value_constrain(value);
+            return this->param_272_value_constrain(value);
             }
         case 175:
             {
-            return this->param_274_value_constrain(value);
+            return this->param_273_value_constrain(value);
             }
         case 176:
             {
-            return this->param_275_value_constrain(value);
+            return this->param_274_value_constrain(value);
             }
         case 177:
             {
-            return this->param_276_value_constrain(value);
+            return this->param_275_value_constrain(value);
             }
         case 178:
             {
-            return this->param_277_value_constrain(value);
+            return this->param_276_value_constrain(value);
             }
         case 179:
             {
-            return this->param_278_value_constrain(value);
+            return this->param_277_value_constrain(value);
             }
         case 180:
             {
-            return this->param_279_value_constrain(value);
+            return this->param_278_value_constrain(value);
             }
         case 181:
             {
-            return this->param_280_value_constrain(value);
+            return this->param_279_value_constrain(value);
             }
         case 182:
             {
-            return this->param_281_value_constrain(value);
+            return this->param_280_value_constrain(value);
             }
         case 183:
             {
-            return this->param_282_value_constrain(value);
+            return this->param_281_value_constrain(value);
             }
         case 184:
             {
-            return this->param_283_value_constrain(value);
+            return this->param_282_value_constrain(value);
             }
         case 185:
             {
-            return this->param_284_value_constrain(value);
+            return this->param_283_value_constrain(value);
             }
         case 186:
             {
-            return this->param_285_value_constrain(value);
+            return this->param_284_value_constrain(value);
             }
         case 187:
             {
-            return this->param_286_value_constrain(value);
+            return this->param_285_value_constrain(value);
             }
         case 188:
             {
-            return this->param_287_value_constrain(value);
+            return this->param_286_value_constrain(value);
             }
         case 189:
             {
-            return this->param_288_value_constrain(value);
+            return this->param_287_value_constrain(value);
             }
         case 190:
             {
-            return this->param_289_value_constrain(value);
+            return this->param_288_value_constrain(value);
             }
         case 191:
             {
-            return this->param_290_value_constrain(value);
+            return this->param_289_value_constrain(value);
             }
         default:
             {
@@ -61440,2497 +61645,2497 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
     
     protected:
     
+    void param_98_value_set(number v) {
+        v = this->param_98_value_constrain(v);
+        this->param_98_value = v;
+        this->sendParameter(0, false);
+    
+        if (this->param_98_value != this->param_98_lastValue) {
+            this->getEngine()->presetTouched();
+            this->param_98_lastValue = this->param_98_value;
+        }
+    
+        this->pak_02_in46_set(v);
+    }
+    
     void param_99_value_set(number v) {
         v = this->param_99_value_constrain(v);
         this->param_99_value = v;
-        this->sendParameter(0, false);
+        this->sendParameter(1, false);
     
         if (this->param_99_value != this->param_99_lastValue) {
             this->getEngine()->presetTouched();
             this->param_99_lastValue = this->param_99_value;
         }
     
-        this->pak_02_in46_set(v);
+        this->pak_02_in43_set(v);
     }
     
     void param_100_value_set(number v) {
         v = this->param_100_value_constrain(v);
         this->param_100_value = v;
-        this->sendParameter(1, false);
+        this->sendParameter(2, false);
     
         if (this->param_100_value != this->param_100_lastValue) {
             this->getEngine()->presetTouched();
             this->param_100_lastValue = this->param_100_value;
         }
     
-        this->pak_02_in43_set(v);
+        this->pak_02_in40_set(v);
     }
     
     void param_101_value_set(number v) {
         v = this->param_101_value_constrain(v);
         this->param_101_value = v;
-        this->sendParameter(2, false);
+        this->sendParameter(3, false);
     
         if (this->param_101_value != this->param_101_lastValue) {
             this->getEngine()->presetTouched();
             this->param_101_lastValue = this->param_101_value;
         }
     
-        this->pak_02_in40_set(v);
+        this->pak_02_in37_set(v);
     }
     
     void param_102_value_set(number v) {
         v = this->param_102_value_constrain(v);
         this->param_102_value = v;
-        this->sendParameter(3, false);
+        this->sendParameter(4, false);
     
         if (this->param_102_value != this->param_102_lastValue) {
             this->getEngine()->presetTouched();
             this->param_102_lastValue = this->param_102_value;
         }
     
-        this->pak_02_in37_set(v);
+        this->pak_02_in34_set(v);
     }
     
     void param_103_value_set(number v) {
         v = this->param_103_value_constrain(v);
         this->param_103_value = v;
-        this->sendParameter(4, false);
+        this->sendParameter(5, false);
     
         if (this->param_103_value != this->param_103_lastValue) {
             this->getEngine()->presetTouched();
             this->param_103_lastValue = this->param_103_value;
         }
     
-        this->pak_02_in34_set(v);
+        this->pak_02_in31_set(v);
     }
     
     void param_104_value_set(number v) {
         v = this->param_104_value_constrain(v);
         this->param_104_value = v;
-        this->sendParameter(5, false);
+        this->sendParameter(6, false);
     
         if (this->param_104_value != this->param_104_lastValue) {
             this->getEngine()->presetTouched();
             this->param_104_lastValue = this->param_104_value;
         }
     
-        this->pak_02_in31_set(v);
+        this->pak_02_in28_set(v);
     }
     
     void param_105_value_set(number v) {
         v = this->param_105_value_constrain(v);
         this->param_105_value = v;
-        this->sendParameter(6, false);
+        this->sendParameter(7, false);
     
         if (this->param_105_value != this->param_105_lastValue) {
             this->getEngine()->presetTouched();
             this->param_105_lastValue = this->param_105_value;
         }
     
-        this->pak_02_in28_set(v);
+        this->pak_02_in25_set(v);
     }
     
     void param_106_value_set(number v) {
         v = this->param_106_value_constrain(v);
         this->param_106_value = v;
-        this->sendParameter(7, false);
+        this->sendParameter(8, false);
     
         if (this->param_106_value != this->param_106_lastValue) {
             this->getEngine()->presetTouched();
             this->param_106_lastValue = this->param_106_value;
         }
     
-        this->pak_02_in25_set(v);
+        this->pak_02_in22_set(v);
     }
     
     void param_107_value_set(number v) {
         v = this->param_107_value_constrain(v);
         this->param_107_value = v;
-        this->sendParameter(8, false);
+        this->sendParameter(9, false);
     
         if (this->param_107_value != this->param_107_lastValue) {
             this->getEngine()->presetTouched();
             this->param_107_lastValue = this->param_107_value;
         }
     
-        this->pak_02_in22_set(v);
+        this->pak_02_in19_set(v);
     }
     
     void param_108_value_set(number v) {
         v = this->param_108_value_constrain(v);
         this->param_108_value = v;
-        this->sendParameter(9, false);
+        this->sendParameter(10, false);
     
         if (this->param_108_value != this->param_108_lastValue) {
             this->getEngine()->presetTouched();
             this->param_108_lastValue = this->param_108_value;
         }
     
-        this->pak_02_in19_set(v);
+        this->pak_02_in16_set(v);
     }
     
     void param_109_value_set(number v) {
         v = this->param_109_value_constrain(v);
         this->param_109_value = v;
-        this->sendParameter(10, false);
+        this->sendParameter(11, false);
     
         if (this->param_109_value != this->param_109_lastValue) {
             this->getEngine()->presetTouched();
             this->param_109_lastValue = this->param_109_value;
         }
     
-        this->pak_02_in16_set(v);
+        this->pak_02_in13_set(v);
     }
     
     void param_110_value_set(number v) {
         v = this->param_110_value_constrain(v);
         this->param_110_value = v;
-        this->sendParameter(11, false);
+        this->sendParameter(12, false);
     
         if (this->param_110_value != this->param_110_lastValue) {
             this->getEngine()->presetTouched();
             this->param_110_lastValue = this->param_110_value;
         }
     
-        this->pak_02_in13_set(v);
+        this->pak_02_in10_set(v);
     }
     
     void param_111_value_set(number v) {
         v = this->param_111_value_constrain(v);
         this->param_111_value = v;
-        this->sendParameter(12, false);
+        this->sendParameter(13, false);
     
         if (this->param_111_value != this->param_111_lastValue) {
             this->getEngine()->presetTouched();
             this->param_111_lastValue = this->param_111_value;
         }
     
-        this->pak_02_in10_set(v);
+        this->pak_02_in7_set(v);
     }
     
     void param_112_value_set(number v) {
         v = this->param_112_value_constrain(v);
         this->param_112_value = v;
-        this->sendParameter(13, false);
+        this->sendParameter(14, false);
     
         if (this->param_112_value != this->param_112_lastValue) {
             this->getEngine()->presetTouched();
             this->param_112_lastValue = this->param_112_value;
         }
     
-        this->pak_02_in7_set(v);
+        this->pak_02_in4_set(v);
     }
     
     void param_113_value_set(number v) {
         v = this->param_113_value_constrain(v);
         this->param_113_value = v;
-        this->sendParameter(14, false);
+        this->sendParameter(15, false);
     
         if (this->param_113_value != this->param_113_lastValue) {
             this->getEngine()->presetTouched();
             this->param_113_lastValue = this->param_113_value;
         }
     
-        this->pak_02_in4_set(v);
+        this->pak_02_in1_set(v);
     }
     
     void param_114_value_set(number v) {
         v = this->param_114_value_constrain(v);
         this->param_114_value = v;
-        this->sendParameter(15, false);
+        this->sendParameter(16, false);
     
         if (this->param_114_value != this->param_114_lastValue) {
             this->getEngine()->presetTouched();
             this->param_114_lastValue = this->param_114_value;
         }
     
-        this->pak_02_in1_set(v);
+        this->pak_02_in47_set(v);
     }
     
     void param_115_value_set(number v) {
         v = this->param_115_value_constrain(v);
         this->param_115_value = v;
-        this->sendParameter(16, false);
+        this->sendParameter(17, false);
     
         if (this->param_115_value != this->param_115_lastValue) {
             this->getEngine()->presetTouched();
             this->param_115_lastValue = this->param_115_value;
         }
     
-        this->pak_02_in47_set(v);
+        this->pak_02_in44_set(v);
     }
     
     void param_116_value_set(number v) {
         v = this->param_116_value_constrain(v);
         this->param_116_value = v;
-        this->sendParameter(17, false);
+        this->sendParameter(18, false);
     
         if (this->param_116_value != this->param_116_lastValue) {
             this->getEngine()->presetTouched();
             this->param_116_lastValue = this->param_116_value;
         }
     
-        this->pak_02_in44_set(v);
+        this->pak_02_in41_set(v);
     }
     
     void param_117_value_set(number v) {
         v = this->param_117_value_constrain(v);
         this->param_117_value = v;
-        this->sendParameter(18, false);
+        this->sendParameter(19, false);
     
         if (this->param_117_value != this->param_117_lastValue) {
             this->getEngine()->presetTouched();
             this->param_117_lastValue = this->param_117_value;
         }
     
-        this->pak_02_in41_set(v);
+        this->pak_02_in38_set(v);
     }
     
     void param_118_value_set(number v) {
         v = this->param_118_value_constrain(v);
         this->param_118_value = v;
-        this->sendParameter(19, false);
+        this->sendParameter(20, false);
     
         if (this->param_118_value != this->param_118_lastValue) {
             this->getEngine()->presetTouched();
             this->param_118_lastValue = this->param_118_value;
         }
     
-        this->pak_02_in38_set(v);
+        this->pak_02_in35_set(v);
     }
     
     void param_119_value_set(number v) {
         v = this->param_119_value_constrain(v);
         this->param_119_value = v;
-        this->sendParameter(20, false);
+        this->sendParameter(21, false);
     
         if (this->param_119_value != this->param_119_lastValue) {
             this->getEngine()->presetTouched();
             this->param_119_lastValue = this->param_119_value;
         }
     
-        this->pak_02_in35_set(v);
+        this->pak_02_in32_set(v);
     }
     
     void param_120_value_set(number v) {
         v = this->param_120_value_constrain(v);
         this->param_120_value = v;
-        this->sendParameter(21, false);
+        this->sendParameter(22, false);
     
         if (this->param_120_value != this->param_120_lastValue) {
             this->getEngine()->presetTouched();
             this->param_120_lastValue = this->param_120_value;
         }
     
-        this->pak_02_in32_set(v);
+        this->pak_02_in29_set(v);
     }
     
     void param_121_value_set(number v) {
         v = this->param_121_value_constrain(v);
         this->param_121_value = v;
-        this->sendParameter(22, false);
+        this->sendParameter(23, false);
     
         if (this->param_121_value != this->param_121_lastValue) {
             this->getEngine()->presetTouched();
             this->param_121_lastValue = this->param_121_value;
         }
     
-        this->pak_02_in29_set(v);
+        this->pak_02_in26_set(v);
     }
     
     void param_122_value_set(number v) {
         v = this->param_122_value_constrain(v);
         this->param_122_value = v;
-        this->sendParameter(23, false);
+        this->sendParameter(24, false);
     
         if (this->param_122_value != this->param_122_lastValue) {
             this->getEngine()->presetTouched();
             this->param_122_lastValue = this->param_122_value;
         }
     
-        this->pak_02_in26_set(v);
+        this->pak_02_in23_set(v);
     }
     
     void param_123_value_set(number v) {
         v = this->param_123_value_constrain(v);
         this->param_123_value = v;
-        this->sendParameter(24, false);
+        this->sendParameter(25, false);
     
         if (this->param_123_value != this->param_123_lastValue) {
             this->getEngine()->presetTouched();
             this->param_123_lastValue = this->param_123_value;
         }
     
-        this->pak_02_in23_set(v);
+        this->pak_02_in20_set(v);
     }
     
     void param_124_value_set(number v) {
         v = this->param_124_value_constrain(v);
         this->param_124_value = v;
-        this->sendParameter(25, false);
+        this->sendParameter(26, false);
     
         if (this->param_124_value != this->param_124_lastValue) {
             this->getEngine()->presetTouched();
             this->param_124_lastValue = this->param_124_value;
         }
     
-        this->pak_02_in20_set(v);
+        this->pak_02_in17_set(v);
     }
     
     void param_125_value_set(number v) {
         v = this->param_125_value_constrain(v);
         this->param_125_value = v;
-        this->sendParameter(26, false);
+        this->sendParameter(27, false);
     
         if (this->param_125_value != this->param_125_lastValue) {
             this->getEngine()->presetTouched();
             this->param_125_lastValue = this->param_125_value;
         }
     
-        this->pak_02_in17_set(v);
+        this->pak_02_in14_set(v);
     }
     
     void param_126_value_set(number v) {
         v = this->param_126_value_constrain(v);
         this->param_126_value = v;
-        this->sendParameter(27, false);
+        this->sendParameter(28, false);
     
         if (this->param_126_value != this->param_126_lastValue) {
             this->getEngine()->presetTouched();
             this->param_126_lastValue = this->param_126_value;
         }
     
-        this->pak_02_in14_set(v);
+        this->pak_02_in11_set(v);
     }
     
     void param_127_value_set(number v) {
         v = this->param_127_value_constrain(v);
         this->param_127_value = v;
-        this->sendParameter(28, false);
+        this->sendParameter(29, false);
     
         if (this->param_127_value != this->param_127_lastValue) {
             this->getEngine()->presetTouched();
             this->param_127_lastValue = this->param_127_value;
         }
     
-        this->pak_02_in11_set(v);
+        this->pak_02_in8_set(v);
     }
     
     void param_128_value_set(number v) {
         v = this->param_128_value_constrain(v);
         this->param_128_value = v;
-        this->sendParameter(29, false);
+        this->sendParameter(30, false);
     
         if (this->param_128_value != this->param_128_lastValue) {
             this->getEngine()->presetTouched();
             this->param_128_lastValue = this->param_128_value;
         }
     
-        this->pak_02_in8_set(v);
+        this->pak_02_in5_set(v);
     }
     
     void param_129_value_set(number v) {
         v = this->param_129_value_constrain(v);
         this->param_129_value = v;
-        this->sendParameter(30, false);
+        this->sendParameter(31, false);
     
         if (this->param_129_value != this->param_129_lastValue) {
             this->getEngine()->presetTouched();
             this->param_129_lastValue = this->param_129_value;
         }
     
-        this->pak_02_in5_set(v);
+        this->pak_02_in2_set(v);
     }
     
     void param_130_value_set(number v) {
         v = this->param_130_value_constrain(v);
         this->param_130_value = v;
-        this->sendParameter(31, false);
+        this->sendParameter(32, false);
     
         if (this->param_130_value != this->param_130_lastValue) {
             this->getEngine()->presetTouched();
             this->param_130_lastValue = this->param_130_value;
         }
     
-        this->pak_02_in2_set(v);
+        this->pak_02_in48_set(v);
     }
     
     void param_131_value_set(number v) {
         v = this->param_131_value_constrain(v);
         this->param_131_value = v;
-        this->sendParameter(32, false);
+        this->sendParameter(33, false);
     
         if (this->param_131_value != this->param_131_lastValue) {
             this->getEngine()->presetTouched();
             this->param_131_lastValue = this->param_131_value;
         }
     
-        this->pak_02_in48_set(v);
+        this->pak_02_in45_set(v);
     }
     
     void param_132_value_set(number v) {
         v = this->param_132_value_constrain(v);
         this->param_132_value = v;
-        this->sendParameter(33, false);
+        this->sendParameter(34, false);
     
         if (this->param_132_value != this->param_132_lastValue) {
             this->getEngine()->presetTouched();
             this->param_132_lastValue = this->param_132_value;
         }
     
-        this->pak_02_in45_set(v);
+        this->pak_02_in42_set(v);
     }
     
     void param_133_value_set(number v) {
         v = this->param_133_value_constrain(v);
         this->param_133_value = v;
-        this->sendParameter(34, false);
+        this->sendParameter(35, false);
     
         if (this->param_133_value != this->param_133_lastValue) {
             this->getEngine()->presetTouched();
             this->param_133_lastValue = this->param_133_value;
         }
     
-        this->pak_02_in42_set(v);
+        this->pak_02_in39_set(v);
     }
     
     void param_134_value_set(number v) {
         v = this->param_134_value_constrain(v);
         this->param_134_value = v;
-        this->sendParameter(35, false);
+        this->sendParameter(36, false);
     
         if (this->param_134_value != this->param_134_lastValue) {
             this->getEngine()->presetTouched();
             this->param_134_lastValue = this->param_134_value;
         }
     
-        this->pak_02_in39_set(v);
+        this->pak_02_in36_set(v);
     }
     
     void param_135_value_set(number v) {
         v = this->param_135_value_constrain(v);
         this->param_135_value = v;
-        this->sendParameter(36, false);
+        this->sendParameter(37, false);
     
         if (this->param_135_value != this->param_135_lastValue) {
             this->getEngine()->presetTouched();
             this->param_135_lastValue = this->param_135_value;
         }
     
-        this->pak_02_in36_set(v);
+        this->pak_02_in33_set(v);
     }
     
     void param_136_value_set(number v) {
         v = this->param_136_value_constrain(v);
         this->param_136_value = v;
-        this->sendParameter(37, false);
+        this->sendParameter(38, false);
     
         if (this->param_136_value != this->param_136_lastValue) {
             this->getEngine()->presetTouched();
             this->param_136_lastValue = this->param_136_value;
         }
     
-        this->pak_02_in33_set(v);
+        this->pak_02_in30_set(v);
     }
     
     void param_137_value_set(number v) {
         v = this->param_137_value_constrain(v);
         this->param_137_value = v;
-        this->sendParameter(38, false);
+        this->sendParameter(39, false);
     
         if (this->param_137_value != this->param_137_lastValue) {
             this->getEngine()->presetTouched();
             this->param_137_lastValue = this->param_137_value;
         }
     
-        this->pak_02_in30_set(v);
+        this->pak_02_in27_set(v);
     }
     
     void param_138_value_set(number v) {
         v = this->param_138_value_constrain(v);
         this->param_138_value = v;
-        this->sendParameter(39, false);
+        this->sendParameter(40, false);
     
         if (this->param_138_value != this->param_138_lastValue) {
             this->getEngine()->presetTouched();
             this->param_138_lastValue = this->param_138_value;
         }
     
-        this->pak_02_in27_set(v);
+        this->pak_02_in24_set(v);
     }
     
     void param_139_value_set(number v) {
         v = this->param_139_value_constrain(v);
         this->param_139_value = v;
-        this->sendParameter(40, false);
+        this->sendParameter(41, false);
     
         if (this->param_139_value != this->param_139_lastValue) {
             this->getEngine()->presetTouched();
             this->param_139_lastValue = this->param_139_value;
         }
     
-        this->pak_02_in24_set(v);
+        this->pak_02_in21_set(v);
     }
     
     void param_140_value_set(number v) {
         v = this->param_140_value_constrain(v);
         this->param_140_value = v;
-        this->sendParameter(41, false);
+        this->sendParameter(42, false);
     
         if (this->param_140_value != this->param_140_lastValue) {
             this->getEngine()->presetTouched();
             this->param_140_lastValue = this->param_140_value;
         }
     
-        this->pak_02_in21_set(v);
+        this->pak_02_in18_set(v);
     }
     
     void param_141_value_set(number v) {
         v = this->param_141_value_constrain(v);
         this->param_141_value = v;
-        this->sendParameter(42, false);
+        this->sendParameter(43, false);
     
         if (this->param_141_value != this->param_141_lastValue) {
             this->getEngine()->presetTouched();
             this->param_141_lastValue = this->param_141_value;
         }
     
-        this->pak_02_in18_set(v);
+        this->pak_02_in15_set(v);
     }
     
     void param_142_value_set(number v) {
         v = this->param_142_value_constrain(v);
         this->param_142_value = v;
-        this->sendParameter(43, false);
+        this->sendParameter(44, false);
     
         if (this->param_142_value != this->param_142_lastValue) {
             this->getEngine()->presetTouched();
             this->param_142_lastValue = this->param_142_value;
         }
     
-        this->pak_02_in15_set(v);
+        this->pak_02_in12_set(v);
     }
     
     void param_143_value_set(number v) {
         v = this->param_143_value_constrain(v);
         this->param_143_value = v;
-        this->sendParameter(44, false);
+        this->sendParameter(45, false);
     
         if (this->param_143_value != this->param_143_lastValue) {
             this->getEngine()->presetTouched();
             this->param_143_lastValue = this->param_143_value;
         }
     
-        this->pak_02_in12_set(v);
+        this->pak_02_in9_set(v);
     }
     
     void param_144_value_set(number v) {
         v = this->param_144_value_constrain(v);
         this->param_144_value = v;
-        this->sendParameter(45, false);
+        this->sendParameter(46, false);
     
         if (this->param_144_value != this->param_144_lastValue) {
             this->getEngine()->presetTouched();
             this->param_144_lastValue = this->param_144_value;
         }
     
-        this->pak_02_in9_set(v);
+        this->pak_02_in6_set(v);
     }
     
     void param_145_value_set(number v) {
         v = this->param_145_value_constrain(v);
         this->param_145_value = v;
-        this->sendParameter(46, false);
+        this->sendParameter(47, false);
     
         if (this->param_145_value != this->param_145_lastValue) {
             this->getEngine()->presetTouched();
             this->param_145_lastValue = this->param_145_value;
         }
     
-        this->pak_02_in6_set(v);
+        this->pak_02_in3_set(v);
     }
     
     void param_146_value_set(number v) {
         v = this->param_146_value_constrain(v);
         this->param_146_value = v;
-        this->sendParameter(47, false);
+        this->sendParameter(48, false);
     
         if (this->param_146_value != this->param_146_lastValue) {
             this->getEngine()->presetTouched();
             this->param_146_lastValue = this->param_146_value;
         }
     
-        this->pak_02_in3_set(v);
+        this->pak_02_in94_set(v);
     }
     
     void param_147_value_set(number v) {
         v = this->param_147_value_constrain(v);
         this->param_147_value = v;
-        this->sendParameter(48, false);
+        this->sendParameter(49, false);
     
         if (this->param_147_value != this->param_147_lastValue) {
             this->getEngine()->presetTouched();
             this->param_147_lastValue = this->param_147_value;
         }
     
-        this->pak_02_in94_set(v);
+        this->pak_02_in91_set(v);
     }
     
     void param_148_value_set(number v) {
         v = this->param_148_value_constrain(v);
         this->param_148_value = v;
-        this->sendParameter(49, false);
+        this->sendParameter(50, false);
     
         if (this->param_148_value != this->param_148_lastValue) {
             this->getEngine()->presetTouched();
             this->param_148_lastValue = this->param_148_value;
         }
     
-        this->pak_02_in91_set(v);
+        this->pak_02_in88_set(v);
     }
     
     void param_149_value_set(number v) {
         v = this->param_149_value_constrain(v);
         this->param_149_value = v;
-        this->sendParameter(50, false);
+        this->sendParameter(51, false);
     
         if (this->param_149_value != this->param_149_lastValue) {
             this->getEngine()->presetTouched();
             this->param_149_lastValue = this->param_149_value;
         }
     
-        this->pak_02_in88_set(v);
+        this->pak_02_in85_set(v);
     }
     
     void param_150_value_set(number v) {
         v = this->param_150_value_constrain(v);
         this->param_150_value = v;
-        this->sendParameter(51, false);
+        this->sendParameter(52, false);
     
         if (this->param_150_value != this->param_150_lastValue) {
             this->getEngine()->presetTouched();
             this->param_150_lastValue = this->param_150_value;
         }
     
-        this->pak_02_in85_set(v);
+        this->pak_02_in82_set(v);
     }
     
     void param_151_value_set(number v) {
         v = this->param_151_value_constrain(v);
         this->param_151_value = v;
-        this->sendParameter(52, false);
+        this->sendParameter(53, false);
     
         if (this->param_151_value != this->param_151_lastValue) {
             this->getEngine()->presetTouched();
             this->param_151_lastValue = this->param_151_value;
         }
     
-        this->pak_02_in82_set(v);
+        this->pak_02_in79_set(v);
     }
     
     void param_152_value_set(number v) {
         v = this->param_152_value_constrain(v);
         this->param_152_value = v;
-        this->sendParameter(53, false);
+        this->sendParameter(54, false);
     
         if (this->param_152_value != this->param_152_lastValue) {
             this->getEngine()->presetTouched();
             this->param_152_lastValue = this->param_152_value;
         }
     
-        this->pak_02_in79_set(v);
+        this->pak_02_in76_set(v);
     }
     
     void param_153_value_set(number v) {
         v = this->param_153_value_constrain(v);
         this->param_153_value = v;
-        this->sendParameter(54, false);
+        this->sendParameter(55, false);
     
         if (this->param_153_value != this->param_153_lastValue) {
             this->getEngine()->presetTouched();
             this->param_153_lastValue = this->param_153_value;
         }
     
-        this->pak_02_in76_set(v);
+        this->pak_02_in73_set(v);
     }
     
     void param_154_value_set(number v) {
         v = this->param_154_value_constrain(v);
         this->param_154_value = v;
-        this->sendParameter(55, false);
+        this->sendParameter(56, false);
     
         if (this->param_154_value != this->param_154_lastValue) {
             this->getEngine()->presetTouched();
             this->param_154_lastValue = this->param_154_value;
         }
     
-        this->pak_02_in73_set(v);
+        this->pak_02_in70_set(v);
     }
     
     void param_155_value_set(number v) {
         v = this->param_155_value_constrain(v);
         this->param_155_value = v;
-        this->sendParameter(56, false);
+        this->sendParameter(57, false);
     
         if (this->param_155_value != this->param_155_lastValue) {
             this->getEngine()->presetTouched();
             this->param_155_lastValue = this->param_155_value;
         }
     
-        this->pak_02_in70_set(v);
+        this->pak_02_in67_set(v);
     }
     
     void param_156_value_set(number v) {
         v = this->param_156_value_constrain(v);
         this->param_156_value = v;
-        this->sendParameter(57, false);
+        this->sendParameter(58, false);
     
         if (this->param_156_value != this->param_156_lastValue) {
             this->getEngine()->presetTouched();
             this->param_156_lastValue = this->param_156_value;
         }
     
-        this->pak_02_in67_set(v);
+        this->pak_02_in64_set(v);
     }
     
     void param_157_value_set(number v) {
         v = this->param_157_value_constrain(v);
         this->param_157_value = v;
-        this->sendParameter(58, false);
+        this->sendParameter(59, false);
     
         if (this->param_157_value != this->param_157_lastValue) {
             this->getEngine()->presetTouched();
             this->param_157_lastValue = this->param_157_value;
         }
     
-        this->pak_02_in64_set(v);
+        this->pak_02_in61_set(v);
     }
     
     void param_158_value_set(number v) {
         v = this->param_158_value_constrain(v);
         this->param_158_value = v;
-        this->sendParameter(59, false);
+        this->sendParameter(60, false);
     
         if (this->param_158_value != this->param_158_lastValue) {
             this->getEngine()->presetTouched();
             this->param_158_lastValue = this->param_158_value;
         }
     
-        this->pak_02_in61_set(v);
+        this->pak_02_in58_set(v);
     }
     
     void param_159_value_set(number v) {
         v = this->param_159_value_constrain(v);
         this->param_159_value = v;
-        this->sendParameter(60, false);
+        this->sendParameter(61, false);
     
         if (this->param_159_value != this->param_159_lastValue) {
             this->getEngine()->presetTouched();
             this->param_159_lastValue = this->param_159_value;
         }
     
-        this->pak_02_in58_set(v);
+        this->pak_02_in55_set(v);
     }
     
     void param_160_value_set(number v) {
         v = this->param_160_value_constrain(v);
         this->param_160_value = v;
-        this->sendParameter(61, false);
+        this->sendParameter(62, false);
     
         if (this->param_160_value != this->param_160_lastValue) {
             this->getEngine()->presetTouched();
             this->param_160_lastValue = this->param_160_value;
         }
     
-        this->pak_02_in55_set(v);
+        this->pak_02_in52_set(v);
     }
     
     void param_161_value_set(number v) {
         v = this->param_161_value_constrain(v);
         this->param_161_value = v;
-        this->sendParameter(62, false);
+        this->sendParameter(63, false);
     
         if (this->param_161_value != this->param_161_lastValue) {
             this->getEngine()->presetTouched();
             this->param_161_lastValue = this->param_161_value;
         }
     
-        this->pak_02_in52_set(v);
+        this->pak_02_in49_set(v);
     }
     
     void param_162_value_set(number v) {
         v = this->param_162_value_constrain(v);
         this->param_162_value = v;
-        this->sendParameter(63, false);
+        this->sendParameter(64, false);
     
         if (this->param_162_value != this->param_162_lastValue) {
             this->getEngine()->presetTouched();
             this->param_162_lastValue = this->param_162_value;
         }
     
-        this->pak_02_in49_set(v);
+        this->pak_02_in95_set(v);
     }
     
     void param_163_value_set(number v) {
         v = this->param_163_value_constrain(v);
         this->param_163_value = v;
-        this->sendParameter(64, false);
+        this->sendParameter(65, false);
     
         if (this->param_163_value != this->param_163_lastValue) {
             this->getEngine()->presetTouched();
             this->param_163_lastValue = this->param_163_value;
         }
     
-        this->pak_02_in95_set(v);
+        this->pak_02_in92_set(v);
     }
     
     void param_164_value_set(number v) {
         v = this->param_164_value_constrain(v);
         this->param_164_value = v;
-        this->sendParameter(65, false);
+        this->sendParameter(66, false);
     
         if (this->param_164_value != this->param_164_lastValue) {
             this->getEngine()->presetTouched();
             this->param_164_lastValue = this->param_164_value;
         }
     
-        this->pak_02_in92_set(v);
+        this->pak_02_in89_set(v);
     }
     
     void param_165_value_set(number v) {
         v = this->param_165_value_constrain(v);
         this->param_165_value = v;
-        this->sendParameter(66, false);
+        this->sendParameter(67, false);
     
         if (this->param_165_value != this->param_165_lastValue) {
             this->getEngine()->presetTouched();
             this->param_165_lastValue = this->param_165_value;
         }
     
-        this->pak_02_in89_set(v);
+        this->pak_02_in86_set(v);
     }
     
     void param_166_value_set(number v) {
         v = this->param_166_value_constrain(v);
         this->param_166_value = v;
-        this->sendParameter(67, false);
+        this->sendParameter(68, false);
     
         if (this->param_166_value != this->param_166_lastValue) {
             this->getEngine()->presetTouched();
             this->param_166_lastValue = this->param_166_value;
         }
     
-        this->pak_02_in86_set(v);
+        this->pak_02_in83_set(v);
     }
     
     void param_167_value_set(number v) {
         v = this->param_167_value_constrain(v);
         this->param_167_value = v;
-        this->sendParameter(68, false);
+        this->sendParameter(69, false);
     
         if (this->param_167_value != this->param_167_lastValue) {
             this->getEngine()->presetTouched();
             this->param_167_lastValue = this->param_167_value;
         }
     
-        this->pak_02_in83_set(v);
+        this->pak_02_in80_set(v);
     }
     
     void param_168_value_set(number v) {
         v = this->param_168_value_constrain(v);
         this->param_168_value = v;
-        this->sendParameter(69, false);
+        this->sendParameter(70, false);
     
         if (this->param_168_value != this->param_168_lastValue) {
             this->getEngine()->presetTouched();
             this->param_168_lastValue = this->param_168_value;
         }
     
-        this->pak_02_in80_set(v);
+        this->pak_02_in77_set(v);
     }
     
     void param_169_value_set(number v) {
         v = this->param_169_value_constrain(v);
         this->param_169_value = v;
-        this->sendParameter(70, false);
+        this->sendParameter(71, false);
     
         if (this->param_169_value != this->param_169_lastValue) {
             this->getEngine()->presetTouched();
             this->param_169_lastValue = this->param_169_value;
         }
     
-        this->pak_02_in77_set(v);
+        this->pak_02_in74_set(v);
     }
     
     void param_170_value_set(number v) {
         v = this->param_170_value_constrain(v);
         this->param_170_value = v;
-        this->sendParameter(71, false);
+        this->sendParameter(72, false);
     
         if (this->param_170_value != this->param_170_lastValue) {
             this->getEngine()->presetTouched();
             this->param_170_lastValue = this->param_170_value;
         }
     
-        this->pak_02_in74_set(v);
+        this->pak_02_in71_set(v);
     }
     
     void param_171_value_set(number v) {
         v = this->param_171_value_constrain(v);
         this->param_171_value = v;
-        this->sendParameter(72, false);
+        this->sendParameter(73, false);
     
         if (this->param_171_value != this->param_171_lastValue) {
             this->getEngine()->presetTouched();
             this->param_171_lastValue = this->param_171_value;
         }
     
-        this->pak_02_in71_set(v);
+        this->pak_02_in68_set(v);
     }
     
     void param_172_value_set(number v) {
         v = this->param_172_value_constrain(v);
         this->param_172_value = v;
-        this->sendParameter(73, false);
+        this->sendParameter(74, false);
     
         if (this->param_172_value != this->param_172_lastValue) {
             this->getEngine()->presetTouched();
             this->param_172_lastValue = this->param_172_value;
         }
     
-        this->pak_02_in68_set(v);
+        this->pak_02_in65_set(v);
     }
     
     void param_173_value_set(number v) {
         v = this->param_173_value_constrain(v);
         this->param_173_value = v;
-        this->sendParameter(74, false);
+        this->sendParameter(75, false);
     
         if (this->param_173_value != this->param_173_lastValue) {
             this->getEngine()->presetTouched();
             this->param_173_lastValue = this->param_173_value;
         }
     
-        this->pak_02_in65_set(v);
+        this->pak_02_in62_set(v);
     }
     
     void param_174_value_set(number v) {
         v = this->param_174_value_constrain(v);
         this->param_174_value = v;
-        this->sendParameter(75, false);
+        this->sendParameter(76, false);
     
         if (this->param_174_value != this->param_174_lastValue) {
             this->getEngine()->presetTouched();
             this->param_174_lastValue = this->param_174_value;
         }
     
-        this->pak_02_in62_set(v);
+        this->pak_02_in59_set(v);
     }
     
     void param_175_value_set(number v) {
         v = this->param_175_value_constrain(v);
         this->param_175_value = v;
-        this->sendParameter(76, false);
+        this->sendParameter(77, false);
     
         if (this->param_175_value != this->param_175_lastValue) {
             this->getEngine()->presetTouched();
             this->param_175_lastValue = this->param_175_value;
         }
     
-        this->pak_02_in59_set(v);
+        this->pak_02_in56_set(v);
     }
     
     void param_176_value_set(number v) {
         v = this->param_176_value_constrain(v);
         this->param_176_value = v;
-        this->sendParameter(77, false);
+        this->sendParameter(78, false);
     
         if (this->param_176_value != this->param_176_lastValue) {
             this->getEngine()->presetTouched();
             this->param_176_lastValue = this->param_176_value;
         }
     
-        this->pak_02_in56_set(v);
+        this->pak_02_in53_set(v);
     }
     
     void param_177_value_set(number v) {
         v = this->param_177_value_constrain(v);
         this->param_177_value = v;
-        this->sendParameter(78, false);
+        this->sendParameter(79, false);
     
         if (this->param_177_value != this->param_177_lastValue) {
             this->getEngine()->presetTouched();
             this->param_177_lastValue = this->param_177_value;
         }
     
-        this->pak_02_in53_set(v);
+        this->pak_02_in50_set(v);
     }
     
     void param_178_value_set(number v) {
         v = this->param_178_value_constrain(v);
         this->param_178_value = v;
-        this->sendParameter(79, false);
+        this->sendParameter(80, false);
     
         if (this->param_178_value != this->param_178_lastValue) {
             this->getEngine()->presetTouched();
             this->param_178_lastValue = this->param_178_value;
         }
     
-        this->pak_02_in50_set(v);
+        this->pak_02_in96_set(v);
     }
     
     void param_179_value_set(number v) {
         v = this->param_179_value_constrain(v);
         this->param_179_value = v;
-        this->sendParameter(80, false);
+        this->sendParameter(81, false);
     
         if (this->param_179_value != this->param_179_lastValue) {
             this->getEngine()->presetTouched();
             this->param_179_lastValue = this->param_179_value;
         }
     
-        this->pak_02_in96_set(v);
+        this->pak_02_in93_set(v);
     }
     
     void param_180_value_set(number v) {
         v = this->param_180_value_constrain(v);
         this->param_180_value = v;
-        this->sendParameter(81, false);
+        this->sendParameter(82, false);
     
         if (this->param_180_value != this->param_180_lastValue) {
             this->getEngine()->presetTouched();
             this->param_180_lastValue = this->param_180_value;
         }
     
-        this->pak_02_in93_set(v);
+        this->pak_02_in90_set(v);
     }
     
     void param_181_value_set(number v) {
         v = this->param_181_value_constrain(v);
         this->param_181_value = v;
-        this->sendParameter(82, false);
+        this->sendParameter(83, false);
     
         if (this->param_181_value != this->param_181_lastValue) {
             this->getEngine()->presetTouched();
             this->param_181_lastValue = this->param_181_value;
         }
     
-        this->pak_02_in90_set(v);
+        this->pak_02_in87_set(v);
     }
     
     void param_182_value_set(number v) {
         v = this->param_182_value_constrain(v);
         this->param_182_value = v;
-        this->sendParameter(83, false);
+        this->sendParameter(84, false);
     
         if (this->param_182_value != this->param_182_lastValue) {
             this->getEngine()->presetTouched();
             this->param_182_lastValue = this->param_182_value;
         }
     
-        this->pak_02_in87_set(v);
+        this->pak_02_in84_set(v);
     }
     
     void param_183_value_set(number v) {
         v = this->param_183_value_constrain(v);
         this->param_183_value = v;
-        this->sendParameter(84, false);
+        this->sendParameter(85, false);
     
         if (this->param_183_value != this->param_183_lastValue) {
             this->getEngine()->presetTouched();
             this->param_183_lastValue = this->param_183_value;
         }
     
-        this->pak_02_in84_set(v);
+        this->pak_02_in81_set(v);
     }
     
     void param_184_value_set(number v) {
         v = this->param_184_value_constrain(v);
         this->param_184_value = v;
-        this->sendParameter(85, false);
+        this->sendParameter(86, false);
     
         if (this->param_184_value != this->param_184_lastValue) {
             this->getEngine()->presetTouched();
             this->param_184_lastValue = this->param_184_value;
         }
     
-        this->pak_02_in81_set(v);
+        this->pak_02_in78_set(v);
     }
     
     void param_185_value_set(number v) {
         v = this->param_185_value_constrain(v);
         this->param_185_value = v;
-        this->sendParameter(86, false);
+        this->sendParameter(87, false);
     
         if (this->param_185_value != this->param_185_lastValue) {
             this->getEngine()->presetTouched();
             this->param_185_lastValue = this->param_185_value;
         }
     
-        this->pak_02_in78_set(v);
+        this->pak_02_in75_set(v);
     }
     
     void param_186_value_set(number v) {
         v = this->param_186_value_constrain(v);
         this->param_186_value = v;
-        this->sendParameter(87, false);
+        this->sendParameter(88, false);
     
         if (this->param_186_value != this->param_186_lastValue) {
             this->getEngine()->presetTouched();
             this->param_186_lastValue = this->param_186_value;
         }
     
-        this->pak_02_in75_set(v);
+        this->pak_02_in72_set(v);
     }
     
     void param_187_value_set(number v) {
         v = this->param_187_value_constrain(v);
         this->param_187_value = v;
-        this->sendParameter(88, false);
+        this->sendParameter(89, false);
     
         if (this->param_187_value != this->param_187_lastValue) {
             this->getEngine()->presetTouched();
             this->param_187_lastValue = this->param_187_value;
         }
     
-        this->pak_02_in72_set(v);
+        this->pak_02_in69_set(v);
     }
     
     void param_188_value_set(number v) {
         v = this->param_188_value_constrain(v);
         this->param_188_value = v;
-        this->sendParameter(89, false);
+        this->sendParameter(90, false);
     
         if (this->param_188_value != this->param_188_lastValue) {
             this->getEngine()->presetTouched();
             this->param_188_lastValue = this->param_188_value;
         }
     
-        this->pak_02_in69_set(v);
+        this->pak_02_in66_set(v);
     }
     
     void param_189_value_set(number v) {
         v = this->param_189_value_constrain(v);
         this->param_189_value = v;
-        this->sendParameter(90, false);
+        this->sendParameter(91, false);
     
         if (this->param_189_value != this->param_189_lastValue) {
             this->getEngine()->presetTouched();
             this->param_189_lastValue = this->param_189_value;
         }
     
-        this->pak_02_in66_set(v);
+        this->pak_02_in63_set(v);
     }
     
     void param_190_value_set(number v) {
         v = this->param_190_value_constrain(v);
         this->param_190_value = v;
-        this->sendParameter(91, false);
+        this->sendParameter(92, false);
     
         if (this->param_190_value != this->param_190_lastValue) {
             this->getEngine()->presetTouched();
             this->param_190_lastValue = this->param_190_value;
         }
     
-        this->pak_02_in63_set(v);
+        this->pak_02_in60_set(v);
     }
     
     void param_191_value_set(number v) {
         v = this->param_191_value_constrain(v);
         this->param_191_value = v;
-        this->sendParameter(92, false);
+        this->sendParameter(93, false);
     
         if (this->param_191_value != this->param_191_lastValue) {
             this->getEngine()->presetTouched();
             this->param_191_lastValue = this->param_191_value;
         }
     
-        this->pak_02_in60_set(v);
+        this->pak_02_in57_set(v);
     }
     
     void param_192_value_set(number v) {
         v = this->param_192_value_constrain(v);
         this->param_192_value = v;
-        this->sendParameter(93, false);
+        this->sendParameter(94, false);
     
         if (this->param_192_value != this->param_192_lastValue) {
             this->getEngine()->presetTouched();
             this->param_192_lastValue = this->param_192_value;
         }
     
-        this->pak_02_in57_set(v);
+        this->pak_02_in54_set(v);
     }
     
     void param_193_value_set(number v) {
         v = this->param_193_value_constrain(v);
         this->param_193_value = v;
-        this->sendParameter(94, false);
+        this->sendParameter(95, false);
     
         if (this->param_193_value != this->param_193_lastValue) {
             this->getEngine()->presetTouched();
             this->param_193_lastValue = this->param_193_value;
         }
     
-        this->pak_02_in54_set(v);
+        this->pak_02_in51_set(v);
     }
     
     void param_194_value_set(number v) {
         v = this->param_194_value_constrain(v);
         this->param_194_value = v;
-        this->sendParameter(95, false);
+        this->sendParameter(96, false);
     
         if (this->param_194_value != this->param_194_lastValue) {
             this->getEngine()->presetTouched();
             this->param_194_lastValue = this->param_194_value;
         }
     
-        this->pak_02_in51_set(v);
+        this->pak_02_in109_set(v);
     }
     
     void param_195_value_set(number v) {
         v = this->param_195_value_constrain(v);
         this->param_195_value = v;
-        this->sendParameter(96, false);
+        this->sendParameter(97, false);
     
         if (this->param_195_value != this->param_195_lastValue) {
             this->getEngine()->presetTouched();
             this->param_195_lastValue = this->param_195_value;
         }
     
-        this->pak_02_in109_set(v);
+        this->pak_02_in106_set(v);
     }
     
     void param_196_value_set(number v) {
         v = this->param_196_value_constrain(v);
         this->param_196_value = v;
-        this->sendParameter(97, false);
+        this->sendParameter(98, false);
     
         if (this->param_196_value != this->param_196_lastValue) {
             this->getEngine()->presetTouched();
             this->param_196_lastValue = this->param_196_value;
         }
     
-        this->pak_02_in106_set(v);
+        this->pak_02_in103_set(v);
     }
     
     void param_197_value_set(number v) {
         v = this->param_197_value_constrain(v);
         this->param_197_value = v;
-        this->sendParameter(98, false);
+        this->sendParameter(99, false);
     
         if (this->param_197_value != this->param_197_lastValue) {
             this->getEngine()->presetTouched();
             this->param_197_lastValue = this->param_197_value;
         }
     
-        this->pak_02_in103_set(v);
+        this->pak_02_in100_set(v);
     }
     
     void param_198_value_set(number v) {
         v = this->param_198_value_constrain(v);
         this->param_198_value = v;
-        this->sendParameter(99, false);
+        this->sendParameter(100, false);
     
         if (this->param_198_value != this->param_198_lastValue) {
             this->getEngine()->presetTouched();
             this->param_198_lastValue = this->param_198_value;
         }
     
-        this->pak_02_in100_set(v);
+        this->pak_02_in97_set(v);
     }
     
     void param_199_value_set(number v) {
         v = this->param_199_value_constrain(v);
         this->param_199_value = v;
-        this->sendParameter(100, false);
+        this->sendParameter(101, false);
     
         if (this->param_199_value != this->param_199_lastValue) {
             this->getEngine()->presetTouched();
             this->param_199_lastValue = this->param_199_value;
         }
     
-        this->pak_02_in97_set(v);
+        this->pak_02_in112_set(v);
     }
     
     void param_200_value_set(number v) {
         v = this->param_200_value_constrain(v);
         this->param_200_value = v;
-        this->sendParameter(101, false);
+        this->sendParameter(102, false);
     
         if (this->param_200_value != this->param_200_lastValue) {
             this->getEngine()->presetTouched();
             this->param_200_lastValue = this->param_200_value;
         }
     
-        this->pak_02_in112_set(v);
+        this->pak_02_in115_set(v);
     }
     
     void param_201_value_set(number v) {
         v = this->param_201_value_constrain(v);
         this->param_201_value = v;
-        this->sendParameter(102, false);
+        this->sendParameter(103, false);
     
         if (this->param_201_value != this->param_201_lastValue) {
             this->getEngine()->presetTouched();
             this->param_201_lastValue = this->param_201_value;
         }
     
-        this->pak_02_in115_set(v);
+        this->pak_02_in118_set(v);
     }
     
     void param_202_value_set(number v) {
         v = this->param_202_value_constrain(v);
         this->param_202_value = v;
-        this->sendParameter(103, false);
+        this->sendParameter(104, false);
     
         if (this->param_202_value != this->param_202_lastValue) {
             this->getEngine()->presetTouched();
             this->param_202_lastValue = this->param_202_value;
         }
     
-        this->pak_02_in118_set(v);
+        this->pak_02_in121_set(v);
     }
     
     void param_203_value_set(number v) {
         v = this->param_203_value_constrain(v);
         this->param_203_value = v;
-        this->sendParameter(104, false);
+        this->sendParameter(105, false);
     
         if (this->param_203_value != this->param_203_lastValue) {
             this->getEngine()->presetTouched();
             this->param_203_lastValue = this->param_203_value;
         }
     
-        this->pak_02_in121_set(v);
+        this->pak_02_in124_set(v);
     }
     
     void param_204_value_set(number v) {
         v = this->param_204_value_constrain(v);
         this->param_204_value = v;
-        this->sendParameter(105, false);
+        this->sendParameter(106, false);
     
         if (this->param_204_value != this->param_204_lastValue) {
             this->getEngine()->presetTouched();
             this->param_204_lastValue = this->param_204_value;
         }
     
-        this->pak_02_in124_set(v);
+        this->pak_02_in127_set(v);
     }
     
     void param_205_value_set(number v) {
         v = this->param_205_value_constrain(v);
         this->param_205_value = v;
-        this->sendParameter(106, false);
+        this->sendParameter(107, false);
     
         if (this->param_205_value != this->param_205_lastValue) {
             this->getEngine()->presetTouched();
             this->param_205_lastValue = this->param_205_value;
         }
     
-        this->pak_02_in127_set(v);
+        this->pak_02_in130_set(v);
     }
     
     void param_206_value_set(number v) {
         v = this->param_206_value_constrain(v);
         this->param_206_value = v;
-        this->sendParameter(107, false);
+        this->sendParameter(108, false);
     
         if (this->param_206_value != this->param_206_lastValue) {
             this->getEngine()->presetTouched();
             this->param_206_lastValue = this->param_206_value;
         }
     
-        this->pak_02_in130_set(v);
+        this->pak_02_in133_set(v);
     }
     
     void param_207_value_set(number v) {
         v = this->param_207_value_constrain(v);
         this->param_207_value = v;
-        this->sendParameter(108, false);
+        this->sendParameter(109, false);
     
         if (this->param_207_value != this->param_207_lastValue) {
             this->getEngine()->presetTouched();
             this->param_207_lastValue = this->param_207_value;
         }
     
-        this->pak_02_in133_set(v);
+        this->pak_02_in136_set(v);
     }
     
     void param_208_value_set(number v) {
         v = this->param_208_value_constrain(v);
         this->param_208_value = v;
-        this->sendParameter(109, false);
+        this->sendParameter(110, false);
     
         if (this->param_208_value != this->param_208_lastValue) {
             this->getEngine()->presetTouched();
             this->param_208_lastValue = this->param_208_value;
         }
     
-        this->pak_02_in136_set(v);
+        this->pak_02_in139_set(v);
     }
     
     void param_209_value_set(number v) {
         v = this->param_209_value_constrain(v);
         this->param_209_value = v;
-        this->sendParameter(110, false);
+        this->sendParameter(111, false);
     
         if (this->param_209_value != this->param_209_lastValue) {
             this->getEngine()->presetTouched();
             this->param_209_lastValue = this->param_209_value;
         }
     
-        this->pak_02_in139_set(v);
+        this->pak_02_in142_set(v);
     }
     
     void param_210_value_set(number v) {
         v = this->param_210_value_constrain(v);
         this->param_210_value = v;
-        this->sendParameter(111, false);
+        this->sendParameter(112, false);
     
         if (this->param_210_value != this->param_210_lastValue) {
             this->getEngine()->presetTouched();
             this->param_210_lastValue = this->param_210_value;
         }
     
-        this->pak_02_in142_set(v);
+        this->pak_02_in110_set(v);
     }
     
     void param_211_value_set(number v) {
         v = this->param_211_value_constrain(v);
         this->param_211_value = v;
-        this->sendParameter(112, false);
+        this->sendParameter(113, false);
     
         if (this->param_211_value != this->param_211_lastValue) {
             this->getEngine()->presetTouched();
             this->param_211_lastValue = this->param_211_value;
         }
     
-        this->pak_02_in110_set(v);
+        this->pak_02_in107_set(v);
     }
     
     void param_212_value_set(number v) {
         v = this->param_212_value_constrain(v);
         this->param_212_value = v;
-        this->sendParameter(113, false);
+        this->sendParameter(114, false);
     
         if (this->param_212_value != this->param_212_lastValue) {
             this->getEngine()->presetTouched();
             this->param_212_lastValue = this->param_212_value;
         }
     
-        this->pak_02_in107_set(v);
+        this->pak_02_in104_set(v);
     }
     
     void param_213_value_set(number v) {
         v = this->param_213_value_constrain(v);
         this->param_213_value = v;
-        this->sendParameter(114, false);
+        this->sendParameter(115, false);
     
         if (this->param_213_value != this->param_213_lastValue) {
             this->getEngine()->presetTouched();
             this->param_213_lastValue = this->param_213_value;
         }
     
-        this->pak_02_in104_set(v);
+        this->pak_02_in101_set(v);
     }
     
     void param_214_value_set(number v) {
         v = this->param_214_value_constrain(v);
         this->param_214_value = v;
-        this->sendParameter(115, false);
+        this->sendParameter(116, false);
     
         if (this->param_214_value != this->param_214_lastValue) {
             this->getEngine()->presetTouched();
             this->param_214_lastValue = this->param_214_value;
         }
     
-        this->pak_02_in101_set(v);
+        this->pak_02_in98_set(v);
     }
     
     void param_215_value_set(number v) {
         v = this->param_215_value_constrain(v);
         this->param_215_value = v;
-        this->sendParameter(116, false);
+        this->sendParameter(117, false);
     
         if (this->param_215_value != this->param_215_lastValue) {
             this->getEngine()->presetTouched();
             this->param_215_lastValue = this->param_215_value;
         }
     
-        this->pak_02_in98_set(v);
+        this->pak_02_in113_set(v);
     }
     
     void param_216_value_set(number v) {
         v = this->param_216_value_constrain(v);
         this->param_216_value = v;
-        this->sendParameter(117, false);
+        this->sendParameter(118, false);
     
         if (this->param_216_value != this->param_216_lastValue) {
             this->getEngine()->presetTouched();
             this->param_216_lastValue = this->param_216_value;
         }
     
-        this->pak_02_in113_set(v);
+        this->pak_02_in116_set(v);
     }
     
     void param_217_value_set(number v) {
         v = this->param_217_value_constrain(v);
         this->param_217_value = v;
-        this->sendParameter(118, false);
+        this->sendParameter(119, false);
     
         if (this->param_217_value != this->param_217_lastValue) {
             this->getEngine()->presetTouched();
             this->param_217_lastValue = this->param_217_value;
         }
     
-        this->pak_02_in116_set(v);
+        this->pak_02_in119_set(v);
     }
     
     void param_218_value_set(number v) {
         v = this->param_218_value_constrain(v);
         this->param_218_value = v;
-        this->sendParameter(119, false);
+        this->sendParameter(120, false);
     
         if (this->param_218_value != this->param_218_lastValue) {
             this->getEngine()->presetTouched();
             this->param_218_lastValue = this->param_218_value;
         }
     
-        this->pak_02_in119_set(v);
+        this->pak_02_in122_set(v);
     }
     
     void param_219_value_set(number v) {
         v = this->param_219_value_constrain(v);
         this->param_219_value = v;
-        this->sendParameter(120, false);
+        this->sendParameter(121, false);
     
         if (this->param_219_value != this->param_219_lastValue) {
             this->getEngine()->presetTouched();
             this->param_219_lastValue = this->param_219_value;
         }
     
-        this->pak_02_in122_set(v);
+        this->pak_02_in125_set(v);
     }
     
     void param_220_value_set(number v) {
         v = this->param_220_value_constrain(v);
         this->param_220_value = v;
-        this->sendParameter(121, false);
+        this->sendParameter(122, false);
     
         if (this->param_220_value != this->param_220_lastValue) {
             this->getEngine()->presetTouched();
             this->param_220_lastValue = this->param_220_value;
         }
     
-        this->pak_02_in125_set(v);
+        this->pak_02_in128_set(v);
     }
     
     void param_221_value_set(number v) {
         v = this->param_221_value_constrain(v);
         this->param_221_value = v;
-        this->sendParameter(122, false);
+        this->sendParameter(123, false);
     
         if (this->param_221_value != this->param_221_lastValue) {
             this->getEngine()->presetTouched();
             this->param_221_lastValue = this->param_221_value;
         }
     
-        this->pak_02_in128_set(v);
+        this->pak_02_in131_set(v);
     }
     
     void param_222_value_set(number v) {
         v = this->param_222_value_constrain(v);
         this->param_222_value = v;
-        this->sendParameter(123, false);
+        this->sendParameter(124, false);
     
         if (this->param_222_value != this->param_222_lastValue) {
             this->getEngine()->presetTouched();
             this->param_222_lastValue = this->param_222_value;
         }
     
-        this->pak_02_in131_set(v);
+        this->pak_02_in134_set(v);
     }
     
     void param_223_value_set(number v) {
         v = this->param_223_value_constrain(v);
         this->param_223_value = v;
-        this->sendParameter(124, false);
+        this->sendParameter(125, false);
     
         if (this->param_223_value != this->param_223_lastValue) {
             this->getEngine()->presetTouched();
             this->param_223_lastValue = this->param_223_value;
         }
     
-        this->pak_02_in134_set(v);
+        this->pak_02_in137_set(v);
     }
     
     void param_224_value_set(number v) {
         v = this->param_224_value_constrain(v);
         this->param_224_value = v;
-        this->sendParameter(125, false);
+        this->sendParameter(126, false);
     
         if (this->param_224_value != this->param_224_lastValue) {
             this->getEngine()->presetTouched();
             this->param_224_lastValue = this->param_224_value;
         }
     
-        this->pak_02_in137_set(v);
+        this->pak_02_in140_set(v);
     }
     
     void param_225_value_set(number v) {
         v = this->param_225_value_constrain(v);
         this->param_225_value = v;
-        this->sendParameter(126, false);
+        this->sendParameter(127, false);
     
         if (this->param_225_value != this->param_225_lastValue) {
             this->getEngine()->presetTouched();
             this->param_225_lastValue = this->param_225_value;
         }
     
-        this->pak_02_in140_set(v);
+        this->pak_02_in143_set(v);
     }
     
     void param_226_value_set(number v) {
         v = this->param_226_value_constrain(v);
         this->param_226_value = v;
-        this->sendParameter(127, false);
+        this->sendParameter(128, false);
     
         if (this->param_226_value != this->param_226_lastValue) {
             this->getEngine()->presetTouched();
             this->param_226_lastValue = this->param_226_value;
         }
     
-        this->pak_02_in143_set(v);
+        this->pak_02_in111_set(v);
     }
     
     void param_227_value_set(number v) {
         v = this->param_227_value_constrain(v);
         this->param_227_value = v;
-        this->sendParameter(128, false);
+        this->sendParameter(129, false);
     
         if (this->param_227_value != this->param_227_lastValue) {
             this->getEngine()->presetTouched();
             this->param_227_lastValue = this->param_227_value;
         }
     
-        this->pak_02_in111_set(v);
+        this->pak_02_in108_set(v);
     }
     
     void param_228_value_set(number v) {
         v = this->param_228_value_constrain(v);
         this->param_228_value = v;
-        this->sendParameter(129, false);
+        this->sendParameter(130, false);
     
         if (this->param_228_value != this->param_228_lastValue) {
             this->getEngine()->presetTouched();
             this->param_228_lastValue = this->param_228_value;
         }
     
-        this->pak_02_in108_set(v);
+        this->pak_02_in105_set(v);
     }
     
     void param_229_value_set(number v) {
         v = this->param_229_value_constrain(v);
         this->param_229_value = v;
-        this->sendParameter(130, false);
+        this->sendParameter(131, false);
     
         if (this->param_229_value != this->param_229_lastValue) {
             this->getEngine()->presetTouched();
             this->param_229_lastValue = this->param_229_value;
         }
     
-        this->pak_02_in105_set(v);
+        this->pak_02_in102_set(v);
     }
     
     void param_230_value_set(number v) {
         v = this->param_230_value_constrain(v);
         this->param_230_value = v;
-        this->sendParameter(131, false);
+        this->sendParameter(132, false);
     
         if (this->param_230_value != this->param_230_lastValue) {
             this->getEngine()->presetTouched();
             this->param_230_lastValue = this->param_230_value;
         }
     
-        this->pak_02_in102_set(v);
+        this->pak_02_in99_set(v);
     }
     
     void param_231_value_set(number v) {
         v = this->param_231_value_constrain(v);
         this->param_231_value = v;
-        this->sendParameter(132, false);
+        this->sendParameter(133, false);
     
         if (this->param_231_value != this->param_231_lastValue) {
             this->getEngine()->presetTouched();
             this->param_231_lastValue = this->param_231_value;
         }
     
-        this->pak_02_in99_set(v);
+        this->pak_02_in114_set(v);
     }
     
     void param_232_value_set(number v) {
         v = this->param_232_value_constrain(v);
         this->param_232_value = v;
-        this->sendParameter(133, false);
+        this->sendParameter(134, false);
     
         if (this->param_232_value != this->param_232_lastValue) {
             this->getEngine()->presetTouched();
             this->param_232_lastValue = this->param_232_value;
         }
     
-        this->pak_02_in114_set(v);
+        this->pak_02_in117_set(v);
     }
     
     void param_233_value_set(number v) {
         v = this->param_233_value_constrain(v);
         this->param_233_value = v;
-        this->sendParameter(134, false);
+        this->sendParameter(135, false);
     
         if (this->param_233_value != this->param_233_lastValue) {
             this->getEngine()->presetTouched();
             this->param_233_lastValue = this->param_233_value;
         }
     
-        this->pak_02_in117_set(v);
+        this->pak_02_in120_set(v);
     }
     
     void param_234_value_set(number v) {
         v = this->param_234_value_constrain(v);
         this->param_234_value = v;
-        this->sendParameter(135, false);
+        this->sendParameter(136, false);
     
         if (this->param_234_value != this->param_234_lastValue) {
             this->getEngine()->presetTouched();
             this->param_234_lastValue = this->param_234_value;
         }
     
-        this->pak_02_in120_set(v);
+        this->pak_02_in123_set(v);
     }
     
     void param_235_value_set(number v) {
         v = this->param_235_value_constrain(v);
         this->param_235_value = v;
-        this->sendParameter(136, false);
+        this->sendParameter(137, false);
     
         if (this->param_235_value != this->param_235_lastValue) {
             this->getEngine()->presetTouched();
             this->param_235_lastValue = this->param_235_value;
         }
     
-        this->pak_02_in123_set(v);
+        this->pak_02_in126_set(v);
     }
     
     void param_236_value_set(number v) {
         v = this->param_236_value_constrain(v);
         this->param_236_value = v;
-        this->sendParameter(137, false);
+        this->sendParameter(138, false);
     
         if (this->param_236_value != this->param_236_lastValue) {
             this->getEngine()->presetTouched();
             this->param_236_lastValue = this->param_236_value;
         }
     
-        this->pak_02_in126_set(v);
+        this->pak_02_in129_set(v);
     }
     
     void param_237_value_set(number v) {
         v = this->param_237_value_constrain(v);
         this->param_237_value = v;
-        this->sendParameter(138, false);
+        this->sendParameter(139, false);
     
         if (this->param_237_value != this->param_237_lastValue) {
             this->getEngine()->presetTouched();
             this->param_237_lastValue = this->param_237_value;
         }
     
-        this->pak_02_in129_set(v);
+        this->pak_02_in132_set(v);
     }
     
     void param_238_value_set(number v) {
         v = this->param_238_value_constrain(v);
         this->param_238_value = v;
-        this->sendParameter(139, false);
+        this->sendParameter(140, false);
     
         if (this->param_238_value != this->param_238_lastValue) {
             this->getEngine()->presetTouched();
             this->param_238_lastValue = this->param_238_value;
         }
     
-        this->pak_02_in132_set(v);
+        this->pak_02_in135_set(v);
     }
     
     void param_239_value_set(number v) {
         v = this->param_239_value_constrain(v);
         this->param_239_value = v;
-        this->sendParameter(140, false);
+        this->sendParameter(141, false);
     
         if (this->param_239_value != this->param_239_lastValue) {
             this->getEngine()->presetTouched();
             this->param_239_lastValue = this->param_239_value;
         }
     
-        this->pak_02_in135_set(v);
+        this->pak_02_in138_set(v);
     }
     
     void param_240_value_set(number v) {
         v = this->param_240_value_constrain(v);
         this->param_240_value = v;
-        this->sendParameter(141, false);
+        this->sendParameter(142, false);
     
         if (this->param_240_value != this->param_240_lastValue) {
             this->getEngine()->presetTouched();
             this->param_240_lastValue = this->param_240_value;
         }
     
-        this->pak_02_in138_set(v);
+        this->pak_02_in141_set(v);
     }
     
     void param_241_value_set(number v) {
         v = this->param_241_value_constrain(v);
         this->param_241_value = v;
-        this->sendParameter(142, false);
+        this->sendParameter(143, false);
     
         if (this->param_241_value != this->param_241_lastValue) {
             this->getEngine()->presetTouched();
             this->param_241_lastValue = this->param_241_value;
         }
     
-        this->pak_02_in141_set(v);
+        this->pak_02_in144_set(v);
     }
     
     void param_242_value_set(number v) {
         v = this->param_242_value_constrain(v);
         this->param_242_value = v;
-        this->sendParameter(143, false);
+        this->sendParameter(144, false);
     
         if (this->param_242_value != this->param_242_lastValue) {
             this->getEngine()->presetTouched();
             this->param_242_lastValue = this->param_242_value;
         }
     
-        this->pak_02_in144_set(v);
+        this->pak_02_in145_set(v);
     }
     
     void param_243_value_set(number v) {
         v = this->param_243_value_constrain(v);
         this->param_243_value = v;
-        this->sendParameter(144, false);
+        this->sendParameter(145, false);
     
         if (this->param_243_value != this->param_243_lastValue) {
             this->getEngine()->presetTouched();
             this->param_243_lastValue = this->param_243_value;
         }
     
-        this->pak_02_in145_set(v);
+        this->pak_02_in148_set(v);
     }
     
     void param_244_value_set(number v) {
         v = this->param_244_value_constrain(v);
         this->param_244_value = v;
-        this->sendParameter(145, false);
+        this->sendParameter(146, false);
     
         if (this->param_244_value != this->param_244_lastValue) {
             this->getEngine()->presetTouched();
             this->param_244_lastValue = this->param_244_value;
         }
     
-        this->pak_02_in148_set(v);
+        this->pak_02_in151_set(v);
     }
     
     void param_245_value_set(number v) {
         v = this->param_245_value_constrain(v);
         this->param_245_value = v;
-        this->sendParameter(146, false);
+        this->sendParameter(147, false);
     
         if (this->param_245_value != this->param_245_lastValue) {
             this->getEngine()->presetTouched();
             this->param_245_lastValue = this->param_245_value;
         }
     
-        this->pak_02_in151_set(v);
+        this->pak_02_in154_set(v);
     }
     
     void param_246_value_set(number v) {
         v = this->param_246_value_constrain(v);
         this->param_246_value = v;
-        this->sendParameter(147, false);
+        this->sendParameter(148, false);
     
         if (this->param_246_value != this->param_246_lastValue) {
             this->getEngine()->presetTouched();
             this->param_246_lastValue = this->param_246_value;
         }
     
-        this->pak_02_in154_set(v);
+        this->pak_02_in157_set(v);
     }
     
     void param_247_value_set(number v) {
         v = this->param_247_value_constrain(v);
         this->param_247_value = v;
-        this->sendParameter(148, false);
+        this->sendParameter(149, false);
     
         if (this->param_247_value != this->param_247_lastValue) {
             this->getEngine()->presetTouched();
             this->param_247_lastValue = this->param_247_value;
         }
     
-        this->pak_02_in157_set(v);
+        this->pak_02_in160_set(v);
     }
     
     void param_248_value_set(number v) {
         v = this->param_248_value_constrain(v);
         this->param_248_value = v;
-        this->sendParameter(149, false);
+        this->sendParameter(150, false);
     
         if (this->param_248_value != this->param_248_lastValue) {
             this->getEngine()->presetTouched();
             this->param_248_lastValue = this->param_248_value;
         }
     
-        this->pak_02_in160_set(v);
+        this->pak_02_in163_set(v);
     }
     
     void param_249_value_set(number v) {
         v = this->param_249_value_constrain(v);
         this->param_249_value = v;
-        this->sendParameter(150, false);
+        this->sendParameter(151, false);
     
         if (this->param_249_value != this->param_249_lastValue) {
             this->getEngine()->presetTouched();
             this->param_249_lastValue = this->param_249_value;
         }
     
-        this->pak_02_in163_set(v);
+        this->pak_02_in166_set(v);
     }
     
     void param_250_value_set(number v) {
         v = this->param_250_value_constrain(v);
         this->param_250_value = v;
-        this->sendParameter(151, false);
+        this->sendParameter(152, false);
     
         if (this->param_250_value != this->param_250_lastValue) {
             this->getEngine()->presetTouched();
             this->param_250_lastValue = this->param_250_value;
         }
     
-        this->pak_02_in166_set(v);
+        this->pak_02_in169_set(v);
     }
     
     void param_251_value_set(number v) {
         v = this->param_251_value_constrain(v);
         this->param_251_value = v;
-        this->sendParameter(152, false);
+        this->sendParameter(153, false);
     
         if (this->param_251_value != this->param_251_lastValue) {
             this->getEngine()->presetTouched();
             this->param_251_lastValue = this->param_251_value;
         }
     
-        this->pak_02_in169_set(v);
+        this->pak_02_in172_set(v);
     }
     
     void param_252_value_set(number v) {
         v = this->param_252_value_constrain(v);
         this->param_252_value = v;
-        this->sendParameter(153, false);
+        this->sendParameter(154, false);
     
         if (this->param_252_value != this->param_252_lastValue) {
             this->getEngine()->presetTouched();
             this->param_252_lastValue = this->param_252_value;
         }
     
-        this->pak_02_in172_set(v);
+        this->pak_02_in175_set(v);
     }
     
     void param_253_value_set(number v) {
         v = this->param_253_value_constrain(v);
         this->param_253_value = v;
-        this->sendParameter(154, false);
+        this->sendParameter(155, false);
     
         if (this->param_253_value != this->param_253_lastValue) {
             this->getEngine()->presetTouched();
             this->param_253_lastValue = this->param_253_value;
         }
     
-        this->pak_02_in175_set(v);
+        this->pak_02_in178_set(v);
     }
     
     void param_254_value_set(number v) {
         v = this->param_254_value_constrain(v);
         this->param_254_value = v;
-        this->sendParameter(155, false);
+        this->sendParameter(156, false);
     
         if (this->param_254_value != this->param_254_lastValue) {
             this->getEngine()->presetTouched();
             this->param_254_lastValue = this->param_254_value;
         }
     
-        this->pak_02_in178_set(v);
+        this->pak_02_in181_set(v);
     }
     
     void param_255_value_set(number v) {
         v = this->param_255_value_constrain(v);
         this->param_255_value = v;
-        this->sendParameter(156, false);
+        this->sendParameter(157, false);
     
         if (this->param_255_value != this->param_255_lastValue) {
             this->getEngine()->presetTouched();
             this->param_255_lastValue = this->param_255_value;
         }
     
-        this->pak_02_in181_set(v);
+        this->pak_02_in184_set(v);
     }
     
     void param_256_value_set(number v) {
         v = this->param_256_value_constrain(v);
         this->param_256_value = v;
-        this->sendParameter(157, false);
+        this->sendParameter(158, false);
     
         if (this->param_256_value != this->param_256_lastValue) {
             this->getEngine()->presetTouched();
             this->param_256_lastValue = this->param_256_value;
         }
     
-        this->pak_02_in184_set(v);
+        this->pak_02_in187_set(v);
     }
     
     void param_257_value_set(number v) {
         v = this->param_257_value_constrain(v);
         this->param_257_value = v;
-        this->sendParameter(158, false);
+        this->sendParameter(159, false);
     
         if (this->param_257_value != this->param_257_lastValue) {
             this->getEngine()->presetTouched();
             this->param_257_lastValue = this->param_257_value;
         }
     
-        this->pak_02_in187_set(v);
+        this->pak_02_in190_set(v);
     }
     
     void param_258_value_set(number v) {
         v = this->param_258_value_constrain(v);
         this->param_258_value = v;
-        this->sendParameter(159, false);
+        this->sendParameter(160, false);
     
         if (this->param_258_value != this->param_258_lastValue) {
             this->getEngine()->presetTouched();
             this->param_258_lastValue = this->param_258_value;
         }
     
-        this->pak_02_in190_set(v);
+        this->pak_02_in146_set(v);
     }
     
     void param_259_value_set(number v) {
         v = this->param_259_value_constrain(v);
         this->param_259_value = v;
-        this->sendParameter(160, false);
+        this->sendParameter(161, false);
     
         if (this->param_259_value != this->param_259_lastValue) {
             this->getEngine()->presetTouched();
             this->param_259_lastValue = this->param_259_value;
         }
     
-        this->pak_02_in146_set(v);
+        this->pak_02_in149_set(v);
     }
     
     void param_260_value_set(number v) {
         v = this->param_260_value_constrain(v);
         this->param_260_value = v;
-        this->sendParameter(161, false);
+        this->sendParameter(162, false);
     
         if (this->param_260_value != this->param_260_lastValue) {
             this->getEngine()->presetTouched();
             this->param_260_lastValue = this->param_260_value;
         }
     
-        this->pak_02_in149_set(v);
+        this->pak_02_in152_set(v);
     }
     
     void param_261_value_set(number v) {
         v = this->param_261_value_constrain(v);
         this->param_261_value = v;
-        this->sendParameter(162, false);
+        this->sendParameter(163, false);
     
         if (this->param_261_value != this->param_261_lastValue) {
             this->getEngine()->presetTouched();
             this->param_261_lastValue = this->param_261_value;
         }
     
-        this->pak_02_in152_set(v);
+        this->pak_02_in155_set(v);
     }
     
     void param_262_value_set(number v) {
         v = this->param_262_value_constrain(v);
         this->param_262_value = v;
-        this->sendParameter(163, false);
+        this->sendParameter(164, false);
     
         if (this->param_262_value != this->param_262_lastValue) {
             this->getEngine()->presetTouched();
             this->param_262_lastValue = this->param_262_value;
         }
     
-        this->pak_02_in155_set(v);
+        this->pak_02_in158_set(v);
     }
     
     void param_263_value_set(number v) {
         v = this->param_263_value_constrain(v);
         this->param_263_value = v;
-        this->sendParameter(164, false);
+        this->sendParameter(165, false);
     
         if (this->param_263_value != this->param_263_lastValue) {
             this->getEngine()->presetTouched();
             this->param_263_lastValue = this->param_263_value;
         }
     
-        this->pak_02_in158_set(v);
+        this->pak_02_in161_set(v);
     }
     
     void param_264_value_set(number v) {
         v = this->param_264_value_constrain(v);
         this->param_264_value = v;
-        this->sendParameter(165, false);
+        this->sendParameter(166, false);
     
         if (this->param_264_value != this->param_264_lastValue) {
             this->getEngine()->presetTouched();
             this->param_264_lastValue = this->param_264_value;
         }
     
-        this->pak_02_in161_set(v);
+        this->pak_02_in164_set(v);
     }
     
     void param_265_value_set(number v) {
         v = this->param_265_value_constrain(v);
         this->param_265_value = v;
-        this->sendParameter(166, false);
+        this->sendParameter(167, false);
     
         if (this->param_265_value != this->param_265_lastValue) {
             this->getEngine()->presetTouched();
             this->param_265_lastValue = this->param_265_value;
         }
     
-        this->pak_02_in164_set(v);
+        this->pak_02_in167_set(v);
     }
     
     void param_266_value_set(number v) {
         v = this->param_266_value_constrain(v);
         this->param_266_value = v;
-        this->sendParameter(167, false);
+        this->sendParameter(168, false);
     
         if (this->param_266_value != this->param_266_lastValue) {
             this->getEngine()->presetTouched();
             this->param_266_lastValue = this->param_266_value;
         }
     
-        this->pak_02_in167_set(v);
+        this->pak_02_in170_set(v);
     }
     
     void param_267_value_set(number v) {
         v = this->param_267_value_constrain(v);
         this->param_267_value = v;
-        this->sendParameter(168, false);
+        this->sendParameter(169, false);
     
         if (this->param_267_value != this->param_267_lastValue) {
             this->getEngine()->presetTouched();
             this->param_267_lastValue = this->param_267_value;
         }
     
-        this->pak_02_in170_set(v);
+        this->pak_02_in173_set(v);
     }
     
     void param_268_value_set(number v) {
         v = this->param_268_value_constrain(v);
         this->param_268_value = v;
-        this->sendParameter(169, false);
+        this->sendParameter(170, false);
     
         if (this->param_268_value != this->param_268_lastValue) {
             this->getEngine()->presetTouched();
             this->param_268_lastValue = this->param_268_value;
         }
     
-        this->pak_02_in173_set(v);
+        this->pak_02_in176_set(v);
     }
     
     void param_269_value_set(number v) {
         v = this->param_269_value_constrain(v);
         this->param_269_value = v;
-        this->sendParameter(170, false);
+        this->sendParameter(171, false);
     
         if (this->param_269_value != this->param_269_lastValue) {
             this->getEngine()->presetTouched();
             this->param_269_lastValue = this->param_269_value;
         }
     
-        this->pak_02_in176_set(v);
+        this->pak_02_in179_set(v);
     }
     
     void param_270_value_set(number v) {
         v = this->param_270_value_constrain(v);
         this->param_270_value = v;
-        this->sendParameter(171, false);
+        this->sendParameter(172, false);
     
         if (this->param_270_value != this->param_270_lastValue) {
             this->getEngine()->presetTouched();
             this->param_270_lastValue = this->param_270_value;
         }
     
-        this->pak_02_in179_set(v);
+        this->pak_02_in182_set(v);
     }
     
     void param_271_value_set(number v) {
         v = this->param_271_value_constrain(v);
         this->param_271_value = v;
-        this->sendParameter(172, false);
+        this->sendParameter(173, false);
     
         if (this->param_271_value != this->param_271_lastValue) {
             this->getEngine()->presetTouched();
             this->param_271_lastValue = this->param_271_value;
         }
     
-        this->pak_02_in182_set(v);
+        this->pak_02_in185_set(v);
     }
     
     void param_272_value_set(number v) {
         v = this->param_272_value_constrain(v);
         this->param_272_value = v;
-        this->sendParameter(173, false);
+        this->sendParameter(174, false);
     
         if (this->param_272_value != this->param_272_lastValue) {
             this->getEngine()->presetTouched();
             this->param_272_lastValue = this->param_272_value;
         }
     
-        this->pak_02_in185_set(v);
+        this->pak_02_in188_set(v);
     }
     
     void param_273_value_set(number v) {
         v = this->param_273_value_constrain(v);
         this->param_273_value = v;
-        this->sendParameter(174, false);
+        this->sendParameter(175, false);
     
         if (this->param_273_value != this->param_273_lastValue) {
             this->getEngine()->presetTouched();
             this->param_273_lastValue = this->param_273_value;
         }
     
-        this->pak_02_in188_set(v);
+        this->pak_02_in191_set(v);
     }
     
     void param_274_value_set(number v) {
         v = this->param_274_value_constrain(v);
         this->param_274_value = v;
-        this->sendParameter(175, false);
+        this->sendParameter(176, false);
     
         if (this->param_274_value != this->param_274_lastValue) {
             this->getEngine()->presetTouched();
             this->param_274_lastValue = this->param_274_value;
         }
     
-        this->pak_02_in191_set(v);
+        this->pak_02_in147_set(v);
     }
     
     void param_275_value_set(number v) {
         v = this->param_275_value_constrain(v);
         this->param_275_value = v;
-        this->sendParameter(176, false);
+        this->sendParameter(177, false);
     
         if (this->param_275_value != this->param_275_lastValue) {
             this->getEngine()->presetTouched();
             this->param_275_lastValue = this->param_275_value;
         }
     
-        this->pak_02_in147_set(v);
+        this->pak_02_in150_set(v);
     }
     
     void param_276_value_set(number v) {
         v = this->param_276_value_constrain(v);
         this->param_276_value = v;
-        this->sendParameter(177, false);
+        this->sendParameter(178, false);
     
         if (this->param_276_value != this->param_276_lastValue) {
             this->getEngine()->presetTouched();
             this->param_276_lastValue = this->param_276_value;
         }
     
-        this->pak_02_in150_set(v);
+        this->pak_02_in153_set(v);
     }
     
     void param_277_value_set(number v) {
         v = this->param_277_value_constrain(v);
         this->param_277_value = v;
-        this->sendParameter(178, false);
+        this->sendParameter(179, false);
     
         if (this->param_277_value != this->param_277_lastValue) {
             this->getEngine()->presetTouched();
             this->param_277_lastValue = this->param_277_value;
         }
     
-        this->pak_02_in153_set(v);
+        this->pak_02_in156_set(v);
     }
     
     void param_278_value_set(number v) {
         v = this->param_278_value_constrain(v);
         this->param_278_value = v;
-        this->sendParameter(179, false);
+        this->sendParameter(180, false);
     
         if (this->param_278_value != this->param_278_lastValue) {
             this->getEngine()->presetTouched();
             this->param_278_lastValue = this->param_278_value;
         }
     
-        this->pak_02_in156_set(v);
+        this->pak_02_in159_set(v);
     }
     
     void param_279_value_set(number v) {
         v = this->param_279_value_constrain(v);
         this->param_279_value = v;
-        this->sendParameter(180, false);
+        this->sendParameter(181, false);
     
         if (this->param_279_value != this->param_279_lastValue) {
             this->getEngine()->presetTouched();
             this->param_279_lastValue = this->param_279_value;
         }
     
-        this->pak_02_in159_set(v);
+        this->pak_02_in162_set(v);
     }
     
     void param_280_value_set(number v) {
         v = this->param_280_value_constrain(v);
         this->param_280_value = v;
-        this->sendParameter(181, false);
+        this->sendParameter(182, false);
     
         if (this->param_280_value != this->param_280_lastValue) {
             this->getEngine()->presetTouched();
             this->param_280_lastValue = this->param_280_value;
         }
     
-        this->pak_02_in162_set(v);
+        this->pak_02_in165_set(v);
     }
     
     void param_281_value_set(number v) {
         v = this->param_281_value_constrain(v);
         this->param_281_value = v;
-        this->sendParameter(182, false);
+        this->sendParameter(183, false);
     
         if (this->param_281_value != this->param_281_lastValue) {
             this->getEngine()->presetTouched();
             this->param_281_lastValue = this->param_281_value;
         }
     
-        this->pak_02_in165_set(v);
+        this->pak_02_in168_set(v);
     }
     
     void param_282_value_set(number v) {
         v = this->param_282_value_constrain(v);
         this->param_282_value = v;
-        this->sendParameter(183, false);
+        this->sendParameter(184, false);
     
         if (this->param_282_value != this->param_282_lastValue) {
             this->getEngine()->presetTouched();
             this->param_282_lastValue = this->param_282_value;
         }
     
-        this->pak_02_in168_set(v);
+        this->pak_02_in171_set(v);
     }
     
     void param_283_value_set(number v) {
         v = this->param_283_value_constrain(v);
         this->param_283_value = v;
-        this->sendParameter(184, false);
+        this->sendParameter(185, false);
     
         if (this->param_283_value != this->param_283_lastValue) {
             this->getEngine()->presetTouched();
             this->param_283_lastValue = this->param_283_value;
         }
     
-        this->pak_02_in171_set(v);
+        this->pak_02_in174_set(v);
     }
     
     void param_284_value_set(number v) {
         v = this->param_284_value_constrain(v);
         this->param_284_value = v;
-        this->sendParameter(185, false);
+        this->sendParameter(186, false);
     
         if (this->param_284_value != this->param_284_lastValue) {
             this->getEngine()->presetTouched();
             this->param_284_lastValue = this->param_284_value;
         }
     
-        this->pak_02_in174_set(v);
+        this->pak_02_in177_set(v);
     }
     
     void param_285_value_set(number v) {
         v = this->param_285_value_constrain(v);
         this->param_285_value = v;
-        this->sendParameter(186, false);
+        this->sendParameter(187, false);
     
         if (this->param_285_value != this->param_285_lastValue) {
             this->getEngine()->presetTouched();
             this->param_285_lastValue = this->param_285_value;
         }
     
-        this->pak_02_in177_set(v);
+        this->pak_02_in180_set(v);
     }
     
     void param_286_value_set(number v) {
         v = this->param_286_value_constrain(v);
         this->param_286_value = v;
-        this->sendParameter(187, false);
+        this->sendParameter(188, false);
     
         if (this->param_286_value != this->param_286_lastValue) {
             this->getEngine()->presetTouched();
             this->param_286_lastValue = this->param_286_value;
         }
     
-        this->pak_02_in180_set(v);
+        this->pak_02_in183_set(v);
     }
     
     void param_287_value_set(number v) {
         v = this->param_287_value_constrain(v);
         this->param_287_value = v;
-        this->sendParameter(188, false);
+        this->sendParameter(189, false);
     
         if (this->param_287_value != this->param_287_lastValue) {
             this->getEngine()->presetTouched();
             this->param_287_lastValue = this->param_287_value;
         }
     
-        this->pak_02_in183_set(v);
+        this->pak_02_in186_set(v);
     }
     
     void param_288_value_set(number v) {
         v = this->param_288_value_constrain(v);
         this->param_288_value = v;
-        this->sendParameter(189, false);
+        this->sendParameter(190, false);
     
         if (this->param_288_value != this->param_288_lastValue) {
             this->getEngine()->presetTouched();
             this->param_288_lastValue = this->param_288_value;
         }
     
-        this->pak_02_in186_set(v);
+        this->pak_02_in189_set(v);
     }
     
     void param_289_value_set(number v) {
         v = this->param_289_value_constrain(v);
         this->param_289_value = v;
-        this->sendParameter(190, false);
+        this->sendParameter(191, false);
     
         if (this->param_289_value != this->param_289_lastValue) {
             this->getEngine()->presetTouched();
             this->param_289_lastValue = this->param_289_value;
-        }
-    
-        this->pak_02_in189_set(v);
-    }
-    
-    void param_290_value_set(number v) {
-        v = this->param_290_value_constrain(v);
-        this->param_290_value = v;
-        this->sendParameter(191, false);
-    
-        if (this->param_290_value != this->param_290_lastValue) {
-            this->getEngine()->presetTouched();
-            this->param_290_lastValue = this->param_290_value;
         }
     
         this->pak_02_in192_set(v);
@@ -64744,7 +64949,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
     
     void allocateDataRefs() {}
     
-    number param_99_value_constrain(number v) const {
+    number param_98_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -65151,7 +65356,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_100_value_constrain(number v) const {
+    number param_99_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -65549,7 +65754,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_101_value_constrain(number v) const {
+    number param_100_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -65947,7 +66152,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_102_value_constrain(number v) const {
+    number param_101_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -66345,7 +66550,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_103_value_constrain(number v) const {
+    number param_102_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -66743,7 +66948,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_104_value_constrain(number v) const {
+    number param_103_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -67141,7 +67346,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_105_value_constrain(number v) const {
+    number param_104_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -67539,7 +67744,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_106_value_constrain(number v) const {
+    number param_105_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -67937,7 +68142,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_107_value_constrain(number v) const {
+    number param_106_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -68335,7 +68540,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_108_value_constrain(number v) const {
+    number param_107_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -68733,7 +68938,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_109_value_constrain(number v) const {
+    number param_108_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -69131,7 +69336,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_110_value_constrain(number v) const {
+    number param_109_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -69529,7 +69734,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_111_value_constrain(number v) const {
+    number param_110_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -69927,7 +70132,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_112_value_constrain(number v) const {
+    number param_111_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -70325,7 +70530,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_113_value_constrain(number v) const {
+    number param_112_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -70723,7 +70928,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_114_value_constrain(number v) const {
+    number param_113_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -71121,7 +71326,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_115_value_constrain(number v) const {
+    number param_114_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -71519,7 +71724,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_116_value_constrain(number v) const {
+    number param_115_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -71917,7 +72122,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_117_value_constrain(number v) const {
+    number param_116_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -72315,7 +72520,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_118_value_constrain(number v) const {
+    number param_117_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -72713,7 +72918,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_119_value_constrain(number v) const {
+    number param_118_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -73111,7 +73316,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_120_value_constrain(number v) const {
+    number param_119_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -73509,7 +73714,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_121_value_constrain(number v) const {
+    number param_120_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -73907,7 +74112,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_122_value_constrain(number v) const {
+    number param_121_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -74305,7 +74510,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_123_value_constrain(number v) const {
+    number param_122_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -74703,7 +74908,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_124_value_constrain(number v) const {
+    number param_123_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -75101,7 +75306,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_125_value_constrain(number v) const {
+    number param_124_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -75499,7 +75704,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_126_value_constrain(number v) const {
+    number param_125_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -75897,7 +76102,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_127_value_constrain(number v) const {
+    number param_126_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -76295,7 +76500,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_128_value_constrain(number v) const {
+    number param_127_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -76693,7 +76898,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_129_value_constrain(number v) const {
+    number param_128_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -77091,7 +77296,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_130_value_constrain(number v) const {
+    number param_129_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -77489,7 +77694,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_131_value_constrain(number v) const {
+    number param_130_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -77887,7 +78092,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_132_value_constrain(number v) const {
+    number param_131_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -78285,7 +78490,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_133_value_constrain(number v) const {
+    number param_132_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -78683,7 +78888,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_134_value_constrain(number v) const {
+    number param_133_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -79081,7 +79286,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_135_value_constrain(number v) const {
+    number param_134_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -79479,7 +79684,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_136_value_constrain(number v) const {
+    number param_135_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -79877,7 +80082,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_137_value_constrain(number v) const {
+    number param_136_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -80275,7 +80480,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_138_value_constrain(number v) const {
+    number param_137_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -80673,7 +80878,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_139_value_constrain(number v) const {
+    number param_138_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -81071,7 +81276,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_140_value_constrain(number v) const {
+    number param_139_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -81469,7 +81674,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_141_value_constrain(number v) const {
+    number param_140_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -81867,7 +82072,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_142_value_constrain(number v) const {
+    number param_141_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -82265,7 +82470,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_143_value_constrain(number v) const {
+    number param_142_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -82663,7 +82868,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_144_value_constrain(number v) const {
+    number param_143_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -83061,7 +83266,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_145_value_constrain(number v) const {
+    number param_144_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -83459,7 +83664,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_146_value_constrain(number v) const {
+    number param_145_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -83857,7 +84062,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_147_value_constrain(number v) const {
+    number param_146_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -84255,7 +84460,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_148_value_constrain(number v) const {
+    number param_147_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -84653,7 +84858,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_149_value_constrain(number v) const {
+    number param_148_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -85051,7 +85256,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_150_value_constrain(number v) const {
+    number param_149_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -85449,7 +85654,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_151_value_constrain(number v) const {
+    number param_150_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -85847,7 +86052,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_152_value_constrain(number v) const {
+    number param_151_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -86245,7 +86450,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_153_value_constrain(number v) const {
+    number param_152_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -86643,7 +86848,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_154_value_constrain(number v) const {
+    number param_153_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -87041,7 +87246,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_155_value_constrain(number v) const {
+    number param_154_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -87439,7 +87644,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_156_value_constrain(number v) const {
+    number param_155_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -87837,7 +88042,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_157_value_constrain(number v) const {
+    number param_156_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -88235,7 +88440,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_158_value_constrain(number v) const {
+    number param_157_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -88633,7 +88838,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_159_value_constrain(number v) const {
+    number param_158_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -89031,7 +89236,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_160_value_constrain(number v) const {
+    number param_159_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -89429,7 +89634,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_161_value_constrain(number v) const {
+    number param_160_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -89827,7 +90032,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_162_value_constrain(number v) const {
+    number param_161_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -90225,7 +90430,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_163_value_constrain(number v) const {
+    number param_162_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -90623,7 +90828,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_164_value_constrain(number v) const {
+    number param_163_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -91021,7 +91226,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_165_value_constrain(number v) const {
+    number param_164_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -91419,7 +91624,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_166_value_constrain(number v) const {
+    number param_165_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -91817,7 +92022,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_167_value_constrain(number v) const {
+    number param_166_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -92215,7 +92420,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_168_value_constrain(number v) const {
+    number param_167_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -92613,7 +92818,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_169_value_constrain(number v) const {
+    number param_168_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -93011,7 +93216,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_170_value_constrain(number v) const {
+    number param_169_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -93409,7 +93614,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_171_value_constrain(number v) const {
+    number param_170_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -93807,7 +94012,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_172_value_constrain(number v) const {
+    number param_171_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -94205,7 +94410,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_173_value_constrain(number v) const {
+    number param_172_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -94603,7 +94808,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_174_value_constrain(number v) const {
+    number param_173_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -95001,7 +95206,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_175_value_constrain(number v) const {
+    number param_174_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -95399,7 +95604,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_176_value_constrain(number v) const {
+    number param_175_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -95797,7 +96002,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_177_value_constrain(number v) const {
+    number param_176_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -96195,7 +96400,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_178_value_constrain(number v) const {
+    number param_177_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -96593,7 +96798,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_179_value_constrain(number v) const {
+    number param_178_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -96991,7 +97196,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_180_value_constrain(number v) const {
+    number param_179_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -97389,7 +97594,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_181_value_constrain(number v) const {
+    number param_180_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -97787,7 +97992,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_182_value_constrain(number v) const {
+    number param_181_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -98185,7 +98390,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_183_value_constrain(number v) const {
+    number param_182_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -98583,7 +98788,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_184_value_constrain(number v) const {
+    number param_183_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -98981,7 +99186,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_185_value_constrain(number v) const {
+    number param_184_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -99379,7 +99584,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_186_value_constrain(number v) const {
+    number param_185_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -99777,7 +99982,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_187_value_constrain(number v) const {
+    number param_186_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -100175,7 +100380,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_188_value_constrain(number v) const {
+    number param_187_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -100573,7 +100778,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_189_value_constrain(number v) const {
+    number param_188_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -100971,7 +101176,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_190_value_constrain(number v) const {
+    number param_189_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -101369,7 +101574,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_191_value_constrain(number v) const {
+    number param_190_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -101767,7 +101972,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_192_value_constrain(number v) const {
+    number param_191_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -102165,7 +102370,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_193_value_constrain(number v) const {
+    number param_192_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -102563,7 +102768,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_194_value_constrain(number v) const {
+    number param_193_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -102961,7 +103166,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_195_value_constrain(number v) const {
+    number param_194_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -103359,7 +103564,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_196_value_constrain(number v) const {
+    number param_195_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -103757,7 +103962,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_197_value_constrain(number v) const {
+    number param_196_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -104155,7 +104360,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_198_value_constrain(number v) const {
+    number param_197_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -104553,7 +104758,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_199_value_constrain(number v) const {
+    number param_198_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -104951,7 +105156,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_200_value_constrain(number v) const {
+    number param_199_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -105349,7 +105554,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_201_value_constrain(number v) const {
+    number param_200_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -105747,7 +105952,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_202_value_constrain(number v) const {
+    number param_201_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -106145,7 +106350,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_203_value_constrain(number v) const {
+    number param_202_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -106543,7 +106748,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_204_value_constrain(number v) const {
+    number param_203_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -106941,7 +107146,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_205_value_constrain(number v) const {
+    number param_204_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -107339,7 +107544,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_206_value_constrain(number v) const {
+    number param_205_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -107737,7 +107942,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_207_value_constrain(number v) const {
+    number param_206_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -108135,7 +108340,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_208_value_constrain(number v) const {
+    number param_207_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -108533,7 +108738,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_209_value_constrain(number v) const {
+    number param_208_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -108931,7 +109136,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_210_value_constrain(number v) const {
+    number param_209_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -109329,7 +109534,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_211_value_constrain(number v) const {
+    number param_210_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -109727,7 +109932,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_212_value_constrain(number v) const {
+    number param_211_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -110125,7 +110330,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_213_value_constrain(number v) const {
+    number param_212_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -110523,7 +110728,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_214_value_constrain(number v) const {
+    number param_213_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -110921,7 +111126,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_215_value_constrain(number v) const {
+    number param_214_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -111319,7 +111524,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_216_value_constrain(number v) const {
+    number param_215_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -111717,7 +111922,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_217_value_constrain(number v) const {
+    number param_216_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -112115,7 +112320,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_218_value_constrain(number v) const {
+    number param_217_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -112513,7 +112718,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_219_value_constrain(number v) const {
+    number param_218_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -112911,7 +113116,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_220_value_constrain(number v) const {
+    number param_219_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -113309,7 +113514,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_221_value_constrain(number v) const {
+    number param_220_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -113707,7 +113912,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_222_value_constrain(number v) const {
+    number param_221_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -114105,7 +114310,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_223_value_constrain(number v) const {
+    number param_222_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -114503,7 +114708,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_224_value_constrain(number v) const {
+    number param_223_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -114901,7 +115106,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_225_value_constrain(number v) const {
+    number param_224_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -115299,7 +115504,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_226_value_constrain(number v) const {
+    number param_225_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -115697,7 +115902,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_227_value_constrain(number v) const {
+    number param_226_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -116095,7 +116300,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_228_value_constrain(number v) const {
+    number param_227_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -116493,7 +116698,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_229_value_constrain(number v) const {
+    number param_228_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -116891,7 +117096,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_230_value_constrain(number v) const {
+    number param_229_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -117289,7 +117494,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_231_value_constrain(number v) const {
+    number param_230_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -117687,7 +117892,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_232_value_constrain(number v) const {
+    number param_231_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -118085,7 +118290,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_233_value_constrain(number v) const {
+    number param_232_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -118483,7 +118688,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_234_value_constrain(number v) const {
+    number param_233_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -118881,7 +119086,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_235_value_constrain(number v) const {
+    number param_234_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -119279,7 +119484,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_236_value_constrain(number v) const {
+    number param_235_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -119677,7 +119882,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_237_value_constrain(number v) const {
+    number param_236_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -120075,7 +120280,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_238_value_constrain(number v) const {
+    number param_237_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -120473,7 +120678,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_239_value_constrain(number v) const {
+    number param_238_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -120871,7 +121076,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_240_value_constrain(number v) const {
+    number param_239_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -121269,7 +121474,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_241_value_constrain(number v) const {
+    number param_240_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -121667,7 +121872,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_242_value_constrain(number v) const {
+    number param_241_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -122065,7 +122270,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_243_value_constrain(number v) const {
+    number param_242_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -122463,7 +122668,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_244_value_constrain(number v) const {
+    number param_243_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -122861,7 +123066,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_245_value_constrain(number v) const {
+    number param_244_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -123259,7 +123464,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_246_value_constrain(number v) const {
+    number param_245_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -123657,7 +123862,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_247_value_constrain(number v) const {
+    number param_246_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -124055,7 +124260,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_248_value_constrain(number v) const {
+    number param_247_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -124453,7 +124658,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_249_value_constrain(number v) const {
+    number param_248_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -124851,7 +125056,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_250_value_constrain(number v) const {
+    number param_249_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -125249,7 +125454,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_251_value_constrain(number v) const {
+    number param_250_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -125647,7 +125852,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_252_value_constrain(number v) const {
+    number param_251_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -126045,7 +126250,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_253_value_constrain(number v) const {
+    number param_252_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -126443,7 +126648,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_254_value_constrain(number v) const {
+    number param_253_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -126841,7 +127046,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_255_value_constrain(number v) const {
+    number param_254_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -127239,7 +127444,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_256_value_constrain(number v) const {
+    number param_255_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -127637,7 +127842,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_257_value_constrain(number v) const {
+    number param_256_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -128035,7 +128240,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_258_value_constrain(number v) const {
+    number param_257_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -128433,7 +128638,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_259_value_constrain(number v) const {
+    number param_258_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -128831,7 +129036,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_260_value_constrain(number v) const {
+    number param_259_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -129229,7 +129434,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_261_value_constrain(number v) const {
+    number param_260_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -129627,7 +129832,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_262_value_constrain(number v) const {
+    number param_261_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -130025,7 +130230,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_263_value_constrain(number v) const {
+    number param_262_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -130423,7 +130628,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_264_value_constrain(number v) const {
+    number param_263_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -130821,7 +131026,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_265_value_constrain(number v) const {
+    number param_264_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -131219,7 +131424,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_266_value_constrain(number v) const {
+    number param_265_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -131617,7 +131822,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_267_value_constrain(number v) const {
+    number param_266_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -132015,7 +132220,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_268_value_constrain(number v) const {
+    number param_267_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -132413,7 +132618,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_269_value_constrain(number v) const {
+    number param_268_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -132811,7 +133016,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_270_value_constrain(number v) const {
+    number param_269_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -133209,7 +133414,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_271_value_constrain(number v) const {
+    number param_270_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -133607,7 +133812,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_272_value_constrain(number v) const {
+    number param_271_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -134005,7 +134210,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_273_value_constrain(number v) const {
+    number param_272_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -134403,7 +134608,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_274_value_constrain(number v) const {
+    number param_273_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -134801,7 +135006,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_275_value_constrain(number v) const {
+    number param_274_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -135199,7 +135404,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_276_value_constrain(number v) const {
+    number param_275_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -135597,7 +135802,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_277_value_constrain(number v) const {
+    number param_276_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -135995,7 +136200,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_278_value_constrain(number v) const {
+    number param_277_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -136393,7 +136598,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_279_value_constrain(number v) const {
+    number param_278_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -136791,7 +136996,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_280_value_constrain(number v) const {
+    number param_279_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -137189,7 +137394,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_281_value_constrain(number v) const {
+    number param_280_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -137587,7 +137792,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_282_value_constrain(number v) const {
+    number param_281_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -137985,7 +138190,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_283_value_constrain(number v) const {
+    number param_282_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -138383,7 +138588,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_284_value_constrain(number v) const {
+    number param_283_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -138781,7 +138986,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_285_value_constrain(number v) const {
+    number param_284_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -139179,7 +139384,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_286_value_constrain(number v) const {
+    number param_285_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -139577,7 +139782,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_287_value_constrain(number v) const {
+    number param_286_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -139975,7 +140180,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_288_value_constrain(number v) const {
+    number param_287_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -140373,7 +140578,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_289_value_constrain(number v) const {
+    number param_288_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -140771,7 +140976,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->pak_02_out_set(array);
     }
     
-    number param_290_value_constrain(number v) const {
+    number param_289_value_constrain(number v) const {
         v = (v > 180 ? 180 : (v < -180 ? -180 : v));
         return v;
     }
@@ -141174,6 +141379,17 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         auto __stackprotect_count = this->stackprotect_count;
         __stackprotect_count = 0;
         this->stackprotect_count = __stackprotect_count;
+    }
+    
+    void param_98_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_98_value;
+    }
+    
+    void param_98_setPresetValue(PatcherStateInterface& preset) {
+        if ((bool)(stateIsEmpty(preset)))
+            return;
+    
+        this->param_98_value_set(preset["value"]);
     }
     
     void param_99_getPresetValue(PatcherStateInterface& preset) {
@@ -143277,17 +143493,6 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         this->param_289_value_set(preset["value"]);
     }
     
-    void param_290_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_290_value;
-    }
-    
-    void param_290_setPresetValue(PatcherStateInterface& preset) {
-        if ((bool)(stateIsEmpty(preset)))
-            return;
-    
-        this->param_290_value_set(preset["value"]);
-    }
-    
     bool stackprotect_check() {
         this->stackprotect_count++;
     
@@ -143504,6 +143709,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         pak_02_in190 = 0;
         pak_02_in191 = 0;
         pak_02_in192 = 0;
+        param_98_value = 0;
         param_99_value = 0;
         param_100_value = 0;
         param_101_value = 0;
@@ -143695,7 +143901,6 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         param_287_value = 0;
         param_288_value = 0;
         param_289_value = 0;
-        param_290_value = 0;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -143706,6 +143911,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         maxvs = 0;
         sr = 44100;
         invsr = 0.00002267573696;
+        param_98_lastValue = 0;
         param_99_lastValue = 0;
         param_100_lastValue = 0;
         param_101_lastValue = 0;
@@ -143897,7 +144103,6 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         param_287_lastValue = 0;
         param_288_lastValue = 0;
         param_289_lastValue = 0;
-        param_290_lastValue = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -144099,6 +144304,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         number pak_02_in190;
         number pak_02_in191;
         number pak_02_in192;
+        number param_98_value;
         number param_99_value;
         number param_100_value;
         number param_101_value;
@@ -144290,7 +144496,6 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         number param_287_value;
         number param_288_value;
         number param_289_value;
-        number param_290_value;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -144301,6 +144506,7 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         Index maxvs;
         number sr;
         number invsr;
+        number param_98_lastValue;
         number param_99_lastValue;
         number param_100_lastValue;
         number param_101_lastValue;
@@ -144492,7 +144698,6 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
         number param_287_lastValue;
         number param_288_lastValue;
         number param_289_lastValue;
-        number param_290_lastValue;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
@@ -144501,29 +144706,29 @@ class RNBOSubpatcher_76 : public PatcherInterfaceImpl {
     
 };
 
-class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_51 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    class RNBOSubpatcher_58 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_32 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_77;
+            friend class RNBOSubpatcher_51;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_58()
+            RNBOSubpatcher_32()
             {
             }
             
-            ~RNBOSubpatcher_58()
+            ~RNBOSubpatcher_32()
             {
             }
             
-            virtual RNBOSubpatcher_77* getPatcher() const {
-                return static_cast<RNBOSubpatcher_77 *>(_parentPatcher);
+            virtual RNBOSubpatcher_51* getPatcher() const {
+                return static_cast<RNBOSubpatcher_51 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -144793,13 +144998,13 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             protected:
             
             void eventinlet_15_out1_number_set(number v) {
-                this->floatnum_08_input_number_set(v);
+                this->floatnum_09_input_number_set(v);
             }
             
             void eventinlet_15_out1_list_set(const list& v) {
                 {
                     number converted = (v->length > 0 ? v[0] : 0);
-                    this->floatnum_08_input_number_set(converted);
+                    this->floatnum_09_input_number_set(converted);
                 }
             }
             
@@ -144841,9 +145046,9 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             
             void allocateDataRefs() {}
             
-            void floatnum_08_value_set(number v) {
-                this->floatnum_08_value = v;
-                this->floatnum_08_stored = v;
+            void floatnum_09_value_set(number v) {
+                this->floatnum_09_value = v;
+                this->floatnum_09_stored = v;
             }
             
             void eventoutlet_11_in1_number_set(number v) {
@@ -144853,7 +145058,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             
             void expr_16_out1_set(number v) {
                 this->expr_16_out1 = v;
-                this->floatnum_08_value_set(this->expr_16_out1);
+                this->floatnum_09_value_set(this->expr_16_out1);
                 this->eventoutlet_11_in1_number_set(this->expr_16_out1);
             }
             
@@ -144862,22 +145067,22 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 this->expr_16_out1_set(this->expr_16_in1 * this->expr_16_in2);//#map:segmento/flip/*_obj-59:1
             }
             
-            void floatnum_08_out_set(number v) {
+            void floatnum_09_out_set(number v) {
                 this->expr_16_in1_set(v);
             }
             
-            void floatnum_08_input_bang_bang() {
-                this->floatnum_08_out_set(this->floatnum_08_stored);
+            void floatnum_09_input_bang_bang() {
+                this->floatnum_09_out_set(this->floatnum_09_stored);
             }
             
             void eventinlet_15_out1_bang_bang() {
-                this->floatnum_08_input_bang_bang();
+                this->floatnum_09_input_bang_bang();
             }
             
-            void floatnum_08_input_number_set(number v) {
-                this->floatnum_08_input_number = v;
-                this->floatnum_08_stored = v;
-                this->floatnum_08_out_set(v);
+            void floatnum_09_input_number_set(number v) {
+                this->floatnum_09_input_number = v;
+                this->floatnum_09_stored = v;
+                this->floatnum_09_out_set(v);
             }
             
             void stackprotect_perform(Index n) {
@@ -144914,8 +145119,8 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 expr_16_in1 = 0;
                 expr_16_in2 = -1;
                 expr_16_out1 = 0;
-                floatnum_08_input_number = 0;
-                floatnum_08_value = 0;
+                floatnum_09_input_number = 0;
+                floatnum_09_value = 0;
                 _currentTime = 0;
                 audioProcessSampleCount = 0;
                 sampleOffsetIntoNextAudioBuffer = 0;
@@ -144926,7 +145131,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 maxvs = 0;
                 sr = 44100;
                 invsr = 0.00002267573696;
-                floatnum_08_stored = 1;
+                floatnum_09_stored = 1;
                 stackprotect_count = 0;
                 _voiceIndex = 0;
                 _noteNumber = 0;
@@ -144939,8 +145144,8 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 number expr_16_in1;
                 number expr_16_in2;
                 number expr_16_out1;
-                number floatnum_08_input_number;
-                number floatnum_08_value;
+                number floatnum_09_input_number;
+                number floatnum_09_value;
                 MillisecondTime _currentTime;
                 UInt64 audioProcessSampleCount;
                 SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -144951,7 +145156,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 Index maxvs;
                 number sr;
                 number invsr;
-                number floatnum_08_stored;
+                number floatnum_09_stored;
                 number stackprotect_count;
                 Index _voiceIndex;
                 Int _noteNumber;
@@ -144960,23 +145165,23 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             
     };
     
-    class RNBOSubpatcher_59 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_33 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_77;
+            friend class RNBOSubpatcher_51;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_59()
+            RNBOSubpatcher_33()
             {
             }
             
-            ~RNBOSubpatcher_59()
+            ~RNBOSubpatcher_33()
             {
             }
             
-            virtual RNBOSubpatcher_77* getPatcher() const {
-                return static_cast<RNBOSubpatcher_77 *>(_parentPatcher);
+            virtual RNBOSubpatcher_51* getPatcher() const {
+                return static_cast<RNBOSubpatcher_51 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -145246,13 +145451,13 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             protected:
             
             void eventinlet_16_out1_bang_bang() {
-                this->floatnum_09_input_bang_bang();
+                this->floatnum_10_input_bang_bang();
             }
             
             void eventinlet_16_out1_list_set(const list& v) {
                 {
                     number converted = (v->length > 0 ? v[0] : 0);
-                    this->floatnum_09_input_number_set(converted);
+                    this->floatnum_10_input_number_set(converted);
                 }
             }
             
@@ -145298,7 +145503,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 this->expr_17_in2 = v;
             }
             
-            void trigger_14_out2_set(number v) {
+            void trigger_15_out2_set(number v) {
                 this->expr_17_in2_set(v);
             }
             
@@ -145317,36 +145522,36 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 this->expr_17_out1_set(this->expr_17_in1 * this->expr_17_in2);//#map:segmento/scalespeed[1]/*_obj-3:1
             }
             
-            void floatnum_09_out_set(number v) {
+            void floatnum_10_out_set(number v) {
                 this->expr_17_in1_set(v);
             }
             
-            void floatnum_09_input_bang_bang() {
-                this->floatnum_09_out_set(this->floatnum_09_stored);
+            void floatnum_10_input_bang_bang() {
+                this->floatnum_10_out_set(this->floatnum_10_stored);
             }
             
-            void trigger_14_out1_bang() {
-                this->floatnum_09_input_bang_bang();
+            void trigger_15_out1_bang() {
+                this->floatnum_10_input_bang_bang();
             }
             
-            void trigger_14_input_number_set(number v) {
-                this->trigger_14_out2_set(v);
-                this->trigger_14_out1_bang();
+            void trigger_15_input_number_set(number v) {
+                this->trigger_15_out2_set(v);
+                this->trigger_15_out1_bang();
             }
             
-            void receive_08_output_number_set(number v) {
-                this->receive_08_output_number = v;
-                this->trigger_14_input_number_set(v);
+            void receive_10_output_number_set(number v) {
+                this->receive_10_output_number = v;
+                this->trigger_15_input_number_set(v);
             }
             
-            void floatnum_09_input_number_set(number v) {
-                this->floatnum_09_input_number = v;
-                this->floatnum_09_stored = v;
-                this->floatnum_09_out_set(v);
+            void floatnum_10_input_number_set(number v) {
+                this->floatnum_10_input_number = v;
+                this->floatnum_10_stored = v;
+                this->floatnum_10_out_set(v);
             }
             
             void eventinlet_16_out1_number_set(number v) {
-                this->floatnum_09_input_number_set(v);
+                this->floatnum_10_input_number_set(v);
             }
             
             void stackprotect_perform(Index n) {
@@ -145380,9 +145585,9 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             
             void assign_defaults()
             {
-                floatnum_09_input_number = 0;
-                floatnum_09_value = 0;
-                receive_08_output_number = 0;
+                floatnum_10_input_number = 0;
+                floatnum_10_value = 0;
+                receive_10_output_number = 0;
                 expr_17_in1 = 0;
                 expr_17_in2 = 1;
                 expr_17_out1 = 0;
@@ -145396,7 +145601,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 maxvs = 0;
                 sr = 44100;
                 invsr = 0.00002267573696;
-                floatnum_09_stored = 0;
+                floatnum_10_stored = 0;
                 stackprotect_count = 0;
                 _voiceIndex = 0;
                 _noteNumber = 0;
@@ -145406,10 +145611,10 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             
             // member variables
             
-                number floatnum_09_input_number;
-                number floatnum_09_value;
-                number receive_08_output_number;
-                list receive_08_output_list;
+                number floatnum_10_input_number;
+                number floatnum_10_value;
+                number receive_10_output_number;
+                list receive_10_output_list;
                 number expr_17_in1;
                 number expr_17_in2;
                 number expr_17_out1;
@@ -145423,7 +145628,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 Index maxvs;
                 number sr;
                 number invsr;
-                number floatnum_09_stored;
+                number floatnum_10_stored;
                 number stackprotect_count;
                 Index _voiceIndex;
                 Int _noteNumber;
@@ -145432,23 +145637,23 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             
     };
     
-    class RNBOSubpatcher_60 : public PatcherInterfaceImpl {
+    class RNBOSubpatcher_34 : public PatcherInterfaceImpl {
             
-            friend class RNBOSubpatcher_77;
+            friend class RNBOSubpatcher_51;
             friend class rnbomatic;
             
             public:
             
-            RNBOSubpatcher_60()
+            RNBOSubpatcher_34()
             {
             }
             
-            ~RNBOSubpatcher_60()
+            ~RNBOSubpatcher_34()
             {
             }
             
-            virtual RNBOSubpatcher_77* getPatcher() const {
-                return static_cast<RNBOSubpatcher_77 *>(_parentPatcher);
+            virtual RNBOSubpatcher_51* getPatcher() const {
+                return static_cast<RNBOSubpatcher_51 *>(_parentPatcher);
             }
             
             rnbomatic* getTopLevelPatcher() {
@@ -145718,13 +145923,13 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             protected:
             
             void eventinlet_17_out1_bang_bang() {
-                this->floatnum_10_input_bang_bang();
+                this->floatnum_11_input_bang_bang();
             }
             
             void eventinlet_17_out1_list_set(const list& v) {
                 {
                     number converted = (v->length > 0 ? v[0] : 0);
-                    this->floatnum_10_input_number_set(converted);
+                    this->floatnum_11_input_number_set(converted);
                 }
             }
             
@@ -145770,7 +145975,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 this->expr_18_in2 = v;
             }
             
-            void trigger_15_out2_set(number v) {
+            void trigger_16_out2_set(number v) {
                 this->expr_18_in2_set(v);
             }
             
@@ -145789,36 +145994,36 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 this->expr_18_out1_set(this->expr_18_in1 * this->expr_18_in2);//#map:segmento/scalespeed/*_obj-3:1
             }
             
-            void floatnum_10_out_set(number v) {
+            void floatnum_11_out_set(number v) {
                 this->expr_18_in1_set(v);
             }
             
-            void floatnum_10_input_bang_bang() {
-                this->floatnum_10_out_set(this->floatnum_10_stored);
+            void floatnum_11_input_bang_bang() {
+                this->floatnum_11_out_set(this->floatnum_11_stored);
             }
             
-            void trigger_15_out1_bang() {
-                this->floatnum_10_input_bang_bang();
+            void trigger_16_out1_bang() {
+                this->floatnum_11_input_bang_bang();
             }
             
-            void trigger_15_input_number_set(number v) {
-                this->trigger_15_out2_set(v);
-                this->trigger_15_out1_bang();
+            void trigger_16_input_number_set(number v) {
+                this->trigger_16_out2_set(v);
+                this->trigger_16_out1_bang();
             }
             
-            void receive_09_output_number_set(number v) {
-                this->receive_09_output_number = v;
-                this->trigger_15_input_number_set(v);
+            void receive_11_output_number_set(number v) {
+                this->receive_11_output_number = v;
+                this->trigger_16_input_number_set(v);
             }
             
-            void floatnum_10_input_number_set(number v) {
-                this->floatnum_10_input_number = v;
-                this->floatnum_10_stored = v;
-                this->floatnum_10_out_set(v);
+            void floatnum_11_input_number_set(number v) {
+                this->floatnum_11_input_number = v;
+                this->floatnum_11_stored = v;
+                this->floatnum_11_out_set(v);
             }
             
             void eventinlet_17_out1_number_set(number v) {
-                this->floatnum_10_input_number_set(v);
+                this->floatnum_11_input_number_set(v);
             }
             
             void stackprotect_perform(Index n) {
@@ -145852,9 +146057,9 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             
             void assign_defaults()
             {
-                floatnum_10_input_number = 0;
-                floatnum_10_value = 0;
-                receive_09_output_number = 0;
+                floatnum_11_input_number = 0;
+                floatnum_11_value = 0;
+                receive_11_output_number = 0;
                 expr_18_in1 = 0;
                 expr_18_in2 = 1;
                 expr_18_out1 = 0;
@@ -145868,7 +146073,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 maxvs = 0;
                 sr = 44100;
                 invsr = 0.00002267573696;
-                floatnum_10_stored = 0;
+                floatnum_11_stored = 0;
                 stackprotect_count = 0;
                 _voiceIndex = 0;
                 _noteNumber = 0;
@@ -145878,10 +146083,10 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             
             // member variables
             
-                number floatnum_10_input_number;
-                number floatnum_10_value;
-                number receive_09_output_number;
-                list receive_09_output_list;
+                number floatnum_11_input_number;
+                number floatnum_11_value;
+                number receive_11_output_number;
+                list receive_11_output_list;
                 number expr_18_in1;
                 number expr_18_in2;
                 number expr_18_out1;
@@ -145895,7 +146100,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
                 Index maxvs;
                 number sr;
                 number invsr;
-                number floatnum_10_stored;
+                number floatnum_11_stored;
                 number stackprotect_count;
                 Index _voiceIndex;
                 Int _noteNumber;
@@ -145904,11 +146109,11 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             
     };
     
-    RNBOSubpatcher_77()
+    RNBOSubpatcher_51()
     {
     }
     
-    ~RNBOSubpatcher_77()
+    ~RNBOSubpatcher_51()
     {
         delete this->p_06;
         delete this->p_07;
@@ -146020,11 +146225,11 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             n
         );
     
-        this->signaladder_79_perform(this->signals[1], out1, out1, n);
+        this->signaladder_78_perform(this->signals[1], out1, out1, n);
         this->linetilde_02_perform(this->signals[1], n);
-        this->signaladder_80_perform(this->signals[1], out2, out2, n);
+        this->signaladder_79_perform(this->signals[1], out2, out2, n);
         this->ip_12_perform(this->signals[1], n);
-        this->signaladder_81_perform(this->signals[1], out3, out3, n);
+        this->signaladder_80_perform(this->signals[1], out3, out3, n);
         this->p_07_perform(n);
         this->p_08_perform(n);
         this->stackprotect_perform(n);
@@ -146113,27 +146318,27 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
     void getState(PatcherStateInterface& ) {}
     
     void setState() {
-        this->p_06 = new RNBOSubpatcher_58();
+        this->p_06 = new RNBOSubpatcher_32();
         this->p_06->setEngineAndPatcher(this->getEngine(), this);
         this->p_06->initialize();
         this->p_06->setParameterOffset(this->getParameterOffset(this->p_06));
-        this->p_07 = new RNBOSubpatcher_59();
+        this->p_07 = new RNBOSubpatcher_33();
         this->p_07->setEngineAndPatcher(this->getEngine(), this);
         this->p_07->initialize();
         this->p_07->setParameterOffset(this->getParameterOffset(this->p_07));
-        this->p_08 = new RNBOSubpatcher_60();
+        this->p_08 = new RNBOSubpatcher_34();
         this->p_08->setEngineAndPatcher(this->getEngine(), this);
         this->p_08->initialize();
         this->p_08->setParameterOffset(this->getParameterOffset(this->p_08));
     }
     
     void getPreset(PatcherStateInterface& preset) {
-        this->param_291_getPresetValue(getSubState(preset, "active"));
-        this->param_292_getPresetValue(getSubState(preset, "segMin"));
-        this->param_293_getPresetValue(getSubState(preset, "segMax"));
-        this->param_294_getPresetValue(getSubState(preset, "heightDeviation"));
-        this->param_295_getPresetValue(getSubState(preset, "velMin"));
-        this->param_296_getPresetValue(getSubState(preset, "velMax"));
+        this->param_290_getPresetValue(getSubState(preset, "active"));
+        this->param_291_getPresetValue(getSubState(preset, "segMin"));
+        this->param_292_getPresetValue(getSubState(preset, "segMax"));
+        this->param_293_getPresetValue(getSubState(preset, "heightDeviation"));
+        this->param_294_getPresetValue(getSubState(preset, "velMin"));
+        this->param_295_getPresetValue(getSubState(preset, "velMax"));
         this->p_06->getPreset(getSubState(getSubState(preset, "__sps"), "flip"));
         this->p_07->getPreset(getSubState(getSubState(preset, "__sps"), "scalespeed[1]"));
         this->p_08->getPreset(getSubState(getSubState(preset, "__sps"), "scalespeed"));
@@ -146145,32 +146350,32 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            this->param_291_value_set(v);
+            this->param_290_value_set(v);
             break;
             }
         case 1:
             {
-            this->param_292_value_set(v);
+            this->param_291_value_set(v);
             break;
             }
         case 2:
             {
-            this->param_293_value_set(v);
+            this->param_292_value_set(v);
             break;
             }
         case 3:
             {
-            this->param_294_value_set(v);
+            this->param_293_value_set(v);
             break;
             }
         case 4:
             {
-            this->param_295_value_set(v);
+            this->param_294_value_set(v);
             break;
             }
         case 5:
             {
-            this->param_296_value_set(v);
+            this->param_295_value_set(v);
             break;
             }
         default:
@@ -146211,27 +146416,27 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            return this->param_291_value;
+            return this->param_290_value;
             }
         case 1:
             {
-            return this->param_292_value;
+            return this->param_291_value;
             }
         case 2:
             {
-            return this->param_293_value;
+            return this->param_292_value;
             }
         case 3:
             {
-            return this->param_294_value;
+            return this->param_293_value;
             }
         case 4:
             {
-            return this->param_295_value;
+            return this->param_294_value;
             }
         case 5:
             {
-            return this->param_296_value;
+            return this->param_295_value;
             }
         default:
             {
@@ -146700,27 +146905,27 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            return this->param_291_value_constrain(value);
+            return this->param_290_value_constrain(value);
             }
         case 1:
             {
-            return this->param_292_value_constrain(value);
+            return this->param_291_value_constrain(value);
             }
         case 2:
             {
-            return this->param_293_value_constrain(value);
+            return this->param_292_value_constrain(value);
             }
         case 3:
             {
-            return this->param_294_value_constrain(value);
+            return this->param_293_value_constrain(value);
             }
         case 4:
             {
-            return this->param_295_value_constrain(value);
+            return this->param_294_value_constrain(value);
             }
         case 5:
             {
-            return this->param_296_value_constrain(value);
+            return this->param_295_value_constrain(value);
             }
         default:
             {
@@ -146902,81 +147107,81 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
     
     protected:
     
+    void param_290_value_set(number v) {
+        v = this->param_290_value_constrain(v);
+        this->param_290_value = v;
+        this->sendParameter(0, false);
+    
+        if (this->param_290_value != this->param_290_lastValue) {
+            this->getEngine()->presetTouched();
+            this->param_290_lastValue = this->param_290_value;
+        }
+    
+        this->gate_01_onoff_set(v);
+        this->select_06_input_number_set(v);
+        this->expr_19_in1_set(v);
+    }
+    
     void param_291_value_set(number v) {
         v = this->param_291_value_constrain(v);
         this->param_291_value = v;
-        this->sendParameter(0, false);
+        this->sendParameter(1, false);
     
         if (this->param_291_value != this->param_291_lastValue) {
             this->getEngine()->presetTouched();
             this->param_291_lastValue = this->param_291_value;
         }
     
-        this->gate_01_onoff_set(v);
-        this->select_05_input_number_set(v);
-        this->expr_19_in1_set(v);
+        this->scale_02_outlow_set(v);
     }
     
     void param_292_value_set(number v) {
         v = this->param_292_value_constrain(v);
         this->param_292_value = v;
-        this->sendParameter(1, false);
+        this->sendParameter(2, false);
     
         if (this->param_292_value != this->param_292_lastValue) {
             this->getEngine()->presetTouched();
             this->param_292_lastValue = this->param_292_value;
         }
     
-        this->scale_02_outlow_set(v);
+        this->scale_02_outhigh_set(v);
     }
     
     void param_293_value_set(number v) {
         v = this->param_293_value_constrain(v);
         this->param_293_value = v;
-        this->sendParameter(2, false);
+        this->sendParameter(3, false);
     
         if (this->param_293_value != this->param_293_lastValue) {
             this->getEngine()->presetTouched();
             this->param_293_lastValue = this->param_293_value;
         }
     
-        this->scale_02_outhigh_set(v);
+        this->scale_03_outhigh_set(v);
     }
     
     void param_294_value_set(number v) {
         v = this->param_294_value_constrain(v);
         this->param_294_value = v;
-        this->sendParameter(3, false);
+        this->sendParameter(4, false);
     
         if (this->param_294_value != this->param_294_lastValue) {
             this->getEngine()->presetTouched();
             this->param_294_lastValue = this->param_294_value;
         }
     
-        this->scale_03_outhigh_set(v);
+        this->p_07_in1_number_set(v);
     }
     
     void param_295_value_set(number v) {
         v = this->param_295_value_constrain(v);
         this->param_295_value = v;
-        this->sendParameter(4, false);
+        this->sendParameter(5, false);
     
         if (this->param_295_value != this->param_295_lastValue) {
             this->getEngine()->presetTouched();
             this->param_295_lastValue = this->param_295_value;
-        }
-    
-        this->p_07_in1_number_set(v);
-    }
-    
-    void param_296_value_set(number v) {
-        v = this->param_296_value_constrain(v);
-        this->param_296_value = v;
-        this->sendParameter(5, false);
-    
-        if (this->param_296_value != this->param_296_lastValue) {
-            this->getEngine()->presetTouched();
-            this->param_296_lastValue = this->param_296_value;
         }
     
         this->p_08_in1_number_set(v);
@@ -147084,7 +147289,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
     
     void p_07_target_scalespeed_number_set(number v) {
         this->p_07->updateTime(this->_currentTime);
-        this->p_07->receive_08_output_number_set(v);
+        this->p_07->receive_10_output_number_set(v);
     }
     
     void scale_04_outhigh_set(number v) {
@@ -147097,10 +147302,10 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
     
     void p_08_target_scalespeed_number_set(number v) {
         this->p_08->updateTime(this->_currentTime);
-        this->p_08->receive_09_output_number_set(v);
+        this->p_08->receive_11_output_number_set(v);
     }
     
-    number param_291_value_constrain(number v) const {
+    number param_290_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -147203,20 +147408,20 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->expr_23_in2 = v;
     }
     
-    void floatnum_12_out_set(number v) {
+    void floatnum_13_out_set(number v) {
         this->expr_23_in2_set(v);
     }
     
-    void floatnum_12_input_number_set(number v) {
-        this->floatnum_12_input_number = v;
-        this->floatnum_12_stored = v;
-        this->floatnum_12_out_set(v);
+    void floatnum_13_input_number_set(number v) {
+        this->floatnum_13_input_number = v;
+        this->floatnum_13_stored = v;
+        this->floatnum_13_out_set(v);
     }
     
     void expr_22_out1_set(number v) {
         this->expr_22_out1 = v;
         this->pack_02_in1_set(this->expr_22_out1);
-        this->floatnum_12_input_number_set(this->expr_22_out1);
+        this->floatnum_13_input_number_set(this->expr_22_out1);
     }
     
     void expr_22_in1_set(number in1) {
@@ -147432,20 +147637,20 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->pack_01_out_set(array);
     }
     
-    void floatnum_11_out_set(number v) {
+    void floatnum_12_out_set(number v) {
         this->expr_20_in2_set(v);
         this->pack_01_in1_set(v);
     }
     
-    void floatnum_11_input_number_set(number v) {
-        this->floatnum_11_input_number = v;
-        this->floatnum_11_stored = v;
-        this->floatnum_11_out_set(v);
+    void floatnum_12_input_number_set(number v) {
+        this->floatnum_12_input_number = v;
+        this->floatnum_12_stored = v;
+        this->floatnum_12_out_set(v);
     }
     
     void expr_20_out1_set(number v) {
         this->expr_20_out1 = v;
-        this->floatnum_11_input_number_set(this->expr_20_out1);
+        this->floatnum_12_input_number_set(this->expr_20_out1);
     }
     
     void expr_20_in1_set(number in1) {
@@ -147520,17 +147725,17 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->button_02_output_bang();
     }
     
-    void select_05_match1_bang() {
+    void select_06_match1_bang() {
         this->button_02_bangval_bang();
     }
     
-    void select_05_nomatch_number_set(number ) {}
+    void select_06_nomatch_number_set(number ) {}
     
-    void select_05_input_number_set(number v) {
-        if (v == this->select_05_test1)
-            this->select_05_match1_bang();
+    void select_06_input_number_set(number v) {
+        if (v == this->select_06_test1)
+            this->select_06_match1_bang();
         else
-            this->select_05_nomatch_number_set(v);
+            this->select_06_nomatch_number_set(v);
     }
     
     void toggle_04_output_set(number ) {}
@@ -147564,7 +147769,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->voice_04_muteout_set({this->voice(), v});
     }
     
-    void trigger_16_out2_set(number v) {
+    void trigger_17_out2_set(number v) {
         this->voice_04_mute_number_set(v);
     }
     
@@ -147577,18 +147782,18 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->voice_04_voicenumber_set(this->voice());
     }
     
-    void trigger_16_out1_bang() {
+    void trigger_17_out1_bang() {
         this->voice_04_voicebang_bang();
     }
     
-    void trigger_16_input_number_set(number v) {
-        this->trigger_16_out2_set(trunc(v));
-        this->trigger_16_out1_bang();
+    void trigger_17_input_number_set(number v) {
+        this->trigger_17_out2_set(trunc(v));
+        this->trigger_17_out1_bang();
     }
     
     void expr_19_out1_set(number v) {
         this->expr_19_out1 = v;
-        this->trigger_16_input_number_set(this->expr_19_out1);
+        this->trigger_17_input_number_set(this->expr_19_out1);
     }
     
     void expr_19_in1_set(number in1) {
@@ -147596,7 +147801,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->expr_19_out1_set(this->expr_19_in2 - this->expr_19_in1);//#map:segmento/!-_obj-6:1
     }
     
-    number param_292_value_constrain(number v) const {
+    number param_291_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0.001 ? 0.001 : v));
         return v;
     }
@@ -147605,7 +147810,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->scale_02_outlow = v;
     }
     
-    number param_293_value_constrain(number v) const {
+    number param_292_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0.001 ? 0.001 : v));
         return v;
     }
@@ -147614,7 +147819,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->scale_02_outhigh = v;
     }
     
-    number param_294_value_constrain(number v) const {
+    number param_293_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
         return v;
     }
@@ -147623,7 +147828,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->scale_03_outhigh = v;
     }
     
-    number param_295_value_constrain(number v) const {
+    number param_294_value_constrain(number v) const {
         v = (v > 10000 ? 10000 : (v < 0 ? 0 : v));
         return v;
     }
@@ -147633,7 +147838,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->p_07->eventinlet_16_out1_number_set(v);
     }
     
-    number param_296_value_constrain(number v) const {
+    number param_295_value_constrain(number v) const {
         v = (v > 10000 ? 10000 : (v < 0 ? 0 : v));
         return v;
     }
@@ -147746,7 +147951,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         }
     }
     
-    void signaladder_79_perform(
+    void signaladder_78_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -147810,7 +148015,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->linetilde_02_time = __linetilde_02_time;
     }
     
-    void signaladder_80_perform(
+    void signaladder_79_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -147835,7 +148040,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->ip_12_lastIndex = __ip_12_lastIndex;
     }
     
-    void signaladder_81_perform(
+    void signaladder_80_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -147890,15 +148095,15 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->toggle_04_value_number_set(preset["value"]);
     }
     
-    void param_291_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_291_value;
+    void param_290_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_290_value;
     }
     
-    void param_291_setPresetValue(PatcherStateInterface& preset) {
+    void param_290_setPresetValue(PatcherStateInterface& preset) {
         if ((bool)(stateIsEmpty(preset)))
             return;
     
-        this->param_291_value_set(preset["value"]);
+        this->param_290_value_set(preset["value"]);
     }
     
     void random_04_nz_reset() {
@@ -147920,6 +148125,17 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         return xoshiro_next(this->random_04_nz_state);
     }
     
+    void param_291_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_291_value;
+    }
+    
+    void param_291_setPresetValue(PatcherStateInterface& preset) {
+        if ((bool)(stateIsEmpty(preset)))
+            return;
+    
+        this->param_291_value_set(preset["value"]);
+    }
+    
     void param_292_getPresetValue(PatcherStateInterface& preset) {
         preset["value"] = this->param_292_value;
     }
@@ -147929,17 +148145,6 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             return;
     
         this->param_292_value_set(preset["value"]);
-    }
-    
-    void param_293_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_293_value;
-    }
-    
-    void param_293_setPresetValue(PatcherStateInterface& preset) {
-        if ((bool)(stateIsEmpty(preset)))
-            return;
-    
-        this->param_293_value_set(preset["value"]);
     }
     
     void random_05_nz_reset() {
@@ -147961,15 +148166,15 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         return xoshiro_next(this->random_05_nz_state);
     }
     
-    void param_294_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_294_value;
+    void param_293_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_293_value;
     }
     
-    void param_294_setPresetValue(PatcherStateInterface& preset) {
+    void param_293_setPresetValue(PatcherStateInterface& preset) {
         if ((bool)(stateIsEmpty(preset)))
             return;
     
-        this->param_294_value_set(preset["value"]);
+        this->param_293_value_set(preset["value"]);
     }
     
     void ip_12_init() {
@@ -147984,6 +148189,17 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         this->ip_12_setupDone = true;
     }
     
+    void param_294_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_294_value;
+    }
+    
+    void param_294_setPresetValue(PatcherStateInterface& preset) {
+        if ((bool)(stateIsEmpty(preset)))
+            return;
+    
+        this->param_294_value_set(preset["value"]);
+    }
+    
     void param_295_getPresetValue(PatcherStateInterface& preset) {
         preset["value"] = this->param_295_value;
     }
@@ -147993,17 +148209,6 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
             return;
     
         this->param_295_value_set(preset["value"]);
-    }
-    
-    void param_296_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_296_value;
-    }
-    
-    void param_296_setPresetValue(PatcherStateInterface& preset) {
-        if ((bool)(stateIsEmpty(preset)))
-            return;
-    
-        this->param_296_value_set(preset["value"]);
     }
     
     void midiouthelper_sendMidi(number v) {
@@ -148040,11 +148245,11 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         expr_19_out1 = 0;
         toggle_04_value_number = 0;
         toggle_04_value_number_setter(toggle_04_value_number);
-        param_291_value = 0;
+        param_290_value = 0;
         random_04_limit = 1;
         random_04_limit_setter(random_04_limit);
         random_04_seed = 0;
-        select_05_test1 = 1;
+        select_06_test1 = 1;
         gate_01_onoff = 1;
         gate_01_out1_number = 0;
         p_06_target = 0;
@@ -148053,8 +148258,8 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         wrap_tilde_01_high = 1;
         pack_01_in1 = 0;
         pack_01_in2 = 0;
-        floatnum_11_input_number = 0;
-        floatnum_11_value = 0;
+        floatnum_12_input_number = 0;
+        floatnum_12_value = 0;
         expr_20_in1 = 0;
         expr_20_in2 = 0;
         expr_20_out1 = 0;
@@ -148068,8 +148273,8 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         scale_02_power = 1;
         linetilde_01_time = 0;
         linetilde_01_keepramp = 0;
+        param_291_value = 0.5;
         param_292_value = 0.5;
-        param_293_value = 0.5;
         expr_22_in1 = 0;
         expr_22_in2 = 0;
         expr_22_in3 = 1;
@@ -148078,8 +148283,8 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         linetilde_02_keepramp = 0;
         pack_02_in1 = 0;
         pack_02_in2 = 0;
-        floatnum_12_input_number = 0;
-        floatnum_12_value = 0;
+        floatnum_13_input_number = 0;
+        floatnum_13_value = 0;
         expr_23_in1 = 0;
         expr_23_in2 = 0;
         expr_23_out1 = 0;
@@ -148094,7 +148299,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         random_05_limit = 1;
         random_05_limit_setter(random_05_limit);
         random_05_seed = 0;
-        param_294_value = 0;
+        param_293_value = 0;
         ip_12_value = 1;
         ip_12_impulse = 0;
         scale_04_inlow = 0;
@@ -148103,9 +148308,9 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         scale_04_outhigh = 1;
         scale_04_power = 1;
         p_07_target = 0;
-        param_295_value = 200;
+        param_294_value = 200;
         p_08_target = 0;
-        param_296_value = 1000;
+        param_295_value = 1000;
         _currentTime = 0;
         audioProcessSampleCount = 0;
         sampleOffsetIntoNextAudioBuffer = 0;
@@ -148119,21 +148324,21 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         sr = 44100;
         invsr = 0.00002267573696;
         toggle_04_lastValue = 0;
-        param_291_lastValue = 0;
-        floatnum_11_stored = 0;
-        linetilde_01_currentValue = 0;
-        param_292_lastValue = 0;
-        param_293_lastValue = 0;
-        linetilde_02_currentValue = 0;
+        param_290_lastValue = 0;
         floatnum_12_stored = 0;
-        param_294_lastValue = 0;
+        linetilde_01_currentValue = 0;
+        param_291_lastValue = 0;
+        param_292_lastValue = 0;
+        linetilde_02_currentValue = 0;
+        floatnum_13_stored = 0;
+        param_293_lastValue = 0;
         ip_12_lastIndex = 0;
         ip_12_lastValue = 0;
         ip_12_resetCount = 0;
         ip_12_sigbuf = nullptr;
         ip_12_setupDone = false;
+        param_294_lastValue = 0;
         param_295_lastValue = 0;
-        param_296_lastValue = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -148148,10 +148353,10 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         number expr_19_in2;
         number expr_19_out1;
         number toggle_04_value_number;
-        number param_291_value;
+        number param_290_value;
         number random_04_limit;
         number random_04_seed;
-        number select_05_test1;
+        number select_06_test1;
         number gate_01_onoff;
         number gate_01_out1_number;
         list gate_01_out1_list;
@@ -148161,8 +148366,8 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         number wrap_tilde_01_high;
         number pack_01_in1;
         number pack_01_in2;
-        number floatnum_11_input_number;
-        number floatnum_11_value;
+        number floatnum_12_input_number;
+        number floatnum_12_value;
         number expr_20_in1;
         number expr_20_in2;
         number expr_20_out1;
@@ -148179,8 +148384,8 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         list linetilde_01_segments;
         number linetilde_01_time;
         number linetilde_01_keepramp;
+        number param_291_value;
         number param_292_value;
-        number param_293_value;
         number expr_22_in1;
         number expr_22_in2;
         number expr_22_in3;
@@ -148190,8 +148395,8 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         number linetilde_02_keepramp;
         number pack_02_in1;
         number pack_02_in2;
-        number floatnum_12_input_number;
-        number floatnum_12_value;
+        number floatnum_13_input_number;
+        number floatnum_13_value;
         number expr_23_in1;
         number expr_23_in2;
         number expr_23_out1;
@@ -148207,7 +148412,7 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         list scale_03_out;
         number random_05_limit;
         number random_05_seed;
-        number param_294_value;
+        number param_293_value;
         number ip_12_value;
         number ip_12_impulse;
         list scale_04_input;
@@ -148218,9 +148423,9 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         number scale_04_power;
         list scale_04_out;
         number p_07_target;
-        number param_295_value;
+        number param_294_value;
         number p_08_target;
-        number param_296_value;
+        number param_295_value;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
         SampleIndex sampleOffsetIntoNextAudioBuffer;
@@ -148233,47 +148438,47 @@ class RNBOSubpatcher_77 : public PatcherInterfaceImpl {
         number sr;
         number invsr;
         number toggle_04_lastValue;
-        number param_291_lastValue;
+        number param_290_lastValue;
         UInt random_04_nz_state[4] = { };
-        number floatnum_11_stored;
+        number floatnum_12_stored;
         list linetilde_01_activeRamps;
         number linetilde_01_currentValue;
+        number param_291_lastValue;
         number param_292_lastValue;
-        number param_293_lastValue;
         list linetilde_02_activeRamps;
         number linetilde_02_currentValue;
-        number floatnum_12_stored;
+        number floatnum_13_stored;
         UInt random_05_nz_state[4] = { };
-        number param_294_lastValue;
+        number param_293_lastValue;
         SampleIndex ip_12_lastIndex;
         number ip_12_lastValue;
         SampleIndex ip_12_resetCount;
         signal ip_12_sigbuf;
         bool ip_12_setupDone;
+        number param_294_lastValue;
         number param_295_lastValue;
-        number param_296_lastValue;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
         Index isMuted;
         ParameterIndex parameterOffset;
-        RNBOSubpatcher_58* p_06;
-        RNBOSubpatcher_59* p_07;
-        RNBOSubpatcher_60* p_08;
+        RNBOSubpatcher_32* p_06;
+        RNBOSubpatcher_33* p_07;
+        RNBOSubpatcher_34* p_08;
     
 };
 
-class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
+class RNBOSubpatcher_52 : public PatcherInterfaceImpl {
     
     friend class rnbomatic;
     
     public:
     
-    RNBOSubpatcher_78()
+    RNBOSubpatcher_52()
     {
     }
     
-    ~RNBOSubpatcher_78()
+    ~RNBOSubpatcher_52()
     {
     }
     
@@ -148329,9 +148534,9 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
             return;
     
         this->phasor_06_perform(this->phasor_06_freq, this->signals[0], n);
-        this->signaladder_82_perform(this->signals[0], out1, out1, n);
+        this->signaladder_81_perform(this->signals[0], out1, out1, n);
         this->intnum_tilde_01_perform(this->intnum_tilde_01_value, this->signals[0], n);
-        this->signaladder_83_perform(this->signals[0], out2, out2, n);
+        this->signaladder_82_perform(this->signals[0], out2, out2, n);
         this->stackprotect_perform(n);
         this->audioProcessSampleCount += this->vs;
     }
@@ -148411,8 +148616,8 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
     void setState() {}
     
     void getPreset(PatcherStateInterface& preset) {
-        this->param_297_getPresetValue(getSubState(preset, "active"));
-        this->param_298_getPresetValue(getSubState(preset, "durMax"));
+        this->param_296_getPresetValue(getSubState(preset, "active"));
+        this->param_297_getPresetValue(getSubState(preset, "durMax"));
     }
     
     void setParameterValue(ParameterIndex index, ParameterValue v, MillisecondTime time) {
@@ -148421,12 +148626,12 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            this->param_297_value_set(v);
+            this->param_296_value_set(v);
             break;
             }
         case 1:
             {
-            this->param_298_value_set(v);
+            this->param_297_value_set(v);
             break;
             }
         }
@@ -148448,11 +148653,11 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            return this->param_297_value;
+            return this->param_296_value;
             }
         case 1:
             {
-            return this->param_298_value;
+            return this->param_297_value;
             }
         default:
             {
@@ -148670,11 +148875,11 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         switch (index) {
         case 0:
             {
-            return this->param_297_value_constrain(value);
+            return this->param_296_value_constrain(value);
             }
         case 1:
             {
-            return this->param_298_value_constrain(value);
+            return this->param_297_value_constrain(value);
             }
         default:
             {
@@ -148762,27 +148967,27 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
     
     protected:
     
-    void param_297_value_set(number v) {
-        v = this->param_297_value_constrain(v);
-        this->param_297_value = v;
+    void param_296_value_set(number v) {
+        v = this->param_296_value_constrain(v);
+        this->param_296_value = v;
         this->sendParameter(0, false);
     
-        if (this->param_297_value != this->param_297_lastValue) {
+        if (this->param_296_value != this->param_296_lastValue) {
             this->getEngine()->presetTouched();
-            this->param_297_lastValue = this->param_297_value;
+            this->param_296_lastValue = this->param_296_value;
         }
     
         this->expr_25_in1_set(v);
     }
     
-    void param_298_value_set(number v) {
-        v = this->param_298_value_constrain(v);
-        this->param_298_value = v;
+    void param_297_value_set(number v) {
+        v = this->param_297_value_constrain(v);
+        this->param_297_value = v;
         this->sendParameter(1, false);
     
-        if (this->param_298_value != this->param_298_lastValue) {
+        if (this->param_297_value != this->param_297_lastValue) {
             this->getEngine()->presetTouched();
-            this->param_298_lastValue = this->param_298_value;
+            this->param_297_lastValue = this->param_297_value;
         }
     }
     
@@ -148838,7 +149043,7 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
     
     void allocateDataRefs() {}
     
-    number param_297_value_constrain(number v) const {
+    number param_296_value_constrain(number v) const {
         v = (v > 1 ? 1 : (v < 0 ? 0 : v));
     
         {
@@ -148882,7 +149087,7 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         this->voice_05_muteout_set({this->voice(), v});
     }
     
-    void trigger_17_out2_set(number v) {
+    void trigger_18_out2_set(number v) {
         this->voice_05_mute_number_set(v);
     }
     
@@ -148895,18 +149100,18 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         this->voice_05_voicenumber_set(this->voice());
     }
     
-    void trigger_17_out1_bang() {
+    void trigger_18_out1_bang() {
         this->voice_05_voicebang_bang();
     }
     
-    void trigger_17_input_number_set(number v) {
-        this->trigger_17_out2_set(trunc(v));
-        this->trigger_17_out1_bang();
+    void trigger_18_input_number_set(number v) {
+        this->trigger_18_out2_set(trunc(v));
+        this->trigger_18_out1_bang();
     }
     
     void expr_25_out1_set(number v) {
         this->expr_25_out1 = v;
-        this->trigger_17_input_number_set(this->expr_25_out1);
+        this->trigger_18_input_number_set(this->expr_25_out1);
     }
     
     void expr_25_in1_set(number in1) {
@@ -148914,7 +149119,7 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         this->expr_25_out1_set(this->expr_25_in2 - this->expr_25_in1);//#map:traversa/!-_obj-6:1
     }
     
-    number param_298_value_constrain(number v) const {
+    number param_297_value_constrain(number v) const {
         v = (v > 10000 ? 10000 : (v < 0 ? 0 : v));
         return v;
     }
@@ -148928,7 +149133,7 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         }
     }
     
-    void signaladder_82_perform(
+    void signaladder_81_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -148950,7 +149155,7 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         }
     }
     
-    void signaladder_83_perform(
+    void signaladder_82_perform(
         const SampleValue * in1,
         const SampleValue * in2,
         SampleValue * out,
@@ -148985,15 +149190,15 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         this->toggle_05_value_number_set(preset["value"]);
     }
     
-    void param_297_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_297_value;
+    void param_296_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_296_value;
     }
     
-    void param_297_setPresetValue(PatcherStateInterface& preset) {
+    void param_296_setPresetValue(PatcherStateInterface& preset) {
         if ((bool)(stateIsEmpty(preset)))
             return;
     
-        this->param_297_value_set(preset["value"]);
+        this->param_296_value_set(preset["value"]);
     }
     
     number phasor_06_ph_next(number freq, number reset) {
@@ -149028,15 +149233,15 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         this->phasor_06_ph_dspsetup();
     }
     
-    void param_298_getPresetValue(PatcherStateInterface& preset) {
-        preset["value"] = this->param_298_value;
+    void param_297_getPresetValue(PatcherStateInterface& preset) {
+        preset["value"] = this->param_297_value;
     }
     
-    void param_298_setPresetValue(PatcherStateInterface& preset) {
+    void param_297_setPresetValue(PatcherStateInterface& preset) {
         if ((bool)(stateIsEmpty(preset)))
             return;
     
-        this->param_298_value_set(preset["value"]);
+        this->param_297_value_set(preset["value"]);
     }
     
     void midiouthelper_sendMidi(number v) {
@@ -149073,23 +149278,23 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         expr_25_out1 = 0;
         toggle_05_value_number = 0;
         toggle_05_value_number_setter(toggle_05_value_number);
-        param_297_value = 0;
+        param_296_value = 0;
         expr_26_in1 = 0;
         expr_26_in2 = 1;
         expr_26_out1 = 0;
-        floatnum_13_input_number = 0;
-        floatnum_13_value = 0;
+        floatnum_14_input_number = 0;
+        floatnum_14_value = 0;
         expr_27_in1 = 0;
         expr_27_in2 = 1000;
         expr_27_out1 = 0;
         phasor_06_freq = 0;
-        floatnum_14_input_number = 0;
-        floatnum_14_value = 0;
-        select_06_test1 = 0;
-        select_06_test2 = 1;
         floatnum_15_input_number = 0;
         floatnum_15_value = 0;
-        param_298_value = 200;
+        select_07_test1 = 0;
+        select_07_test2 = 1;
+        floatnum_16_input_number = 0;
+        floatnum_16_value = 0;
+        param_297_value = 200;
         intnum_tilde_01_value = 0;
         _currentTime = 0;
         audioProcessSampleCount = 0;
@@ -149103,17 +149308,17 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         sr = 44100;
         invsr = 0.00002267573696;
         toggle_05_lastValue = 0;
-        param_297_lastValue = 0;
-        floatnum_13_stored = 0;
+        param_296_lastValue = 0;
+        floatnum_14_stored = 0;
         phasor_06_sigbuf = nullptr;
         phasor_06_lastLockedPhase = 0;
         phasor_06_conv = 0;
         phasor_06_ph_currentPhase = 0;
         phasor_06_ph_conv = 0;
         phasor_06_setupDone = false;
-        floatnum_14_stored = 1;
-        floatnum_15_stored = -1;
-        param_298_lastValue = 0;
+        floatnum_15_stored = 1;
+        floatnum_16_stored = -1;
+        param_297_lastValue = 0;
         stackprotect_count = 0;
         _voiceIndex = 0;
         _noteNumber = 0;
@@ -149128,23 +149333,23 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         number expr_25_in2;
         number expr_25_out1;
         number toggle_05_value_number;
-        number param_297_value;
+        number param_296_value;
         number expr_26_in1;
         number expr_26_in2;
         number expr_26_out1;
-        number floatnum_13_input_number;
-        number floatnum_13_value;
+        number floatnum_14_input_number;
+        number floatnum_14_value;
         number expr_27_in1;
         number expr_27_in2;
         number expr_27_out1;
         number phasor_06_freq;
-        number floatnum_14_input_number;
-        number floatnum_14_value;
-        number select_06_test1;
-        number select_06_test2;
         number floatnum_15_input_number;
         number floatnum_15_value;
-        number param_298_value;
+        number select_07_test1;
+        number select_07_test2;
+        number floatnum_16_input_number;
+        number floatnum_16_value;
+        number param_297_value;
         number intnum_tilde_01_value;
         MillisecondTime _currentTime;
         UInt64 audioProcessSampleCount;
@@ -149158,17 +149363,17 @@ class RNBOSubpatcher_78 : public PatcherInterfaceImpl {
         number sr;
         number invsr;
         number toggle_05_lastValue;
-        number param_297_lastValue;
-        number floatnum_13_stored;
+        number param_296_lastValue;
+        number floatnum_14_stored;
         signal phasor_06_sigbuf;
         number phasor_06_lastLockedPhase;
         number phasor_06_conv;
         number phasor_06_ph_currentPhase;
         number phasor_06_ph_conv;
         bool phasor_06_setupDone;
-        number floatnum_14_stored;
         number floatnum_15_stored;
-        number param_298_lastValue;
+        number floatnum_16_stored;
+        number param_297_lastValue;
         number stackprotect_count;
         Index _voiceIndex;
         Int _noteNumber;
@@ -149225,11 +149430,6 @@ void cancelClockEvents()
     getEngine()->flushClockEvents(this, -368915887, false);
     getEngine()->flushClockEvents(this, -1508480176, false);
     getEngine()->flushClockEvents(this, 1646922831, false);
-    getEngine()->flushClockEvents(this, -6936981, false);
-    getEngine()->flushClockEvents(this, 694892522, false);
-    getEngine()->flushClockEvents(this, 1396722025, false);
-    getEngine()->flushClockEvents(this, -1494586265, false);
-    getEngine()->flushClockEvents(this, 2098551528, false);
     getEngine()->flushClockEvents(this, -327874582, false);
     getEngine()->flushClockEvents(this, 373954921, false);
     getEngine()->flushClockEvents(this, 1075784424, false);
@@ -149690,22 +149890,35 @@ void process(
     this->p_25_perform(this->signals[72], this->signals[73], this->signals[74], n);
 
     this->signaladder_01_perform(
-        this->signals[64],
-        this->signals[72],
-        this->signals[68],
-        this->signals[78],
+        this->signals[74],
+        this->signals[71],
+        this->signals[66],
+        this->signals[76],
         n
     );
 
+    this->gen_05_perform(this->signals[76], this->signals[75], n);
+    this->p_13_perform(this->signals[75], this->signals[77], this->signals[78], n);
+
     this->signaladder_02_perform(
-        this->signals[65],
-        this->signals[73],
-        this->signals[69],
-        this->signals[79],
+        this->signals[64],
+        this->signals[77],
+        this->signals[72],
+        this->signals[68],
+        this->signals[68],
         n
     );
 
     this->signaladder_03_perform(
+        this->signals[65],
+        this->signals[78],
+        this->signals[73],
+        this->signals[69],
+        this->signals[69],
+        n
+    );
+
+    this->signaladder_04_perform(
         this->signals[66],
         this->signals[74],
         this->signals[71],
@@ -149713,41 +149926,11 @@ void process(
         n
     );
 
-    this->gen_05_perform(
-        this->signals[78],
-        this->signals[79],
-        this->signals[71],
-        this->signals[75],
-        this->signals[76],
-        this->signals[77],
-        n
-    );
-
-    this->p_12_perform(this->signals[75], this->signals[76], n);
-    this->p_13_perform(this->signals[77], this->signals[76], this->signals[75], n);
-
-    this->signaladder_04_perform(
-        this->signals[64],
-        this->signals[76],
-        this->signals[72],
-        this->signals[68],
-        this->signals[68],
-        n
-    );
-
-    this->signaladder_05_perform(
-        this->signals[65],
-        this->signals[75],
-        this->signals[73],
-        this->signals[69],
-        this->signals[69],
-        n
-    );
-
     this->gen_04_perform(
         this->signals[68],
         this->signals[69],
         this->signals[70],
+        this->signals[71],
         this->gen_04_z1min,
         this->gen_04_z1max,
         this->gen_04_z2min,
@@ -149795,54 +149978,52 @@ void process(
         this->gen_04_rndon,
         this->gen_04_sweepmode,
         this->gen_04_tilt,
-        this->signals[77],
-        this->signals[74],
-        this->signals[66],
+        this->signals[75],
+        this->signals[79],
         this->signals[80],
         this->signals[81],
         this->signals[82],
         this->signals[83],
         this->signals[84],
         this->signals[85],
+        this->signals[86],
+        this->signals[87],
+        this->signals[88],
+        this->signals[89],
+        this->signals[90],
         n
     );
 
-    this->numbertilde_01_perform(this->signals[77], this->dummyBuffer, n);
-    this->snapshot_07_perform(this->signals[77], n);
-    this->numbertilde_02_perform(this->signals[74], this->dummyBuffer, n);
-    this->snapshot_08_perform(this->signals[74], n);
-    this->numbertilde_03_perform(this->signals[66], this->dummyBuffer, n);
-    this->snapshot_09_perform(this->signals[66], n);
-    this->numbertilde_04_perform(this->signals[80], this->dummyBuffer, n);
-    this->snapshot_10_perform(this->signals[80], n);
-    this->p_18_perform(this->signals[81], this->signals[81], n);
-    this->snapshot_06_perform(this->signals[81], n);
-    this->numbertilde_05_perform(this->signals[81], this->dummyBuffer, n);
+    this->snapshot_09_perform(this->signals[75], n);
+    this->snapshot_10_perform(this->signals[79], n);
+    this->snapshot_11_perform(this->signals[80], n);
+    this->snapshot_12_perform(this->signals[81], n);
+    this->snapshot_08_perform(this->signals[82], n);
 
     this->p_11_perform(
         in1,
         in2,
-        this->signals[81],
+        this->signals[82],
+        this->signals[74],
+        this->signals[66],
         this->signals[70],
         this->signals[73],
-        this->signals[75],
-        this->signals[65],
         n
     );
 
     this->gen_03_perform(
-        this->signals[70],
-        this->signals[77],
         this->signals[74],
+        this->signals[75],
+        this->signals[79],
         this->signals[67],
-        this->signals[73],
         this->signals[66],
         this->signals[80],
+        this->signals[81],
         this->signals[67],
-        this->signals[83],
         this->signals[84],
-        this->signals[75],
-        this->signals[65],
+        this->signals[85],
+        this->signals[70],
+        this->signals[73],
         this->gen_03_algo,
         this->gen_03_spkAtk,
         this->gen_03_spread,
@@ -149854,14 +150035,11 @@ void process(
         this->gen_03_driftdeg,
         this->gen_03_stmode,
         this->gen_03_sphmode,
+        this->signals[78],
+        this->signals[65],
         this->signals[72],
-        this->signals[76],
+        this->signals[77],
         this->signals[64],
-        this->signals[86],
-        this->signals[87],
-        this->signals[88],
-        this->signals[89],
-        this->signals[90],
         this->signals[91],
         this->signals[92],
         this->signals[93],
@@ -149918,80 +150096,85 @@ void process(
         this->signals[144],
         this->signals[145],
         this->signals[146],
+        this->signals[147],
+        this->signals[148],
+        this->signals[149],
         n
     );
 
-    this->signaladder_06_perform(this->signals[0], this->signals[72], out1, n);
-    this->signaladder_07_perform(this->signals[1], this->signals[76], out2, n);
-    this->signaladder_08_perform(this->signals[2], this->signals[64], out3, n);
-    this->signaladder_09_perform(this->signals[3], this->signals[86], out4, n);
-    this->signaladder_10_perform(this->signals[4], this->signals[87], out5, n);
-    this->signaladder_11_perform(this->signals[5], this->signals[88], out6, n);
-    this->signaladder_12_perform(this->signals[6], this->signals[89], out7, n);
-    this->signaladder_13_perform(this->signals[7], this->signals[90], out8, n);
-    this->signaladder_14_perform(this->signals[8], this->signals[91], out9, n);
-    this->signaladder_15_perform(this->signals[9], this->signals[92], out10, n);
-    this->signaladder_16_perform(this->signals[10], this->signals[93], out11, n);
-    this->signaladder_17_perform(this->signals[11], this->signals[94], out12, n);
-    this->signaladder_18_perform(this->signals[12], this->signals[95], out13, n);
-    this->signaladder_19_perform(this->signals[13], this->signals[96], out14, n);
-    this->signaladder_20_perform(this->signals[14], this->signals[97], out15, n);
-    this->signaladder_21_perform(this->signals[15], this->signals[98], out16, n);
-    this->signaladder_22_perform(this->signals[16], this->signals[99], out17, n);
-    this->signaladder_23_perform(this->signals[17], this->signals[100], out18, n);
-    this->signaladder_24_perform(this->signals[18], this->signals[101], out19, n);
-    this->signaladder_25_perform(this->signals[19], this->signals[102], out20, n);
-    this->signaladder_26_perform(this->signals[20], this->signals[103], out21, n);
-    this->signaladder_27_perform(this->signals[21], this->signals[104], out22, n);
-    this->signaladder_28_perform(this->signals[22], this->signals[105], out23, n);
-    this->signaladder_29_perform(this->signals[23], this->signals[106], out24, n);
-    this->signaladder_30_perform(this->signals[24], this->signals[107], out25, n);
-    this->signaladder_31_perform(this->signals[25], this->signals[108], out26, n);
-    this->signaladder_32_perform(this->signals[26], this->signals[109], out27, n);
-    this->signaladder_33_perform(this->signals[27], this->signals[110], out28, n);
-    this->signaladder_34_perform(this->signals[28], this->signals[111], out29, n);
-    this->signaladder_35_perform(this->signals[29], this->signals[112], out30, n);
-    this->signaladder_36_perform(this->signals[30], this->signals[113], out31, n);
-    this->signaladder_37_perform(this->signals[31], this->signals[114], out32, n);
-    this->signaladder_38_perform(this->signals[32], this->signals[115], out33, n);
-    this->signaladder_39_perform(this->signals[33], this->signals[116], out34, n);
-    this->signaladder_40_perform(this->signals[34], this->signals[117], out35, n);
-    this->signaladder_41_perform(this->signals[35], this->signals[118], out36, n);
-    this->signaladder_42_perform(this->signals[36], this->signals[119], out37, n);
-    this->signaladder_43_perform(this->signals[37], this->signals[120], out38, n);
-    this->signaladder_44_perform(this->signals[38], this->signals[121], out39, n);
-    this->signaladder_45_perform(this->signals[39], this->signals[122], out40, n);
-    this->signaladder_46_perform(this->signals[40], this->signals[123], out41, n);
-    this->signaladder_47_perform(this->signals[41], this->signals[124], out42, n);
-    this->signaladder_48_perform(this->signals[42], this->signals[125], out43, n);
-    this->signaladder_49_perform(this->signals[43], this->signals[126], out44, n);
-    this->signaladder_50_perform(this->signals[44], this->signals[127], out45, n);
-    this->signaladder_51_perform(this->signals[45], this->signals[128], out46, n);
-    this->signaladder_52_perform(this->signals[46], this->signals[129], out47, n);
-    this->signaladder_53_perform(this->signals[47], this->signals[130], out48, n);
-    this->signaladder_54_perform(this->signals[48], this->signals[131], out49, n);
-    this->signaladder_55_perform(this->signals[49], this->signals[132], out50, n);
-    this->signaladder_56_perform(this->signals[50], this->signals[133], out51, n);
-    this->signaladder_57_perform(this->signals[51], this->signals[134], out52, n);
-    this->signaladder_58_perform(this->signals[52], this->signals[135], out53, n);
-    this->signaladder_59_perform(this->signals[53], this->signals[136], out54, n);
-    this->signaladder_60_perform(this->signals[54], this->signals[137], out55, n);
-    this->signaladder_61_perform(this->signals[55], this->signals[138], out56, n);
-    this->signaladder_62_perform(this->signals[56], this->signals[139], out57, n);
-    this->signaladder_63_perform(this->signals[57], this->signals[140], out58, n);
-    this->signaladder_64_perform(this->signals[58], this->signals[141], out59, n);
-    this->signaladder_65_perform(this->signals[59], this->signals[142], out60, n);
-    this->signaladder_66_perform(this->signals[60], this->signals[143], out61, n);
-    this->signaladder_67_perform(this->signals[61], this->signals[144], out62, n);
-    this->signaladder_68_perform(this->signals[62], this->signals[145], out63, n);
-    this->signaladder_69_perform(this->signals[63], this->signals[146], out64, n);
-    this->metertilde_02_perform(this->signals[70], n);
-    this->metertilde_01_perform(this->signals[73], n);
-    this->metertilde_04_perform(this->signals[75], n);
-    this->metertilde_03_perform(this->signals[65], n);
-    this->snapshot_11_perform(this->signals[81], n);
-    this->snapshot_04_perform(this->signals[82], n);
-    this->snapshot_05_perform(this->signals[85], n);
+    this->signaladder_05_perform(this->signals[0], this->signals[78], out1, n);
+    this->signaladder_06_perform(this->signals[1], this->signals[65], out2, n);
+    this->signaladder_07_perform(this->signals[2], this->signals[72], out3, n);
+    this->signaladder_08_perform(this->signals[3], this->signals[77], out4, n);
+    this->signaladder_09_perform(this->signals[4], this->signals[64], out5, n);
+    this->signaladder_10_perform(this->signals[5], this->signals[91], out6, n);
+    this->signaladder_11_perform(this->signals[6], this->signals[92], out7, n);
+    this->signaladder_12_perform(this->signals[7], this->signals[93], out8, n);
+    this->signaladder_13_perform(this->signals[8], this->signals[94], out9, n);
+    this->signaladder_14_perform(this->signals[9], this->signals[95], out10, n);
+    this->signaladder_15_perform(this->signals[10], this->signals[96], out11, n);
+    this->signaladder_16_perform(this->signals[11], this->signals[97], out12, n);
+    this->signaladder_17_perform(this->signals[12], this->signals[98], out13, n);
+    this->signaladder_18_perform(this->signals[13], this->signals[99], out14, n);
+    this->signaladder_19_perform(this->signals[14], this->signals[100], out15, n);
+    this->signaladder_20_perform(this->signals[15], this->signals[101], out16, n);
+    this->signaladder_21_perform(this->signals[16], this->signals[102], out17, n);
+    this->signaladder_22_perform(this->signals[17], this->signals[103], out18, n);
+    this->signaladder_23_perform(this->signals[18], this->signals[104], out19, n);
+    this->signaladder_24_perform(this->signals[19], this->signals[105], out20, n);
+    this->signaladder_25_perform(this->signals[20], this->signals[106], out21, n);
+    this->signaladder_26_perform(this->signals[21], this->signals[107], out22, n);
+    this->signaladder_27_perform(this->signals[22], this->signals[108], out23, n);
+    this->signaladder_28_perform(this->signals[23], this->signals[109], out24, n);
+    this->signaladder_29_perform(this->signals[24], this->signals[110], out25, n);
+    this->signaladder_30_perform(this->signals[25], this->signals[111], out26, n);
+    this->signaladder_31_perform(this->signals[26], this->signals[112], out27, n);
+    this->signaladder_32_perform(this->signals[27], this->signals[113], out28, n);
+    this->signaladder_33_perform(this->signals[28], this->signals[114], out29, n);
+    this->signaladder_34_perform(this->signals[29], this->signals[115], out30, n);
+    this->signaladder_35_perform(this->signals[30], this->signals[116], out31, n);
+    this->signaladder_36_perform(this->signals[31], this->signals[117], out32, n);
+    this->signaladder_37_perform(this->signals[32], this->signals[118], out33, n);
+    this->signaladder_38_perform(this->signals[33], this->signals[119], out34, n);
+    this->signaladder_39_perform(this->signals[34], this->signals[120], out35, n);
+    this->signaladder_40_perform(this->signals[35], this->signals[121], out36, n);
+    this->signaladder_41_perform(this->signals[36], this->signals[122], out37, n);
+    this->signaladder_42_perform(this->signals[37], this->signals[123], out38, n);
+    this->signaladder_43_perform(this->signals[38], this->signals[124], out39, n);
+    this->signaladder_44_perform(this->signals[39], this->signals[125], out40, n);
+    this->signaladder_45_perform(this->signals[40], this->signals[126], out41, n);
+    this->signaladder_46_perform(this->signals[41], this->signals[127], out42, n);
+    this->signaladder_47_perform(this->signals[42], this->signals[128], out43, n);
+    this->signaladder_48_perform(this->signals[43], this->signals[129], out44, n);
+    this->signaladder_49_perform(this->signals[44], this->signals[130], out45, n);
+    this->signaladder_50_perform(this->signals[45], this->signals[131], out46, n);
+    this->signaladder_51_perform(this->signals[46], this->signals[132], out47, n);
+    this->signaladder_52_perform(this->signals[47], this->signals[133], out48, n);
+    this->signaladder_53_perform(this->signals[48], this->signals[134], out49, n);
+    this->signaladder_54_perform(this->signals[49], this->signals[135], out50, n);
+    this->signaladder_55_perform(this->signals[50], this->signals[136], out51, n);
+    this->signaladder_56_perform(this->signals[51], this->signals[137], out52, n);
+    this->signaladder_57_perform(this->signals[52], this->signals[138], out53, n);
+    this->signaladder_58_perform(this->signals[53], this->signals[139], out54, n);
+    this->signaladder_59_perform(this->signals[54], this->signals[140], out55, n);
+    this->signaladder_60_perform(this->signals[55], this->signals[141], out56, n);
+    this->signaladder_61_perform(this->signals[56], this->signals[142], out57, n);
+    this->signaladder_62_perform(this->signals[57], this->signals[143], out58, n);
+    this->signaladder_63_perform(this->signals[58], this->signals[144], out59, n);
+    this->signaladder_64_perform(this->signals[59], this->signals[145], out60, n);
+    this->signaladder_65_perform(this->signals[60], this->signals[146], out61, n);
+    this->signaladder_66_perform(this->signals[61], this->signals[147], out62, n);
+    this->signaladder_67_perform(this->signals[62], this->signals[148], out63, n);
+    this->signaladder_68_perform(this->signals[63], this->signals[149], out64, n);
+    this->metertilde_02_perform(this->signals[74], n);
+    this->metertilde_01_perform(this->signals[66], n);
+    this->metertilde_04_perform(this->signals[70], n);
+    this->metertilde_03_perform(this->signals[73], n);
+    this->snapshot_13_perform(this->signals[82], n);
+    this->snapshot_06_perform(this->signals[83], n);
+    this->snapshot_07_perform(this->signals[86], n);
+    this->p_12_perform(this->signals[87], this->signals[88], n);
+    this->p_18_perform(this->signals[89], this->signals[90], n);
     this->p_26_perform(this->dummyBuffer, this->dummyBuffer, n);
     this->stackprotect_perform(n);
     this->globaltransport_advance();
@@ -150002,7 +150185,7 @@ void prepareToProcess(number sampleRate, Index maxBlockSize, bool force) {
     if (this->maxvs < maxBlockSize || !this->didAllocateSignals) {
         Index i;
 
-        for (i = 0; i < 147; i++) {
+        for (i = 0; i < 150; i++) {
             this->signals[i] = resizeSignal(this->signals[i], this->maxvs, maxBlockSize);
         }
 
@@ -150026,11 +150209,6 @@ void prepareToProcess(number sampleRate, Index maxBlockSize, bool force) {
     }
 
     this->ip_13_dspsetup(forceDSPSetup);
-    this->numbertilde_01_dspsetup(forceDSPSetup);
-    this->numbertilde_02_dspsetup(forceDSPSetup);
-    this->numbertilde_03_dspsetup(forceDSPSetup);
-    this->numbertilde_04_dspsetup(forceDSPSetup);
-    this->numbertilde_05_dspsetup(forceDSPSetup);
     this->metertilde_02_dspsetup(forceDSPSetup);
     this->metertilde_01_dspsetup(forceDSPSetup);
     this->metertilde_04_dspsetup(forceDSPSetup);
@@ -150284,10 +150462,15 @@ DataRef* getDataRef(DataRefIndex index)  {
         }
     case 38:
         {
-        return addressOf(this->spk_active);
+        return addressOf(this->zord);
         break;
         }
     case 39:
+        {
+        return addressOf(this->spk_active);
+        break;
+        }
+    case 40:
         {
         return addressOf(this->RNBODefaultSinus);
         break;
@@ -150300,7 +150483,7 @@ DataRef* getDataRef(DataRefIndex index)  {
 }
 
 DataRefIndex getNumDataRefs() const {
-    return 40;
+    return 41;
 }
 
 void fillRNBODefaultSinus(DataRef& ref) {
@@ -150315,7 +150498,7 @@ void fillRNBODefaultSinus(DataRef& ref) {
 
 void fillDataRef(DataRefIndex index, DataRef& ref) {
     switch (index) {
-    case 39:
+    case 40:
         {
         this->fillRNBODefaultSinus(ref);
         break;
@@ -150482,6 +150665,10 @@ void processDataViewUpdate(DataRefIndex index, MillisecondTime time) {
         this->gen_04_zwgts = new Float64Buffer(this->zwgts);
     }
 
+    if (index == 38) {
+        this->gen_04_zord = new Float64Buffer(this->zord);
+    }
+
     this->p_09->processDataViewUpdate(index, time);
     this->p_10->processDataViewUpdate(index, time);
     this->p_11->processDataViewUpdate(index, time);
@@ -150555,6 +150742,7 @@ void initialize() {
     this->zelmins = initDataRef("zelmins", true, nullptr, "buffer~");
     this->zelmaxs = initDataRef("zelmaxs", true, nullptr, "buffer~");
     this->zwgts = initDataRef("zwgts", true, nullptr, "buffer~");
+    this->zord = initDataRef("zord", true, nullptr, "buffer~");
     this->spk_active = initDataRef("spk_active", false, nullptr, "buffer~");
     this->RNBODefaultSinus = initDataRef("RNBODefaultSinus", true, nullptr, "buffer~");
     this->assign_defaults();
@@ -150635,8 +150823,10 @@ void initialize() {
     this->gen_04_zelmaxs = new Float64Buffer(this->zelmaxs);
     this->zwgts->setIndex(37);
     this->gen_04_zwgts = new Float64Buffer(this->zwgts);
-    this->spk_active->setIndex(38);
-    this->RNBODefaultSinus->setIndex(39);
+    this->zord->setIndex(38);
+    this->gen_04_zord = new Float64Buffer(this->zord);
+    this->spk_active->setIndex(39);
+    this->RNBODefaultSinus->setIndex(40);
     this->initializeObjects();
     this->allocateDataRefs();
     this->startup();
@@ -150854,83 +151044,83 @@ Index getPatcherSerial() const {
 void getState(PatcherStateInterface& ) {}
 
 void setState() {
-    this->p_09 = new RNBOSubpatcher_61();
+    this->p_09 = new RNBOSubpatcher_35();
     this->p_09->setEngineAndPatcher(this->getEngine(), this);
     this->p_09->initialize();
     this->p_09->setParameterOffset(this->getParameterOffset(this->p_09));
-    this->p_10 = new RNBOSubpatcher_62();
+    this->p_10 = new RNBOSubpatcher_36();
     this->p_10->setEngineAndPatcher(this->getEngine(), this);
     this->p_10->initialize();
     this->p_10->setParameterOffset(this->getParameterOffset(this->p_10));
-    this->p_11 = new RNBOSubpatcher_63();
+    this->p_11 = new RNBOSubpatcher_37();
     this->p_11->setEngineAndPatcher(this->getEngine(), this);
     this->p_11->initialize();
     this->p_11->setParameterOffset(this->getParameterOffset(this->p_11));
-    this->p_12 = new RNBOSubpatcher_64();
+    this->p_12 = new RNBOSubpatcher_38();
     this->p_12->setEngineAndPatcher(this->getEngine(), this);
     this->p_12->initialize();
     this->p_12->setParameterOffset(this->getParameterOffset(this->p_12));
-    this->p_13 = new RNBOSubpatcher_65();
+    this->p_13 = new RNBOSubpatcher_39();
     this->p_13->setEngineAndPatcher(this->getEngine(), this);
     this->p_13->initialize();
     this->p_13->setParameterOffset(this->getParameterOffset(this->p_13));
-    this->p_14 = new RNBOSubpatcher_66();
+    this->p_14 = new RNBOSubpatcher_40();
     this->p_14->setEngineAndPatcher(this->getEngine(), this);
     this->p_14->initialize();
     this->p_14->setParameterOffset(this->getParameterOffset(this->p_14));
-    this->p_15 = new RNBOSubpatcher_67();
+    this->p_15 = new RNBOSubpatcher_41();
     this->p_15->setEngineAndPatcher(this->getEngine(), this);
     this->p_15->initialize();
     this->p_15->setParameterOffset(this->getParameterOffset(this->p_15));
-    this->p_16 = new RNBOSubpatcher_68();
+    this->p_16 = new RNBOSubpatcher_42();
     this->p_16->setEngineAndPatcher(this->getEngine(), this);
     this->p_16->initialize();
     this->p_16->setParameterOffset(this->getParameterOffset(this->p_16));
 
     for (Index i = 0; i < 1; i++) {
-        this->p_17[(Index)i] = new RNBOSubpatcher_69();
+        this->p_17[(Index)i] = new RNBOSubpatcher_43();
         this->p_17[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
         this->p_17[(Index)i]->initialize();
         this->p_17[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_17[0]));
         this->p_17[(Index)i]->setVoiceIndex(i + 1);
     }
 
-    this->p_18 = new RNBOSubpatcher_70();
+    this->p_18 = new RNBOSubpatcher_44();
     this->p_18->setEngineAndPatcher(this->getEngine(), this);
     this->p_18->initialize();
     this->p_18->setParameterOffset(this->getParameterOffset(this->p_18));
-    this->p_19 = new RNBOSubpatcher_71();
+    this->p_19 = new RNBOSubpatcher_45();
     this->p_19->setEngineAndPatcher(this->getEngine(), this);
     this->p_19->initialize();
     this->p_19->setParameterOffset(this->getParameterOffset(this->p_19));
-    this->p_20 = new RNBOSubpatcher_72();
+    this->p_20 = new RNBOSubpatcher_46();
     this->p_20->setEngineAndPatcher(this->getEngine(), this);
     this->p_20->initialize();
     this->p_20->setParameterOffset(this->getParameterOffset(this->p_20));
-    this->p_21 = new RNBOSubpatcher_73();
+    this->p_21 = new RNBOSubpatcher_47();
     this->p_21->setEngineAndPatcher(this->getEngine(), this);
     this->p_21->initialize();
     this->p_21->setParameterOffset(this->getParameterOffset(this->p_21));
 
     for (Index i = 0; i < 1; i++) {
-        this->p_22[(Index)i] = new RNBOSubpatcher_74();
+        this->p_22[(Index)i] = new RNBOSubpatcher_48();
         this->p_22[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
         this->p_22[(Index)i]->initialize();
         this->p_22[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_22[0]));
         this->p_22[(Index)i]->setVoiceIndex(i + 1);
     }
 
-    this->p_23 = new RNBOSubpatcher_75();
+    this->p_23 = new RNBOSubpatcher_49();
     this->p_23->setEngineAndPatcher(this->getEngine(), this);
     this->p_23->initialize();
     this->p_23->setParameterOffset(this->getParameterOffset(this->p_23));
-    this->p_24 = new RNBOSubpatcher_76();
+    this->p_24 = new RNBOSubpatcher_50();
     this->p_24->setEngineAndPatcher(this->getEngine(), this);
     this->p_24->initialize();
     this->p_24->setParameterOffset(this->getParameterOffset(this->p_24));
 
     for (Index i = 0; i < 1; i++) {
-        this->p_25[(Index)i] = new RNBOSubpatcher_77();
+        this->p_25[(Index)i] = new RNBOSubpatcher_51();
         this->p_25[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
         this->p_25[(Index)i]->initialize();
         this->p_25[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_25[0]));
@@ -150938,7 +151128,7 @@ void setState() {
     }
 
     for (Index i = 0; i < 1; i++) {
-        this->p_26[(Index)i] = new RNBOSubpatcher_78();
+        this->p_26[(Index)i] = new RNBOSubpatcher_52();
         this->p_26[(Index)i]->setEngineAndPatcher(this->getEngine(), this);
         this->p_26[(Index)i]->initialize();
         this->p_26[(Index)i]->setParameterOffset(this->getParameterOffset(this->p_26[0]));
@@ -150948,8 +151138,9 @@ void setState() {
 
 void getPreset(PatcherStateInterface& preset) {
     preset["__presetid"] = "rnbo";
-    this->param_299_getPresetValue(getSubState(preset, "scalespeed"));
-    this->param_300_getPresetValue(getSubState(preset, "setstepdeg"));
+    this->param_298_getPresetValue(getSubState(preset, "scalespeed"));
+    this->param_299_getPresetValue(getSubState(preset, "setstepdeg"));
+    this->param_300_getPresetValue(getSubState(preset, "perimetralElevation"));
     this->gen_03_param_renderer_algo_getPresetValue(getSubState(preset, "renderer/algo"));
     this->gen_03_param_renderer_spkAtk_getPresetValue(getSubState(preset, "renderer/spkAtk"));
     this->gen_03_param_renderer_spread_getPresetValue(getSubState(preset, "renderer/spread"));
@@ -151020,7 +151211,7 @@ void getPreset(PatcherStateInterface& preset) {
     for (Index i = 0; i < 1; i++)
         this->p_17[i]->getPreset(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i));
 
-    this->p_18->getPreset(getSubState(getSubState(preset, "__sps"), "dummy"));
+    this->p_18->getPreset(getSubState(getSubState(preset, "__sps"), "syncPerim"));
     this->p_19->getPreset(getSubState(getSubState(preset, "__sps"), "subset_params"));
     this->p_20->getPreset(getSubState(getSubState(preset, "__sps"), "subset_manager"));
     this->p_21->getPreset(getSubState(getSubState(preset, "__sps"), "precompute_vbap"));
@@ -151040,8 +151231,9 @@ void getPreset(PatcherStateInterface& preset) {
 
 void setPreset(MillisecondTime time, PatcherStateInterface& preset) {
     this->updateTime(time);
-    this->param_299_setPresetValue(getSubState(preset, "scalespeed"));
-    this->param_300_setPresetValue(getSubState(preset, "setstepdeg"));
+    this->param_298_setPresetValue(getSubState(preset, "scalespeed"));
+    this->param_299_setPresetValue(getSubState(preset, "setstepdeg"));
+    this->param_300_setPresetValue(getSubState(preset, "perimetralElevation"));
     this->gen_03_param_renderer_algo_setPresetValue(getSubState(preset, "renderer/algo"));
     this->gen_03_param_renderer_spkAtk_setPresetValue(getSubState(preset, "renderer/spkAtk"));
     this->gen_03_param_renderer_spread_setPresetValue(getSubState(preset, "renderer/spread"));
@@ -151132,10 +151324,6 @@ void setPreset(MillisecondTime time, PatcherStateInterface& preset) {
     );
 
     for (Index i0 = 0; i0 < 1; i0++) this->p_17[i0]->param_13_setPresetValue(
-        getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i0), "perimetralElevation")
-    );
-
-    for (Index i0 = 0; i0 < 1; i0++) this->p_17[i0]->param_14_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i0), "direction")
     );
 
@@ -151151,1139 +151339,1139 @@ void setPreset(MillisecondTime time, PatcherStateInterface& preset) {
         getSubState(getSubStateAt(getSubState(getSubStateAt(getSubState(preset, "__sps"), "perimetro", i1), "__sps"), "lfo", i0), "lfoDepth")
     );
 
-    this->p_19->param_15_setPresetValue(
+    this->p_19->param_14_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk40")
     );
 
-    this->p_19->param_16_setPresetValue(
+    this->p_19->param_15_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk50")
     );
 
-    this->p_19->param_17_setPresetValue(
+    this->p_19->param_16_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk60")
     );
 
-    this->p_19->param_18_setPresetValue(
+    this->p_19->param_17_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk7")
     );
 
-    this->p_19->param_19_setPresetValue(
+    this->p_19->param_18_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk6")
     );
 
-    this->p_19->param_20_setPresetValue(
+    this->p_19->param_19_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk5")
     );
 
-    this->p_19->param_21_setPresetValue(
+    this->p_19->param_20_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk4")
     );
 
-    this->p_19->param_22_setPresetValue(
+    this->p_19->param_21_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk3")
     );
 
-    this->p_19->param_23_setPresetValue(
+    this->p_19->param_22_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk2")
     );
 
-    this->p_19->param_24_setPresetValue(
+    this->p_19->param_23_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk1")
     );
 
-    this->p_19->param_25_setPresetValue(
+    this->p_19->param_24_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk0")
     );
 
-    this->p_19->param_26_setPresetValue(
+    this->p_19->param_25_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk41")
     );
 
-    this->p_19->param_27_setPresetValue(
+    this->p_19->param_26_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk51")
     );
 
-    this->p_19->param_28_setPresetValue(
+    this->p_19->param_27_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk61")
     );
 
-    this->p_19->param_29_setPresetValue(
+    this->p_19->param_28_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk15")
     );
 
-    this->p_19->param_30_setPresetValue(
+    this->p_19->param_29_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk14")
     );
 
-    this->p_19->param_31_setPresetValue(
+    this->p_19->param_30_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk13")
     );
 
-    this->p_19->param_32_setPresetValue(
+    this->p_19->param_31_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk12")
     );
 
-    this->p_19->param_33_setPresetValue(
+    this->p_19->param_32_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk11")
     );
 
-    this->p_19->param_34_setPresetValue(
+    this->p_19->param_33_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk10")
     );
 
-    this->p_19->param_35_setPresetValue(
+    this->p_19->param_34_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk9")
     );
 
-    this->p_19->param_36_setPresetValue(
+    this->p_19->param_35_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk8")
     );
 
-    this->p_19->param_37_setPresetValue(
+    this->p_19->param_36_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk42")
     );
 
-    this->p_19->param_38_setPresetValue(
+    this->p_19->param_37_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk52")
     );
 
-    this->p_19->param_39_setPresetValue(
+    this->p_19->param_38_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk62")
     );
 
-    this->p_19->param_40_setPresetValue(
+    this->p_19->param_39_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk43")
     );
 
-    this->p_19->param_41_setPresetValue(
+    this->p_19->param_40_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk53")
     );
 
-    this->p_19->param_42_setPresetValue(
+    this->p_19->param_41_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk63")
     );
 
-    this->p_19->param_43_setPresetValue(
+    this->p_19->param_42_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk23")
     );
 
-    this->p_19->param_44_setPresetValue(
+    this->p_19->param_43_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk22")
     );
 
-    this->p_19->param_45_setPresetValue(
+    this->p_19->param_44_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk21")
     );
 
-    this->p_19->param_46_setPresetValue(
+    this->p_19->param_45_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk20")
     );
 
-    this->p_19->param_47_setPresetValue(
+    this->p_19->param_46_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk19")
     );
 
-    this->p_19->param_48_setPresetValue(
+    this->p_19->param_47_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk18")
     );
 
-    this->p_19->param_49_setPresetValue(
+    this->p_19->param_48_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk17")
     );
 
-    this->p_19->param_50_setPresetValue(
+    this->p_19->param_49_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk16")
     );
 
-    this->p_19->param_51_setPresetValue(
+    this->p_19->param_50_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk44")
     );
 
-    this->p_19->param_52_setPresetValue(
+    this->p_19->param_51_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk54")
     );
 
-    this->p_19->param_53_setPresetValue(
+    this->p_19->param_52_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag8_on")
     );
 
-    this->p_19->param_54_setPresetValue(
+    this->p_19->param_53_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag7_on")
     );
 
-    this->p_19->param_55_setPresetValue(
+    this->p_19->param_54_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag6_on")
     );
 
-    this->p_19->param_56_setPresetValue(
+    this->p_19->param_55_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag5_on")
     );
 
-    this->p_19->param_57_setPresetValue(
+    this->p_19->param_56_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag4_on")
     );
 
-    this->p_19->param_58_setPresetValue(
+    this->p_19->param_57_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag3_on")
     );
 
-    this->p_19->param_59_setPresetValue(
+    this->p_19->param_58_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag2_on")
     );
 
-    this->p_19->param_60_setPresetValue(
+    this->p_19->param_59_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag1_on")
     );
 
-    this->p_19->param_61_setPresetValue(
+    this->p_19->param_60_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk45")
     );
 
-    this->p_19->param_62_setPresetValue(
+    this->p_19->param_61_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk55")
     );
 
-    this->p_19->param_63_setPresetValue(
+    this->p_19->param_62_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk31")
     );
 
-    this->p_19->param_64_setPresetValue(
+    this->p_19->param_63_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk30")
     );
 
-    this->p_19->param_65_setPresetValue(
+    this->p_19->param_64_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk29")
     );
 
-    this->p_19->param_66_setPresetValue(
+    this->p_19->param_65_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk28")
     );
 
-    this->p_19->param_67_setPresetValue(
+    this->p_19->param_66_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk27")
     );
 
-    this->p_19->param_68_setPresetValue(
+    this->p_19->param_67_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk26")
     );
 
-    this->p_19->param_69_setPresetValue(
+    this->p_19->param_68_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk25")
     );
 
-    this->p_19->param_70_setPresetValue(
+    this->p_19->param_69_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk24")
     );
 
-    this->p_19->param_71_setPresetValue(
+    this->p_19->param_70_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag16_on")
     );
 
-    this->p_19->param_72_setPresetValue(
+    this->p_19->param_71_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag15_on")
     );
 
-    this->p_19->param_73_setPresetValue(
+    this->p_19->param_72_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag14_on")
     );
 
-    this->p_19->param_74_setPresetValue(
+    this->p_19->param_73_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag13_on")
     );
 
-    this->p_19->param_75_setPresetValue(
+    this->p_19->param_74_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag12_on")
     );
 
-    this->p_19->param_76_setPresetValue(
+    this->p_19->param_75_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag11_on")
     );
 
-    this->p_19->param_77_setPresetValue(
+    this->p_19->param_76_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag10_on")
     );
 
-    this->p_19->param_78_setPresetValue(
+    this->p_19->param_77_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "tag9_on")
     );
 
-    this->p_19->param_79_setPresetValue(
+    this->p_19->param_78_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk46")
     );
 
-    this->p_19->param_80_setPresetValue(
+    this->p_19->param_79_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk56")
     );
 
-    this->p_19->param_81_setPresetValue(
+    this->p_19->param_80_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk37")
     );
 
-    this->p_19->param_82_setPresetValue(
+    this->p_19->param_81_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk47")
     );
 
-    this->p_19->param_83_setPresetValue(
+    this->p_19->param_82_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk57")
     );
 
-    this->p_19->param_84_setPresetValue(
+    this->p_19->param_83_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk32")
     );
 
-    this->p_19->param_85_setPresetValue(
+    this->p_19->param_84_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk36")
     );
 
-    this->p_19->param_86_setPresetValue(
+    this->p_19->param_85_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk35")
     );
 
-    this->p_19->param_87_setPresetValue(
+    this->p_19->param_86_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk34")
     );
 
-    this->p_19->param_88_setPresetValue(
+    this->p_19->param_87_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk33")
     );
 
-    this->p_19->param_89_setPresetValue(
+    this->p_19->param_88_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk38")
     );
 
-    this->p_19->param_90_setPresetValue(
+    this->p_19->param_89_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk48")
     );
 
-    this->p_19->param_91_setPresetValue(
+    this->p_19->param_90_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk58")
     );
 
-    this->p_19->param_92_setPresetValue(
+    this->p_19->param_91_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk39")
     );
 
-    this->p_19->param_93_setPresetValue(
+    this->p_19->param_92_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk49")
     );
 
-    this->p_19->param_94_setPresetValue(
+    this->p_19->param_93_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "subset_params"), "grp_spk59")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_95_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_94_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "aleatorio", i0), "active")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_96_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_95_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "aleatorio", i0), "velMin")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_97_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_96_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "aleatorio", i0), "velMax")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_98_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_22[i0]->param_97_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "aleatorio", i0), "smooth")
     );
 
-    this->p_24->param_99_setPresetValue(
+    this->p_24->param_98_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk15_az")
     );
 
-    this->p_24->param_100_setPresetValue(
+    this->p_24->param_99_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk14_az")
     );
 
-    this->p_24->param_101_setPresetValue(
+    this->p_24->param_100_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk13_az")
     );
 
-    this->p_24->param_102_setPresetValue(
+    this->p_24->param_101_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk12_az")
     );
 
-    this->p_24->param_103_setPresetValue(
+    this->p_24->param_102_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk11_az")
     );
 
-    this->p_24->param_104_setPresetValue(
+    this->p_24->param_103_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk10_az")
     );
 
-    this->p_24->param_105_setPresetValue(
+    this->p_24->param_104_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk9_az")
     );
 
-    this->p_24->param_106_setPresetValue(
+    this->p_24->param_105_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk8_az")
     );
 
-    this->p_24->param_107_setPresetValue(
+    this->p_24->param_106_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk7_az")
     );
 
-    this->p_24->param_108_setPresetValue(
+    this->p_24->param_107_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk6_az")
     );
 
-    this->p_24->param_109_setPresetValue(
+    this->p_24->param_108_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk5_az")
     );
 
-    this->p_24->param_110_setPresetValue(
+    this->p_24->param_109_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk4_az")
     );
 
-    this->p_24->param_111_setPresetValue(
+    this->p_24->param_110_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk3_az")
     );
 
-    this->p_24->param_112_setPresetValue(
+    this->p_24->param_111_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk2_az")
     );
 
-    this->p_24->param_113_setPresetValue(
+    this->p_24->param_112_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk1_az")
     );
 
-    this->p_24->param_114_setPresetValue(
+    this->p_24->param_113_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk0_az")
     );
 
-    this->p_24->param_115_setPresetValue(
+    this->p_24->param_114_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk15_el")
     );
 
-    this->p_24->param_116_setPresetValue(
+    this->p_24->param_115_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk14_el")
     );
 
-    this->p_24->param_117_setPresetValue(
+    this->p_24->param_116_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk13_el")
     );
 
-    this->p_24->param_118_setPresetValue(
+    this->p_24->param_117_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk12_el")
     );
 
-    this->p_24->param_119_setPresetValue(
+    this->p_24->param_118_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk11_el")
     );
 
-    this->p_24->param_120_setPresetValue(
+    this->p_24->param_119_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk10_el")
     );
 
-    this->p_24->param_121_setPresetValue(
+    this->p_24->param_120_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk9_el")
     );
 
-    this->p_24->param_122_setPresetValue(
+    this->p_24->param_121_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk8_el")
     );
 
-    this->p_24->param_123_setPresetValue(
+    this->p_24->param_122_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk7_el")
     );
 
-    this->p_24->param_124_setPresetValue(
+    this->p_24->param_123_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk6_el")
     );
 
-    this->p_24->param_125_setPresetValue(
+    this->p_24->param_124_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk5_el")
     );
 
-    this->p_24->param_126_setPresetValue(
+    this->p_24->param_125_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk4_el")
     );
 
-    this->p_24->param_127_setPresetValue(
+    this->p_24->param_126_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk3_el")
     );
 
-    this->p_24->param_128_setPresetValue(
+    this->p_24->param_127_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk2_el")
     );
 
-    this->p_24->param_129_setPresetValue(
+    this->p_24->param_128_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk1_el")
     );
 
-    this->p_24->param_130_setPresetValue(
+    this->p_24->param_129_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk0_el")
     );
 
-    this->p_24->param_131_setPresetValue(
+    this->p_24->param_130_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk15_d")
     );
 
-    this->p_24->param_132_setPresetValue(
+    this->p_24->param_131_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk14_d")
     );
 
-    this->p_24->param_133_setPresetValue(
+    this->p_24->param_132_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk13_d")
     );
 
-    this->p_24->param_134_setPresetValue(
+    this->p_24->param_133_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk12_d")
     );
 
-    this->p_24->param_135_setPresetValue(
+    this->p_24->param_134_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk11_d")
     );
 
-    this->p_24->param_136_setPresetValue(
+    this->p_24->param_135_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk10_d")
     );
 
-    this->p_24->param_137_setPresetValue(
+    this->p_24->param_136_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk9_d")
     );
 
-    this->p_24->param_138_setPresetValue(
+    this->p_24->param_137_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk8_d")
     );
 
-    this->p_24->param_139_setPresetValue(
+    this->p_24->param_138_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk7_d")
     );
 
-    this->p_24->param_140_setPresetValue(
+    this->p_24->param_139_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk6_d")
     );
 
-    this->p_24->param_141_setPresetValue(
+    this->p_24->param_140_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk5_d")
     );
 
-    this->p_24->param_142_setPresetValue(
+    this->p_24->param_141_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk4_d")
     );
 
-    this->p_24->param_143_setPresetValue(
+    this->p_24->param_142_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk3_d")
     );
 
-    this->p_24->param_144_setPresetValue(
+    this->p_24->param_143_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk2_d")
     );
 
-    this->p_24->param_145_setPresetValue(
+    this->p_24->param_144_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk1_d")
     );
 
-    this->p_24->param_146_setPresetValue(
+    this->p_24->param_145_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk0_d")
     );
 
-    this->p_24->param_147_setPresetValue(
+    this->p_24->param_146_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk31_az")
     );
 
-    this->p_24->param_148_setPresetValue(
+    this->p_24->param_147_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk30_az")
     );
 
-    this->p_24->param_149_setPresetValue(
+    this->p_24->param_148_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk29_az")
     );
 
-    this->p_24->param_150_setPresetValue(
+    this->p_24->param_149_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk28_az")
     );
 
-    this->p_24->param_151_setPresetValue(
+    this->p_24->param_150_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk27_az")
     );
 
-    this->p_24->param_152_setPresetValue(
+    this->p_24->param_151_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk26_az")
     );
 
-    this->p_24->param_153_setPresetValue(
+    this->p_24->param_152_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk25_az")
     );
 
-    this->p_24->param_154_setPresetValue(
+    this->p_24->param_153_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk24_az")
     );
 
-    this->p_24->param_155_setPresetValue(
+    this->p_24->param_154_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk23_az")
     );
 
-    this->p_24->param_156_setPresetValue(
+    this->p_24->param_155_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk22_az")
     );
 
-    this->p_24->param_157_setPresetValue(
+    this->p_24->param_156_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk21_az")
     );
 
-    this->p_24->param_158_setPresetValue(
+    this->p_24->param_157_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk20_az")
     );
 
-    this->p_24->param_159_setPresetValue(
+    this->p_24->param_158_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk19_az")
     );
 
-    this->p_24->param_160_setPresetValue(
+    this->p_24->param_159_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk18_az")
     );
 
-    this->p_24->param_161_setPresetValue(
+    this->p_24->param_160_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk17_az")
     );
 
-    this->p_24->param_162_setPresetValue(
+    this->p_24->param_161_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk16_az")
     );
 
-    this->p_24->param_163_setPresetValue(
+    this->p_24->param_162_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk31_el")
     );
 
-    this->p_24->param_164_setPresetValue(
+    this->p_24->param_163_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk30_el")
     );
 
-    this->p_24->param_165_setPresetValue(
+    this->p_24->param_164_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk29_el")
     );
 
-    this->p_24->param_166_setPresetValue(
+    this->p_24->param_165_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk28_el")
     );
 
-    this->p_24->param_167_setPresetValue(
+    this->p_24->param_166_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk27_el")
     );
 
-    this->p_24->param_168_setPresetValue(
+    this->p_24->param_167_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk26_el")
     );
 
-    this->p_24->param_169_setPresetValue(
+    this->p_24->param_168_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk25_el")
     );
 
-    this->p_24->param_170_setPresetValue(
+    this->p_24->param_169_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk24_el")
     );
 
-    this->p_24->param_171_setPresetValue(
+    this->p_24->param_170_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk23_el")
     );
 
-    this->p_24->param_172_setPresetValue(
+    this->p_24->param_171_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk22_el")
     );
 
-    this->p_24->param_173_setPresetValue(
+    this->p_24->param_172_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk21_el")
     );
 
-    this->p_24->param_174_setPresetValue(
+    this->p_24->param_173_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk20_el")
     );
 
-    this->p_24->param_175_setPresetValue(
+    this->p_24->param_174_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk19_el")
     );
 
-    this->p_24->param_176_setPresetValue(
+    this->p_24->param_175_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk18_el")
     );
 
-    this->p_24->param_177_setPresetValue(
+    this->p_24->param_176_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk17_el")
     );
 
-    this->p_24->param_178_setPresetValue(
+    this->p_24->param_177_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk16_el")
     );
 
-    this->p_24->param_179_setPresetValue(
+    this->p_24->param_178_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk31_d")
     );
 
-    this->p_24->param_180_setPresetValue(
+    this->p_24->param_179_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk30_d")
     );
 
-    this->p_24->param_181_setPresetValue(
+    this->p_24->param_180_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk29_d")
     );
 
-    this->p_24->param_182_setPresetValue(
+    this->p_24->param_181_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk28_d")
     );
 
-    this->p_24->param_183_setPresetValue(
+    this->p_24->param_182_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk27_d")
     );
 
-    this->p_24->param_184_setPresetValue(
+    this->p_24->param_183_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk26_d")
     );
 
-    this->p_24->param_185_setPresetValue(
+    this->p_24->param_184_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk25_d")
     );
 
-    this->p_24->param_186_setPresetValue(
+    this->p_24->param_185_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk24_d")
     );
 
-    this->p_24->param_187_setPresetValue(
+    this->p_24->param_186_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk23_d")
     );
 
-    this->p_24->param_188_setPresetValue(
+    this->p_24->param_187_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk22_d")
     );
 
-    this->p_24->param_189_setPresetValue(
+    this->p_24->param_188_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk21_d")
     );
 
-    this->p_24->param_190_setPresetValue(
+    this->p_24->param_189_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk20_d")
     );
 
-    this->p_24->param_191_setPresetValue(
+    this->p_24->param_190_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk19_d")
     );
 
-    this->p_24->param_192_setPresetValue(
+    this->p_24->param_191_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk18_d")
     );
 
-    this->p_24->param_193_setPresetValue(
+    this->p_24->param_192_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk17_d")
     );
 
-    this->p_24->param_194_setPresetValue(
+    this->p_24->param_193_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk16_d")
     );
 
-    this->p_24->param_195_setPresetValue(
+    this->p_24->param_194_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk36_az")
     );
 
-    this->p_24->param_196_setPresetValue(
+    this->p_24->param_195_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk35_az")
     );
 
-    this->p_24->param_197_setPresetValue(
+    this->p_24->param_196_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk34_az")
     );
 
-    this->p_24->param_198_setPresetValue(
+    this->p_24->param_197_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk33_az")
     );
 
-    this->p_24->param_199_setPresetValue(
+    this->p_24->param_198_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk32_az")
     );
 
-    this->p_24->param_200_setPresetValue(
+    this->p_24->param_199_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk37_az")
     );
 
-    this->p_24->param_201_setPresetValue(
+    this->p_24->param_200_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk38_az")
     );
 
-    this->p_24->param_202_setPresetValue(
+    this->p_24->param_201_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk39_az")
     );
 
-    this->p_24->param_203_setPresetValue(
+    this->p_24->param_202_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk40_az")
     );
 
-    this->p_24->param_204_setPresetValue(
+    this->p_24->param_203_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk41_az")
     );
 
-    this->p_24->param_205_setPresetValue(
+    this->p_24->param_204_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk42_az")
     );
 
-    this->p_24->param_206_setPresetValue(
+    this->p_24->param_205_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk43_az")
     );
 
-    this->p_24->param_207_setPresetValue(
+    this->p_24->param_206_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk44_az")
     );
 
-    this->p_24->param_208_setPresetValue(
+    this->p_24->param_207_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk45_az")
     );
 
-    this->p_24->param_209_setPresetValue(
+    this->p_24->param_208_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk46_az")
     );
 
-    this->p_24->param_210_setPresetValue(
+    this->p_24->param_209_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk47_az")
     );
 
-    this->p_24->param_211_setPresetValue(
+    this->p_24->param_210_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk36_el")
     );
 
-    this->p_24->param_212_setPresetValue(
+    this->p_24->param_211_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk35_el")
     );
 
-    this->p_24->param_213_setPresetValue(
+    this->p_24->param_212_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk34_el")
     );
 
-    this->p_24->param_214_setPresetValue(
+    this->p_24->param_213_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk33_el")
     );
 
-    this->p_24->param_215_setPresetValue(
+    this->p_24->param_214_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk32_el")
     );
 
-    this->p_24->param_216_setPresetValue(
+    this->p_24->param_215_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk37_el")
     );
 
-    this->p_24->param_217_setPresetValue(
+    this->p_24->param_216_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk38_el")
     );
 
-    this->p_24->param_218_setPresetValue(
+    this->p_24->param_217_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk39_el")
     );
 
-    this->p_24->param_219_setPresetValue(
+    this->p_24->param_218_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk40_el")
     );
 
-    this->p_24->param_220_setPresetValue(
+    this->p_24->param_219_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk41_el")
     );
 
-    this->p_24->param_221_setPresetValue(
+    this->p_24->param_220_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk42_el")
     );
 
-    this->p_24->param_222_setPresetValue(
+    this->p_24->param_221_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk43_el")
     );
 
-    this->p_24->param_223_setPresetValue(
+    this->p_24->param_222_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk44_el")
     );
 
-    this->p_24->param_224_setPresetValue(
+    this->p_24->param_223_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk45_el")
     );
 
-    this->p_24->param_225_setPresetValue(
+    this->p_24->param_224_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk46_el")
     );
 
-    this->p_24->param_226_setPresetValue(
+    this->p_24->param_225_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk47_el")
     );
 
-    this->p_24->param_227_setPresetValue(
+    this->p_24->param_226_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk36_d")
     );
 
-    this->p_24->param_228_setPresetValue(
+    this->p_24->param_227_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk35_d")
     );
 
-    this->p_24->param_229_setPresetValue(
+    this->p_24->param_228_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk34_d")
     );
 
-    this->p_24->param_230_setPresetValue(
+    this->p_24->param_229_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk33_d")
     );
 
-    this->p_24->param_231_setPresetValue(
+    this->p_24->param_230_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk32_d")
     );
 
-    this->p_24->param_232_setPresetValue(
+    this->p_24->param_231_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk37_d")
     );
 
-    this->p_24->param_233_setPresetValue(
+    this->p_24->param_232_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk38_d")
     );
 
-    this->p_24->param_234_setPresetValue(
+    this->p_24->param_233_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk39_d")
     );
 
-    this->p_24->param_235_setPresetValue(
+    this->p_24->param_234_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk40_d")
     );
 
-    this->p_24->param_236_setPresetValue(
+    this->p_24->param_235_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk41_d")
     );
 
-    this->p_24->param_237_setPresetValue(
+    this->p_24->param_236_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk42_d")
     );
 
-    this->p_24->param_238_setPresetValue(
+    this->p_24->param_237_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk43_d")
     );
 
-    this->p_24->param_239_setPresetValue(
+    this->p_24->param_238_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk44_d")
     );
 
-    this->p_24->param_240_setPresetValue(
+    this->p_24->param_239_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk45_d")
     );
 
-    this->p_24->param_241_setPresetValue(
+    this->p_24->param_240_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk46_d")
     );
 
-    this->p_24->param_242_setPresetValue(
+    this->p_24->param_241_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk47_d")
     );
 
-    this->p_24->param_243_setPresetValue(
+    this->p_24->param_242_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk48_az")
     );
 
-    this->p_24->param_244_setPresetValue(
+    this->p_24->param_243_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk49_az")
     );
 
-    this->p_24->param_245_setPresetValue(
+    this->p_24->param_244_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk50_az")
     );
 
-    this->p_24->param_246_setPresetValue(
+    this->p_24->param_245_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk51_az")
     );
 
-    this->p_24->param_247_setPresetValue(
+    this->p_24->param_246_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk52_az")
     );
 
-    this->p_24->param_248_setPresetValue(
+    this->p_24->param_247_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk53_az")
     );
 
-    this->p_24->param_249_setPresetValue(
+    this->p_24->param_248_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk54_az")
     );
 
-    this->p_24->param_250_setPresetValue(
+    this->p_24->param_249_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk55_az")
     );
 
-    this->p_24->param_251_setPresetValue(
+    this->p_24->param_250_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk56_az")
     );
 
-    this->p_24->param_252_setPresetValue(
+    this->p_24->param_251_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk57_az")
     );
 
-    this->p_24->param_253_setPresetValue(
+    this->p_24->param_252_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk58_az")
     );
 
-    this->p_24->param_254_setPresetValue(
+    this->p_24->param_253_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk59_az")
     );
 
-    this->p_24->param_255_setPresetValue(
+    this->p_24->param_254_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk60_az")
     );
 
-    this->p_24->param_256_setPresetValue(
+    this->p_24->param_255_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk61_az")
     );
 
-    this->p_24->param_257_setPresetValue(
+    this->p_24->param_256_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk62_az")
     );
 
-    this->p_24->param_258_setPresetValue(
+    this->p_24->param_257_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk63_az")
     );
 
-    this->p_24->param_259_setPresetValue(
+    this->p_24->param_258_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk48_el")
     );
 
-    this->p_24->param_260_setPresetValue(
+    this->p_24->param_259_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk49_el")
     );
 
-    this->p_24->param_261_setPresetValue(
+    this->p_24->param_260_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk50_el")
     );
 
-    this->p_24->param_262_setPresetValue(
+    this->p_24->param_261_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk51_el")
     );
 
-    this->p_24->param_263_setPresetValue(
+    this->p_24->param_262_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk52_el")
     );
 
-    this->p_24->param_264_setPresetValue(
+    this->p_24->param_263_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk53_el")
     );
 
-    this->p_24->param_265_setPresetValue(
+    this->p_24->param_264_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk54_el")
     );
 
-    this->p_24->param_266_setPresetValue(
+    this->p_24->param_265_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk55_el")
     );
 
-    this->p_24->param_267_setPresetValue(
+    this->p_24->param_266_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk56_el")
     );
 
-    this->p_24->param_268_setPresetValue(
+    this->p_24->param_267_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk57_el")
     );
 
-    this->p_24->param_269_setPresetValue(
+    this->p_24->param_268_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk58_el")
     );
 
-    this->p_24->param_270_setPresetValue(
+    this->p_24->param_269_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk59_el")
     );
 
-    this->p_24->param_271_setPresetValue(
+    this->p_24->param_270_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk60_el")
     );
 
-    this->p_24->param_272_setPresetValue(
+    this->p_24->param_271_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk61_el")
     );
 
-    this->p_24->param_273_setPresetValue(
+    this->p_24->param_272_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk62_el")
     );
 
-    this->p_24->param_274_setPresetValue(
+    this->p_24->param_273_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk63_el")
     );
 
-    this->p_24->param_275_setPresetValue(
+    this->p_24->param_274_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk48_d")
     );
 
-    this->p_24->param_276_setPresetValue(
+    this->p_24->param_275_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk49_d")
     );
 
-    this->p_24->param_277_setPresetValue(
+    this->p_24->param_276_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk50_d")
     );
 
-    this->p_24->param_278_setPresetValue(
+    this->p_24->param_277_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk51_d")
     );
 
-    this->p_24->param_279_setPresetValue(
+    this->p_24->param_278_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk52_d")
     );
 
-    this->p_24->param_280_setPresetValue(
+    this->p_24->param_279_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk53_d")
     );
 
-    this->p_24->param_281_setPresetValue(
+    this->p_24->param_280_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk54_d")
     );
 
-    this->p_24->param_282_setPresetValue(
+    this->p_24->param_281_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk55_d")
     );
 
-    this->p_24->param_283_setPresetValue(
+    this->p_24->param_282_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk56_d")
     );
 
-    this->p_24->param_284_setPresetValue(
+    this->p_24->param_283_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk57_d")
     );
 
-    this->p_24->param_285_setPresetValue(
+    this->p_24->param_284_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk58_d")
     );
 
-    this->p_24->param_286_setPresetValue(
+    this->p_24->param_285_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk59_d")
     );
 
-    this->p_24->param_287_setPresetValue(
+    this->p_24->param_286_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk60_d")
     );
 
-    this->p_24->param_288_setPresetValue(
+    this->p_24->param_287_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk61_d")
     );
 
-    this->p_24->param_289_setPresetValue(
+    this->p_24->param_288_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk62_d")
     );
 
-    this->p_24->param_290_setPresetValue(
+    this->p_24->param_289_setPresetValue(
         getSubState(getSubState(getSubState(preset, "__sps"), "spk_parameters"), "spk63_d")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_291_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_290_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "active")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_292_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_291_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "segMin")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_293_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_292_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "segMax")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_294_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_293_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "heightDeviation")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_295_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_294_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "velMin")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_296_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_25[i0]->param_295_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "segmento", i0), "velMax")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_26[i0]->param_297_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_26[i0]->param_296_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "traversa", i0), "active")
     );
 
-    for (Index i0 = 0; i0 < 1; i0++) this->p_26[i0]->param_298_setPresetValue(
+    for (Index i0 = 0; i0 < 1; i0++) this->p_26[i0]->param_297_setPresetValue(
         getSubState(getSubStateAt(getSubState(preset, "__sps"), "traversa", i0), "durMax")
     );
 }
@@ -152294,307 +152482,312 @@ void setParameterValue(ParameterIndex index, ParameterValue v, MillisecondTime t
     switch (index) {
     case 0:
         {
-        this->param_299_value_set(v);
+        this->param_298_value_set(v);
         break;
         }
     case 1:
         {
-        this->param_300_value_set(v);
+        this->param_299_value_set(v);
         break;
         }
     case 2:
         {
-        this->gen_03_param_renderer_algo_value_set(v);
+        this->param_300_value_set(v);
         break;
         }
     case 3:
         {
-        this->gen_03_param_renderer_spkAtk_value_set(v);
+        this->gen_03_param_renderer_algo_value_set(v);
         break;
         }
     case 4:
         {
-        this->gen_03_param_renderer_spread_value_set(v);
+        this->gen_03_param_renderer_spkAtk_value_set(v);
         break;
         }
     case 5:
         {
-        this->gen_03_param_renderer_hoaord_value_set(v);
+        this->gen_03_param_renderer_spread_value_set(v);
         break;
         }
     case 6:
         {
-        this->gen_03_param_renderer_inphase_value_set(v);
+        this->gen_03_param_renderer_hoaord_value_set(v);
         break;
         }
     case 7:
         {
-        this->gen_03_param_renderer_spkDecay_value_set(v);
+        this->gen_03_param_renderer_inphase_value_set(v);
         break;
         }
     case 8:
         {
-        this->gen_03_param_renderer_reach_value_set(v);
+        this->gen_03_param_renderer_spkDecay_value_set(v);
         break;
         }
     case 9:
         {
-        this->gen_03_param_renderer_shape_value_set(v);
+        this->gen_03_param_renderer_reach_value_set(v);
         break;
         }
     case 10:
         {
-        this->gen_03_param_renderer_driftdeg_value_set(v);
+        this->gen_03_param_renderer_shape_value_set(v);
         break;
         }
     case 11:
         {
-        this->gen_03_param_renderer_stmode_value_set(v);
+        this->gen_03_param_renderer_driftdeg_value_set(v);
         break;
         }
     case 12:
         {
-        this->gen_03_param_renderer_sphmode_value_set(v);
+        this->gen_03_param_renderer_stmode_value_set(v);
         break;
         }
     case 13:
         {
-        this->gen_04_param_test_zones_z1min_value_set(v);
+        this->gen_03_param_renderer_sphmode_value_set(v);
         break;
         }
     case 14:
         {
-        this->gen_04_param_test_zones_z1max_value_set(v);
+        this->gen_04_param_test_zones_z1min_value_set(v);
         break;
         }
     case 15:
         {
-        this->gen_04_param_test_zones_z2min_value_set(v);
+        this->gen_04_param_test_zones_z1max_value_set(v);
         break;
         }
     case 16:
         {
-        this->gen_04_param_test_zones_z2max_value_set(v);
+        this->gen_04_param_test_zones_z2min_value_set(v);
         break;
         }
     case 17:
         {
-        this->gen_04_param_test_zones_z3min_value_set(v);
+        this->gen_04_param_test_zones_z2max_value_set(v);
         break;
         }
     case 18:
         {
-        this->gen_04_param_test_zones_z3max_value_set(v);
+        this->gen_04_param_test_zones_z3min_value_set(v);
         break;
         }
     case 19:
         {
-        this->gen_04_param_test_zones_z4min_value_set(v);
+        this->gen_04_param_test_zones_z3max_value_set(v);
         break;
         }
     case 20:
         {
-        this->gen_04_param_test_zones_z4max_value_set(v);
+        this->gen_04_param_test_zones_z4min_value_set(v);
         break;
         }
     case 21:
         {
-        this->gen_04_param_test_zones_z5min_value_set(v);
+        this->gen_04_param_test_zones_z4max_value_set(v);
         break;
         }
     case 22:
         {
-        this->gen_04_param_test_zones_z5max_value_set(v);
+        this->gen_04_param_test_zones_z5min_value_set(v);
         break;
         }
     case 23:
         {
-        this->gen_04_param_test_zones_z6min_value_set(v);
+        this->gen_04_param_test_zones_z5max_value_set(v);
         break;
         }
     case 24:
         {
-        this->gen_04_param_test_zones_z6max_value_set(v);
+        this->gen_04_param_test_zones_z6min_value_set(v);
         break;
         }
     case 25:
         {
-        this->gen_04_param_test_zones_z7min_value_set(v);
+        this->gen_04_param_test_zones_z6max_value_set(v);
         break;
         }
     case 26:
         {
-        this->gen_04_param_test_zones_z7max_value_set(v);
+        this->gen_04_param_test_zones_z7min_value_set(v);
         break;
         }
     case 27:
         {
-        this->gen_04_param_test_zones_z8min_value_set(v);
+        this->gen_04_param_test_zones_z7max_value_set(v);
         break;
         }
     case 28:
         {
-        this->gen_04_param_test_zones_z8max_value_set(v);
+        this->gen_04_param_test_zones_z8min_value_set(v);
         break;
         }
     case 29:
         {
-        this->gen_04_param_test_zones_z1elmin_value_set(v);
+        this->gen_04_param_test_zones_z8max_value_set(v);
         break;
         }
     case 30:
         {
-        this->gen_04_param_test_zones_z1elmax_value_set(v);
+        this->gen_04_param_test_zones_z1elmin_value_set(v);
         break;
         }
     case 31:
         {
-        this->gen_04_param_test_zones_z2elmin_value_set(v);
+        this->gen_04_param_test_zones_z1elmax_value_set(v);
         break;
         }
     case 32:
         {
-        this->gen_04_param_test_zones_z2elmax_value_set(v);
+        this->gen_04_param_test_zones_z2elmin_value_set(v);
         break;
         }
     case 33:
         {
-        this->gen_04_param_test_zones_z3elmin_value_set(v);
+        this->gen_04_param_test_zones_z2elmax_value_set(v);
         break;
         }
     case 34:
         {
-        this->gen_04_param_test_zones_z3elmax_value_set(v);
+        this->gen_04_param_test_zones_z3elmin_value_set(v);
         break;
         }
     case 35:
         {
-        this->gen_04_param_test_zones_z4elmin_value_set(v);
+        this->gen_04_param_test_zones_z3elmax_value_set(v);
         break;
         }
     case 36:
         {
-        this->gen_04_param_test_zones_z4elmax_value_set(v);
+        this->gen_04_param_test_zones_z4elmin_value_set(v);
         break;
         }
     case 37:
         {
-        this->gen_04_param_test_zones_z5elmin_value_set(v);
+        this->gen_04_param_test_zones_z4elmax_value_set(v);
         break;
         }
     case 38:
         {
-        this->gen_04_param_test_zones_z5elmax_value_set(v);
+        this->gen_04_param_test_zones_z5elmin_value_set(v);
         break;
         }
     case 39:
         {
-        this->gen_04_param_test_zones_z6elmin_value_set(v);
+        this->gen_04_param_test_zones_z5elmax_value_set(v);
         break;
         }
     case 40:
         {
-        this->gen_04_param_test_zones_z6elmax_value_set(v);
+        this->gen_04_param_test_zones_z6elmin_value_set(v);
         break;
         }
     case 41:
         {
-        this->gen_04_param_test_zones_z7elmin_value_set(v);
+        this->gen_04_param_test_zones_z6elmax_value_set(v);
         break;
         }
     case 42:
         {
-        this->gen_04_param_test_zones_z7elmax_value_set(v);
+        this->gen_04_param_test_zones_z7elmin_value_set(v);
         break;
         }
     case 43:
         {
-        this->gen_04_param_test_zones_z8elmin_value_set(v);
+        this->gen_04_param_test_zones_z7elmax_value_set(v);
         break;
         }
     case 44:
         {
-        this->gen_04_param_test_zones_z8elmax_value_set(v);
+        this->gen_04_param_test_zones_z8elmin_value_set(v);
         break;
         }
     case 45:
         {
-        this->gen_04_param_test_zones_lockspk_value_set(v);
+        this->gen_04_param_test_zones_z8elmax_value_set(v);
         break;
         }
     case 46:
         {
-        this->gen_04_param_test_zones_thrdeg_value_set(v);
+        this->gen_04_param_test_zones_lockspk_value_set(v);
         break;
         }
     case 47:
         {
-        this->gen_04_param_test_zones_swapon_value_set(v);
+        this->gen_04_param_test_zones_thrdeg_value_set(v);
         break;
         }
     case 48:
         {
-        this->gen_04_param_test_zones_z1wgt_value_set(v);
+        this->gen_04_param_test_zones_swapon_value_set(v);
         break;
         }
     case 49:
         {
-        this->gen_04_param_test_zones_z2wgt_value_set(v);
+        this->gen_04_param_test_zones_z1wgt_value_set(v);
         break;
         }
     case 50:
         {
-        this->gen_04_param_test_zones_z3wgt_value_set(v);
+        this->gen_04_param_test_zones_z2wgt_value_set(v);
         break;
         }
     case 51:
         {
-        this->gen_04_param_test_zones_z4wgt_value_set(v);
+        this->gen_04_param_test_zones_z3wgt_value_set(v);
         break;
         }
     case 52:
         {
-        this->gen_04_param_test_zones_z5wgt_value_set(v);
+        this->gen_04_param_test_zones_z4wgt_value_set(v);
         break;
         }
     case 53:
         {
-        this->gen_04_param_test_zones_z6wgt_value_set(v);
+        this->gen_04_param_test_zones_z5wgt_value_set(v);
         break;
         }
     case 54:
         {
-        this->gen_04_param_test_zones_z7wgt_value_set(v);
+        this->gen_04_param_test_zones_z6wgt_value_set(v);
         break;
         }
     case 55:
         {
-        this->gen_04_param_test_zones_z8wgt_value_set(v);
+        this->gen_04_param_test_zones_z7wgt_value_set(v);
         break;
         }
     case 56:
         {
-        this->gen_04_param_test_zones_rndmode_value_set(v);
+        this->gen_04_param_test_zones_z8wgt_value_set(v);
         break;
         }
     case 57:
         {
-        this->gen_04_param_test_zones_rndon_value_set(v);
+        this->gen_04_param_test_zones_rndmode_value_set(v);
         break;
         }
     case 58:
         {
-        this->gen_04_param_test_zones_sweepmode_value_set(v);
+        this->gen_04_param_test_zones_rndon_value_set(v);
         break;
         }
     case 59:
+        {
+        this->gen_04_param_test_zones_sweepmode_value_set(v);
+        break;
+        }
+    case 60:
         {
         this->gen_04_param_test_zones_tilt_value_set(v);
         break;
         }
     default:
         {
-        index -= 60;
+        index -= 61;
 
         if (index < this->p_09->getNumParameters())
             this->p_09->setParameterValue(index, v, time);
@@ -152705,247 +152898,251 @@ ParameterValue getParameterValue(ParameterIndex index)  {
     switch (index) {
     case 0:
         {
-        return this->param_299_value;
+        return this->param_298_value;
         }
     case 1:
         {
-        return this->param_300_value;
+        return this->param_299_value;
         }
     case 2:
         {
-        return this->gen_03_param_renderer_algo_value;
+        return this->param_300_value;
         }
     case 3:
         {
-        return this->gen_03_param_renderer_spkAtk_value;
+        return this->gen_03_param_renderer_algo_value;
         }
     case 4:
         {
-        return this->gen_03_param_renderer_spread_value;
+        return this->gen_03_param_renderer_spkAtk_value;
         }
     case 5:
         {
-        return this->gen_03_param_renderer_hoaord_value;
+        return this->gen_03_param_renderer_spread_value;
         }
     case 6:
         {
-        return this->gen_03_param_renderer_inphase_value;
+        return this->gen_03_param_renderer_hoaord_value;
         }
     case 7:
         {
-        return this->gen_03_param_renderer_spkDecay_value;
+        return this->gen_03_param_renderer_inphase_value;
         }
     case 8:
         {
-        return this->gen_03_param_renderer_reach_value;
+        return this->gen_03_param_renderer_spkDecay_value;
         }
     case 9:
         {
-        return this->gen_03_param_renderer_shape_value;
+        return this->gen_03_param_renderer_reach_value;
         }
     case 10:
         {
-        return this->gen_03_param_renderer_driftdeg_value;
+        return this->gen_03_param_renderer_shape_value;
         }
     case 11:
         {
-        return this->gen_03_param_renderer_stmode_value;
+        return this->gen_03_param_renderer_driftdeg_value;
         }
     case 12:
         {
-        return this->gen_03_param_renderer_sphmode_value;
+        return this->gen_03_param_renderer_stmode_value;
         }
     case 13:
         {
-        return this->gen_04_param_test_zones_z1min_value;
+        return this->gen_03_param_renderer_sphmode_value;
         }
     case 14:
         {
-        return this->gen_04_param_test_zones_z1max_value;
+        return this->gen_04_param_test_zones_z1min_value;
         }
     case 15:
         {
-        return this->gen_04_param_test_zones_z2min_value;
+        return this->gen_04_param_test_zones_z1max_value;
         }
     case 16:
         {
-        return this->gen_04_param_test_zones_z2max_value;
+        return this->gen_04_param_test_zones_z2min_value;
         }
     case 17:
         {
-        return this->gen_04_param_test_zones_z3min_value;
+        return this->gen_04_param_test_zones_z2max_value;
         }
     case 18:
         {
-        return this->gen_04_param_test_zones_z3max_value;
+        return this->gen_04_param_test_zones_z3min_value;
         }
     case 19:
         {
-        return this->gen_04_param_test_zones_z4min_value;
+        return this->gen_04_param_test_zones_z3max_value;
         }
     case 20:
         {
-        return this->gen_04_param_test_zones_z4max_value;
+        return this->gen_04_param_test_zones_z4min_value;
         }
     case 21:
         {
-        return this->gen_04_param_test_zones_z5min_value;
+        return this->gen_04_param_test_zones_z4max_value;
         }
     case 22:
         {
-        return this->gen_04_param_test_zones_z5max_value;
+        return this->gen_04_param_test_zones_z5min_value;
         }
     case 23:
         {
-        return this->gen_04_param_test_zones_z6min_value;
+        return this->gen_04_param_test_zones_z5max_value;
         }
     case 24:
         {
-        return this->gen_04_param_test_zones_z6max_value;
+        return this->gen_04_param_test_zones_z6min_value;
         }
     case 25:
         {
-        return this->gen_04_param_test_zones_z7min_value;
+        return this->gen_04_param_test_zones_z6max_value;
         }
     case 26:
         {
-        return this->gen_04_param_test_zones_z7max_value;
+        return this->gen_04_param_test_zones_z7min_value;
         }
     case 27:
         {
-        return this->gen_04_param_test_zones_z8min_value;
+        return this->gen_04_param_test_zones_z7max_value;
         }
     case 28:
         {
-        return this->gen_04_param_test_zones_z8max_value;
+        return this->gen_04_param_test_zones_z8min_value;
         }
     case 29:
         {
-        return this->gen_04_param_test_zones_z1elmin_value;
+        return this->gen_04_param_test_zones_z8max_value;
         }
     case 30:
         {
-        return this->gen_04_param_test_zones_z1elmax_value;
+        return this->gen_04_param_test_zones_z1elmin_value;
         }
     case 31:
         {
-        return this->gen_04_param_test_zones_z2elmin_value;
+        return this->gen_04_param_test_zones_z1elmax_value;
         }
     case 32:
         {
-        return this->gen_04_param_test_zones_z2elmax_value;
+        return this->gen_04_param_test_zones_z2elmin_value;
         }
     case 33:
         {
-        return this->gen_04_param_test_zones_z3elmin_value;
+        return this->gen_04_param_test_zones_z2elmax_value;
         }
     case 34:
         {
-        return this->gen_04_param_test_zones_z3elmax_value;
+        return this->gen_04_param_test_zones_z3elmin_value;
         }
     case 35:
         {
-        return this->gen_04_param_test_zones_z4elmin_value;
+        return this->gen_04_param_test_zones_z3elmax_value;
         }
     case 36:
         {
-        return this->gen_04_param_test_zones_z4elmax_value;
+        return this->gen_04_param_test_zones_z4elmin_value;
         }
     case 37:
         {
-        return this->gen_04_param_test_zones_z5elmin_value;
+        return this->gen_04_param_test_zones_z4elmax_value;
         }
     case 38:
         {
-        return this->gen_04_param_test_zones_z5elmax_value;
+        return this->gen_04_param_test_zones_z5elmin_value;
         }
     case 39:
         {
-        return this->gen_04_param_test_zones_z6elmin_value;
+        return this->gen_04_param_test_zones_z5elmax_value;
         }
     case 40:
         {
-        return this->gen_04_param_test_zones_z6elmax_value;
+        return this->gen_04_param_test_zones_z6elmin_value;
         }
     case 41:
         {
-        return this->gen_04_param_test_zones_z7elmin_value;
+        return this->gen_04_param_test_zones_z6elmax_value;
         }
     case 42:
         {
-        return this->gen_04_param_test_zones_z7elmax_value;
+        return this->gen_04_param_test_zones_z7elmin_value;
         }
     case 43:
         {
-        return this->gen_04_param_test_zones_z8elmin_value;
+        return this->gen_04_param_test_zones_z7elmax_value;
         }
     case 44:
         {
-        return this->gen_04_param_test_zones_z8elmax_value;
+        return this->gen_04_param_test_zones_z8elmin_value;
         }
     case 45:
         {
-        return this->gen_04_param_test_zones_lockspk_value;
+        return this->gen_04_param_test_zones_z8elmax_value;
         }
     case 46:
         {
-        return this->gen_04_param_test_zones_thrdeg_value;
+        return this->gen_04_param_test_zones_lockspk_value;
         }
     case 47:
         {
-        return this->gen_04_param_test_zones_swapon_value;
+        return this->gen_04_param_test_zones_thrdeg_value;
         }
     case 48:
         {
-        return this->gen_04_param_test_zones_z1wgt_value;
+        return this->gen_04_param_test_zones_swapon_value;
         }
     case 49:
         {
-        return this->gen_04_param_test_zones_z2wgt_value;
+        return this->gen_04_param_test_zones_z1wgt_value;
         }
     case 50:
         {
-        return this->gen_04_param_test_zones_z3wgt_value;
+        return this->gen_04_param_test_zones_z2wgt_value;
         }
     case 51:
         {
-        return this->gen_04_param_test_zones_z4wgt_value;
+        return this->gen_04_param_test_zones_z3wgt_value;
         }
     case 52:
         {
-        return this->gen_04_param_test_zones_z5wgt_value;
+        return this->gen_04_param_test_zones_z4wgt_value;
         }
     case 53:
         {
-        return this->gen_04_param_test_zones_z6wgt_value;
+        return this->gen_04_param_test_zones_z5wgt_value;
         }
     case 54:
         {
-        return this->gen_04_param_test_zones_z7wgt_value;
+        return this->gen_04_param_test_zones_z6wgt_value;
         }
     case 55:
         {
-        return this->gen_04_param_test_zones_z8wgt_value;
+        return this->gen_04_param_test_zones_z7wgt_value;
         }
     case 56:
         {
-        return this->gen_04_param_test_zones_rndmode_value;
+        return this->gen_04_param_test_zones_z8wgt_value;
         }
     case 57:
         {
-        return this->gen_04_param_test_zones_rndon_value;
+        return this->gen_04_param_test_zones_rndmode_value;
         }
     case 58:
         {
-        return this->gen_04_param_test_zones_sweepmode_value;
+        return this->gen_04_param_test_zones_rndon_value;
         }
     case 59:
+        {
+        return this->gen_04_param_test_zones_sweepmode_value;
+        }
+    case 60:
         {
         return this->gen_04_param_test_zones_tilt_value;
         }
     default:
         {
-        index -= 60;
+        index -= 61;
 
         if (index < this->p_09->getNumParameters())
             return this->p_09->getParameterValue(index);
@@ -153049,7 +153246,7 @@ ParameterIndex getNumSignalOutParameters() const {
 }
 
 ParameterIndex getNumParameters() const {
-    return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters() + this->p_24->getNumParameters() + this->p_25[0]->getNumParameters() + this->p_26[0]->getNumParameters();
+    return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters() + this->p_24->getNumParameters() + this->p_25[0]->getNumParameters() + this->p_26[0]->getNumParameters();
 }
 
 ConstCharPointer getParameterName(ParameterIndex index) const {
@@ -153064,239 +153261,243 @@ ConstCharPointer getParameterName(ParameterIndex index) const {
         }
     case 2:
         {
-        return "renderer/algo";
+        return "perimetralElevation";
         }
     case 3:
         {
-        return "renderer/spkAtk";
+        return "renderer/algo";
         }
     case 4:
         {
-        return "renderer/spread";
+        return "renderer/spkAtk";
         }
     case 5:
         {
-        return "renderer/hoaord";
+        return "renderer/spread";
         }
     case 6:
         {
-        return "renderer/inphase";
+        return "renderer/hoaord";
         }
     case 7:
         {
-        return "renderer/spkDecay";
+        return "renderer/inphase";
         }
     case 8:
         {
-        return "renderer/reach";
+        return "renderer/spkDecay";
         }
     case 9:
         {
-        return "renderer/shape";
+        return "renderer/reach";
         }
     case 10:
         {
-        return "renderer/driftdeg";
+        return "renderer/shape";
         }
     case 11:
         {
-        return "renderer/stmode";
+        return "renderer/driftdeg";
         }
     case 12:
         {
-        return "renderer/sphmode";
+        return "renderer/stmode";
         }
     case 13:
         {
-        return "test_zones/z1min";
+        return "renderer/sphmode";
         }
     case 14:
         {
-        return "test_zones/z1max";
+        return "test_zones/z1min";
         }
     case 15:
         {
-        return "test_zones/z2min";
+        return "test_zones/z1max";
         }
     case 16:
         {
-        return "test_zones/z2max";
+        return "test_zones/z2min";
         }
     case 17:
         {
-        return "test_zones/z3min";
+        return "test_zones/z2max";
         }
     case 18:
         {
-        return "test_zones/z3max";
+        return "test_zones/z3min";
         }
     case 19:
         {
-        return "test_zones/z4min";
+        return "test_zones/z3max";
         }
     case 20:
         {
-        return "test_zones/z4max";
+        return "test_zones/z4min";
         }
     case 21:
         {
-        return "test_zones/z5min";
+        return "test_zones/z4max";
         }
     case 22:
         {
-        return "test_zones/z5max";
+        return "test_zones/z5min";
         }
     case 23:
         {
-        return "test_zones/z6min";
+        return "test_zones/z5max";
         }
     case 24:
         {
-        return "test_zones/z6max";
+        return "test_zones/z6min";
         }
     case 25:
         {
-        return "test_zones/z7min";
+        return "test_zones/z6max";
         }
     case 26:
         {
-        return "test_zones/z7max";
+        return "test_zones/z7min";
         }
     case 27:
         {
-        return "test_zones/z8min";
+        return "test_zones/z7max";
         }
     case 28:
         {
-        return "test_zones/z8max";
+        return "test_zones/z8min";
         }
     case 29:
         {
-        return "test_zones/z1elmin";
+        return "test_zones/z8max";
         }
     case 30:
         {
-        return "test_zones/z1elmax";
+        return "test_zones/z1elmin";
         }
     case 31:
         {
-        return "test_zones/z2elmin";
+        return "test_zones/z1elmax";
         }
     case 32:
         {
-        return "test_zones/z2elmax";
+        return "test_zones/z2elmin";
         }
     case 33:
         {
-        return "test_zones/z3elmin";
+        return "test_zones/z2elmax";
         }
     case 34:
         {
-        return "test_zones/z3elmax";
+        return "test_zones/z3elmin";
         }
     case 35:
         {
-        return "test_zones/z4elmin";
+        return "test_zones/z3elmax";
         }
     case 36:
         {
-        return "test_zones/z4elmax";
+        return "test_zones/z4elmin";
         }
     case 37:
         {
-        return "test_zones/z5elmin";
+        return "test_zones/z4elmax";
         }
     case 38:
         {
-        return "test_zones/z5elmax";
+        return "test_zones/z5elmin";
         }
     case 39:
         {
-        return "test_zones/z6elmin";
+        return "test_zones/z5elmax";
         }
     case 40:
         {
-        return "test_zones/z6elmax";
+        return "test_zones/z6elmin";
         }
     case 41:
         {
-        return "test_zones/z7elmin";
+        return "test_zones/z6elmax";
         }
     case 42:
         {
-        return "test_zones/z7elmax";
+        return "test_zones/z7elmin";
         }
     case 43:
         {
-        return "test_zones/z8elmin";
+        return "test_zones/z7elmax";
         }
     case 44:
         {
-        return "test_zones/z8elmax";
+        return "test_zones/z8elmin";
         }
     case 45:
         {
-        return "test_zones/lockspk";
+        return "test_zones/z8elmax";
         }
     case 46:
         {
-        return "test_zones/thrdeg";
+        return "test_zones/lockspk";
         }
     case 47:
         {
-        return "test_zones/swapon";
+        return "test_zones/thrdeg";
         }
     case 48:
         {
-        return "test_zones/z1wgt";
+        return "test_zones/swapon";
         }
     case 49:
         {
-        return "test_zones/z2wgt";
+        return "test_zones/z1wgt";
         }
     case 50:
         {
-        return "test_zones/z3wgt";
+        return "test_zones/z2wgt";
         }
     case 51:
         {
-        return "test_zones/z4wgt";
+        return "test_zones/z3wgt";
         }
     case 52:
         {
-        return "test_zones/z5wgt";
+        return "test_zones/z4wgt";
         }
     case 53:
         {
-        return "test_zones/z6wgt";
+        return "test_zones/z5wgt";
         }
     case 54:
         {
-        return "test_zones/z7wgt";
+        return "test_zones/z6wgt";
         }
     case 55:
         {
-        return "test_zones/z8wgt";
+        return "test_zones/z7wgt";
         }
     case 56:
         {
-        return "test_zones/rndmode";
+        return "test_zones/z8wgt";
         }
     case 57:
         {
-        return "test_zones/rndon";
+        return "test_zones/rndmode";
         }
     case 58:
         {
-        return "test_zones/sweepmode";
+        return "test_zones/rndon";
         }
     case 59:
+        {
+        return "test_zones/sweepmode";
+        }
+    case 60:
         {
         return "test_zones/tilt";
         }
     default:
         {
-        index -= 60;
+        index -= 61;
 
         if (index < this->p_09->getNumParameters())
             return this->p_09->getParameterName(index);
@@ -153415,239 +153616,243 @@ ConstCharPointer getParameterId(ParameterIndex index) const {
         }
     case 2:
         {
-        return "renderer/algo";
+        return "perimetralElevation";
         }
     case 3:
         {
-        return "renderer/spkAtk";
+        return "renderer/algo";
         }
     case 4:
         {
-        return "renderer/spread";
+        return "renderer/spkAtk";
         }
     case 5:
         {
-        return "renderer/hoaord";
+        return "renderer/spread";
         }
     case 6:
         {
-        return "renderer/inphase";
+        return "renderer/hoaord";
         }
     case 7:
         {
-        return "renderer/spkDecay";
+        return "renderer/inphase";
         }
     case 8:
         {
-        return "renderer/reach";
+        return "renderer/spkDecay";
         }
     case 9:
         {
-        return "renderer/shape";
+        return "renderer/reach";
         }
     case 10:
         {
-        return "renderer/driftdeg";
+        return "renderer/shape";
         }
     case 11:
         {
-        return "renderer/stmode";
+        return "renderer/driftdeg";
         }
     case 12:
         {
-        return "renderer/sphmode";
+        return "renderer/stmode";
         }
     case 13:
         {
-        return "test_zones/z1min";
+        return "renderer/sphmode";
         }
     case 14:
         {
-        return "test_zones/z1max";
+        return "test_zones/z1min";
         }
     case 15:
         {
-        return "test_zones/z2min";
+        return "test_zones/z1max";
         }
     case 16:
         {
-        return "test_zones/z2max";
+        return "test_zones/z2min";
         }
     case 17:
         {
-        return "test_zones/z3min";
+        return "test_zones/z2max";
         }
     case 18:
         {
-        return "test_zones/z3max";
+        return "test_zones/z3min";
         }
     case 19:
         {
-        return "test_zones/z4min";
+        return "test_zones/z3max";
         }
     case 20:
         {
-        return "test_zones/z4max";
+        return "test_zones/z4min";
         }
     case 21:
         {
-        return "test_zones/z5min";
+        return "test_zones/z4max";
         }
     case 22:
         {
-        return "test_zones/z5max";
+        return "test_zones/z5min";
         }
     case 23:
         {
-        return "test_zones/z6min";
+        return "test_zones/z5max";
         }
     case 24:
         {
-        return "test_zones/z6max";
+        return "test_zones/z6min";
         }
     case 25:
         {
-        return "test_zones/z7min";
+        return "test_zones/z6max";
         }
     case 26:
         {
-        return "test_zones/z7max";
+        return "test_zones/z7min";
         }
     case 27:
         {
-        return "test_zones/z8min";
+        return "test_zones/z7max";
         }
     case 28:
         {
-        return "test_zones/z8max";
+        return "test_zones/z8min";
         }
     case 29:
         {
-        return "test_zones/z1elmin";
+        return "test_zones/z8max";
         }
     case 30:
         {
-        return "test_zones/z1elmax";
+        return "test_zones/z1elmin";
         }
     case 31:
         {
-        return "test_zones/z2elmin";
+        return "test_zones/z1elmax";
         }
     case 32:
         {
-        return "test_zones/z2elmax";
+        return "test_zones/z2elmin";
         }
     case 33:
         {
-        return "test_zones/z3elmin";
+        return "test_zones/z2elmax";
         }
     case 34:
         {
-        return "test_zones/z3elmax";
+        return "test_zones/z3elmin";
         }
     case 35:
         {
-        return "test_zones/z4elmin";
+        return "test_zones/z3elmax";
         }
     case 36:
         {
-        return "test_zones/z4elmax";
+        return "test_zones/z4elmin";
         }
     case 37:
         {
-        return "test_zones/z5elmin";
+        return "test_zones/z4elmax";
         }
     case 38:
         {
-        return "test_zones/z5elmax";
+        return "test_zones/z5elmin";
         }
     case 39:
         {
-        return "test_zones/z6elmin";
+        return "test_zones/z5elmax";
         }
     case 40:
         {
-        return "test_zones/z6elmax";
+        return "test_zones/z6elmin";
         }
     case 41:
         {
-        return "test_zones/z7elmin";
+        return "test_zones/z6elmax";
         }
     case 42:
         {
-        return "test_zones/z7elmax";
+        return "test_zones/z7elmin";
         }
     case 43:
         {
-        return "test_zones/z8elmin";
+        return "test_zones/z7elmax";
         }
     case 44:
         {
-        return "test_zones/z8elmax";
+        return "test_zones/z8elmin";
         }
     case 45:
         {
-        return "test_zones/lockspk";
+        return "test_zones/z8elmax";
         }
     case 46:
         {
-        return "test_zones/thrdeg";
+        return "test_zones/lockspk";
         }
     case 47:
         {
-        return "test_zones/swapon";
+        return "test_zones/thrdeg";
         }
     case 48:
         {
-        return "test_zones/z1wgt";
+        return "test_zones/swapon";
         }
     case 49:
         {
-        return "test_zones/z2wgt";
+        return "test_zones/z1wgt";
         }
     case 50:
         {
-        return "test_zones/z3wgt";
+        return "test_zones/z2wgt";
         }
     case 51:
         {
-        return "test_zones/z4wgt";
+        return "test_zones/z3wgt";
         }
     case 52:
         {
-        return "test_zones/z5wgt";
+        return "test_zones/z4wgt";
         }
     case 53:
         {
-        return "test_zones/z6wgt";
+        return "test_zones/z5wgt";
         }
     case 54:
         {
-        return "test_zones/z7wgt";
+        return "test_zones/z6wgt";
         }
     case 55:
         {
-        return "test_zones/z8wgt";
+        return "test_zones/z7wgt";
         }
     case 56:
         {
-        return "test_zones/rndmode";
+        return "test_zones/z8wgt";
         }
     case 57:
         {
-        return "test_zones/rndon";
+        return "test_zones/rndmode";
         }
     case 58:
         {
-        return "test_zones/sweepmode";
+        return "test_zones/rndon";
         }
     case 59:
+        {
+        return "test_zones/sweepmode";
+        }
+    case 60:
         {
         return "test_zones/tilt";
         }
     default:
         {
-        index -= 60;
+        index -= 61;
 
         if (index < this->p_09->getNumParameters())
             return this->p_09->getParameterId(index);
@@ -153779,7 +153984,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
         case 1:
             {
             info->type = ParameterTypeNumber;
-            info->initialValue = 5;
+            info->initialValue = 10;
             info->min = 1;
             info->max = 45;
             info->exponent = 1;
@@ -153798,6 +154003,25 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
         case 2:
             {
             info->type = ParameterTypeNumber;
+            info->initialValue = 0;
+            info->min = 0;
+            info->max = 1;
+            info->exponent = 1;
+            info->steps = 0;
+            info->debug = false;
+            info->saveable = true;
+            info->transmittable = true;
+            info->initialized = true;
+            info->visible = true;
+            info->displayName = "";
+            info->unit = "";
+            info->ioType = IOTypeUndefined;
+            info->signalIndex = INVALID_INDEX;
+            break;
+            }
+        case 3:
+            {
+            info->type = ParameterTypeNumber;
             info->initialValue = 1;
             info->min = 0;
             info->max = 8;
@@ -153814,7 +154038,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 3:
+        case 4:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 5;
@@ -153833,7 +154057,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 4:
+        case 5:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 0;
@@ -153852,7 +154076,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 5:
+        case 6:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 7;
@@ -153871,7 +154095,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 6:
+        case 7:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 0;
@@ -153890,7 +154114,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 7:
+        case 8:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 5;
@@ -153909,7 +154133,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 8:
+        case 9:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 0;
@@ -153928,7 +154152,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 9:
+        case 10:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 1;
@@ -153947,7 +154171,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 10:
+        case 11:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 0;
@@ -153966,7 +154190,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 11:
+        case 12:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 0;
@@ -153985,31 +154209,12 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 12:
-            {
-            info->type = ParameterTypeNumber;
-            info->initialValue = 0;
-            info->min = 0;
-            info->max = 1;
-            info->exponent = 1;
-            info->steps = 0;
-            info->debug = false;
-            info->saveable = true;
-            info->transmittable = true;
-            info->initialized = true;
-            info->visible = true;
-            info->displayName = "";
-            info->unit = "";
-            info->ioType = IOTypeUndefined;
-            info->signalIndex = INVALID_INDEX;
-            break;
-            }
         case 13:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 0;
             info->min = 0;
-            info->max = 360;
+            info->max = 1;
             info->exponent = 1;
             info->steps = 0;
             info->debug = false;
@@ -154312,8 +154517,8 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 0;
-            info->min = -90;
-            info->max = 90;
+            info->min = 0;
+            info->max = 360;
             info->exponent = 1;
             info->steps = 0;
             info->debug = false;
@@ -154616,6 +154821,25 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 0;
+            info->min = -90;
+            info->max = 90;
+            info->exponent = 1;
+            info->steps = 0;
+            info->debug = false;
+            info->saveable = true;
+            info->transmittable = true;
+            info->initialized = true;
+            info->visible = true;
+            info->displayName = "";
+            info->unit = "";
+            info->ioType = IOTypeUndefined;
+            info->signalIndex = INVALID_INDEX;
+            break;
+            }
+        case 46:
+            {
+            info->type = ParameterTypeNumber;
+            info->initialValue = 0;
             info->min = 0;
             info->max = 1;
             info->exponent = 1;
@@ -154631,7 +154855,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 46:
+        case 47:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 30;
@@ -154650,31 +154874,12 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             info->signalIndex = INVALID_INDEX;
             break;
             }
-        case 47:
+        case 48:
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 1;
             info->min = 0;
             info->max = 1;
-            info->exponent = 1;
-            info->steps = 0;
-            info->debug = false;
-            info->saveable = true;
-            info->transmittable = true;
-            info->initialized = true;
-            info->visible = true;
-            info->displayName = "";
-            info->unit = "";
-            info->ioType = IOTypeUndefined;
-            info->signalIndex = INVALID_INDEX;
-            break;
-            }
-        case 48:
-            {
-            info->type = ParameterTypeNumber;
-            info->initialValue = 0;
-            info->min = 0;
-            info->max = 12;
             info->exponent = 1;
             info->steps = 0;
             info->debug = false;
@@ -154824,9 +155029,9 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
         case 56:
             {
             info->type = ParameterTypeNumber;
-            info->initialValue = 1;
-            info->min = 1;
-            info->max = 2;
+            info->initialValue = 0;
+            info->min = 0;
+            info->max = 12;
             info->exponent = 1;
             info->steps = 0;
             info->debug = false;
@@ -154843,9 +155048,9 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
         case 57:
             {
             info->type = ParameterTypeNumber;
-            info->initialValue = 0;
-            info->min = 0;
-            info->max = 1;
+            info->initialValue = 1;
+            info->min = 1;
+            info->max = 2;
             info->exponent = 1;
             info->steps = 0;
             info->debug = false;
@@ -154882,6 +155087,25 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             {
             info->type = ParameterTypeNumber;
             info->initialValue = 0;
+            info->min = 0;
+            info->max = 1;
+            info->exponent = 1;
+            info->steps = 0;
+            info->debug = false;
+            info->saveable = true;
+            info->transmittable = true;
+            info->initialized = true;
+            info->visible = true;
+            info->displayName = "";
+            info->unit = "";
+            info->ioType = IOTypeUndefined;
+            info->signalIndex = INVALID_INDEX;
+            break;
+            }
+        case 60:
+            {
+            info->type = ParameterTypeNumber;
+            info->initialValue = 0;
             info->min = -90;
             info->max = 90;
             info->exponent = 1;
@@ -154899,7 +155123,7 @@ void getParameterInfo(ParameterIndex index, ParameterInfo * info) const {
             }
         default:
             {
-            index -= 60;
+            index -= 61;
 
             if (index < this->p_09->getNumParameters())
                 this->p_09->getParameterInfo(index, info);
@@ -155013,58 +155237,58 @@ void sendParameter(ParameterIndex index, bool ignoreValue) {
 
 ParameterIndex getParameterOffset(BaseInterface* subpatcher) const {
     if (subpatcher == this->p_09)
-        return 60;
+        return 61;
 
     if (subpatcher == this->p_10)
-        return 60 + this->p_09->getNumParameters();
+        return 61 + this->p_09->getNumParameters();
 
     if (subpatcher == this->p_11)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters();
 
     if (subpatcher == this->p_12)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters();
 
     if (subpatcher == this->p_13)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters();
 
     if (subpatcher == this->p_14)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters();
 
     if (subpatcher == this->p_15)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters();
 
     if (subpatcher == this->p_16)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters();
 
     if (subpatcher == this->p_17[0])
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters();
 
     if (subpatcher == this->p_18)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters();
 
     if (subpatcher == this->p_19)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters();
 
     if (subpatcher == this->p_20)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters();
 
     if (subpatcher == this->p_21)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters();
 
     if (subpatcher == this->p_22[0])
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters();
 
     if (subpatcher == this->p_23)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters();
 
     if (subpatcher == this->p_24)
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters();
 
     if (subpatcher == this->p_25[0])
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters() + this->p_24->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters() + this->p_24->getNumParameters();
 
     if (subpatcher == this->p_26[0])
-        return 60 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters() + this->p_24->getNumParameters() + this->p_25[0]->getNumParameters();
+        return 61 + this->p_09->getNumParameters() + this->p_10->getNumParameters() + this->p_11->getNumParameters() + this->p_12->getNumParameters() + this->p_13->getNumParameters() + this->p_14->getNumParameters() + this->p_15->getNumParameters() + this->p_16->getNumParameters() + this->p_17[0]->getNumParameters() + this->p_18->getNumParameters() + this->p_19->getNumParameters() + this->p_20->getNumParameters() + this->p_21->getNumParameters() + this->p_22[0]->getNumParameters() + this->p_23->getNumParameters() + this->p_24->getNumParameters() + this->p_25[0]->getNumParameters();
 
     return 0;
 }
@@ -155085,12 +155309,13 @@ ParameterValue applyStepsToNormalizedParameterValue(ParameterValue normalizedVal
 
 ParameterValue convertToNormalizedParameterValue(ParameterIndex index, ParameterValue value) const {
     switch (index) {
-    case 6:
-    case 12:
-    case 45:
-    case 47:
-    case 57:
+    case 2:
+    case 7:
+    case 13:
+    case 46:
+    case 48:
     case 58:
+    case 59:
         {
         {
             value = (value < 0 ? 0 : (value > 1 ? 1 : value));
@@ -155098,7 +155323,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 11:
+    case 12:
         {
         {
             value = (value < 0 ? 0 : (value > 4 ? 4 : value));
@@ -155106,7 +155331,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 5:
+    case 6:
         {
         {
             value = (value < 0 ? 0 : (value > 7 ? 7 : value));
@@ -155114,7 +155339,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 2:
+    case 3:
         {
         {
             value = (value < 0 ? 0 : (value > 8 ? 8 : value));
@@ -155122,7 +155347,6 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 48:
     case 49:
     case 50:
     case 51:
@@ -155130,6 +155354,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
     case 53:
     case 54:
     case 55:
+    case 56:
         {
         {
             value = (value < 0 ? 0 : (value > 12 ? 12 : value));
@@ -155137,7 +155362,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 4:
+    case 5:
         {
         {
             value = (value < 0 ? 0 : (value > 90 ? 90 : value));
@@ -155145,8 +155370,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 8:
-    case 13:
+    case 9:
     case 14:
     case 15:
     case 16:
@@ -155162,6 +155386,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
     case 26:
     case 27:
     case 28:
+    case 29:
         {
         {
             value = (value < 0 ? 0 : (value > 360 ? 360 : value));
@@ -155169,7 +155394,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 10:
+    case 11:
         {
         {
             value = (value < 0 ? 0 : (value > 3600 ? 3600 : value));
@@ -155177,7 +155402,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 56:
+    case 57:
         {
         {
             value = (value < 1 ? 1 : (value > 2 ? 2 : value));
@@ -155193,7 +155418,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 9:
+    case 10:
         {
         {
             value = (value < 0.1 ? 0.1 : (value > 8 ? 8 : value));
@@ -155209,7 +155434,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 7:
+    case 8:
         {
         {
             value = (value < 0.05 ? 0.05 : (value > 5000 ? 5000 : value));
@@ -155217,7 +155442,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 3:
+    case 4:
         {
         {
             value = (value < 0.05 ? 0.05 : (value > 10000 ? 10000 : value));
@@ -155225,7 +155450,6 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 29:
     case 30:
     case 31:
     case 32:
@@ -155241,7 +155465,8 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
     case 42:
     case 43:
     case 44:
-    case 59:
+    case 45:
+    case 60:
         {
         {
             value = (value < -90 ? -90 : (value > 90 ? 90 : value));
@@ -155249,7 +155474,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
             return normalizedValue;
         }
         }
-    case 46:
+    case 47:
         {
         {
             value = (value < 0.001 ? 0.001 : (value > 360 ? 360 : value));
@@ -155259,7 +155484,7 @@ ParameterValue convertToNormalizedParameterValue(ParameterIndex index, Parameter
         }
     default:
         {
-        index -= 60;
+        index -= 61;
 
         if (index < this->p_09->getNumParameters())
             return this->p_09->convertToNormalizedParameterValue(index, value);
@@ -155370,12 +155595,13 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
     value = (value < 0 ? 0 : (value > 1 ? 1 : value));
 
     switch (index) {
-    case 6:
-    case 12:
-    case 45:
-    case 47:
-    case 57:
+    case 2:
+    case 7:
+    case 13:
+    case 46:
+    case 48:
     case 58:
+    case 59:
         {
         {
             {
@@ -155383,7 +155609,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 11:
+    case 12:
         {
         {
             {
@@ -155391,7 +155617,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 5:
+    case 6:
         {
         {
             {
@@ -155399,7 +155625,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 2:
+    case 3:
         {
         {
             {
@@ -155407,7 +155633,6 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 48:
     case 49:
     case 50:
     case 51:
@@ -155415,6 +155640,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
     case 53:
     case 54:
     case 55:
+    case 56:
         {
         {
             {
@@ -155422,7 +155648,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 4:
+    case 5:
         {
         {
             {
@@ -155430,8 +155656,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 8:
-    case 13:
+    case 9:
     case 14:
     case 15:
     case 16:
@@ -155447,6 +155672,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
     case 26:
     case 27:
     case 28:
+    case 29:
         {
         {
             {
@@ -155454,7 +155680,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 10:
+    case 11:
         {
         {
             {
@@ -155462,7 +155688,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 56:
+    case 57:
         {
         {
             {
@@ -155478,7 +155704,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 9:
+    case 10:
         {
         {
             {
@@ -155494,7 +155720,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 7:
+    case 8:
         {
         {
             {
@@ -155502,7 +155728,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 3:
+    case 4:
         {
         {
             {
@@ -155510,7 +155736,6 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 29:
     case 30:
     case 31:
     case 32:
@@ -155526,7 +155751,8 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
     case 42:
     case 43:
     case 44:
-    case 59:
+    case 45:
+    case 60:
         {
         {
             {
@@ -155534,7 +155760,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
             }
         }
         }
-    case 46:
+    case 47:
         {
         {
             {
@@ -155544,7 +155770,7 @@ ParameterValue convertFromNormalizedParameterValue(ParameterIndex index, Paramet
         }
     default:
         {
-        index -= 60;
+        index -= 61;
 
         if (index < this->p_09->getNumParameters())
             return this->p_09->convertFromNormalizedParameterValue(index, value);
@@ -155655,247 +155881,251 @@ ParameterValue constrainParameterValue(ParameterIndex index, ParameterValue valu
     switch (index) {
     case 0:
         {
-        return this->param_299_value_constrain(value);
+        return this->param_298_value_constrain(value);
         }
     case 1:
         {
-        return this->param_300_value_constrain(value);
+        return this->param_299_value_constrain(value);
         }
     case 2:
         {
-        return this->gen_03_param_renderer_algo_value_constrain(value);
+        return this->param_300_value_constrain(value);
         }
     case 3:
         {
-        return this->gen_03_param_renderer_spkAtk_value_constrain(value);
+        return this->gen_03_param_renderer_algo_value_constrain(value);
         }
     case 4:
         {
-        return this->gen_03_param_renderer_spread_value_constrain(value);
+        return this->gen_03_param_renderer_spkAtk_value_constrain(value);
         }
     case 5:
         {
-        return this->gen_03_param_renderer_hoaord_value_constrain(value);
+        return this->gen_03_param_renderer_spread_value_constrain(value);
         }
     case 6:
         {
-        return this->gen_03_param_renderer_inphase_value_constrain(value);
+        return this->gen_03_param_renderer_hoaord_value_constrain(value);
         }
     case 7:
         {
-        return this->gen_03_param_renderer_spkDecay_value_constrain(value);
+        return this->gen_03_param_renderer_inphase_value_constrain(value);
         }
     case 8:
         {
-        return this->gen_03_param_renderer_reach_value_constrain(value);
+        return this->gen_03_param_renderer_spkDecay_value_constrain(value);
         }
     case 9:
         {
-        return this->gen_03_param_renderer_shape_value_constrain(value);
+        return this->gen_03_param_renderer_reach_value_constrain(value);
         }
     case 10:
         {
-        return this->gen_03_param_renderer_driftdeg_value_constrain(value);
+        return this->gen_03_param_renderer_shape_value_constrain(value);
         }
     case 11:
         {
-        return this->gen_03_param_renderer_stmode_value_constrain(value);
+        return this->gen_03_param_renderer_driftdeg_value_constrain(value);
         }
     case 12:
         {
-        return this->gen_03_param_renderer_sphmode_value_constrain(value);
+        return this->gen_03_param_renderer_stmode_value_constrain(value);
         }
     case 13:
         {
-        return this->gen_04_param_test_zones_z1min_value_constrain(value);
+        return this->gen_03_param_renderer_sphmode_value_constrain(value);
         }
     case 14:
         {
-        return this->gen_04_param_test_zones_z1max_value_constrain(value);
+        return this->gen_04_param_test_zones_z1min_value_constrain(value);
         }
     case 15:
         {
-        return this->gen_04_param_test_zones_z2min_value_constrain(value);
+        return this->gen_04_param_test_zones_z1max_value_constrain(value);
         }
     case 16:
         {
-        return this->gen_04_param_test_zones_z2max_value_constrain(value);
+        return this->gen_04_param_test_zones_z2min_value_constrain(value);
         }
     case 17:
         {
-        return this->gen_04_param_test_zones_z3min_value_constrain(value);
+        return this->gen_04_param_test_zones_z2max_value_constrain(value);
         }
     case 18:
         {
-        return this->gen_04_param_test_zones_z3max_value_constrain(value);
+        return this->gen_04_param_test_zones_z3min_value_constrain(value);
         }
     case 19:
         {
-        return this->gen_04_param_test_zones_z4min_value_constrain(value);
+        return this->gen_04_param_test_zones_z3max_value_constrain(value);
         }
     case 20:
         {
-        return this->gen_04_param_test_zones_z4max_value_constrain(value);
+        return this->gen_04_param_test_zones_z4min_value_constrain(value);
         }
     case 21:
         {
-        return this->gen_04_param_test_zones_z5min_value_constrain(value);
+        return this->gen_04_param_test_zones_z4max_value_constrain(value);
         }
     case 22:
         {
-        return this->gen_04_param_test_zones_z5max_value_constrain(value);
+        return this->gen_04_param_test_zones_z5min_value_constrain(value);
         }
     case 23:
         {
-        return this->gen_04_param_test_zones_z6min_value_constrain(value);
+        return this->gen_04_param_test_zones_z5max_value_constrain(value);
         }
     case 24:
         {
-        return this->gen_04_param_test_zones_z6max_value_constrain(value);
+        return this->gen_04_param_test_zones_z6min_value_constrain(value);
         }
     case 25:
         {
-        return this->gen_04_param_test_zones_z7min_value_constrain(value);
+        return this->gen_04_param_test_zones_z6max_value_constrain(value);
         }
     case 26:
         {
-        return this->gen_04_param_test_zones_z7max_value_constrain(value);
+        return this->gen_04_param_test_zones_z7min_value_constrain(value);
         }
     case 27:
         {
-        return this->gen_04_param_test_zones_z8min_value_constrain(value);
+        return this->gen_04_param_test_zones_z7max_value_constrain(value);
         }
     case 28:
         {
-        return this->gen_04_param_test_zones_z8max_value_constrain(value);
+        return this->gen_04_param_test_zones_z8min_value_constrain(value);
         }
     case 29:
         {
-        return this->gen_04_param_test_zones_z1elmin_value_constrain(value);
+        return this->gen_04_param_test_zones_z8max_value_constrain(value);
         }
     case 30:
         {
-        return this->gen_04_param_test_zones_z1elmax_value_constrain(value);
+        return this->gen_04_param_test_zones_z1elmin_value_constrain(value);
         }
     case 31:
         {
-        return this->gen_04_param_test_zones_z2elmin_value_constrain(value);
+        return this->gen_04_param_test_zones_z1elmax_value_constrain(value);
         }
     case 32:
         {
-        return this->gen_04_param_test_zones_z2elmax_value_constrain(value);
+        return this->gen_04_param_test_zones_z2elmin_value_constrain(value);
         }
     case 33:
         {
-        return this->gen_04_param_test_zones_z3elmin_value_constrain(value);
+        return this->gen_04_param_test_zones_z2elmax_value_constrain(value);
         }
     case 34:
         {
-        return this->gen_04_param_test_zones_z3elmax_value_constrain(value);
+        return this->gen_04_param_test_zones_z3elmin_value_constrain(value);
         }
     case 35:
         {
-        return this->gen_04_param_test_zones_z4elmin_value_constrain(value);
+        return this->gen_04_param_test_zones_z3elmax_value_constrain(value);
         }
     case 36:
         {
-        return this->gen_04_param_test_zones_z4elmax_value_constrain(value);
+        return this->gen_04_param_test_zones_z4elmin_value_constrain(value);
         }
     case 37:
         {
-        return this->gen_04_param_test_zones_z5elmin_value_constrain(value);
+        return this->gen_04_param_test_zones_z4elmax_value_constrain(value);
         }
     case 38:
         {
-        return this->gen_04_param_test_zones_z5elmax_value_constrain(value);
+        return this->gen_04_param_test_zones_z5elmin_value_constrain(value);
         }
     case 39:
         {
-        return this->gen_04_param_test_zones_z6elmin_value_constrain(value);
+        return this->gen_04_param_test_zones_z5elmax_value_constrain(value);
         }
     case 40:
         {
-        return this->gen_04_param_test_zones_z6elmax_value_constrain(value);
+        return this->gen_04_param_test_zones_z6elmin_value_constrain(value);
         }
     case 41:
         {
-        return this->gen_04_param_test_zones_z7elmin_value_constrain(value);
+        return this->gen_04_param_test_zones_z6elmax_value_constrain(value);
         }
     case 42:
         {
-        return this->gen_04_param_test_zones_z7elmax_value_constrain(value);
+        return this->gen_04_param_test_zones_z7elmin_value_constrain(value);
         }
     case 43:
         {
-        return this->gen_04_param_test_zones_z8elmin_value_constrain(value);
+        return this->gen_04_param_test_zones_z7elmax_value_constrain(value);
         }
     case 44:
         {
-        return this->gen_04_param_test_zones_z8elmax_value_constrain(value);
+        return this->gen_04_param_test_zones_z8elmin_value_constrain(value);
         }
     case 45:
         {
-        return this->gen_04_param_test_zones_lockspk_value_constrain(value);
+        return this->gen_04_param_test_zones_z8elmax_value_constrain(value);
         }
     case 46:
         {
-        return this->gen_04_param_test_zones_thrdeg_value_constrain(value);
+        return this->gen_04_param_test_zones_lockspk_value_constrain(value);
         }
     case 47:
         {
-        return this->gen_04_param_test_zones_swapon_value_constrain(value);
+        return this->gen_04_param_test_zones_thrdeg_value_constrain(value);
         }
     case 48:
         {
-        return this->gen_04_param_test_zones_z1wgt_value_constrain(value);
+        return this->gen_04_param_test_zones_swapon_value_constrain(value);
         }
     case 49:
         {
-        return this->gen_04_param_test_zones_z2wgt_value_constrain(value);
+        return this->gen_04_param_test_zones_z1wgt_value_constrain(value);
         }
     case 50:
         {
-        return this->gen_04_param_test_zones_z3wgt_value_constrain(value);
+        return this->gen_04_param_test_zones_z2wgt_value_constrain(value);
         }
     case 51:
         {
-        return this->gen_04_param_test_zones_z4wgt_value_constrain(value);
+        return this->gen_04_param_test_zones_z3wgt_value_constrain(value);
         }
     case 52:
         {
-        return this->gen_04_param_test_zones_z5wgt_value_constrain(value);
+        return this->gen_04_param_test_zones_z4wgt_value_constrain(value);
         }
     case 53:
         {
-        return this->gen_04_param_test_zones_z6wgt_value_constrain(value);
+        return this->gen_04_param_test_zones_z5wgt_value_constrain(value);
         }
     case 54:
         {
-        return this->gen_04_param_test_zones_z7wgt_value_constrain(value);
+        return this->gen_04_param_test_zones_z6wgt_value_constrain(value);
         }
     case 55:
         {
-        return this->gen_04_param_test_zones_z8wgt_value_constrain(value);
+        return this->gen_04_param_test_zones_z7wgt_value_constrain(value);
         }
     case 56:
         {
-        return this->gen_04_param_test_zones_rndmode_value_constrain(value);
+        return this->gen_04_param_test_zones_z8wgt_value_constrain(value);
         }
     case 57:
         {
-        return this->gen_04_param_test_zones_rndon_value_constrain(value);
+        return this->gen_04_param_test_zones_rndmode_value_constrain(value);
         }
     case 58:
         {
-        return this->gen_04_param_test_zones_sweepmode_value_constrain(value);
+        return this->gen_04_param_test_zones_rndon_value_constrain(value);
         }
     case 59:
+        {
+        return this->gen_04_param_test_zones_sweepmode_value_constrain(value);
+        }
+    case 60:
         {
         return this->gen_04_param_test_zones_tilt_value_constrain(value);
         }
     default:
         {
-        index -= 60;
+        index -= 61;
 
         if (index < this->p_09->getNumParameters())
             return this->p_09->constrainParameterValue(index, value);
@@ -156028,67 +156258,42 @@ void processClockEvent(MillisecondTime time, ClockId index, bool hasValue, Param
     switch (index) {
     case 1033938262:
         {
-        this->snapshot_04_out_set(value);
+        this->snapshot_06_out_set(value);
         break;
         }
     case -1245190316:
         {
-        this->snapshot_05_out_set(value);
+        this->snapshot_07_out_set(value);
         break;
         }
     case -105626027:
         {
-        this->snapshot_06_out_set(value);
+        this->snapshot_08_out_set(value);
         break;
         }
     case 1910212691:
         {
-        this->snapshot_07_out_set(value);
+        this->snapshot_09_out_set(value);
         break;
         }
     case 770648402:
         {
-        this->snapshot_08_out_set(value);
+        this->snapshot_10_out_set(value);
         break;
         }
     case -368915887:
         {
-        this->snapshot_09_out_set(value);
+        this->snapshot_11_out_set(value);
         break;
         }
     case -1508480176:
         {
-        this->snapshot_10_out_set(value);
+        this->snapshot_12_out_set(value);
         break;
         }
     case 1646922831:
         {
-        this->snapshot_11_out_set(value);
-        break;
-        }
-    case -6936981:
-        {
-        this->numbertilde_01_value_set(value);
-        break;
-        }
-    case 694892522:
-        {
-        this->numbertilde_02_value_set(value);
-        break;
-        }
-    case 1396722025:
-        {
-        this->numbertilde_03_value_set(value);
-        break;
-        }
-    case -1494586265:
-        {
-        this->numbertilde_04_value_set(value);
-        break;
-        }
-    case 2098551528:
-        {
-        this->numbertilde_05_value_set(value);
+        this->snapshot_13_out_set(value);
         break;
         }
     case -327874582:
@@ -156127,49 +156332,8 @@ void processOutletEvent(
 }
 
 void processNumMessage(MessageTag tag, MessageTag objectId, MillisecondTime time, number payload) {
+    RNBO_UNUSED(objectId);
     this->updateTime(time);
-
-    switch (tag) {
-    case TAG("sig"):
-        {
-        if (TAG("number~_obj-72") == objectId)
-            this->numbertilde_01_sig_number_set(payload);
-
-        if (TAG("number~_obj-71") == objectId)
-            this->numbertilde_02_sig_number_set(payload);
-
-        if (TAG("number~_obj-60") == objectId)
-            this->numbertilde_03_sig_number_set(payload);
-
-        if (TAG("number~_obj-46") == objectId)
-            this->numbertilde_04_sig_number_set(payload);
-
-        if (TAG("number~_obj-51") == objectId)
-            this->numbertilde_05_sig_number_set(payload);
-
-        break;
-        }
-    case TAG("mode"):
-        {
-        if (TAG("number~_obj-72") == objectId)
-            this->numbertilde_01_mode_set(payload);
-
-        if (TAG("number~_obj-71") == objectId)
-            this->numbertilde_02_mode_set(payload);
-
-        if (TAG("number~_obj-60") == objectId)
-            this->numbertilde_03_mode_set(payload);
-
-        if (TAG("number~_obj-46") == objectId)
-            this->numbertilde_04_mode_set(payload);
-
-        if (TAG("number~_obj-51") == objectId)
-            this->numbertilde_05_mode_set(payload);
-
-        break;
-        }
-    }
-
     this->p_09->processNumMessage(tag, objectId, time, payload);
     this->p_10->processNumMessage(tag, objectId, time, payload);
     this->p_11->processNumMessage(tag, objectId, time, payload);
@@ -156210,30 +156374,8 @@ void processListMessage(
     MillisecondTime time,
     const list& payload
 ) {
+    RNBO_UNUSED(objectId);
     this->updateTime(time);
-
-    switch (tag) {
-    case TAG("sig"):
-        {
-        if (TAG("number~_obj-72") == objectId)
-            this->numbertilde_01_sig_list_set(payload);
-
-        if (TAG("number~_obj-71") == objectId)
-            this->numbertilde_02_sig_list_set(payload);
-
-        if (TAG("number~_obj-60") == objectId)
-            this->numbertilde_03_sig_list_set(payload);
-
-        if (TAG("number~_obj-46") == objectId)
-            this->numbertilde_04_sig_list_set(payload);
-
-        if (TAG("number~_obj-51") == objectId)
-            this->numbertilde_05_sig_list_set(payload);
-
-        break;
-        }
-    }
-
     this->p_09->processListMessage(tag, objectId, time, payload);
     this->p_10->processListMessage(tag, objectId, time, payload);
     this->p_11->processListMessage(tag, objectId, time, payload);
@@ -156307,18 +156449,6 @@ void processBangMessage(MessageTag tag, MessageTag objectId, MillisecondTime tim
 
 MessageTagInfo resolveTag(MessageTag tag) const {
     switch (tag) {
-    case TAG("monitor"):
-        {
-        return "monitor";
-        }
-    case TAG("number~_obj-72"):
-        {
-        return "number~_obj-72";
-        }
-    case TAG("assign"):
-        {
-        return "assign";
-        }
     case TAG("setup"):
         {
         return "setup";
@@ -156343,22 +156473,6 @@ MessageTagInfo resolveTag(MessageTag tag) const {
         {
         return "meter~_obj-22";
         }
-    case TAG("number~_obj-71"):
-        {
-        return "number~_obj-71";
-        }
-    case TAG("number~_obj-60"):
-        {
-        return "number~_obj-60";
-        }
-    case TAG("number~_obj-46"):
-        {
-        return "number~_obj-46";
-        }
-    case TAG("number~_obj-51"):
-        {
-        return "number~_obj-51";
-        }
     case TAG("out65"):
         {
         return "out65";
@@ -156370,14 +156484,6 @@ MessageTagInfo resolveTag(MessageTag tag) const {
     case TAG("out66"):
         {
         return "out66";
-        }
-    case TAG("sig"):
-        {
-        return "sig";
-        }
-    case TAG("mode"):
-        {
-        return "mode";
         }
     }
 
@@ -156505,36 +156611,49 @@ const MessageInfo& getMessageInfo(MessageIndex index) const {
 
 protected:
 
+void param_298_value_set(number v) {
+    v = this->param_298_value_constrain(v);
+    this->param_298_value = v;
+    this->sendParameter(0, false);
+
+    if (this->param_298_value != this->param_298_lastValue) {
+        this->getEngine()->presetTouched();
+        this->param_298_lastValue = this->param_298_value;
+    }
+
+    this->send_11_input_number_set(v);
+}
+
 void param_299_value_set(number v) {
     v = this->param_299_value_constrain(v);
     this->param_299_value = v;
-    this->sendParameter(0, false);
+    this->sendParameter(1, false);
 
     if (this->param_299_value != this->param_299_lastValue) {
         this->getEngine()->presetTouched();
         this->param_299_lastValue = this->param_299_value;
     }
 
-    this->send_08_input_number_set(v);
+    this->send_12_input_number_set(v);
 }
 
 void param_300_value_set(number v) {
     v = this->param_300_value_constrain(v);
     this->param_300_value = v;
-    this->sendParameter(1, false);
+    this->sendParameter(2, false);
 
     if (this->param_300_value != this->param_300_lastValue) {
         this->getEngine()->presetTouched();
         this->param_300_lastValue = this->param_300_value;
     }
 
-    this->send_09_input_number_set(v);
+    this->send_13_input_number_set(v);
 }
 
 void gen_03_param_renderer_algo_value_set(number v) {
     v = this->gen_03_param_renderer_algo_value_constrain(v);
     this->gen_03_param_renderer_algo_value = v;
-    this->sendParameter(2, false);
+    this->sendParameter(3, false);
 
     if (this->gen_03_param_renderer_algo_value != this->gen_03_param_renderer_algo_lastValue) {
         this->getEngine()->presetTouched();
@@ -156547,7 +156666,7 @@ void gen_03_param_renderer_algo_value_set(number v) {
 void gen_03_param_renderer_spkAtk_value_set(number v) {
     v = this->gen_03_param_renderer_spkAtk_value_constrain(v);
     this->gen_03_param_renderer_spkAtk_value = v;
-    this->sendParameter(3, false);
+    this->sendParameter(4, false);
 
     if (this->gen_03_param_renderer_spkAtk_value != this->gen_03_param_renderer_spkAtk_lastValue) {
         this->getEngine()->presetTouched();
@@ -156560,7 +156679,7 @@ void gen_03_param_renderer_spkAtk_value_set(number v) {
 void gen_03_param_renderer_spread_value_set(number v) {
     v = this->gen_03_param_renderer_spread_value_constrain(v);
     this->gen_03_param_renderer_spread_value = v;
-    this->sendParameter(4, false);
+    this->sendParameter(5, false);
 
     if (this->gen_03_param_renderer_spread_value != this->gen_03_param_renderer_spread_lastValue) {
         this->getEngine()->presetTouched();
@@ -156573,7 +156692,7 @@ void gen_03_param_renderer_spread_value_set(number v) {
 void gen_03_param_renderer_hoaord_value_set(number v) {
     v = this->gen_03_param_renderer_hoaord_value_constrain(v);
     this->gen_03_param_renderer_hoaord_value = v;
-    this->sendParameter(5, false);
+    this->sendParameter(6, false);
 
     if (this->gen_03_param_renderer_hoaord_value != this->gen_03_param_renderer_hoaord_lastValue) {
         this->getEngine()->presetTouched();
@@ -156586,7 +156705,7 @@ void gen_03_param_renderer_hoaord_value_set(number v) {
 void gen_03_param_renderer_inphase_value_set(number v) {
     v = this->gen_03_param_renderer_inphase_value_constrain(v);
     this->gen_03_param_renderer_inphase_value = v;
-    this->sendParameter(6, false);
+    this->sendParameter(7, false);
 
     if (this->gen_03_param_renderer_inphase_value != this->gen_03_param_renderer_inphase_lastValue) {
         this->getEngine()->presetTouched();
@@ -156599,7 +156718,7 @@ void gen_03_param_renderer_inphase_value_set(number v) {
 void gen_03_param_renderer_spkDecay_value_set(number v) {
     v = this->gen_03_param_renderer_spkDecay_value_constrain(v);
     this->gen_03_param_renderer_spkDecay_value = v;
-    this->sendParameter(7, false);
+    this->sendParameter(8, false);
 
     if (this->gen_03_param_renderer_spkDecay_value != this->gen_03_param_renderer_spkDecay_lastValue) {
         this->getEngine()->presetTouched();
@@ -156612,7 +156731,7 @@ void gen_03_param_renderer_spkDecay_value_set(number v) {
 void gen_03_param_renderer_reach_value_set(number v) {
     v = this->gen_03_param_renderer_reach_value_constrain(v);
     this->gen_03_param_renderer_reach_value = v;
-    this->sendParameter(8, false);
+    this->sendParameter(9, false);
 
     if (this->gen_03_param_renderer_reach_value != this->gen_03_param_renderer_reach_lastValue) {
         this->getEngine()->presetTouched();
@@ -156625,7 +156744,7 @@ void gen_03_param_renderer_reach_value_set(number v) {
 void gen_03_param_renderer_shape_value_set(number v) {
     v = this->gen_03_param_renderer_shape_value_constrain(v);
     this->gen_03_param_renderer_shape_value = v;
-    this->sendParameter(9, false);
+    this->sendParameter(10, false);
 
     if (this->gen_03_param_renderer_shape_value != this->gen_03_param_renderer_shape_lastValue) {
         this->getEngine()->presetTouched();
@@ -156638,7 +156757,7 @@ void gen_03_param_renderer_shape_value_set(number v) {
 void gen_03_param_renderer_driftdeg_value_set(number v) {
     v = this->gen_03_param_renderer_driftdeg_value_constrain(v);
     this->gen_03_param_renderer_driftdeg_value = v;
-    this->sendParameter(10, false);
+    this->sendParameter(11, false);
 
     if (this->gen_03_param_renderer_driftdeg_value != this->gen_03_param_renderer_driftdeg_lastValue) {
         this->getEngine()->presetTouched();
@@ -156651,7 +156770,7 @@ void gen_03_param_renderer_driftdeg_value_set(number v) {
 void gen_03_param_renderer_stmode_value_set(number v) {
     v = this->gen_03_param_renderer_stmode_value_constrain(v);
     this->gen_03_param_renderer_stmode_value = v;
-    this->sendParameter(11, false);
+    this->sendParameter(12, false);
 
     if (this->gen_03_param_renderer_stmode_value != this->gen_03_param_renderer_stmode_lastValue) {
         this->getEngine()->presetTouched();
@@ -156664,7 +156783,7 @@ void gen_03_param_renderer_stmode_value_set(number v) {
 void gen_03_param_renderer_sphmode_value_set(number v) {
     v = this->gen_03_param_renderer_sphmode_value_constrain(v);
     this->gen_03_param_renderer_sphmode_value = v;
-    this->sendParameter(12, false);
+    this->sendParameter(13, false);
 
     if (this->gen_03_param_renderer_sphmode_value != this->gen_03_param_renderer_sphmode_lastValue) {
         this->getEngine()->presetTouched();
@@ -156677,7 +156796,7 @@ void gen_03_param_renderer_sphmode_value_set(number v) {
 void gen_04_param_test_zones_z1min_value_set(number v) {
     v = this->gen_04_param_test_zones_z1min_value_constrain(v);
     this->gen_04_param_test_zones_z1min_value = v;
-    this->sendParameter(13, false);
+    this->sendParameter(14, false);
 
     if (this->gen_04_param_test_zones_z1min_value != this->gen_04_param_test_zones_z1min_lastValue) {
         this->getEngine()->presetTouched();
@@ -156690,7 +156809,7 @@ void gen_04_param_test_zones_z1min_value_set(number v) {
 void gen_04_param_test_zones_z1max_value_set(number v) {
     v = this->gen_04_param_test_zones_z1max_value_constrain(v);
     this->gen_04_param_test_zones_z1max_value = v;
-    this->sendParameter(14, false);
+    this->sendParameter(15, false);
 
     if (this->gen_04_param_test_zones_z1max_value != this->gen_04_param_test_zones_z1max_lastValue) {
         this->getEngine()->presetTouched();
@@ -156703,7 +156822,7 @@ void gen_04_param_test_zones_z1max_value_set(number v) {
 void gen_04_param_test_zones_z2min_value_set(number v) {
     v = this->gen_04_param_test_zones_z2min_value_constrain(v);
     this->gen_04_param_test_zones_z2min_value = v;
-    this->sendParameter(15, false);
+    this->sendParameter(16, false);
 
     if (this->gen_04_param_test_zones_z2min_value != this->gen_04_param_test_zones_z2min_lastValue) {
         this->getEngine()->presetTouched();
@@ -156716,7 +156835,7 @@ void gen_04_param_test_zones_z2min_value_set(number v) {
 void gen_04_param_test_zones_z2max_value_set(number v) {
     v = this->gen_04_param_test_zones_z2max_value_constrain(v);
     this->gen_04_param_test_zones_z2max_value = v;
-    this->sendParameter(16, false);
+    this->sendParameter(17, false);
 
     if (this->gen_04_param_test_zones_z2max_value != this->gen_04_param_test_zones_z2max_lastValue) {
         this->getEngine()->presetTouched();
@@ -156729,7 +156848,7 @@ void gen_04_param_test_zones_z2max_value_set(number v) {
 void gen_04_param_test_zones_z3min_value_set(number v) {
     v = this->gen_04_param_test_zones_z3min_value_constrain(v);
     this->gen_04_param_test_zones_z3min_value = v;
-    this->sendParameter(17, false);
+    this->sendParameter(18, false);
 
     if (this->gen_04_param_test_zones_z3min_value != this->gen_04_param_test_zones_z3min_lastValue) {
         this->getEngine()->presetTouched();
@@ -156742,7 +156861,7 @@ void gen_04_param_test_zones_z3min_value_set(number v) {
 void gen_04_param_test_zones_z3max_value_set(number v) {
     v = this->gen_04_param_test_zones_z3max_value_constrain(v);
     this->gen_04_param_test_zones_z3max_value = v;
-    this->sendParameter(18, false);
+    this->sendParameter(19, false);
 
     if (this->gen_04_param_test_zones_z3max_value != this->gen_04_param_test_zones_z3max_lastValue) {
         this->getEngine()->presetTouched();
@@ -156755,7 +156874,7 @@ void gen_04_param_test_zones_z3max_value_set(number v) {
 void gen_04_param_test_zones_z4min_value_set(number v) {
     v = this->gen_04_param_test_zones_z4min_value_constrain(v);
     this->gen_04_param_test_zones_z4min_value = v;
-    this->sendParameter(19, false);
+    this->sendParameter(20, false);
 
     if (this->gen_04_param_test_zones_z4min_value != this->gen_04_param_test_zones_z4min_lastValue) {
         this->getEngine()->presetTouched();
@@ -156768,7 +156887,7 @@ void gen_04_param_test_zones_z4min_value_set(number v) {
 void gen_04_param_test_zones_z4max_value_set(number v) {
     v = this->gen_04_param_test_zones_z4max_value_constrain(v);
     this->gen_04_param_test_zones_z4max_value = v;
-    this->sendParameter(20, false);
+    this->sendParameter(21, false);
 
     if (this->gen_04_param_test_zones_z4max_value != this->gen_04_param_test_zones_z4max_lastValue) {
         this->getEngine()->presetTouched();
@@ -156781,7 +156900,7 @@ void gen_04_param_test_zones_z4max_value_set(number v) {
 void gen_04_param_test_zones_z5min_value_set(number v) {
     v = this->gen_04_param_test_zones_z5min_value_constrain(v);
     this->gen_04_param_test_zones_z5min_value = v;
-    this->sendParameter(21, false);
+    this->sendParameter(22, false);
 
     if (this->gen_04_param_test_zones_z5min_value != this->gen_04_param_test_zones_z5min_lastValue) {
         this->getEngine()->presetTouched();
@@ -156794,7 +156913,7 @@ void gen_04_param_test_zones_z5min_value_set(number v) {
 void gen_04_param_test_zones_z5max_value_set(number v) {
     v = this->gen_04_param_test_zones_z5max_value_constrain(v);
     this->gen_04_param_test_zones_z5max_value = v;
-    this->sendParameter(22, false);
+    this->sendParameter(23, false);
 
     if (this->gen_04_param_test_zones_z5max_value != this->gen_04_param_test_zones_z5max_lastValue) {
         this->getEngine()->presetTouched();
@@ -156807,7 +156926,7 @@ void gen_04_param_test_zones_z5max_value_set(number v) {
 void gen_04_param_test_zones_z6min_value_set(number v) {
     v = this->gen_04_param_test_zones_z6min_value_constrain(v);
     this->gen_04_param_test_zones_z6min_value = v;
-    this->sendParameter(23, false);
+    this->sendParameter(24, false);
 
     if (this->gen_04_param_test_zones_z6min_value != this->gen_04_param_test_zones_z6min_lastValue) {
         this->getEngine()->presetTouched();
@@ -156820,7 +156939,7 @@ void gen_04_param_test_zones_z6min_value_set(number v) {
 void gen_04_param_test_zones_z6max_value_set(number v) {
     v = this->gen_04_param_test_zones_z6max_value_constrain(v);
     this->gen_04_param_test_zones_z6max_value = v;
-    this->sendParameter(24, false);
+    this->sendParameter(25, false);
 
     if (this->gen_04_param_test_zones_z6max_value != this->gen_04_param_test_zones_z6max_lastValue) {
         this->getEngine()->presetTouched();
@@ -156833,7 +156952,7 @@ void gen_04_param_test_zones_z6max_value_set(number v) {
 void gen_04_param_test_zones_z7min_value_set(number v) {
     v = this->gen_04_param_test_zones_z7min_value_constrain(v);
     this->gen_04_param_test_zones_z7min_value = v;
-    this->sendParameter(25, false);
+    this->sendParameter(26, false);
 
     if (this->gen_04_param_test_zones_z7min_value != this->gen_04_param_test_zones_z7min_lastValue) {
         this->getEngine()->presetTouched();
@@ -156846,7 +156965,7 @@ void gen_04_param_test_zones_z7min_value_set(number v) {
 void gen_04_param_test_zones_z7max_value_set(number v) {
     v = this->gen_04_param_test_zones_z7max_value_constrain(v);
     this->gen_04_param_test_zones_z7max_value = v;
-    this->sendParameter(26, false);
+    this->sendParameter(27, false);
 
     if (this->gen_04_param_test_zones_z7max_value != this->gen_04_param_test_zones_z7max_lastValue) {
         this->getEngine()->presetTouched();
@@ -156859,7 +156978,7 @@ void gen_04_param_test_zones_z7max_value_set(number v) {
 void gen_04_param_test_zones_z8min_value_set(number v) {
     v = this->gen_04_param_test_zones_z8min_value_constrain(v);
     this->gen_04_param_test_zones_z8min_value = v;
-    this->sendParameter(27, false);
+    this->sendParameter(28, false);
 
     if (this->gen_04_param_test_zones_z8min_value != this->gen_04_param_test_zones_z8min_lastValue) {
         this->getEngine()->presetTouched();
@@ -156872,7 +156991,7 @@ void gen_04_param_test_zones_z8min_value_set(number v) {
 void gen_04_param_test_zones_z8max_value_set(number v) {
     v = this->gen_04_param_test_zones_z8max_value_constrain(v);
     this->gen_04_param_test_zones_z8max_value = v;
-    this->sendParameter(28, false);
+    this->sendParameter(29, false);
 
     if (this->gen_04_param_test_zones_z8max_value != this->gen_04_param_test_zones_z8max_lastValue) {
         this->getEngine()->presetTouched();
@@ -156885,7 +157004,7 @@ void gen_04_param_test_zones_z8max_value_set(number v) {
 void gen_04_param_test_zones_z1elmin_value_set(number v) {
     v = this->gen_04_param_test_zones_z1elmin_value_constrain(v);
     this->gen_04_param_test_zones_z1elmin_value = v;
-    this->sendParameter(29, false);
+    this->sendParameter(30, false);
 
     if (this->gen_04_param_test_zones_z1elmin_value != this->gen_04_param_test_zones_z1elmin_lastValue) {
         this->getEngine()->presetTouched();
@@ -156898,7 +157017,7 @@ void gen_04_param_test_zones_z1elmin_value_set(number v) {
 void gen_04_param_test_zones_z1elmax_value_set(number v) {
     v = this->gen_04_param_test_zones_z1elmax_value_constrain(v);
     this->gen_04_param_test_zones_z1elmax_value = v;
-    this->sendParameter(30, false);
+    this->sendParameter(31, false);
 
     if (this->gen_04_param_test_zones_z1elmax_value != this->gen_04_param_test_zones_z1elmax_lastValue) {
         this->getEngine()->presetTouched();
@@ -156911,7 +157030,7 @@ void gen_04_param_test_zones_z1elmax_value_set(number v) {
 void gen_04_param_test_zones_z2elmin_value_set(number v) {
     v = this->gen_04_param_test_zones_z2elmin_value_constrain(v);
     this->gen_04_param_test_zones_z2elmin_value = v;
-    this->sendParameter(31, false);
+    this->sendParameter(32, false);
 
     if (this->gen_04_param_test_zones_z2elmin_value != this->gen_04_param_test_zones_z2elmin_lastValue) {
         this->getEngine()->presetTouched();
@@ -156924,7 +157043,7 @@ void gen_04_param_test_zones_z2elmin_value_set(number v) {
 void gen_04_param_test_zones_z2elmax_value_set(number v) {
     v = this->gen_04_param_test_zones_z2elmax_value_constrain(v);
     this->gen_04_param_test_zones_z2elmax_value = v;
-    this->sendParameter(32, false);
+    this->sendParameter(33, false);
 
     if (this->gen_04_param_test_zones_z2elmax_value != this->gen_04_param_test_zones_z2elmax_lastValue) {
         this->getEngine()->presetTouched();
@@ -156937,7 +157056,7 @@ void gen_04_param_test_zones_z2elmax_value_set(number v) {
 void gen_04_param_test_zones_z3elmin_value_set(number v) {
     v = this->gen_04_param_test_zones_z3elmin_value_constrain(v);
     this->gen_04_param_test_zones_z3elmin_value = v;
-    this->sendParameter(33, false);
+    this->sendParameter(34, false);
 
     if (this->gen_04_param_test_zones_z3elmin_value != this->gen_04_param_test_zones_z3elmin_lastValue) {
         this->getEngine()->presetTouched();
@@ -156950,7 +157069,7 @@ void gen_04_param_test_zones_z3elmin_value_set(number v) {
 void gen_04_param_test_zones_z3elmax_value_set(number v) {
     v = this->gen_04_param_test_zones_z3elmax_value_constrain(v);
     this->gen_04_param_test_zones_z3elmax_value = v;
-    this->sendParameter(34, false);
+    this->sendParameter(35, false);
 
     if (this->gen_04_param_test_zones_z3elmax_value != this->gen_04_param_test_zones_z3elmax_lastValue) {
         this->getEngine()->presetTouched();
@@ -156963,7 +157082,7 @@ void gen_04_param_test_zones_z3elmax_value_set(number v) {
 void gen_04_param_test_zones_z4elmin_value_set(number v) {
     v = this->gen_04_param_test_zones_z4elmin_value_constrain(v);
     this->gen_04_param_test_zones_z4elmin_value = v;
-    this->sendParameter(35, false);
+    this->sendParameter(36, false);
 
     if (this->gen_04_param_test_zones_z4elmin_value != this->gen_04_param_test_zones_z4elmin_lastValue) {
         this->getEngine()->presetTouched();
@@ -156976,7 +157095,7 @@ void gen_04_param_test_zones_z4elmin_value_set(number v) {
 void gen_04_param_test_zones_z4elmax_value_set(number v) {
     v = this->gen_04_param_test_zones_z4elmax_value_constrain(v);
     this->gen_04_param_test_zones_z4elmax_value = v;
-    this->sendParameter(36, false);
+    this->sendParameter(37, false);
 
     if (this->gen_04_param_test_zones_z4elmax_value != this->gen_04_param_test_zones_z4elmax_lastValue) {
         this->getEngine()->presetTouched();
@@ -156989,7 +157108,7 @@ void gen_04_param_test_zones_z4elmax_value_set(number v) {
 void gen_04_param_test_zones_z5elmin_value_set(number v) {
     v = this->gen_04_param_test_zones_z5elmin_value_constrain(v);
     this->gen_04_param_test_zones_z5elmin_value = v;
-    this->sendParameter(37, false);
+    this->sendParameter(38, false);
 
     if (this->gen_04_param_test_zones_z5elmin_value != this->gen_04_param_test_zones_z5elmin_lastValue) {
         this->getEngine()->presetTouched();
@@ -157002,7 +157121,7 @@ void gen_04_param_test_zones_z5elmin_value_set(number v) {
 void gen_04_param_test_zones_z5elmax_value_set(number v) {
     v = this->gen_04_param_test_zones_z5elmax_value_constrain(v);
     this->gen_04_param_test_zones_z5elmax_value = v;
-    this->sendParameter(38, false);
+    this->sendParameter(39, false);
 
     if (this->gen_04_param_test_zones_z5elmax_value != this->gen_04_param_test_zones_z5elmax_lastValue) {
         this->getEngine()->presetTouched();
@@ -157015,7 +157134,7 @@ void gen_04_param_test_zones_z5elmax_value_set(number v) {
 void gen_04_param_test_zones_z6elmin_value_set(number v) {
     v = this->gen_04_param_test_zones_z6elmin_value_constrain(v);
     this->gen_04_param_test_zones_z6elmin_value = v;
-    this->sendParameter(39, false);
+    this->sendParameter(40, false);
 
     if (this->gen_04_param_test_zones_z6elmin_value != this->gen_04_param_test_zones_z6elmin_lastValue) {
         this->getEngine()->presetTouched();
@@ -157028,7 +157147,7 @@ void gen_04_param_test_zones_z6elmin_value_set(number v) {
 void gen_04_param_test_zones_z6elmax_value_set(number v) {
     v = this->gen_04_param_test_zones_z6elmax_value_constrain(v);
     this->gen_04_param_test_zones_z6elmax_value = v;
-    this->sendParameter(40, false);
+    this->sendParameter(41, false);
 
     if (this->gen_04_param_test_zones_z6elmax_value != this->gen_04_param_test_zones_z6elmax_lastValue) {
         this->getEngine()->presetTouched();
@@ -157041,7 +157160,7 @@ void gen_04_param_test_zones_z6elmax_value_set(number v) {
 void gen_04_param_test_zones_z7elmin_value_set(number v) {
     v = this->gen_04_param_test_zones_z7elmin_value_constrain(v);
     this->gen_04_param_test_zones_z7elmin_value = v;
-    this->sendParameter(41, false);
+    this->sendParameter(42, false);
 
     if (this->gen_04_param_test_zones_z7elmin_value != this->gen_04_param_test_zones_z7elmin_lastValue) {
         this->getEngine()->presetTouched();
@@ -157054,7 +157173,7 @@ void gen_04_param_test_zones_z7elmin_value_set(number v) {
 void gen_04_param_test_zones_z7elmax_value_set(number v) {
     v = this->gen_04_param_test_zones_z7elmax_value_constrain(v);
     this->gen_04_param_test_zones_z7elmax_value = v;
-    this->sendParameter(42, false);
+    this->sendParameter(43, false);
 
     if (this->gen_04_param_test_zones_z7elmax_value != this->gen_04_param_test_zones_z7elmax_lastValue) {
         this->getEngine()->presetTouched();
@@ -157067,7 +157186,7 @@ void gen_04_param_test_zones_z7elmax_value_set(number v) {
 void gen_04_param_test_zones_z8elmin_value_set(number v) {
     v = this->gen_04_param_test_zones_z8elmin_value_constrain(v);
     this->gen_04_param_test_zones_z8elmin_value = v;
-    this->sendParameter(43, false);
+    this->sendParameter(44, false);
 
     if (this->gen_04_param_test_zones_z8elmin_value != this->gen_04_param_test_zones_z8elmin_lastValue) {
         this->getEngine()->presetTouched();
@@ -157080,7 +157199,7 @@ void gen_04_param_test_zones_z8elmin_value_set(number v) {
 void gen_04_param_test_zones_z8elmax_value_set(number v) {
     v = this->gen_04_param_test_zones_z8elmax_value_constrain(v);
     this->gen_04_param_test_zones_z8elmax_value = v;
-    this->sendParameter(44, false);
+    this->sendParameter(45, false);
 
     if (this->gen_04_param_test_zones_z8elmax_value != this->gen_04_param_test_zones_z8elmax_lastValue) {
         this->getEngine()->presetTouched();
@@ -157093,7 +157212,7 @@ void gen_04_param_test_zones_z8elmax_value_set(number v) {
 void gen_04_param_test_zones_lockspk_value_set(number v) {
     v = this->gen_04_param_test_zones_lockspk_value_constrain(v);
     this->gen_04_param_test_zones_lockspk_value = v;
-    this->sendParameter(45, false);
+    this->sendParameter(46, false);
 
     if (this->gen_04_param_test_zones_lockspk_value != this->gen_04_param_test_zones_lockspk_lastValue) {
         this->getEngine()->presetTouched();
@@ -157106,7 +157225,7 @@ void gen_04_param_test_zones_lockspk_value_set(number v) {
 void gen_04_param_test_zones_thrdeg_value_set(number v) {
     v = this->gen_04_param_test_zones_thrdeg_value_constrain(v);
     this->gen_04_param_test_zones_thrdeg_value = v;
-    this->sendParameter(46, false);
+    this->sendParameter(47, false);
 
     if (this->gen_04_param_test_zones_thrdeg_value != this->gen_04_param_test_zones_thrdeg_lastValue) {
         this->getEngine()->presetTouched();
@@ -157119,7 +157238,7 @@ void gen_04_param_test_zones_thrdeg_value_set(number v) {
 void gen_04_param_test_zones_swapon_value_set(number v) {
     v = this->gen_04_param_test_zones_swapon_value_constrain(v);
     this->gen_04_param_test_zones_swapon_value = v;
-    this->sendParameter(47, false);
+    this->sendParameter(48, false);
 
     if (this->gen_04_param_test_zones_swapon_value != this->gen_04_param_test_zones_swapon_lastValue) {
         this->getEngine()->presetTouched();
@@ -157132,7 +157251,7 @@ void gen_04_param_test_zones_swapon_value_set(number v) {
 void gen_04_param_test_zones_z1wgt_value_set(number v) {
     v = this->gen_04_param_test_zones_z1wgt_value_constrain(v);
     this->gen_04_param_test_zones_z1wgt_value = v;
-    this->sendParameter(48, false);
+    this->sendParameter(49, false);
 
     if (this->gen_04_param_test_zones_z1wgt_value != this->gen_04_param_test_zones_z1wgt_lastValue) {
         this->getEngine()->presetTouched();
@@ -157145,7 +157264,7 @@ void gen_04_param_test_zones_z1wgt_value_set(number v) {
 void gen_04_param_test_zones_z2wgt_value_set(number v) {
     v = this->gen_04_param_test_zones_z2wgt_value_constrain(v);
     this->gen_04_param_test_zones_z2wgt_value = v;
-    this->sendParameter(49, false);
+    this->sendParameter(50, false);
 
     if (this->gen_04_param_test_zones_z2wgt_value != this->gen_04_param_test_zones_z2wgt_lastValue) {
         this->getEngine()->presetTouched();
@@ -157158,7 +157277,7 @@ void gen_04_param_test_zones_z2wgt_value_set(number v) {
 void gen_04_param_test_zones_z3wgt_value_set(number v) {
     v = this->gen_04_param_test_zones_z3wgt_value_constrain(v);
     this->gen_04_param_test_zones_z3wgt_value = v;
-    this->sendParameter(50, false);
+    this->sendParameter(51, false);
 
     if (this->gen_04_param_test_zones_z3wgt_value != this->gen_04_param_test_zones_z3wgt_lastValue) {
         this->getEngine()->presetTouched();
@@ -157171,7 +157290,7 @@ void gen_04_param_test_zones_z3wgt_value_set(number v) {
 void gen_04_param_test_zones_z4wgt_value_set(number v) {
     v = this->gen_04_param_test_zones_z4wgt_value_constrain(v);
     this->gen_04_param_test_zones_z4wgt_value = v;
-    this->sendParameter(51, false);
+    this->sendParameter(52, false);
 
     if (this->gen_04_param_test_zones_z4wgt_value != this->gen_04_param_test_zones_z4wgt_lastValue) {
         this->getEngine()->presetTouched();
@@ -157184,7 +157303,7 @@ void gen_04_param_test_zones_z4wgt_value_set(number v) {
 void gen_04_param_test_zones_z5wgt_value_set(number v) {
     v = this->gen_04_param_test_zones_z5wgt_value_constrain(v);
     this->gen_04_param_test_zones_z5wgt_value = v;
-    this->sendParameter(52, false);
+    this->sendParameter(53, false);
 
     if (this->gen_04_param_test_zones_z5wgt_value != this->gen_04_param_test_zones_z5wgt_lastValue) {
         this->getEngine()->presetTouched();
@@ -157197,7 +157316,7 @@ void gen_04_param_test_zones_z5wgt_value_set(number v) {
 void gen_04_param_test_zones_z6wgt_value_set(number v) {
     v = this->gen_04_param_test_zones_z6wgt_value_constrain(v);
     this->gen_04_param_test_zones_z6wgt_value = v;
-    this->sendParameter(53, false);
+    this->sendParameter(54, false);
 
     if (this->gen_04_param_test_zones_z6wgt_value != this->gen_04_param_test_zones_z6wgt_lastValue) {
         this->getEngine()->presetTouched();
@@ -157210,7 +157329,7 @@ void gen_04_param_test_zones_z6wgt_value_set(number v) {
 void gen_04_param_test_zones_z7wgt_value_set(number v) {
     v = this->gen_04_param_test_zones_z7wgt_value_constrain(v);
     this->gen_04_param_test_zones_z7wgt_value = v;
-    this->sendParameter(54, false);
+    this->sendParameter(55, false);
 
     if (this->gen_04_param_test_zones_z7wgt_value != this->gen_04_param_test_zones_z7wgt_lastValue) {
         this->getEngine()->presetTouched();
@@ -157223,7 +157342,7 @@ void gen_04_param_test_zones_z7wgt_value_set(number v) {
 void gen_04_param_test_zones_z8wgt_value_set(number v) {
     v = this->gen_04_param_test_zones_z8wgt_value_constrain(v);
     this->gen_04_param_test_zones_z8wgt_value = v;
-    this->sendParameter(55, false);
+    this->sendParameter(56, false);
 
     if (this->gen_04_param_test_zones_z8wgt_value != this->gen_04_param_test_zones_z8wgt_lastValue) {
         this->getEngine()->presetTouched();
@@ -157236,7 +157355,7 @@ void gen_04_param_test_zones_z8wgt_value_set(number v) {
 void gen_04_param_test_zones_rndmode_value_set(number v) {
     v = this->gen_04_param_test_zones_rndmode_value_constrain(v);
     this->gen_04_param_test_zones_rndmode_value = v;
-    this->sendParameter(56, false);
+    this->sendParameter(57, false);
 
     if (this->gen_04_param_test_zones_rndmode_value != this->gen_04_param_test_zones_rndmode_lastValue) {
         this->getEngine()->presetTouched();
@@ -157249,7 +157368,7 @@ void gen_04_param_test_zones_rndmode_value_set(number v) {
 void gen_04_param_test_zones_rndon_value_set(number v) {
     v = this->gen_04_param_test_zones_rndon_value_constrain(v);
     this->gen_04_param_test_zones_rndon_value = v;
-    this->sendParameter(57, false);
+    this->sendParameter(58, false);
 
     if (this->gen_04_param_test_zones_rndon_value != this->gen_04_param_test_zones_rndon_lastValue) {
         this->getEngine()->presetTouched();
@@ -157262,7 +157381,7 @@ void gen_04_param_test_zones_rndon_value_set(number v) {
 void gen_04_param_test_zones_sweepmode_value_set(number v) {
     v = this->gen_04_param_test_zones_sweepmode_value_constrain(v);
     this->gen_04_param_test_zones_sweepmode_value = v;
-    this->sendParameter(58, false);
+    this->sendParameter(59, false);
 
     if (this->gen_04_param_test_zones_sweepmode_value != this->gen_04_param_test_zones_sweepmode_lastValue) {
         this->getEngine()->presetTouched();
@@ -157275,7 +157394,7 @@ void gen_04_param_test_zones_sweepmode_value_set(number v) {
 void gen_04_param_test_zones_tilt_value_set(number v) {
     v = this->gen_04_param_test_zones_tilt_value_constrain(v);
     this->gen_04_param_test_zones_tilt_value = v;
-    this->sendParameter(59, false);
+    this->sendParameter(60, false);
 
     if (this->gen_04_param_test_zones_tilt_value != this->gen_04_param_test_zones_tilt_lastValue) {
         this->getEngine()->presetTouched();
@@ -157285,135 +157404,45 @@ void gen_04_param_test_zones_tilt_value_set(number v) {
     this->gen_04_tilt_set(v);
 }
 
-void snapshot_04_out_set(number v) {
-    this->snapshot_04_out = v;
-    this->p_13_in3_number_set(v);
-}
-
-void snapshot_05_out_set(number v) {
-    this->snapshot_05_out = v;
-    this->change_05_input_set(v);
-}
-
-void numbertilde_01_sig_number_set(number v) {
-    this->numbertilde_01_outValue = v;
-}
-
-void numbertilde_01_sig_list_set(const list& v) {
-    this->numbertilde_01_outValue = v[0];
-}
-
-void numbertilde_01_mode_set(number v) {
-    if (v == 1) {
-        this->numbertilde_01_currentMode = 0;
-    } else if (v == 2) {
-        this->numbertilde_01_currentMode = 1;
-    }
-}
-
-void numbertilde_02_sig_number_set(number v) {
-    this->numbertilde_02_outValue = v;
-}
-
-void numbertilde_02_sig_list_set(const list& v) {
-    this->numbertilde_02_outValue = v[0];
-}
-
-void numbertilde_02_mode_set(number v) {
-    if (v == 1) {
-        this->numbertilde_02_currentMode = 0;
-    } else if (v == 2) {
-        this->numbertilde_02_currentMode = 1;
-    }
-}
-
-void numbertilde_03_sig_number_set(number v) {
-    this->numbertilde_03_outValue = v;
-}
-
-void numbertilde_03_sig_list_set(const list& v) {
-    this->numbertilde_03_outValue = v[0];
-}
-
-void numbertilde_03_mode_set(number v) {
-    if (v == 1) {
-        this->numbertilde_03_currentMode = 0;
-    } else if (v == 2) {
-        this->numbertilde_03_currentMode = 1;
-    }
-}
-
-void numbertilde_04_sig_number_set(number v) {
-    this->numbertilde_04_outValue = v;
-}
-
-void numbertilde_04_sig_list_set(const list& v) {
-    this->numbertilde_04_outValue = v[0];
-}
-
-void numbertilde_04_mode_set(number v) {
-    if (v == 1) {
-        this->numbertilde_04_currentMode = 0;
-    } else if (v == 2) {
-        this->numbertilde_04_currentMode = 1;
-    }
-}
-
-void numbertilde_05_sig_number_set(number v) {
-    this->numbertilde_05_outValue = v;
-}
-
-void numbertilde_05_sig_list_set(const list& v) {
-    this->numbertilde_05_outValue = v[0];
-}
-
-void numbertilde_05_mode_set(number v) {
-    if (v == 1) {
-        this->numbertilde_05_currentMode = 0;
-    } else if (v == 2) {
-        this->numbertilde_05_currentMode = 1;
-    }
-}
-
 void snapshot_06_out_set(number v) {
     this->snapshot_06_out = v;
-    this->change_06_input_set(v);
+    this->p_13_in3_number_set(v);
 }
 
 void snapshot_07_out_set(number v) {
     this->snapshot_07_out = v;
-    this->pak_03_in1_set(v);
+    this->change_07_input_set(v);
 }
 
 void snapshot_08_out_set(number v) {
     this->snapshot_08_out = v;
-    this->pak_03_in2_set(v);
+    this->change_08_input_set(v);
 }
 
 void snapshot_09_out_set(number v) {
     this->snapshot_09_out = v;
-    this->pak_03_in3_set(v);
+    this->pak_03_in1_set(v);
 }
 
 void snapshot_10_out_set(number v) {
     this->snapshot_10_out = v;
-    this->pak_03_in4_set(v);
+    this->pak_03_in2_set(v);
 }
 
 void snapshot_11_out_set(number v) {
     this->snapshot_11_out = v;
-    this->pak_03_in5_set(v);
+    this->pak_03_in3_set(v);
 }
 
-void numbertilde_01_value_set(number ) {}
+void snapshot_12_out_set(number v) {
+    this->snapshot_12_out = v;
+    this->pak_03_in4_set(v);
+}
 
-void numbertilde_02_value_set(number ) {}
-
-void numbertilde_03_value_set(number ) {}
-
-void numbertilde_04_value_set(number ) {}
-
-void numbertilde_05_value_set(number ) {}
+void snapshot_13_out_set(number v) {
+    this->snapshot_13_out = v;
+    this->pak_03_in5_set(v);
+}
 
 void metertilde_02_value_set(number ) {}
 
@@ -157533,6 +157562,8 @@ void allocateDataRefs() {
     this->gen_04_zelmaxs->setSampleRate(this->sr);
     this->gen_04_zwgts->requestSize(8, 1);
     this->gen_04_zwgts->setSampleRate(this->sr);
+    this->gen_04_zord->requestSize(8, 1);
+    this->gen_04_zord->setSampleRate(this->sr);
     this->gen_03_subflag = this->gen_03_subflag->allocateIfNeeded();
 
     if (this->subflag->hasRequestedSize()) {
@@ -157875,18 +157906,27 @@ void allocateDataRefs() {
         this->getEngine()->sendDataRefUpdated(37);
     }
 
+    this->gen_04_zord = this->gen_04_zord->allocateIfNeeded();
+
+    if (this->zord->hasRequestedSize()) {
+        if (this->zord->wantsFill())
+            this->zeroDataRef(this->zord);
+
+        this->getEngine()->sendDataRefUpdated(38);
+    }
+
     if (this->spk_active->hasRequestedSize()) {
         if (this->spk_active->wantsFill())
             this->zeroDataRef(this->spk_active);
 
-        this->getEngine()->sendDataRefUpdated(38);
+        this->getEngine()->sendDataRefUpdated(39);
     }
 
     if (this->RNBODefaultSinus->hasRequestedSize()) {
         if (this->RNBODefaultSinus->wantsFill())
             this->fillRNBODefaultSinus(this->RNBODefaultSinus);
 
-        this->getEngine()->sendDataRefUpdated(39);
+        this->getEngine()->sendDataRefUpdated(40);
     }
 }
 
@@ -157936,23 +157976,18 @@ void initializeObjects() {
     this->gen_04_heldAel_init();
     this->gen_04_heldB_init();
     this->gen_04_heldBel_init();
-    this->gen_05_hA_init();
-    this->gen_05_hB_init();
-    this->gen_05_cA_init();
-    this->gen_05_cB_init();
-    this->gen_05_cnt_init();
+    this->gen_04_tkA_init();
+    this->gen_04_tkH_init();
+    this->gen_04_tcA_init();
+    this->gen_04_tcH_init();
+    this->gen_04_tcnt_init();
     this->ip_13_init();
-    this->change_05_init();
-    this->numbertilde_01_init();
+    this->change_07_init();
     this->metertilde_01_init();
     this->metertilde_02_init();
     this->metertilde_03_init();
     this->metertilde_04_init();
-    this->numbertilde_02_init();
-    this->numbertilde_03_init();
-    this->numbertilde_04_init();
-    this->numbertilde_05_init();
-    this->change_06_init();
+    this->change_08_init();
     this->p_09->initializeObjects();
     this->p_10->initializeObjects();
     this->p_11->initializeObjects();
@@ -158266,10 +158301,14 @@ void startup() {
         this->scheduleParamInit(59, 0);
     }
 
+    {
+        this->scheduleParamInit(60, 0);
+    }
+
     this->processParamInitEvents();
 }
 
-number param_299_value_constrain(number v) const {
+number param_298_value_constrain(number v) const {
     v = (v > 10 ? 10 : (v < 0.1 ? 0.1 : v));
     return v;
 }
@@ -158330,14 +158369,14 @@ void p_25_target_scalespeed_number_set(number v) {
     }
 }
 
-void send_08_input_number_set(number v) {
-    this->send_08_input_number = v;
+void send_11_input_number_set(number v) {
+    this->send_11_input_number = v;
     this->p_17_target_scalespeed_number_set(v);
     this->p_22_target_scalespeed_number_set(v);
     this->p_25_target_scalespeed_number_set(v);
 }
 
-number param_300_value_constrain(number v) const {
+number param_299_value_constrain(number v) const {
     v = (v > 45 ? 45 : (v < 1 ? 1 : v));
     return v;
 }
@@ -158347,9 +158386,31 @@ void p_13_target_setstepdeg_number_set(number v) {
     this->p_13->receive_03_output_number_set(v);
 }
 
-void send_09_input_number_set(number v) {
-    this->send_09_input_number = v;
+void send_12_input_number_set(number v) {
+    this->send_12_input_number = v;
     this->p_13_target_setstepdeg_number_set(v);
+}
+
+number param_300_value_constrain(number v) const {
+    v = (v > 1 ? 1 : (v < 0 ? 0 : v));
+    return v;
+}
+
+void p_17_target_perimElev_number_set(number v) {
+    for (Index i = 0; i < 1; i++) {
+        if (i + 1 == this->p_17_target || 0 == this->p_17_target) {
+            this->p_17[i]->updateTime(this->_currentTime);
+        }
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_17[i]->receive_05_output_number_set(v);
+    }
+}
+
+void send_13_input_number_set(number v) {
+    this->send_13_input_number = v;
+    this->p_17_target_perimElev_number_set(v);
 }
 
 number gen_03_param_renderer_algo_value_constrain(number v) const {
@@ -159517,9 +159578,9 @@ void p_13_in3_number_set(number v) {
     this->p_13->eventinlet_03_out1_number_set(v);
 }
 
-void change_05_zero_set(number ) {}
+void change_07_zero_set(number ) {}
 
-void change_05_nonzero_set(number ) {}
+void change_07_nonzero_set(number ) {}
 
 void eventoutlet_15_in1_list_set(const list& v) {
     this->getEngine()->sendListMessage(TAG("out66"), TAG(""), v, this->_currentTime);
@@ -159541,13 +159602,13 @@ void pak_03_in6_set(number v) {
     this->pak_03_out_set(array);
 }
 
-void receive_12_output_number_set(number v) {
-    this->receive_12_output_number = v;
+void receive_17_output_number_set(number v) {
+    this->receive_17_output_number = v;
     this->pak_03_in6_set(v);
 }
 
 void p_11_source_trasferimentoviz_number_set(number v) {
-    this->receive_12_output_number_set(v);
+    this->receive_17_output_number_set(v);
 }
 
 void p_11_target_msTrasferimento_number_set(number v) {
@@ -159555,68 +159616,68 @@ void p_11_target_msTrasferimento_number_set(number v) {
     this->p_11->receive_02_output_number_set(v);
 }
 
-void send_07_input_number_set(number v) {
-    this->send_07_input_number = v;
+void send_10_input_number_set(number v) {
+    this->send_10_input_number = v;
     this->p_11_target_msTrasferimento_number_set(v);
 }
 
-void change_05_out_set(number v) {
-    this->change_05_out = v;
-    this->send_07_input_number_set(v);
+void change_07_out_set(number v) {
+    this->change_07_out = v;
+    this->send_10_input_number_set(v);
 }
 
-void change_05_input_set(number v) {
-    this->change_05_input = v;
+void change_07_input_set(number v) {
+    this->change_07_input = v;
 
-    if (v != this->change_05_prev) {
-        number prev = this->change_05_prev;
-        this->change_05_prev = v;
+    if (v != this->change_07_prev) {
+        number prev = this->change_07_prev;
+        this->change_07_prev = v;
 
         if (v == 0) {
-            this->change_05_zero_set(1);
-        } else if (this->change_05_out == 0) {
-            this->change_05_nonzero_set(1);
+            this->change_07_zero_set(1);
+        } else if (this->change_07_out == 0) {
+            this->change_07_nonzero_set(1);
         }
 
         {
-            this->change_05_out_set(v);
+            this->change_07_out_set(v);
         }
     } else {
-        this->change_05_prev = v;
+        this->change_07_prev = v;
     }
 }
 
-void change_06_zero_set(number ) {}
+void change_08_zero_set(number ) {}
 
-void change_06_nonzero_set(number ) {}
+void change_08_nonzero_set(number ) {}
 
 void eventoutlet_14_in1_number_set(number v) {
     this->getEngine()->sendNumMessage(TAG("out65"), TAG(""), v, this->_currentTime);
 }
 
-void change_06_out_set(number v) {
-    this->change_06_out = v;
+void change_08_out_set(number v) {
+    this->change_08_out = v;
     this->eventoutlet_14_in1_number_set(v);
 }
 
-void change_06_input_set(number v) {
-    this->change_06_input = v;
+void change_08_input_set(number v) {
+    this->change_08_input = v;
 
-    if (v != this->change_06_prev) {
-        number prev = this->change_06_prev;
-        this->change_06_prev = v;
+    if (v != this->change_08_prev) {
+        number prev = this->change_08_prev;
+        this->change_08_prev = v;
 
         if (v == 0) {
-            this->change_06_zero_set(1);
-        } else if (this->change_06_out == 0) {
-            this->change_06_nonzero_set(1);
+            this->change_08_zero_set(1);
+        } else if (this->change_08_out == 0) {
+            this->change_08_nonzero_set(1);
         }
 
         {
-            this->change_06_out_set(v);
+            this->change_08_out_set(v);
         }
     } else {
-        this->change_06_prev = v;
+        this->change_08_prev = v;
     }
 }
 
@@ -159709,13 +159770,50 @@ void p_12_out2_number_set(number v) {
     this->p_13_in2_number_set(v);
 }
 
-void receive_11_output_number_set(number v) {
-    this->receive_11_output_number = v;
+void receive_13_output_number_set(number v) {
+    this->receive_13_output_number = v;
     this->gen_04_sweepmode_set(v);
 }
 
+void gate_02_out1_number_set(number v) {
+    this->gate_02_out1_number = v;
+    this->param_300_value_set(v);
+}
+
+void gate_02_input_number_set(number v) {
+    if (this->gate_02_onoff == 1)
+        this->gate_02_out1_number_set(v);
+}
+
+void floatnum_17_out_set(number v) {
+    this->gate_02_input_number_set(v);
+}
+
+void floatnum_17_input_bang_bang() {
+    this->floatnum_17_out_set(this->floatnum_17_stored);
+}
+
+void select_08_match1_bang() {
+    this->floatnum_17_input_bang_bang();
+}
+
+void select_08_nomatch_number_set(number ) {}
+
+void select_08_input_number_set(number v) {
+    if (v == this->select_08_test1)
+        this->select_08_match1_bang();
+    else
+        this->select_08_nomatch_number_set(v);
+}
+
+void receive_14_output_number_set(number v) {
+    this->receive_14_output_number = v;
+    this->select_08_input_number_set(v);
+}
+
 void p_17_source_perimOnOff_number_set(number v) {
-    this->receive_11_output_number_set(v);
+    this->receive_13_output_number_set(v);
+    this->receive_14_output_number_set(v);
 }
 
 void p_17_voicestatus_set(const list& v) {
@@ -159765,6 +159863,59 @@ void p_17_mute_set(const list& v) {
     this->p_17_activevoices_set(this->p_17_calcActiveVoices());
 }
 
+void gate_02_onoff_set(number v) {
+    this->gate_02_onoff = v;
+}
+
+void expr_28_out1_set(number v) {
+    this->expr_28_out1 = v;
+    this->gate_02_onoff_set(this->expr_28_out1);
+}
+
+void expr_28_in1_set(number in1) {
+    this->expr_28_in1 = in1;
+    this->expr_28_out1_set(this->expr_28_in1 == this->expr_28_in2);//#map:==_obj-146:1
+}
+
+void receive_16_output_number_set(number v) {
+    this->receive_16_output_number = v;
+    this->expr_28_in1_set(v);
+}
+
+void p_17_source_perimLFO_number_set(number v) {
+    this->receive_16_output_number_set(v);
+}
+
+void p_17_target_perimPhase_number_set(number v) {
+    for (Index i = 0; i < 1; i++) {
+        if (i + 1 == this->p_17_target || 0 == this->p_17_target) {
+            this->p_17[i]->updateTime(this->_currentTime);
+        }
+    }
+
+    for (Index i = 0; i < 1; i++) {
+        this->p_17[i]->receive_06_output_number_set(v);
+    }
+}
+
+void p_18_source_perimPhase_number_set(number v) {
+    this->p_17_target_perimPhase_number_set(v);
+}
+
+void floatnum_17_value_set(number v) {
+    this->floatnum_17_value = v;
+    this->floatnum_17_stored = v;
+}
+
+void receive_15_output_number_set(number v) {
+    this->receive_15_output_number = v;
+    this->floatnum_17_value_set(v);
+}
+
+void p_18_source_perimH_number_set(number v) {
+    this->receive_15_output_number_set(v);
+}
+
 void p_20_in2_list_set(const list& v) {
     this->p_20->updateTime(this->_currentTime);
     this->p_20->eventinlet_07_out1_list_set(v);
@@ -159784,27 +159935,27 @@ void p_20_in1_bang_bang() {
     this->p_20->eventinlet_06_out1_bang_bang();
 }
 
-void trigger_20_out1_bang() {
+void trigger_21_out1_bang() {
     this->p_20_in1_bang_bang();
 }
 
-void trigger_20_input_list_set(const list& v) {
+void trigger_21_input_list_set(const list& v) {
     RNBO_UNUSED(v);
-    this->trigger_20_out1_bang();
+    this->trigger_21_out1_bang();
 }
 
 void p_19_out1_list_set(const list& v) {
     this->p_20_in2_list_set(v);
-    this->trigger_20_input_list_set(v);
+    this->trigger_21_input_list_set(v);
 }
 
-void receive_10_output_number_set(number v) {
-    this->receive_10_output_number = v;
+void receive_12_output_number_set(number v) {
+    this->receive_12_output_number = v;
     this->gen_04_rndon_set(v);
 }
 
 void p_22_source_aleaOnOff_number_set(number v) {
-    this->receive_10_output_number_set(v);
+    this->receive_12_output_number_set(v);
 }
 
 void p_22_voicestatus_set(const list& v) {
@@ -159868,23 +160019,23 @@ void p_23_in1_bang_bang() {
     this->p_23->eventinlet_13_out1_bang_bang();
 }
 
-void trigger_20_input_bang_bang() {
-    this->trigger_20_out1_bang();
-}
-
-void trigger_21_out1_bang() {
-    this->p_23_in1_bang_bang();
-    this->trigger_20_input_bang_bang();
-}
-
-void trigger_21_input_list_set(const list& v) {
-    RNBO_UNUSED(v);
+void trigger_21_input_bang_bang() {
     this->trigger_21_out1_bang();
+}
+
+void trigger_22_out1_bang() {
+    this->p_23_in1_bang_bang();
+    this->trigger_21_input_bang_bang();
+}
+
+void trigger_22_input_list_set(const list& v) {
+    RNBO_UNUSED(v);
+    this->trigger_22_out1_bang();
 }
 
 void p_24_out1_list_set(const list& v) {
     this->p_23_in2_list_set(v);
-    this->trigger_21_input_list_set(v);
+    this->trigger_22_input_list_set(v);
 }
 
 void p_25_voicestatus_set(const list& v) {
@@ -160230,94 +160381,13 @@ void signaladder_01_perform(
     }
 }
 
-void signaladder_02_perform(
-    const SampleValue * in1,
-    const SampleValue * in2,
-    const SampleValue * in3,
-    SampleValue * out,
-    Index n
-) {
+void gen_05_perform(const Sample * in1, SampleValue * out1, Index n) {
     Index i;
 
     for (i = 0; i < n; i++) {
-        out[(Index)i] = in1[(Index)i] + in2[(Index)i] + in3[(Index)i];
+        number expr_1_0 = 1 - (in1[(Index)i] > 0.5);
+        out1[(Index)i] = expr_1_0;
     }
-}
-
-void signaladder_03_perform(
-    const SampleValue * in1,
-    const SampleValue * in2,
-    const SampleValue * in3,
-    SampleValue * out,
-    Index n
-) {
-    Index i;
-
-    for (i = 0; i < n; i++) {
-        out[(Index)i] = in1[(Index)i] + in2[(Index)i] + in3[(Index)i];
-    }
-}
-
-void gen_05_perform(
-    const Sample * in1,
-    const Sample * in2,
-    const Sample * in3,
-    SampleValue * out1,
-    SampleValue * out2,
-    SampleValue * out3,
-    Index n
-) {
-    auto __gen_05_cB_value = this->gen_05_cB_value;
-    auto __gen_05_hB_value = this->gen_05_hB_value;
-    auto __gen_05_cA_value = this->gen_05_cA_value;
-    auto __gen_05_hA_value = this->gen_05_hA_value;
-    auto __gen_05_cnt_value = this->gen_05_cnt_value;
-    Index i;
-
-    for (i = 0; i < n; i++) {
-        number vA_0 = in1[(Index)i];
-        number vB_1 = in2[(Index)i];
-        number k_2 = 0;
-        number vivo_3 = in3[(Index)i] > 0.5;
-
-        if ((bool)(vivo_3)) {
-            k_2 = __gen_05_cnt_value + 1;
-
-            if (k_2 >= 64) {
-                k_2 = 0;
-                __gen_05_hA_value = __gen_05_cA_value;
-                __gen_05_hB_value = __gen_05_cB_value;
-                __gen_05_cA_value = in1[(Index)i];
-                __gen_05_cB_value = in2[(Index)i];
-            }
-
-            __gen_05_cnt_value = k_2;
-        } else {
-            vA_0 = __gen_05_hA_value;
-            vB_1 = __gen_05_hB_value;
-        }
-
-        number expr_1_4 = vA_0;
-        number expr_2_5 = vB_1;
-        number expr_3_6 = 1 - vivo_3;
-        number expr_4_7 = __gen_05_hA_value;
-        out3[(Index)i] = expr_3_6;
-        out1[(Index)i] = expr_1_4;
-        out2[(Index)i] = expr_2_5;
-    }
-
-    this->gen_05_cnt_value = __gen_05_cnt_value;
-    this->gen_05_hA_value = __gen_05_hA_value;
-    this->gen_05_cA_value = __gen_05_cA_value;
-    this->gen_05_hB_value = __gen_05_hB_value;
-    this->gen_05_cB_value = __gen_05_cB_value;
-}
-
-void p_12_perform(const SampleValue * in1, const SampleValue * in2, Index n) {
-    // subpatcher: setTestine
-    ConstSampleArray<2> ins = {in1, in2};
-
-    this->p_12->process(ins, 2, nullptr, 0, n);
 }
 
 void p_13_perform(const SampleValue * in4, SampleValue * out1, SampleValue * out2, Index n) {
@@ -160328,7 +160398,7 @@ void p_13_perform(const SampleValue * in4, SampleValue * out1, SampleValue * out
     this->p_13->process(ins, 1, outs, 2, n);
 }
 
-void signaladder_04_perform(
+void signaladder_02_perform(
     const SampleValue * in1,
     const SampleValue * in2,
     const SampleValue * in3,
@@ -160343,7 +160413,7 @@ void signaladder_04_perform(
     }
 }
 
-void signaladder_05_perform(
+void signaladder_03_perform(
     const SampleValue * in1,
     const SampleValue * in2,
     const SampleValue * in3,
@@ -160355,6 +160425,20 @@ void signaladder_05_perform(
 
     for (i = 0; i < n; i++) {
         out[(Index)i] = in1[(Index)i] + in2[(Index)i] + in3[(Index)i] + in4[(Index)i];
+    }
+}
+
+void signaladder_04_perform(
+    const SampleValue * in1,
+    const SampleValue * in2,
+    const SampleValue * in3,
+    SampleValue * out,
+    Index n
+) {
+    Index i;
+
+    for (i = 0; i < n; i++) {
+        out[(Index)i] = in1[(Index)i] + in2[(Index)i] + in3[(Index)i];
     }
 }
 
@@ -160362,6 +160446,7 @@ void gen_04_perform(
     const Sample * in1,
     const Sample * in2,
     const Sample * in3,
+    const Sample * in4,
     number z1min,
     number z1max,
     number z2min,
@@ -160418,8 +160503,17 @@ void gen_04_perform(
     SampleValue * out7,
     SampleValue * out8,
     SampleValue * out9,
+    SampleValue * out10,
+    SampleValue * out11,
+    SampleValue * out12,
+    SampleValue * out13,
     Index n
 ) {
+    auto __gen_04_tcH_value = this->gen_04_tcH_value;
+    auto __gen_04_tkH_value = this->gen_04_tkH_value;
+    auto __gen_04_tcA_value = this->gen_04_tcA_value;
+    auto __gen_04_tkA_value = this->gen_04_tkA_value;
+    auto __gen_04_tcnt_value = this->gen_04_tcnt_value;
     auto __gen_04_heldBel_value = this->gen_04_heldBel_value;
     auto __gen_04_heldB_value = this->gen_04_heldB_value;
     auto __gen_04_heldAel_value = this->gen_04_heldAel_value;
@@ -160502,227 +160596,264 @@ void gen_04_perform(
             }
         }
 
-        number pos_4 = (in1[(Index)i0] > 1 ? 1 : (in1[(Index)i0] < 0 ? 0 : in1[(Index)i0]));
-        number posE_5 = (in2[(Index)i0] > 1 ? 1 : (in2[(Index)i0] < 0 ? 0 : in2[(Index)i0]));
-        number newdr_6 = rndon > 0.5 && in3[(Index)i0] > 0.5 && __gen_04_prvi3_value <= 0.5;
+        number nzon_4 = 0;
+
+        for (number i = 0; i < 8; i = i + 1) {
+            number mn = 0;
+            auto result_5 = this->peek_default(this->gen_04_zmins, i, 0);
+            mn = result_5[0];
+            number mx = 0;
+            auto result_6 = this->peek_default(this->gen_04_zmaxs, i, 0);
+            mx = result_6[0];
+
+            if (mn != 0 || mx != 0) {
+                number rk_7 = 0;
+
+                for (number j = 0; j < 8; j = j + 1) {
+                    number mnj = 0;
+                    auto result_8 = this->peek_default(this->gen_04_zmins, j, 0);
+                    mnj = result_8[0];
+                    number mxj = 0;
+                    auto result_9 = this->peek_default(this->gen_04_zmaxs, j, 0);
+                    mxj = result_9[0];
+
+                    if (mnj != 0 || mxj != 0) {
+                        if (mnj < mn) {
+                            rk_7 = rk_7 + 1;
+                        }
+
+                        if (mnj == mn && j < i) {
+                            rk_7 = rk_7 + 1;
+                        }
+                    }
+                }
+
+                this->poke_default(this->gen_04_zord, i, rk_7, 0, 0);
+                nzon_4 = nzon_4 + 1;
+            }
+        }
+
+        number pos_10 = (in1[(Index)i0] > 1 ? 1 : (in1[(Index)i0] < 0 ? 0 : in1[(Index)i0]));
+        number posE_11 = (in2[(Index)i0] > 1 ? 1 : (in2[(Index)i0] < 0 ? 0 : in2[(Index)i0]));
+        number newdr_12 = rndon > 0.5 && in3[(Index)i0] > 0.5 && __gen_04_prvi3_value <= 0.5;
         __gen_04_prvi3_value = in3[(Index)i0];
-        number wsum_7 = 0;
+        number wsum_13 = 0;
 
         if (rndon > 0.5) {
             for (number i = 0; i < 8; i = i + 1) {
                 number mn = 0;
-                auto result_8 = this->peek_default(this->gen_04_zmins, i, 0);
-                mn = result_8[0];
+                auto result_14 = this->peek_default(this->gen_04_zmins, i, 0);
+                mn = result_14[0];
                 number mx = 0;
-                auto result_9 = this->peek_default(this->gen_04_zmaxs, i, 0);
-                mx = result_9[0];
+                auto result_15 = this->peek_default(this->gen_04_zmaxs, i, 0);
+                mx = result_15[0];
 
                 if (mn != 0 || mx != 0) {
                     number peek_1 = 0;
                     number peek_2 = 0;
-                    auto result_10 = this->peek_default(this->gen_04_zwgts, i, 0);
-                    peek_2 = result_10[1];
-                    peek_1 = result_10[0];
-                    wsum_7 = wsum_7 + peek_1;
+                    auto result_16 = this->peek_default(this->gen_04_zwgts, i, 0);
+                    peek_2 = result_16[1];
+                    peek_1 = result_16[0];
+                    wsum_13 = wsum_13 + peek_1;
                 }
             }
         }
 
-        number selA_11 = 0;
-        number selW_12 = total_0;
-        number selF_13 = pos_4;
+        number selA_17 = 0;
+        number selW_18 = total_0;
+        number selF_19 = pos_10;
 
-        if (wsum_7 > 0.5 && total_0 > 0) {
-            number tgt2_14 = pos_4 * wsum_7;
-            number acc2_15 = 0;
-            number cum2_16 = 0;
-            number sel_17 = -1;
+        if (wsum_13 > 0.5 && total_0 > 0) {
+            number tgt2_20 = pos_10 * wsum_13;
+            number acc2_21 = 0;
+            number cum2_22 = 0;
+            number sel_23 = -1;
 
-            for (number i = 0; i < 8; i = i + 1) {
+            for (number k = 0; k < nzon_4; k = k + 1) {
+                number zi = 0;
+                auto result_24 = this->peek_default(this->gen_04_zord, k, 0);
+                zi = result_24[0];
                 number mn = 0;
-                auto result_18 = this->peek_default(this->gen_04_zmins, i, 0);
-                mn = result_18[0];
+                auto result_25 = this->peek_default(this->gen_04_zmins, zi, 0);
+                mn = result_25[0];
                 number mx = 0;
-                auto result_19 = this->peek_default(this->gen_04_zmaxs, i, 0);
-                mx = result_19[0];
+                auto result_26 = this->peek_default(this->gen_04_zmaxs, zi, 0);
+                mx = result_26[0];
+                number w_27 = mx - mn;
 
-                if (mn != 0 || mx != 0) {
-                    number w_20 = mx - mn;
+                if (w_27 < 0) {
+                    w_27 = w_27 + 360;
+                }
 
-                    if (w_20 < 0) {
-                        w_20 = w_20 + 360;
-                    }
+                number tk = 0;
+                auto result_28 = this->peek_default(this->gen_04_zwgts, zi, 0);
+                tk = result_28[0];
 
-                    number tk = 0;
-                    auto result_21 = this->peek_default(this->gen_04_zwgts, i, 0);
-                    tk = result_21[0];
-
-                    if (tk > 0) {
-                        if (sel_17 < 0) {
-                            if (tgt2_14 <= acc2_15 + tk) {
-                                sel_17 = i;
-                                selF_13 = (tk == 0. ? 0. : (tgt2_14 - acc2_15) / tk);
-                                selA_11 = cum2_16;
-                                selW_12 = w_20;
-                            }
+                if (tk > 0) {
+                    if (sel_23 < 0) {
+                        if (tgt2_20 <= acc2_21 + tk) {
+                            sel_23 = zi;
+                            selF_19 = (tk == 0. ? 0. : (tgt2_20 - acc2_21) / tk);
+                            selA_17 = cum2_22;
+                            selW_18 = w_27;
                         }
-
-                        acc2_15 = acc2_15 + tk;
                     }
 
-                    cum2_16 = cum2_16 + w_20;
+                    acc2_21 = acc2_21 + tk;
                 }
+
+                cum2_22 = cum2_22 + w_27;
             }
         }
 
-        number pz_22 = __gen_04_lastp_value;
+        number pz_29 = __gen_04_lastp_value;
 
-        if ((bool)(newdr_6)) {
-            pz_22 = __gen_04_pendp_value;
+        if ((bool)(newdr_12)) {
+            pz_29 = __gen_04_pendp_value;
         }
 
-        if (rndon > 0.5 && rndmode > 1.5 && selW_12 > 0 && pz_22 >= 0) {
-            number pf_23 = (selW_12 == 0. ? 0. : (pz_22 * total_0 - selA_11) / selW_12);
-            number lob_24 = pf_23 - 0.25;
-            number hib_25 = pf_23 + 0.25;
+        if (rndon > 0.5 && rndmode > 1.5 && selW_18 > 0 && pz_29 >= 0) {
+            number pf_30 = (selW_18 == 0. ? 0. : (pz_29 * total_0 - selA_17) / selW_18);
+            number lob_31 = pf_30 - 0.25;
+            number hib_32 = pf_30 + 0.25;
 
-            if (pf_23 < 0 || pf_23 > 1) {
-                lob_24 = 0;
-                hib_25 = 0;
+            if (pf_30 < 0 || pf_30 > 1) {
+                lob_31 = 0;
+                hib_32 = 0;
             }
 
-            if (lob_24 < 0) {
-                lob_24 = 0;
+            if (lob_31 < 0) {
+                lob_31 = 0;
             }
 
-            if (hib_25 > 1) {
-                hib_25 = 1;
+            if (hib_32 > 1) {
+                hib_32 = 1;
             }
 
-            number le1_26 = lob_24;
-            number le2_27 = 1 - hib_25;
-            number tl2_28 = le1_26 + le2_27;
+            number le1_33 = lob_31;
+            number le2_34 = 1 - hib_32;
+            number tl2_35 = le1_33 + le2_34;
 
-            if (tl2_28 > 0.0001) {
-                number rr2_29 = selF_13 * tl2_28;
+            if (tl2_35 > 0.0001) {
+                number rr2_36 = selF_19 * tl2_35;
 
-                if (rr2_29 < le1_26) {
-                    selF_13 = rr2_29;
+                if (rr2_36 < le1_33) {
+                    selF_19 = rr2_36;
                 } else {
-                    selF_13 = hib_25 + (rr2_29 - le1_26);
+                    selF_19 = hib_32 + (rr2_36 - le1_33);
                 }
             }
         }
 
-        __gen_04_lastp_value = pz_22;
+        __gen_04_lastp_value = pz_29;
 
         if (total_0 > 0) {
-            pos_4 = (total_0 == 0. ? 0. : (selA_11 + selF_13 * selW_12) / total_0);
+            pos_10 = (total_0 == 0. ? 0. : (selA_17 + selF_19 * selW_18) / total_0);
         }
 
-        __gen_04_pendp_value = pos_4;
-        number deg_30 = 0;
-        number elev_31 = 0;
-        number chosen_32 = -1;
-        number fll_33 = 1;
-        number tgdeg_34 = 0;
-        number tgel_35 = 0;
-        number elb_36 = 0;
-        number elf_37 = 0;
-        number celf_38 = 0;
-        number ef2_39 = 0;
+        __gen_04_pendp_value = pos_10;
+        number deg_37 = 0;
+        number elev_38 = 0;
+        number chosen_39 = -1;
+        number fll_40 = 1;
+        number tgdeg_41 = 0;
+        number tgel_42 = 0;
+        number elb_43 = 0;
+        number elf_44 = 0;
+        number celf_45 = 0;
+        number ef2_46 = 0;
 
         if (total_0 > 0) {
             if (sweepmode > 0.5) {
-                number phia_40 = pos_4 * 360;
-                number trr_41 = tilt * 0.017453292519943;
-                number ctr_42 = rnbo_cos(trr_41);
-                number strr_43 = rnbo_sin(trr_41);
-                number prr_44 = phia_40 * 0.017453292519943;
-                number uxx_45 = rnbo_cos(prr_44);
-                number uyy_46 = rnbo_sin(prr_44) * ctr_42;
-                number uzz_47 = rnbo_sin(prr_44) * strr_43;
-                number caz_48 = rnbo_atan2(uyy_46, uxx_45) / (number)0.017453292519943;
+                number phia_47 = pos_10 * 360;
+                number trr_48 = tilt * 0.017453292519943;
+                number ctr_49 = rnbo_cos(trr_48);
+                number strr_50 = rnbo_sin(trr_48);
+                number prr_51 = phia_47 * 0.017453292519943;
+                number uxx_52 = rnbo_cos(prr_51);
+                number uyy_53 = rnbo_sin(prr_51) * ctr_49;
+                number uzz_54 = rnbo_sin(prr_51) * strr_50;
+                number caz_55 = rnbo_atan2(uyy_53, uxx_52) / (number)0.017453292519943;
 
-                if (caz_48 < 0) {
-                    caz_48 = caz_48 + 360;
+                if (caz_55 < 0) {
+                    caz_55 = caz_55 + 360;
                 }
 
-                if (caz_48 >= 360) {
-                    caz_48 = caz_48 - 360;
+                if (caz_55 >= 360) {
+                    caz_55 = caz_55 - 360;
                 }
 
-                number cel_49 = ((((uzz_47 > 1 ? 1 : (uzz_47 < -1 ? -1 : uzz_47))) < -1 || ((uzz_47 > 1 ? 1 : (uzz_47 < -1 ? -1 : uzz_47))) > 1 ? 0 : rnbo_asin((uzz_47 > 1 ? 1 : (uzz_47 < -1 ? -1 : uzz_47))))) / (number)0.017453292519943;
-                number dpp_50 = pos_4 - __gen_04_prvps_value;
+                number cel_56 = ((((uzz_54 > 1 ? 1 : (uzz_54 < -1 ? -1 : uzz_54))) < -1 || ((uzz_54 > 1 ? 1 : (uzz_54 < -1 ? -1 : uzz_54))) > 1 ? 0 : rnbo_asin((uzz_54 > 1 ? 1 : (uzz_54 < -1 ? -1 : uzz_54))))) / (number)0.017453292519943;
+                number dpp_57 = pos_10 - __gen_04_prvps_value;
 
-                if (dpp_50 > 0.5) {
-                    dpp_50 = dpp_50 - 1;
+                if (dpp_57 > 0.5) {
+                    dpp_57 = dpp_57 - 1;
                 }
 
-                if (dpp_50 < -0.5) {
-                    dpp_50 = dpp_50 + 1;
+                if (dpp_57 < -0.5) {
+                    dpp_57 = dpp_57 + 1;
                 }
 
-                number dirn_51 = __gen_04_lastdr_value;
+                number dirn_58 = __gen_04_lastdr_value;
 
-                if (dpp_50 > 1e-12) {
-                    dirn_51 = 1;
+                if (dpp_57 > 1e-12) {
+                    dirn_58 = 1;
                 }
 
-                if (dpp_50 < -1e-12) {
-                    dirn_51 = -1;
+                if (dpp_57 < -1e-12) {
+                    dirn_58 = -1;
                 }
 
-                __gen_04_lastdr_value = dirn_51;
-                chosen_32 = -1;
+                __gen_04_lastdr_value = dirn_58;
+                chosen_39 = -1;
 
                 for (number i = 0; i < 8; i = i + 1) {
                     number mn = 0;
-                    auto result_52 = this->peek_default(this->gen_04_zmins, i, 0);
-                    mn = result_52[0];
+                    auto result_59 = this->peek_default(this->gen_04_zmins, i, 0);
+                    mn = result_59[0];
                     number mx = 0;
-                    auto result_53 = this->peek_default(this->gen_04_zmaxs, i, 0);
-                    mx = result_53[0];
+                    auto result_60 = this->peek_default(this->gen_04_zmaxs, i, 0);
+                    mx = result_60[0];
 
                     if (mn != 0 || mx != 0) {
-                        number w_54 = mx - mn;
+                        number w_61 = mx - mn;
 
-                        if (w_54 < 0) {
-                            w_54 = w_54 + 360;
+                        if (w_61 < 0) {
+                            w_61 = w_61 + 360;
                         }
 
-                        number dz2_55 = caz_48 - mn;
+                        number dz2_62 = caz_55 - mn;
 
-                        if (dz2_55 < 0) {
-                            dz2_55 = dz2_55 + 360;
+                        if (dz2_62 < 0) {
+                            dz2_62 = dz2_62 + 360;
                         }
 
-                        if (dz2_55 >= 360) {
-                            dz2_55 = dz2_55 - 360;
+                        if (dz2_62 >= 360) {
+                            dz2_62 = dz2_62 - 360;
                         }
 
                         number el0 = 0;
-                        auto result_56 = this->peek_default(this->gen_04_zelmins, i, 0);
-                        el0 = result_56[0];
+                        auto result_63 = this->peek_default(this->gen_04_zelmins, i, 0);
+                        el0 = result_63[0];
                         number el1 = 0;
-                        auto result_57 = this->peek_default(this->gen_04_zelmaxs, i, 0);
-                        el1 = result_57[0];
+                        auto result_64 = this->peek_default(this->gen_04_zelmaxs, i, 0);
+                        el1 = result_64[0];
 
                         if (el1 < el0) {
-                            number elt_58 = el0;
+                            number elt_65 = el0;
                             el0 = el1;
-                            el1 = elt_58;
+                            el1 = elt_65;
                         }
 
-                        elb_36 = el0 + posE_5 * (el1 - el0);
-                        elf_37 = elb_36 + cel_49;
+                        elb_43 = el0 + posE_11 * (el1 - el0);
+                        elf_44 = elb_43 + cel_56;
 
-                        if (chosen_32 < 0) {
-                            if (dz2_55 <= w_54) {
-                                if (elf_37 >= el0 - 0.001) {
-                                    if (elf_37 <= el1 + 0.001) {
-                                        chosen_32 = i;
-                                        celf_38 = elf_37;
+                        if (chosen_39 < 0) {
+                            if (dz2_62 <= w_61) {
+                                if (elf_44 >= el0 - 0.001) {
+                                    if (elf_44 <= el1 + 0.001) {
+                                        chosen_39 = i;
+                                        celf_45 = elf_44;
                                     }
                                 }
                             }
@@ -160730,96 +160861,96 @@ void gen_04_perform(
                     }
                 }
 
-                number nwin_59 = chosen_32 >= 0;
-                tgdeg_34 = __gen_04_pkdeg_value;
-                tgel_35 = __gen_04_pkel_value;
+                number nwin_66 = chosen_39 >= 0;
+                tgdeg_41 = __gen_04_pkdeg_value;
+                tgel_42 = __gen_04_pkel_value;
 
-                if (nwin_59 > 0.5) {
-                    tgdeg_34 = caz_48;
-                    tgel_35 = celf_38;
+                if (nwin_66 > 0.5) {
+                    tgdeg_41 = caz_55;
+                    tgel_42 = celf_45;
                 } else {
-                    chosen_32 = __gen_04_pkzn_value;
+                    chosen_39 = __gen_04_pkzn_value;
                 }
 
-                if (__gen_04_wasin_value > 0.5 && nwin_59 < 0.5) {
-                    number stp_60 = 1;
+                if (__gen_04_wasin_value > 0.5 && nwin_66 < 0.5) {
+                    number stp_67 = 1;
 
-                    if (dirn_51 < 0) {
-                        stp_60 = -1;
+                    if (dirn_58 < 0) {
+                        stp_67 = -1;
                     }
 
-                    number fdz_61 = -1;
-                    number fdaz_62 = 0;
-                    number fdel_63 = 0;
-                    number fdk_64 = 0;
+                    number fdz_68 = -1;
+                    number fdaz_69 = 0;
+                    number fdel_70 = 0;
+                    number fdk_71 = 0;
 
                     for (number k2 = 1; k2 <= 360; k2 = k2 + 1) {
-                        if (fdz_61 < 0) {
-                            number pr2_65 = (phia_40 + stp_60 * k2) * 0.017453292519943;
-                            number vx2_66 = rnbo_cos(pr2_65);
-                            number vy2_67 = rnbo_sin(pr2_65) * ctr_42;
-                            number vz2_68 = rnbo_sin(pr2_65) * strr_43;
-                            number a2_69 = rnbo_atan2(vy2_67, vx2_66) / (number)0.017453292519943;
+                        if (fdz_68 < 0) {
+                            number pr2_72 = (phia_47 + stp_67 * k2) * 0.017453292519943;
+                            number vx2_73 = rnbo_cos(pr2_72);
+                            number vy2_74 = rnbo_sin(pr2_72) * ctr_49;
+                            number vz2_75 = rnbo_sin(pr2_72) * strr_50;
+                            number a2_76 = rnbo_atan2(vy2_74, vx2_73) / (number)0.017453292519943;
 
-                            if (a2_69 < 0) {
-                                a2_69 = a2_69 + 360;
+                            if (a2_76 < 0) {
+                                a2_76 = a2_76 + 360;
                             }
 
-                            if (a2_69 >= 360) {
-                                a2_69 = a2_69 - 360;
+                            if (a2_76 >= 360) {
+                                a2_76 = a2_76 - 360;
                             }
 
-                            number e2_70 = ((((vz2_68 > 1 ? 1 : (vz2_68 < -1 ? -1 : vz2_68))) < -1 || ((vz2_68 > 1 ? 1 : (vz2_68 < -1 ? -1 : vz2_68))) > 1 ? 0 : rnbo_asin((vz2_68 > 1 ? 1 : (vz2_68 < -1 ? -1 : vz2_68))))) / (number)0.017453292519943;
+                            number e2_77 = ((((vz2_75 > 1 ? 1 : (vz2_75 < -1 ? -1 : vz2_75))) < -1 || ((vz2_75 > 1 ? 1 : (vz2_75 < -1 ? -1 : vz2_75))) > 1 ? 0 : rnbo_asin((vz2_75 > 1 ? 1 : (vz2_75 < -1 ? -1 : vz2_75))))) / (number)0.017453292519943;
 
                             for (number i = 0; i < 8; i = i + 1) {
                                 number mn = 0;
-                                auto result_71 = this->peek_default(this->gen_04_zmins, i, 0);
-                                mn = result_71[0];
+                                auto result_78 = this->peek_default(this->gen_04_zmins, i, 0);
+                                mn = result_78[0];
                                 number mx = 0;
-                                auto result_72 = this->peek_default(this->gen_04_zmaxs, i, 0);
-                                mx = result_72[0];
+                                auto result_79 = this->peek_default(this->gen_04_zmaxs, i, 0);
+                                mx = result_79[0];
 
                                 if (mn != 0 || mx != 0) {
-                                    number w_73 = mx - mn;
+                                    number w_80 = mx - mn;
 
-                                    if (w_73 < 0) {
-                                        w_73 = w_73 + 360;
+                                    if (w_80 < 0) {
+                                        w_80 = w_80 + 360;
                                     }
 
-                                    number dz2_74 = a2_69 - mn;
+                                    number dz2_81 = a2_76 - mn;
 
-                                    if (dz2_74 < 0) {
-                                        dz2_74 = dz2_74 + 360;
+                                    if (dz2_81 < 0) {
+                                        dz2_81 = dz2_81 + 360;
                                     }
 
-                                    if (dz2_74 >= 360) {
-                                        dz2_74 = dz2_74 - 360;
+                                    if (dz2_81 >= 360) {
+                                        dz2_81 = dz2_81 - 360;
                                     }
 
                                     number el0 = 0;
-                                    auto result_75 = this->peek_default(this->gen_04_zelmins, i, 0);
-                                    el0 = result_75[0];
+                                    auto result_82 = this->peek_default(this->gen_04_zelmins, i, 0);
+                                    el0 = result_82[0];
                                     number el1 = 0;
-                                    auto result_76 = this->peek_default(this->gen_04_zelmaxs, i, 0);
-                                    el1 = result_76[0];
+                                    auto result_83 = this->peek_default(this->gen_04_zelmaxs, i, 0);
+                                    el1 = result_83[0];
 
                                     if (el1 < el0) {
-                                        number elt_77 = el0;
+                                        number elt_84 = el0;
                                         el0 = el1;
-                                        el1 = elt_77;
+                                        el1 = elt_84;
                                     }
 
-                                    elb_36 = el0 + posE_5 * (el1 - el0);
-                                    ef2_39 = elb_36 + e2_70;
+                                    elb_43 = el0 + posE_11 * (el1 - el0);
+                                    ef2_46 = elb_43 + e2_77;
 
-                                    if (fdz_61 < 0) {
-                                        if (dz2_74 <= w_73) {
-                                            if (ef2_39 >= el0 - 0.001) {
-                                                if (ef2_39 <= el1 + 0.001) {
-                                                    fdz_61 = i;
-                                                    fdaz_62 = a2_69;
-                                                    fdel_63 = ef2_39;
-                                                    fdk_64 = k2;
+                                    if (fdz_68 < 0) {
+                                        if (dz2_81 <= w_80) {
+                                            if (ef2_46 >= el0 - 0.001) {
+                                                if (ef2_46 <= el1 + 0.001) {
+                                                    fdz_68 = i;
+                                                    fdaz_69 = a2_76;
+                                                    fdel_70 = ef2_46;
+                                                    fdk_71 = k2;
                                                 }
                                             }
                                         }
@@ -160829,263 +160960,354 @@ void gen_04_perform(
                         }
                     }
 
-                    if (fdz_61 >= 0) {
-                        __gen_04_pkdeg_value = fdaz_62;
-                        __gen_04_pkel_value = fdel_63;
-                        __gen_04_pkzn_value = fdz_61;
-                        tgdeg_34 = fdaz_62;
-                        tgel_35 = fdel_63;
-                        chosen_32 = fdz_61;
-                        number spd_78 = rnbo_abs(dpp_50) * 360;
+                    if (fdz_68 >= 0) {
+                        __gen_04_pkdeg_value = fdaz_69;
+                        __gen_04_pkel_value = fdel_70;
+                        __gen_04_pkzn_value = fdz_68;
+                        tgdeg_41 = fdaz_69;
+                        tgel_42 = fdel_70;
+                        chosen_39 = fdz_68;
+                        number spd_85 = rnbo_abs(dpp_57) * 360;
 
-                        if (spd_78 > 1e-9) {
-                            __gen_04_gapms_value = (this->samplerate() == 0. ? 0. : ((spd_78 == 0. ? 0. : fdk_64 / spd_78)) * 1000 / this->samplerate());
+                        if (spd_85 > 1e-9) {
+                            __gen_04_gapms_value = (this->samplerate() == 0. ? 0. : ((spd_85 == 0. ? 0. : fdk_71 / spd_85)) * 1000 / this->samplerate());
                         }
                     }
                 }
 
-                __gen_04_wasin_value = nwin_59;
-                fll_33 = 0;
+                __gen_04_wasin_value = nwin_66;
+                fll_40 = 0;
 
-                if (chosen_32 < 0) {
+                if (chosen_39 < 0) {
                     for (number i = 0; i < 8; i = i + 1) {
                         number mn = 0;
-                        auto result_79 = this->peek_default(this->gen_04_zmins, i, 0);
-                        mn = result_79[0];
+                        auto result_86 = this->peek_default(this->gen_04_zmins, i, 0);
+                        mn = result_86[0];
                         number mx = 0;
-                        auto result_80 = this->peek_default(this->gen_04_zmaxs, i, 0);
-                        mx = result_80[0];
+                        auto result_87 = this->peek_default(this->gen_04_zmaxs, i, 0);
+                        mx = result_87[0];
 
                         if (mn != 0 || mx != 0) {
-                            if (chosen_32 < 0) {
-                                chosen_32 = i;
+                            if (chosen_39 < 0) {
+                                chosen_39 = i;
                             }
                         }
                     }
 
-                    number tgdeg_34 = 0;
-                    auto result_81 = this->peek_default(this->gen_04_zmins, chosen_32, 0);
-                    tgdeg_34 = result_81[0];
-                    number tgel_35 = 0;
-                    auto result_82 = this->peek_default(this->gen_04_zelmins, chosen_32, 0);
-                    tgel_35 = result_82[0];
+                    number tgdeg_41 = 0;
+                    auto result_88 = this->peek_default(this->gen_04_zmins, chosen_39, 0);
+                    tgdeg_41 = result_88[0];
+                    number tgel_42 = 0;
+                    auto result_89 = this->peek_default(this->gen_04_zelmins, chosen_39, 0);
+                    tgel_42 = result_89[0];
                 }
             } else {
-                number target_83 = pos_4 * total_0;
-                number acc_84 = 0;
-                chosen_32 = -1;
-                fll_33 = 1;
+                number target_90 = pos_10 * total_0;
+                number acc_91 = 0;
+                chosen_39 = -1;
+                fll_40 = 1;
 
-                for (number i = 0; i < 8; i = i + 1) {
+                for (number k = 0; k < nzon_4; k = k + 1) {
+                    number zi = 0;
+                    auto result_92 = this->peek_default(this->gen_04_zord, k, 0);
+                    zi = result_92[0];
                     number mn = 0;
-                    auto result_85 = this->peek_default(this->gen_04_zmins, i, 0);
-                    mn = result_85[0];
+                    auto result_93 = this->peek_default(this->gen_04_zmins, zi, 0);
+                    mn = result_93[0];
                     number mx = 0;
-                    auto result_86 = this->peek_default(this->gen_04_zmaxs, i, 0);
-                    mx = result_86[0];
+                    auto result_94 = this->peek_default(this->gen_04_zmaxs, zi, 0);
+                    mx = result_94[0];
+                    number w_95 = mx - mn;
 
-                    if (mn != 0 || mx != 0) {
-                        number w_87 = mx - mn;
-
-                        if (w_87 < 0) {
-                            w_87 = w_87 + 360;
-                        }
-
-                        if (chosen_32 < 0) {
-                            if (target_83 <= acc_84 + w_87) {
-                                chosen_32 = i;
-                                fll_33 = (w_87 + (w_87 == 0) == 0. ? 0. : (target_83 - acc_84) / (w_87 + (w_87 == 0)));
-                            }
-                        }
-
-                        acc_84 = acc_84 + w_87;
+                    if (w_95 < 0) {
+                        w_95 = w_95 + 360;
                     }
+
+                    if (chosen_39 < 0) {
+                        if (target_90 <= acc_91 + w_95) {
+                            chosen_39 = zi;
+                            fll_40 = (w_95 + (w_95 == 0) == 0. ? 0. : (target_90 - acc_91) / (w_95 + (w_95 == 0)));
+                        }
+                    }
+
+                    acc_91 = acc_91 + w_95;
                 }
 
-                if (chosen_32 < 0) {
-                    for (number i = 0; i < 8; i = i + 1) {
-                        number mn = 0;
-                        auto result_88 = this->peek_default(this->gen_04_zmins, i, 0);
-                        mn = result_88[0];
-                        number mx = 0;
-                        auto result_89 = this->peek_default(this->gen_04_zmaxs, i, 0);
-                        mx = result_89[0];
-
-                        if (mn != 0 || mx != 0) {
-                            chosen_32 = i;
-                        }
+                if (chosen_39 < 0) {
+                    for (number k = 0; k < nzon_4; k = k + 1) {
+                        number zi = 0;
+                        auto result_96 = this->peek_default(this->gen_04_zord, k, 0);
+                        zi = result_96[0];
+                        chosen_39 = zi;
                     }
 
-                    fll_33 = 1;
+                    fll_40 = 1;
                 }
             }
 
             number mn = 0;
-            auto result_90 = this->peek_default(this->gen_04_zmins, chosen_32, 0);
-            mn = result_90[0];
+            auto result_97 = this->peek_default(this->gen_04_zmins, chosen_39, 0);
+            mn = result_97[0];
             number mx = 0;
-            auto result_91 = this->peek_default(this->gen_04_zmaxs, chosen_32, 0);
-            mx = result_91[0];
+            auto result_98 = this->peek_default(this->gen_04_zmaxs, chosen_39, 0);
+            mx = result_98[0];
 
             if (mx < mn) {
                 mx = mx + 360;
             }
 
-            deg_30 = mn + fll_33 * (mx - mn);
+            deg_37 = mn + fll_40 * (mx - mn);
 
-            if (deg_30 >= 360) {
-                deg_30 = deg_30 - 360;
+            if (deg_37 >= 360) {
+                deg_37 = deg_37 - 360;
             }
 
             number peek_3 = 0;
             number peek_4 = 0;
-            auto result_92 = this->peek_default(this->gen_04_zelmins, chosen_32, 0);
-            peek_4 = result_92[1];
-            peek_3 = result_92[0];
+            auto result_99 = this->peek_default(this->gen_04_zelmins, chosen_39, 0);
+            peek_4 = result_99[1];
+            peek_3 = result_99[0];
             number peek_5 = 0;
             number peek_6 = 0;
-            auto result_93 = this->peek_default(this->gen_04_zelmaxs, chosen_32, 0);
-            peek_6 = result_93[1];
-            peek_5 = result_93[0];
+            auto result_100 = this->peek_default(this->gen_04_zelmaxs, chosen_39, 0);
+            peek_6 = result_100[1];
+            peek_5 = result_100[0];
             number peek_7 = 0;
             number peek_8 = 0;
-            auto result_94 = this->peek_default(this->gen_04_zelmins, chosen_32, 0);
-            peek_8 = result_94[1];
-            peek_7 = result_94[0];
-            elev_31 = peek_3 + posE_5 * (peek_5 - peek_7);
+            auto result_101 = this->peek_default(this->gen_04_zelmins, chosen_39, 0);
+            peek_8 = result_101[1];
+            peek_7 = result_101[0];
+            elev_38 = peek_3 + posE_11 * (peek_5 - peek_7);
 
             if (sweepmode > 0.5) {
-                deg_30 = tgdeg_34;
-                elev_31 = tgel_35;
+                deg_37 = tgdeg_41;
+                elev_38 = tgel_42;
             }
 
             if (lockspk > 0.0001) {
                 number nact = 0;
-                auto result_95 = this->peek_default(this->gen_04_subset_meta, 0, 0);
-                nact = result_95[0];
+                auto result_102 = this->peek_default(this->gen_04_subset_meta, 0, 0);
+                nact = result_102[0];
                 number zmn = 0;
-                auto result_96 = this->peek_default(this->gen_04_zmins, chosen_32, 0);
-                zmn = result_96[0];
+                auto result_103 = this->peek_default(this->gen_04_zmins, chosen_39, 0);
+                zmn = result_103[0];
                 number zmx = 0;
-                auto result_97 = this->peek_default(this->gen_04_zmaxs, chosen_32, 0);
-                zmx = result_97[0];
+                auto result_104 = this->peek_default(this->gen_04_zmaxs, chosen_39, 0);
+                zmx = result_104[0];
                 number zel0 = 0;
-                auto result_98 = this->peek_default(this->gen_04_zelmins, chosen_32, 0);
-                zel0 = result_98[0];
+                auto result_105 = this->peek_default(this->gen_04_zelmins, chosen_39, 0);
+                zel0 = result_105[0];
                 number zel1 = 0;
-                auto result_99 = this->peek_default(this->gen_04_zelmaxs, chosen_32, 0);
-                zel1 = result_99[0];
+                auto result_106 = this->peek_default(this->gen_04_zelmaxs, chosen_39, 0);
+                zel1 = result_106[0];
 
                 if (zel1 < zel0) {
                     zel0 = zel1;
                     zel1 = zel0;
                 }
 
-                number wz_100 = zmx - zmn;
+                number wz_107 = zmx - zmn;
 
-                if (wz_100 < 0) {
-                    wz_100 = wz_100 + 360;
+                if (wz_107 < 0) {
+                    wz_107 = wz_107 + 360;
                 }
 
-                number arr_101 = deg_30 * 0.017453292519943;
-                number rrr_102 = elev_31 * 0.017453292519943;
-                number tvx_103 = rnbo_cos(rrr_102) * rnbo_cos(arr_101);
-                number tvy_104 = rnbo_cos(rrr_102) * rnbo_sin(arr_101);
-                number tvz_105 = rnbo_sin(rrr_102);
-                number bd1_106 = -2;
-                number bd2_107 = -2;
-                number bta_108 = 0;
-                number bte_109 = 0;
+                number arr_108 = deg_37 * 0.017453292519943;
+                number rrr_109 = elev_38 * 0.017453292519943;
+                number tvx_110 = rnbo_cos(rrr_109) * rnbo_cos(arr_108);
+                number tvy_111 = rnbo_cos(rrr_109) * rnbo_sin(arr_108);
+                number tvz_112 = rnbo_sin(rrr_109);
+                number bd1_113 = -2;
+                number bd2_114 = -2;
+                number bta_115 = 0;
+                number bte_116 = 0;
 
                 for (number kk = 0; kk < nact; kk = kk + 1) {
                     number sidx = 0;
-                    auto result_110 = this->peek_default(this->gen_04_active_idx, kk, 0);
-                    sidx = result_110[0];
+                    auto result_117 = this->peek_default(this->gen_04_active_idx, kk, 0);
+                    sidx = result_117[0];
                     number spaz = 0;
-                    auto result_111 = this->peek_default(this->gen_04_diffusori, sidx, 0);
-                    spaz = result_111[0];
+                    auto result_118 = this->peek_default(this->gen_04_diffusori, sidx, 0);
+                    spaz = result_118[0];
                     number spel = 0;
-                    auto result_112 = this->peek_default(this->gen_04_diffusori, sidx, 1);
-                    spel = result_112[0];
-                    number dz_113 = spaz - zmn;
+                    auto result_119 = this->peek_default(this->gen_04_diffusori, sidx, 1);
+                    spel = result_119[0];
+                    number dz_120 = spaz - zmn;
 
-                    if (dz_113 < 0) {
-                        dz_113 = dz_113 + 360;
+                    if (dz_120 < 0) {
+                        dz_120 = dz_120 + 360;
                     }
 
-                    number okz_114 = (spel >= zel0 - 0.001) * (spel <= zel1 + 0.001) * (dz_113 <= wz_100 + 0.001);
+                    number okz_121 = (spel >= zel0 - 0.001) * (spel <= zel1 + 0.001) * (dz_120 <= wz_107 + 0.001);
 
-                    if (okz_114 > 0) {
-                        number car_115 = spaz * 0.017453292519943;
-                        number cer_116 = spel * 0.017453292519943;
-                        number dpr_117 = tvx_103 * rnbo_cos(cer_116) * rnbo_cos(car_115) + tvy_104 * rnbo_cos(cer_116) * rnbo_sin(car_115) + tvz_105 * rnbo_sin(cer_116);
+                    if (okz_121 > 0) {
+                        number car_122 = spaz * 0.017453292519943;
+                        number cer_123 = spel * 0.017453292519943;
+                        number dpr_124 = tvx_110 * rnbo_cos(cer_123) * rnbo_cos(car_122) + tvy_111 * rnbo_cos(cer_123) * rnbo_sin(car_122) + tvz_112 * rnbo_sin(cer_123);
 
-                        if (dpr_117 > bd1_106) {
-                            bd2_107 = bd1_106;
-                            bd1_106 = dpr_117;
-                            bta_108 = spaz;
-                            bte_109 = spel;
+                        if (dpr_124 > bd1_113) {
+                            bd2_114 = bd1_113;
+                            bd1_113 = dpr_124;
+                            bta_115 = spaz;
+                            bte_116 = spel;
                         } else {
-                            if (dpr_117 > bd2_107) {
-                                bd2_107 = dpr_117;
+                            if (dpr_124 > bd2_114) {
+                                bd2_114 = dpr_124;
                             }
                         }
                     }
                 }
 
-                if (bd1_106 > -1.5) {
-                    number dd1_118 = (((bd1_106 > 1 ? 1 : (bd1_106 < -1 ? -1 : bd1_106))) < -1 || ((bd1_106 > 1 ? 1 : (bd1_106 < -1 ? -1 : bd1_106))) > 1 ? 0 : rnbo_acos((bd1_106 > 1 ? 1 : (bd1_106 < -1 ? -1 : bd1_106))));
-                    number dd2_119 = dd1_118;
+                if (bd1_113 > -1.5) {
+                    number dd1_125 = (((bd1_113 > 1 ? 1 : (bd1_113 < -1 ? -1 : bd1_113))) < -1 || ((bd1_113 > 1 ? 1 : (bd1_113 < -1 ? -1 : bd1_113))) > 1 ? 0 : rnbo_acos((bd1_113 > 1 ? 1 : (bd1_113 < -1 ? -1 : bd1_113))));
+                    number dd2_126 = dd1_125;
 
-                    if (bd2_107 > -1.5) {
-                        dd2_119 = (((bd2_107 > 1 ? 1 : (bd2_107 < -1 ? -1 : bd2_107))) < -1 || ((bd2_107 > 1 ? 1 : (bd2_107 < -1 ? -1 : bd2_107))) > 1 ? 0 : rnbo_acos((bd2_107 > 1 ? 1 : (bd2_107 < -1 ? -1 : bd2_107))));
+                    if (bd2_114 > -1.5) {
+                        dd2_126 = (((bd2_114 > 1 ? 1 : (bd2_114 < -1 ? -1 : bd2_114))) < -1 || ((bd2_114 > 1 ? 1 : (bd2_114 < -1 ? -1 : bd2_114))) > 1 ? 0 : rnbo_acos((bd2_114 > 1 ? 1 : (bd2_114 < -1 ? -1 : bd2_114))));
                     }
 
-                    number hcell_120 = (dd1_118 + dd2_119) * 0.5;
+                    number hcell_127 = (dd1_125 + dd2_126) * 0.5;
 
-                    if (hcell_120 > 0.000001) {
-                        number snn_121 = (((hcell_120 == 0. ? 0. : dd1_118 / hcell_120)) > 1 ? 1 : (((hcell_120 == 0. ? 0. : dd1_118 / hcell_120)) < 0 ? 0 : (hcell_120 == 0. ? 0. : dd1_118 / hcell_120)));
-                        number gmx_122 = (this->maximum(1 - lockspk, 0.002) == 0. ? 0. : 4 * lockspk / this->maximum(1 - lockspk, 0.002));
+                    if (hcell_127 > 0.000001) {
+                        number snn_128 = (((hcell_127 == 0. ? 0. : dd1_125 / hcell_127)) > 1 ? 1 : (((hcell_127 == 0. ? 0. : dd1_125 / hcell_127)) < 0 ? 0 : (hcell_127 == 0. ? 0. : dd1_125 / hcell_127)));
+                        number gmx_129 = (this->maximum(1 - lockspk, 0.002) == 0. ? 0. : 4 * lockspk / this->maximum(1 - lockspk, 0.002));
 
-                        number pull_123 = 1 - rnbo_exp(gmx_122 * rnbo_log(
-                            (this->maximum(snn_121, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(snn_121, 1e-9))
+                        number pull_130 = 1 - rnbo_exp(gmx_129 * rnbo_log(
+                            (this->maximum(snn_128, 1e-9) <= 0.0000000001 ? 0.0000000001 : this->maximum(snn_128, 1e-9))
                         ));
 
-                        number dda_124 = bta_108 - deg_30;
+                        number dda_131 = bta_115 - deg_37;
 
-                        if (dda_124 > 180) {
-                            dda_124 = dda_124 - 360;
+                        if (dda_131 > 180) {
+                            dda_131 = dda_131 - 360;
                         }
 
-                        if (dda_124 < -180) {
-                            dda_124 = dda_124 + 360;
+                        if (dda_131 < -180) {
+                            dda_131 = dda_131 + 360;
                         }
 
-                        deg_30 = deg_30 + dda_124 * pull_123;
+                        deg_37 = deg_37 + dda_131 * pull_130;
 
-                        if (deg_30 < 0) {
-                            deg_30 = deg_30 + 360;
+                        if (deg_37 < 0) {
+                            deg_37 = deg_37 + 360;
                         }
 
-                        if (deg_30 >= 360) {
-                            deg_30 = deg_30 - 360;
+                        if (deg_37 >= 360) {
+                            deg_37 = deg_37 - 360;
                         }
 
-                        elev_31 = elev_31 + (bte_109 - elev_31) * pull_123;
+                        elev_38 = elev_38 + (bte_116 - elev_38) * pull_130;
                     }
                 }
             }
         }
 
-        number pva_125 = __gen_04_prevDeg_value * 0.017453292519943;
-        number pve_126 = __gen_04_prevEl_value * 0.017453292519943;
-        number nva_127 = deg_30 * 0.017453292519943;
-        number nve_128 = elev_31 * 0.017453292519943;
-        number dprd_129 = rnbo_cos(pve_126) * rnbo_cos(pva_125) * rnbo_cos(nve_128) * rnbo_cos(nva_127) + rnbo_cos(pve_126) * rnbo_sin(pva_125) * rnbo_cos(nve_128) * rnbo_sin(nva_127) + rnbo_sin(pve_126) * rnbo_sin(nve_128);
-        number dang_130 = ((((dprd_129 > 1 ? 1 : (dprd_129 < -1 ? -1 : dprd_129))) < -1 || ((dprd_129 > 1 ? 1 : (dprd_129 < -1 ? -1 : dprd_129))) > 1 ? 0 : rnbo_acos((dprd_129 > 1 ? 1 : (dprd_129 < -1 ? -1 : dprd_129))))) / (number)0.017453292519943;
-        number trig_131 = __gen_04_primed_value != 0 && (dang_130 > thrdeg || (bool)(newdr_6));
+        number manA_132 = 0;
+        number manH_133 = 0;
+        number phs_134 = 0;
 
-        if ((bool)(trig_131)) {
+        if (total_0 > 0 && chosen_39 >= 0) {
+            number cumb_135 = 0;
+            number fnd_136 = 0;
+
+            for (number k = 0; k < nzon_4; k = k + 1) {
+                number zi = 0;
+                auto result_137 = this->peek_default(this->gen_04_zord, k, 0);
+                zi = result_137[0];
+
+                if (fnd_136 < 0.5) {
+                    if (zi == chosen_39) {
+                        fnd_136 = 1;
+                    } else {
+                        number mn = 0;
+                        auto result_138 = this->peek_default(this->gen_04_zmins, zi, 0);
+                        mn = result_138[0];
+                        number mx = 0;
+                        auto result_139 = this->peek_default(this->gen_04_zmaxs, zi, 0);
+                        mx = result_139[0];
+                        number w_140 = mx - mn;
+
+                        if (w_140 < 0) {
+                            w_140 = w_140 + 360;
+                        }
+
+                        cumb_135 = cumb_135 + w_140;
+                    }
+                }
+            }
+
+            number mn = 0;
+            auto result_141 = this->peek_default(this->gen_04_zmins, chosen_39, 0);
+            mn = result_141[0];
+            number mx = 0;
+            auto result_142 = this->peek_default(this->gen_04_zmaxs, chosen_39, 0);
+            mx = result_142[0];
+            number w_143 = mx - mn;
+
+            if (w_143 < 0) {
+                w_143 = w_143 + 360;
+            }
+
+            number dzc_144 = deg_37 - mn;
+
+            if (dzc_144 < 0) {
+                dzc_144 = dzc_144 + 360;
+            }
+
+            if (dzc_144 >= 360) {
+                dzc_144 = dzc_144 - 360;
+            }
+
+            if (dzc_144 > w_143) {
+                if (dzc_144 - w_143 < 360 - dzc_144) {
+                    dzc_144 = w_143;
+                } else {
+                    dzc_144 = 0;
+                }
+            }
+
+            manA_132 = (((total_0 == 0. ? 0. : (cumb_135 + dzc_144) / total_0)) > 1 ? 1 : (((total_0 == 0. ? 0. : (cumb_135 + dzc_144) / total_0)) < 0 ? 0 : (total_0 == 0. ? 0. : (cumb_135 + dzc_144) / total_0)));
+            number ze0 = 0;
+            auto result_145 = this->peek_default(this->gen_04_zelmins, chosen_39, 0);
+            ze0 = result_145[0];
+            number ze1 = 0;
+            auto result_146 = this->peek_default(this->gen_04_zelmaxs, chosen_39, 0);
+            ze1 = result_146[0];
+
+            if (ze1 < ze0) {
+                number zet_147 = ze0;
+                ze0 = ze1;
+                ze1 = zet_147;
+            }
+
+            if (ze1 - ze0 > 0.000001) {
+                manH_133 = (((ze1 - ze0 == 0. ? 0. : (elev_38 - ze0) / (ze1 - ze0))) > 1 ? 1 : (((ze1 - ze0 == 0. ? 0. : (elev_38 - ze0) / (ze1 - ze0))) < 0 ? 0 : (ze1 - ze0 == 0. ? 0. : (elev_38 - ze0) / (ze1 - ze0))));
+            }
+
+            auto ct2_148 = this->maximum(rnbo_cos(tilt * 0.017453292519943), 0.000001);
+            number ar2_149 = deg_37 * 0.017453292519943;
+            number phd_150 = rnbo_atan2(rnbo_sin(ar2_149), rnbo_cos(ar2_149) * ct2_148) / (number)0.017453292519943;
+
+            if (phd_150 < 0) {
+                phd_150 = phd_150 + 360;
+            }
+
+            phs_134 = phd_150 / (number)360;
+
+            if (phs_134 >= 1) {
+                phs_134 = phs_134 - 1;
+            }
+        }
+
+        number pva_151 = __gen_04_prevDeg_value * 0.017453292519943;
+        number pve_152 = __gen_04_prevEl_value * 0.017453292519943;
+        number nva_153 = deg_37 * 0.017453292519943;
+        number nve_154 = elev_38 * 0.017453292519943;
+        number dprd_155 = rnbo_cos(pve_152) * rnbo_cos(pva_151) * rnbo_cos(nve_154) * rnbo_cos(nva_153) + rnbo_cos(pve_152) * rnbo_sin(pva_151) * rnbo_cos(nve_154) * rnbo_sin(nva_153) + rnbo_sin(pve_152) * rnbo_sin(nve_154);
+        number dang_156 = ((((dprd_155 > 1 ? 1 : (dprd_155 < -1 ? -1 : dprd_155))) < -1 || ((dprd_155 > 1 ? 1 : (dprd_155 < -1 ? -1 : dprd_155))) > 1 ? 0 : rnbo_acos((dprd_155 > 1 ? 1 : (dprd_155 < -1 ? -1 : dprd_155))))) / (number)0.017453292519943;
+        number trig_157 = __gen_04_primed_value != 0 && (dang_156 > thrdeg || (bool)(newdr_12));
+
+        if ((bool)(trig_157)) {
             if (swapon > 0.5) {
                 if (__gen_04_toggle_value == 0) {
                     __gen_04_heldA_value = __gen_04_prevDeg_value;
@@ -161099,48 +161321,77 @@ void gen_04_perform(
             }
         }
 
-        number azA_132 = 0;
-        number elA_133 = 0;
-        number azB_134 = 0;
-        number elB_135 = 0;
+        number azA_158 = 0;
+        number elA_159 = 0;
+        number azB_160 = 0;
+        number elB_161 = 0;
 
         if (__gen_04_toggle_value == 0) {
-            azA_132 = deg_30;
-            elA_133 = elev_31;
-            azB_134 = __gen_04_heldB_value;
-            elB_135 = __gen_04_heldBel_value;
+            azA_158 = deg_37;
+            elA_159 = elev_38;
+            azB_160 = __gen_04_heldB_value;
+            elB_161 = __gen_04_heldBel_value;
         } else {
-            azA_132 = __gen_04_heldA_value;
-            elA_133 = __gen_04_heldAel_value;
-            azB_134 = deg_30;
-            elB_135 = elev_31;
+            azA_158 = __gen_04_heldA_value;
+            elA_159 = __gen_04_heldAel_value;
+            azB_160 = deg_37;
+            elB_161 = elev_38;
         }
 
-        __gen_04_prevDeg_value = deg_30;
-        __gen_04_prevEl_value = elev_31;
+        __gen_04_prevDeg_value = deg_37;
+        __gen_04_prevEl_value = elev_38;
         __gen_04_primed_value = 1;
-        __gen_04_prvps_value = pos_4;
-        number expr_9_136 = azA_132;
-        number expr_10_137 = elA_133;
-        number expr_11_138 = azB_134;
-        number expr_12_139 = elB_135;
-        number expr_13_140 = __gen_04_toggle_value;
-        number expr_14_141 = total_0;
-        number expr_15_142 = trig_131;
-        number expr_16_143 = __gen_04_gapms_value;
-        number expr_17_144 = dang_130;
-        out5[(Index)i0] = expr_13_140;
-        out1[(Index)i0] = expr_9_136;
-        out9[(Index)i0] = expr_16_143;
-        out3[(Index)i0] = expr_11_138;
-        out6[(Index)i0] = expr_14_141;
-        out4[(Index)i0] = expr_12_139;
-        out2[(Index)i0] = expr_10_137;
-        number mul_18_145 = expr_15_142 * expr_13_140;
-        out8[(Index)i0] = mul_18_145;
-        number rsub_19_146 = 1 - expr_13_140;
-        number mul_20_147 = expr_15_142 * rsub_19_146;
-        out7[(Index)i0] = mul_20_147;
+        __gen_04_prvps_value = pos_10;
+        number expr_9_162 = azA_158;
+        number expr_10_163 = elA_159;
+        number expr_11_164 = azB_160;
+        number expr_12_165 = elB_161;
+        number expr_13_166 = __gen_04_toggle_value;
+        number expr_14_167 = total_0;
+        number expr_15_168 = trig_157;
+        number expr_16_169 = __gen_04_gapms_value;
+        number outA_170 = manA_132;
+        number outH_171 = manH_133;
+        number tq_172 = 0;
+
+        if (in4[(Index)i0] > 0.5) {
+            tq_172 = __gen_04_tcnt_value + 1;
+
+            if (tq_172 >= 64) {
+                tq_172 = 0;
+                __gen_04_tkA_value = __gen_04_tcA_value;
+                __gen_04_tkH_value = __gen_04_tcH_value;
+                __gen_04_tcA_value = manA_132;
+                __gen_04_tcH_value = manH_133;
+            }
+
+            __gen_04_tcnt_value = tq_172;
+        } else {
+            outA_170 = __gen_04_tkA_value;
+            outH_171 = __gen_04_tkH_value;
+        }
+
+        number expr_17_173 = outA_170;
+        number expr_18_174 = outH_171;
+        number expr_19_175 = phs_134;
+        number expr_20_176 = manH_133;
+        number expr_21_177 = dang_156;
+        out12[(Index)i0] = expr_19_175;
+        out2[(Index)i0] = expr_10_163;
+        out9[(Index)i0] = expr_16_169;
+        out4[(Index)i0] = expr_12_165;
+        out5[(Index)i0] = expr_13_166;
+        out13[(Index)i0] = expr_20_176;
+        out11[(Index)i0] = expr_18_174;
+        out1[(Index)i0] = expr_9_162;
+        out10[(Index)i0] = expr_17_173;
+        out6[(Index)i0] = expr_14_167;
+        out3[(Index)i0] = expr_11_164;
+        number mul_22_178 = expr_15_168 * expr_13_166;
+        out8[(Index)i0] = mul_22_178;
+        number rsub_23_179 = 1 - expr_13_166;
+        number mul_24_180 = expr_15_168 * rsub_23_179;
+        out7[(Index)i0] = mul_24_180;
     }
 
     this->gen_04_prvi3_value = __gen_04_prvi3_value;
@@ -161161,203 +161412,11 @@ void gen_04_perform(
     this->gen_04_heldAel_value = __gen_04_heldAel_value;
     this->gen_04_heldB_value = __gen_04_heldB_value;
     this->gen_04_heldBel_value = __gen_04_heldBel_value;
-}
-
-void numbertilde_01_perform(const SampleValue * input_signal, SampleValue * output, Index n) {
-    auto __numbertilde_01_currentIntervalInSamples = this->numbertilde_01_currentIntervalInSamples;
-    auto __numbertilde_01_lastValue = this->numbertilde_01_lastValue;
-    auto __numbertilde_01_currentInterval = this->numbertilde_01_currentInterval;
-    auto __numbertilde_01_rampInSamples = this->numbertilde_01_rampInSamples;
-    auto __numbertilde_01_outValue = this->numbertilde_01_outValue;
-    auto __numbertilde_01_currentMode = this->numbertilde_01_currentMode;
-    number monitorvalue = input_signal[0];
-
-    for (Index i = 0; i < n; i++) {
-        if (__numbertilde_01_currentMode == 0) {
-            output[(Index)i] = this->numbertilde_01_smooth_next(
-                __numbertilde_01_outValue,
-                __numbertilde_01_rampInSamples,
-                __numbertilde_01_rampInSamples
-            );
-        } else {
-            output[(Index)i] = input_signal[(Index)i];
-        }
-    }
-
-    __numbertilde_01_currentInterval -= n;
-
-    if (monitorvalue != __numbertilde_01_lastValue && __numbertilde_01_currentInterval <= 0) {
-        __numbertilde_01_currentInterval = __numbertilde_01_currentIntervalInSamples;
-
-        this->getEngine()->scheduleClockEventWithValue(
-            this,
-            -6936981,
-            this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-            monitorvalue
-        );;
-
-        __numbertilde_01_lastValue = monitorvalue;
-        this->getEngine()->sendListMessage(TAG("monitor"), TAG("number~_obj-72"), {monitorvalue}, this->_currentTime);;
-    }
-
-    this->numbertilde_01_currentInterval = __numbertilde_01_currentInterval;
-    this->numbertilde_01_lastValue = __numbertilde_01_lastValue;
-}
-
-void snapshot_07_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_07_lastValue = this->snapshot_07_lastValue;
-    auto __snapshot_07_calc = this->snapshot_07_calc;
-    auto __snapshot_07_count = this->snapshot_07_count;
-    auto __snapshot_07_nextTime = this->snapshot_07_nextTime;
-    auto __snapshot_07_interval = this->snapshot_07_interval;
-    number timeInSamples = this->msToSamps(__snapshot_07_interval, this->sr);
-
-    if (__snapshot_07_interval > 0) {
-        for (Index i = 0; i < n; i++) {
-            if (__snapshot_07_nextTime <= __snapshot_07_count + (SampleIndex)(i)) {
-                {
-                    __snapshot_07_calc = input_signal[(Index)i];
-                }
-
-                this->getEngine()->scheduleClockEventWithValue(
-                    this,
-                    1910212691,
-                    this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_07_calc
-                );;
-
-                __snapshot_07_calc = 0;
-                __snapshot_07_nextTime += timeInSamples;
-            }
-        }
-
-        __snapshot_07_count += this->vs;
-    }
-
-    __snapshot_07_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_07_nextTime = __snapshot_07_nextTime;
-    this->snapshot_07_count = __snapshot_07_count;
-    this->snapshot_07_calc = __snapshot_07_calc;
-    this->snapshot_07_lastValue = __snapshot_07_lastValue;
-}
-
-void numbertilde_02_perform(const SampleValue * input_signal, SampleValue * output, Index n) {
-    auto __numbertilde_02_currentIntervalInSamples = this->numbertilde_02_currentIntervalInSamples;
-    auto __numbertilde_02_lastValue = this->numbertilde_02_lastValue;
-    auto __numbertilde_02_currentInterval = this->numbertilde_02_currentInterval;
-    auto __numbertilde_02_rampInSamples = this->numbertilde_02_rampInSamples;
-    auto __numbertilde_02_outValue = this->numbertilde_02_outValue;
-    auto __numbertilde_02_currentMode = this->numbertilde_02_currentMode;
-    number monitorvalue = input_signal[0];
-
-    for (Index i = 0; i < n; i++) {
-        if (__numbertilde_02_currentMode == 0) {
-            output[(Index)i] = this->numbertilde_02_smooth_next(
-                __numbertilde_02_outValue,
-                __numbertilde_02_rampInSamples,
-                __numbertilde_02_rampInSamples
-            );
-        } else {
-            output[(Index)i] = input_signal[(Index)i];
-        }
-    }
-
-    __numbertilde_02_currentInterval -= n;
-
-    if (monitorvalue != __numbertilde_02_lastValue && __numbertilde_02_currentInterval <= 0) {
-        __numbertilde_02_currentInterval = __numbertilde_02_currentIntervalInSamples;
-
-        this->getEngine()->scheduleClockEventWithValue(
-            this,
-            694892522,
-            this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-            monitorvalue
-        );;
-
-        __numbertilde_02_lastValue = monitorvalue;
-        this->getEngine()->sendListMessage(TAG("monitor"), TAG("number~_obj-71"), {monitorvalue}, this->_currentTime);;
-    }
-
-    this->numbertilde_02_currentInterval = __numbertilde_02_currentInterval;
-    this->numbertilde_02_lastValue = __numbertilde_02_lastValue;
-}
-
-void snapshot_08_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_08_lastValue = this->snapshot_08_lastValue;
-    auto __snapshot_08_calc = this->snapshot_08_calc;
-    auto __snapshot_08_count = this->snapshot_08_count;
-    auto __snapshot_08_nextTime = this->snapshot_08_nextTime;
-    auto __snapshot_08_interval = this->snapshot_08_interval;
-    number timeInSamples = this->msToSamps(__snapshot_08_interval, this->sr);
-
-    if (__snapshot_08_interval > 0) {
-        for (Index i = 0; i < n; i++) {
-            if (__snapshot_08_nextTime <= __snapshot_08_count + (SampleIndex)(i)) {
-                {
-                    __snapshot_08_calc = input_signal[(Index)i];
-                }
-
-                this->getEngine()->scheduleClockEventWithValue(
-                    this,
-                    770648402,
-                    this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_08_calc
-                );;
-
-                __snapshot_08_calc = 0;
-                __snapshot_08_nextTime += timeInSamples;
-            }
-        }
-
-        __snapshot_08_count += this->vs;
-    }
-
-    __snapshot_08_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_08_nextTime = __snapshot_08_nextTime;
-    this->snapshot_08_count = __snapshot_08_count;
-    this->snapshot_08_calc = __snapshot_08_calc;
-    this->snapshot_08_lastValue = __snapshot_08_lastValue;
-}
-
-void numbertilde_03_perform(const SampleValue * input_signal, SampleValue * output, Index n) {
-    auto __numbertilde_03_currentIntervalInSamples = this->numbertilde_03_currentIntervalInSamples;
-    auto __numbertilde_03_lastValue = this->numbertilde_03_lastValue;
-    auto __numbertilde_03_currentInterval = this->numbertilde_03_currentInterval;
-    auto __numbertilde_03_rampInSamples = this->numbertilde_03_rampInSamples;
-    auto __numbertilde_03_outValue = this->numbertilde_03_outValue;
-    auto __numbertilde_03_currentMode = this->numbertilde_03_currentMode;
-    number monitorvalue = input_signal[0];
-
-    for (Index i = 0; i < n; i++) {
-        if (__numbertilde_03_currentMode == 0) {
-            output[(Index)i] = this->numbertilde_03_smooth_next(
-                __numbertilde_03_outValue,
-                __numbertilde_03_rampInSamples,
-                __numbertilde_03_rampInSamples
-            );
-        } else {
-            output[(Index)i] = input_signal[(Index)i];
-        }
-    }
-
-    __numbertilde_03_currentInterval -= n;
-
-    if (monitorvalue != __numbertilde_03_lastValue && __numbertilde_03_currentInterval <= 0) {
-        __numbertilde_03_currentInterval = __numbertilde_03_currentIntervalInSamples;
-
-        this->getEngine()->scheduleClockEventWithValue(
-            this,
-            1396722025,
-            this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-            monitorvalue
-        );;
-
-        __numbertilde_03_lastValue = monitorvalue;
-        this->getEngine()->sendListMessage(TAG("monitor"), TAG("number~_obj-60"), {monitorvalue}, this->_currentTime);;
-    }
-
-    this->numbertilde_03_currentInterval = __numbertilde_03_currentInterval;
-    this->numbertilde_03_lastValue = __numbertilde_03_lastValue;
+    this->gen_04_tcnt_value = __gen_04_tcnt_value;
+    this->gen_04_tkA_value = __gen_04_tkA_value;
+    this->gen_04_tcA_value = __gen_04_tcA_value;
+    this->gen_04_tkH_value = __gen_04_tkH_value;
+    this->gen_04_tcH_value = __gen_04_tcH_value;
 }
 
 void snapshot_09_perform(const SampleValue * input_signal, Index n) {
@@ -161377,7 +161436,7 @@ void snapshot_09_perform(const SampleValue * input_signal, Index n) {
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
-                    -368915887,
+                    1910212691,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
                     __snapshot_09_calc
                 );;
@@ -161397,47 +161456,6 @@ void snapshot_09_perform(const SampleValue * input_signal, Index n) {
     this->snapshot_09_lastValue = __snapshot_09_lastValue;
 }
 
-void numbertilde_04_perform(const SampleValue * input_signal, SampleValue * output, Index n) {
-    auto __numbertilde_04_currentIntervalInSamples = this->numbertilde_04_currentIntervalInSamples;
-    auto __numbertilde_04_lastValue = this->numbertilde_04_lastValue;
-    auto __numbertilde_04_currentInterval = this->numbertilde_04_currentInterval;
-    auto __numbertilde_04_rampInSamples = this->numbertilde_04_rampInSamples;
-    auto __numbertilde_04_outValue = this->numbertilde_04_outValue;
-    auto __numbertilde_04_currentMode = this->numbertilde_04_currentMode;
-    number monitorvalue = input_signal[0];
-
-    for (Index i = 0; i < n; i++) {
-        if (__numbertilde_04_currentMode == 0) {
-            output[(Index)i] = this->numbertilde_04_smooth_next(
-                __numbertilde_04_outValue,
-                __numbertilde_04_rampInSamples,
-                __numbertilde_04_rampInSamples
-            );
-        } else {
-            output[(Index)i] = input_signal[(Index)i];
-        }
-    }
-
-    __numbertilde_04_currentInterval -= n;
-
-    if (monitorvalue != __numbertilde_04_lastValue && __numbertilde_04_currentInterval <= 0) {
-        __numbertilde_04_currentInterval = __numbertilde_04_currentIntervalInSamples;
-
-        this->getEngine()->scheduleClockEventWithValue(
-            this,
-            -1494586265,
-            this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-            monitorvalue
-        );;
-
-        __numbertilde_04_lastValue = monitorvalue;
-        this->getEngine()->sendListMessage(TAG("monitor"), TAG("number~_obj-46"), {monitorvalue}, this->_currentTime);;
-    }
-
-    this->numbertilde_04_currentInterval = __numbertilde_04_currentInterval;
-    this->numbertilde_04_lastValue = __numbertilde_04_lastValue;
-}
-
 void snapshot_10_perform(const SampleValue * input_signal, Index n) {
     auto __snapshot_10_lastValue = this->snapshot_10_lastValue;
     auto __snapshot_10_calc = this->snapshot_10_calc;
@@ -161455,7 +161473,7 @@ void snapshot_10_perform(const SampleValue * input_signal, Index n) {
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
-                    -1508480176,
+                    770648402,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
                     __snapshot_10_calc
                 );;
@@ -161475,89 +161493,115 @@ void snapshot_10_perform(const SampleValue * input_signal, Index n) {
     this->snapshot_10_lastValue = __snapshot_10_lastValue;
 }
 
-void p_18_perform(const SampleValue * in1, const SampleValue * in2, Index n) {
-    // subpatcher: dummy
-    ConstSampleArray<2> ins = {in1, in2};
+void snapshot_11_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_11_lastValue = this->snapshot_11_lastValue;
+    auto __snapshot_11_calc = this->snapshot_11_calc;
+    auto __snapshot_11_count = this->snapshot_11_count;
+    auto __snapshot_11_nextTime = this->snapshot_11_nextTime;
+    auto __snapshot_11_interval = this->snapshot_11_interval;
+    number timeInSamples = this->msToSamps(__snapshot_11_interval, this->sr);
 
-    this->p_18->process(ins, 2, nullptr, 0, n);
+    if (__snapshot_11_interval > 0) {
+        for (Index i = 0; i < n; i++) {
+            if (__snapshot_11_nextTime <= __snapshot_11_count + (SampleIndex)(i)) {
+                {
+                    __snapshot_11_calc = input_signal[(Index)i];
+                }
+
+                this->getEngine()->scheduleClockEventWithValue(
+                    this,
+                    -368915887,
+                    this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
+                    __snapshot_11_calc
+                );;
+
+                __snapshot_11_calc = 0;
+                __snapshot_11_nextTime += timeInSamples;
+            }
+        }
+
+        __snapshot_11_count += this->vs;
+    }
+
+    __snapshot_11_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_11_nextTime = __snapshot_11_nextTime;
+    this->snapshot_11_count = __snapshot_11_count;
+    this->snapshot_11_calc = __snapshot_11_calc;
+    this->snapshot_11_lastValue = __snapshot_11_lastValue;
 }
 
-void snapshot_06_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_06_lastValue = this->snapshot_06_lastValue;
-    auto __snapshot_06_calc = this->snapshot_06_calc;
-    auto __snapshot_06_count = this->snapshot_06_count;
-    auto __snapshot_06_nextTime = this->snapshot_06_nextTime;
-    auto __snapshot_06_interval = this->snapshot_06_interval;
-    number timeInSamples = this->msToSamps(__snapshot_06_interval, this->sr);
+void snapshot_12_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_12_lastValue = this->snapshot_12_lastValue;
+    auto __snapshot_12_calc = this->snapshot_12_calc;
+    auto __snapshot_12_count = this->snapshot_12_count;
+    auto __snapshot_12_nextTime = this->snapshot_12_nextTime;
+    auto __snapshot_12_interval = this->snapshot_12_interval;
+    number timeInSamples = this->msToSamps(__snapshot_12_interval, this->sr);
 
-    if (__snapshot_06_interval > 0) {
+    if (__snapshot_12_interval > 0) {
         for (Index i = 0; i < n; i++) {
-            if (__snapshot_06_nextTime <= __snapshot_06_count + (SampleIndex)(i)) {
+            if (__snapshot_12_nextTime <= __snapshot_12_count + (SampleIndex)(i)) {
                 {
-                    __snapshot_06_calc = input_signal[(Index)i];
+                    __snapshot_12_calc = input_signal[(Index)i];
+                }
+
+                this->getEngine()->scheduleClockEventWithValue(
+                    this,
+                    -1508480176,
+                    this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
+                    __snapshot_12_calc
+                );;
+
+                __snapshot_12_calc = 0;
+                __snapshot_12_nextTime += timeInSamples;
+            }
+        }
+
+        __snapshot_12_count += this->vs;
+    }
+
+    __snapshot_12_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_12_nextTime = __snapshot_12_nextTime;
+    this->snapshot_12_count = __snapshot_12_count;
+    this->snapshot_12_calc = __snapshot_12_calc;
+    this->snapshot_12_lastValue = __snapshot_12_lastValue;
+}
+
+void snapshot_08_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_08_lastValue = this->snapshot_08_lastValue;
+    auto __snapshot_08_calc = this->snapshot_08_calc;
+    auto __snapshot_08_count = this->snapshot_08_count;
+    auto __snapshot_08_nextTime = this->snapshot_08_nextTime;
+    auto __snapshot_08_interval = this->snapshot_08_interval;
+    number timeInSamples = this->msToSamps(__snapshot_08_interval, this->sr);
+
+    if (__snapshot_08_interval > 0) {
+        for (Index i = 0; i < n; i++) {
+            if (__snapshot_08_nextTime <= __snapshot_08_count + (SampleIndex)(i)) {
+                {
+                    __snapshot_08_calc = input_signal[(Index)i];
                 }
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
                     -105626027,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_06_calc
+                    __snapshot_08_calc
                 );;
 
-                __snapshot_06_calc = 0;
-                __snapshot_06_nextTime += timeInSamples;
+                __snapshot_08_calc = 0;
+                __snapshot_08_nextTime += timeInSamples;
             }
         }
 
-        __snapshot_06_count += this->vs;
+        __snapshot_08_count += this->vs;
     }
 
-    __snapshot_06_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_06_nextTime = __snapshot_06_nextTime;
-    this->snapshot_06_count = __snapshot_06_count;
-    this->snapshot_06_calc = __snapshot_06_calc;
-    this->snapshot_06_lastValue = __snapshot_06_lastValue;
-}
-
-void numbertilde_05_perform(const SampleValue * input_signal, SampleValue * output, Index n) {
-    auto __numbertilde_05_currentIntervalInSamples = this->numbertilde_05_currentIntervalInSamples;
-    auto __numbertilde_05_lastValue = this->numbertilde_05_lastValue;
-    auto __numbertilde_05_currentInterval = this->numbertilde_05_currentInterval;
-    auto __numbertilde_05_rampInSamples = this->numbertilde_05_rampInSamples;
-    auto __numbertilde_05_outValue = this->numbertilde_05_outValue;
-    auto __numbertilde_05_currentMode = this->numbertilde_05_currentMode;
-    number monitorvalue = input_signal[0];
-
-    for (Index i = 0; i < n; i++) {
-        if (__numbertilde_05_currentMode == 0) {
-            output[(Index)i] = this->numbertilde_05_smooth_next(
-                __numbertilde_05_outValue,
-                __numbertilde_05_rampInSamples,
-                __numbertilde_05_rampInSamples
-            );
-        } else {
-            output[(Index)i] = input_signal[(Index)i];
-        }
-    }
-
-    __numbertilde_05_currentInterval -= n;
-
-    if (monitorvalue != __numbertilde_05_lastValue && __numbertilde_05_currentInterval <= 0) {
-        __numbertilde_05_currentInterval = __numbertilde_05_currentIntervalInSamples;
-
-        this->getEngine()->scheduleClockEventWithValue(
-            this,
-            2098551528,
-            this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-            monitorvalue
-        );;
-
-        __numbertilde_05_lastValue = monitorvalue;
-        this->getEngine()->sendListMessage(TAG("monitor"), TAG("number~_obj-51"), {monitorvalue}, this->_currentTime);;
-    }
-
-    this->numbertilde_05_currentInterval = __numbertilde_05_currentInterval;
-    this->numbertilde_05_lastValue = __numbertilde_05_lastValue;
+    __snapshot_08_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_08_nextTime = __snapshot_08_nextTime;
+    this->snapshot_08_count = __snapshot_08_count;
+    this->snapshot_08_calc = __snapshot_08_calc;
+    this->snapshot_08_lastValue = __snapshot_08_lastValue;
 }
 
 void p_11_perform(
@@ -165482,70 +165526,70 @@ void gen_03_perform(
         number expr_387 = 0;
         auto result_583 = this->peek_default(this->gen_03_outacc, 63, 0);
         expr_387 = result_583[0];
-        out25[(Index)i0] = expr_348;
+        out26[(Index)i0] = expr_349;
+        out34[(Index)i0] = expr_357;
         out50[(Index)i0] = expr_373;
-        out45[(Index)i0] = expr_368;
-        out42[(Index)i0] = expr_365;
-        out12[(Index)i0] = expr_335;
+        out47[(Index)i0] = expr_370;
+        out32[(Index)i0] = expr_355;
         out55[(Index)i0] = expr_378;
-        out7[(Index)i0] = expr_330;
-        out14[(Index)i0] = expr_337;
-        out16[(Index)i0] = expr_339;
-        out10[(Index)i0] = expr_333;
-        out54[(Index)i0] = expr_377;
-        out46[(Index)i0] = expr_369;
-        out27[(Index)i0] = expr_350;
-        out29[(Index)i0] = expr_352;
+        out58[(Index)i0] = expr_381;
+        out2[(Index)i0] = expr_325;
+        out20[(Index)i0] = expr_343;
+        out15[(Index)i0] = expr_338;
+        out21[(Index)i0] = expr_344;
         out37[(Index)i0] = expr_360;
         out36[(Index)i0] = expr_359;
+        out13[(Index)i0] = expr_336;
+        out30[(Index)i0] = expr_353;
+        out11[(Index)i0] = expr_334;
+        out1[(Index)i0] = expr_324;
+        out23[(Index)i0] = expr_346;
+        out22[(Index)i0] = expr_345;
+        out16[(Index)i0] = expr_339;
+        out4[(Index)i0] = expr_327;
+        out3[(Index)i0] = expr_326;
+        out25[(Index)i0] = expr_348;
+        out46[(Index)i0] = expr_369;
+        out7[(Index)i0] = expr_330;
+        out42[(Index)i0] = expr_365;
+        out52[(Index)i0] = expr_375;
+        out5[(Index)i0] = expr_328;
+        number out64_584 = expr_387;
+        out63[(Index)i0] = expr_386;
+        out61[(Index)i0] = expr_384;
+        out6[(Index)i0] = expr_329;
+        out41[(Index)i0] = expr_364;
+        out62[(Index)i0] = expr_385;
+        out19[(Index)i0] = expr_342;
+        out33[(Index)i0] = expr_356;
+        out60[(Index)i0] = expr_383;
+        out44[(Index)i0] = expr_367;
+        out57[(Index)i0] = expr_380;
+        out43[(Index)i0] = expr_366;
+        out28[(Index)i0] = expr_351;
+        out17[(Index)i0] = expr_340;
+        out54[(Index)i0] = expr_377;
+        out18[(Index)i0] = expr_341;
+        out53[(Index)i0] = expr_376;
+        out38[(Index)i0] = expr_361;
+        out29[(Index)i0] = expr_352;
+        out51[(Index)i0] = expr_374;
+        out56[(Index)i0] = expr_379;
+        out24[(Index)i0] = expr_347;
+        out10[(Index)i0] = expr_333;
+        out40[(Index)i0] = expr_363;
+        out45[(Index)i0] = expr_368;
+        out12[(Index)i0] = expr_335;
+        out39[(Index)i0] = expr_362;
+        out59[(Index)i0] = expr_382;
         out8[(Index)i0] = expr_331;
+        out35[(Index)i0] = expr_358;
         out9[(Index)i0] = expr_332;
         out31[(Index)i0] = expr_354;
         out49[(Index)i0] = expr_372;
-        out41[(Index)i0] = expr_364;
-        out19[(Index)i0] = expr_342;
-        out52[(Index)i0] = expr_375;
-        out61[(Index)i0] = expr_384;
+        out14[(Index)i0] = expr_337;
+        out27[(Index)i0] = expr_350;
         out48[(Index)i0] = expr_371;
-        out35[(Index)i0] = expr_358;
-        out58[(Index)i0] = expr_381;
-        out43[(Index)i0] = expr_366;
-        out24[(Index)i0] = expr_347;
-        out53[(Index)i0] = expr_376;
-        out44[(Index)i0] = expr_367;
-        out51[(Index)i0] = expr_374;
-        out62[(Index)i0] = expr_385;
-        out15[(Index)i0] = expr_338;
-        out28[(Index)i0] = expr_351;
-        out6[(Index)i0] = expr_329;
-        out59[(Index)i0] = expr_382;
-        out56[(Index)i0] = expr_379;
-        number out64_584 = expr_387;
-        out13[(Index)i0] = expr_336;
-        out39[(Index)i0] = expr_362;
-        out20[(Index)i0] = expr_343;
-        out30[(Index)i0] = expr_353;
-        out63[(Index)i0] = expr_386;
-        out1[(Index)i0] = expr_324;
-        out60[(Index)i0] = expr_383;
-        out40[(Index)i0] = expr_363;
-        out23[(Index)i0] = expr_346;
-        out21[(Index)i0] = expr_344;
-        out47[(Index)i0] = expr_370;
-        out17[(Index)i0] = expr_340;
-        out4[(Index)i0] = expr_327;
-        out57[(Index)i0] = expr_380;
-        out11[(Index)i0] = expr_334;
-        out18[(Index)i0] = expr_341;
-        out34[(Index)i0] = expr_357;
-        out38[(Index)i0] = expr_361;
-        out3[(Index)i0] = expr_326;
-        out22[(Index)i0] = expr_345;
-        out5[(Index)i0] = expr_328;
-        out26[(Index)i0] = expr_349;
-        out32[(Index)i0] = expr_355;
-        out2[(Index)i0] = expr_325;
-        out33[(Index)i0] = expr_356;
     }
 
     this->gen_03_hord_value = __gen_03_hord_value;
@@ -165574,6 +165618,19 @@ void gen_03_perform(
     this->gen_03_cfs1_value = __gen_03_cfs1_value;
     this->gen_03_cfs2_value = __gen_03_cfs2_value;
     this->gen_03_cfs3_value = __gen_03_cfs3_value;
+}
+
+void signaladder_05_perform(
+    const SampleValue * in1,
+    const SampleValue * in2,
+    SampleValue * out,
+    Index n
+) {
+    Index i;
+
+    for (i = 0; i < n; i++) {
+        out[(Index)i] = in1[(Index)i] + in2[(Index)i];
+    }
 }
 
 void signaladder_06_perform(
@@ -166395,19 +166452,6 @@ void signaladder_68_perform(
     }
 }
 
-void signaladder_69_perform(
-    const SampleValue * in1,
-    const SampleValue * in2,
-    SampleValue * out,
-    Index n
-) {
-    Index i;
-
-    for (i = 0; i < n; i++) {
-        out[(Index)i] = in1[(Index)i] + in2[(Index)i];
-    }
-}
-
 void metertilde_02_perform(const SampleValue * input, Index n) {
     auto __metertilde_02_currentIntervalInSamples = this->metertilde_02_currentIntervalInSamples;
     auto __metertilde_02_currentInterval = this->metertilde_02_currentInterval;
@@ -166560,115 +166604,129 @@ void metertilde_03_perform(const SampleValue * input, Index n) {
     this->metertilde_03_currentInterval = __metertilde_03_currentInterval;
 }
 
-void snapshot_11_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_11_lastValue = this->snapshot_11_lastValue;
-    auto __snapshot_11_calc = this->snapshot_11_calc;
-    auto __snapshot_11_count = this->snapshot_11_count;
-    auto __snapshot_11_nextTime = this->snapshot_11_nextTime;
-    auto __snapshot_11_interval = this->snapshot_11_interval;
-    number timeInSamples = this->msToSamps(__snapshot_11_interval, this->sr);
+void snapshot_13_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_13_lastValue = this->snapshot_13_lastValue;
+    auto __snapshot_13_calc = this->snapshot_13_calc;
+    auto __snapshot_13_count = this->snapshot_13_count;
+    auto __snapshot_13_nextTime = this->snapshot_13_nextTime;
+    auto __snapshot_13_interval = this->snapshot_13_interval;
+    number timeInSamples = this->msToSamps(__snapshot_13_interval, this->sr);
 
-    if (__snapshot_11_interval > 0) {
+    if (__snapshot_13_interval > 0) {
         for (Index i = 0; i < n; i++) {
-            if (__snapshot_11_nextTime <= __snapshot_11_count + (SampleIndex)(i)) {
+            if (__snapshot_13_nextTime <= __snapshot_13_count + (SampleIndex)(i)) {
                 {
-                    __snapshot_11_calc = input_signal[(Index)i];
+                    __snapshot_13_calc = input_signal[(Index)i];
                 }
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
                     1646922831,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_11_calc
+                    __snapshot_13_calc
                 );;
 
-                __snapshot_11_calc = 0;
-                __snapshot_11_nextTime += timeInSamples;
+                __snapshot_13_calc = 0;
+                __snapshot_13_nextTime += timeInSamples;
             }
         }
 
-        __snapshot_11_count += this->vs;
+        __snapshot_13_count += this->vs;
     }
 
-    __snapshot_11_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_11_nextTime = __snapshot_11_nextTime;
-    this->snapshot_11_count = __snapshot_11_count;
-    this->snapshot_11_calc = __snapshot_11_calc;
-    this->snapshot_11_lastValue = __snapshot_11_lastValue;
+    __snapshot_13_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_13_nextTime = __snapshot_13_nextTime;
+    this->snapshot_13_count = __snapshot_13_count;
+    this->snapshot_13_calc = __snapshot_13_calc;
+    this->snapshot_13_lastValue = __snapshot_13_lastValue;
 }
 
-void snapshot_04_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_04_lastValue = this->snapshot_04_lastValue;
-    auto __snapshot_04_calc = this->snapshot_04_calc;
-    auto __snapshot_04_count = this->snapshot_04_count;
-    auto __snapshot_04_nextTime = this->snapshot_04_nextTime;
-    auto __snapshot_04_interval = this->snapshot_04_interval;
-    number timeInSamples = this->msToSamps(__snapshot_04_interval, this->sr);
+void snapshot_06_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_06_lastValue = this->snapshot_06_lastValue;
+    auto __snapshot_06_calc = this->snapshot_06_calc;
+    auto __snapshot_06_count = this->snapshot_06_count;
+    auto __snapshot_06_nextTime = this->snapshot_06_nextTime;
+    auto __snapshot_06_interval = this->snapshot_06_interval;
+    number timeInSamples = this->msToSamps(__snapshot_06_interval, this->sr);
 
-    if (__snapshot_04_interval > 0) {
+    if (__snapshot_06_interval > 0) {
         for (Index i = 0; i < n; i++) {
-            if (__snapshot_04_nextTime <= __snapshot_04_count + (SampleIndex)(i)) {
+            if (__snapshot_06_nextTime <= __snapshot_06_count + (SampleIndex)(i)) {
                 {
-                    __snapshot_04_calc = input_signal[(Index)i];
+                    __snapshot_06_calc = input_signal[(Index)i];
                 }
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
                     1033938262,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_04_calc
+                    __snapshot_06_calc
                 );;
 
-                __snapshot_04_calc = 0;
-                __snapshot_04_nextTime += timeInSamples;
+                __snapshot_06_calc = 0;
+                __snapshot_06_nextTime += timeInSamples;
             }
         }
 
-        __snapshot_04_count += this->vs;
+        __snapshot_06_count += this->vs;
     }
 
-    __snapshot_04_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_04_nextTime = __snapshot_04_nextTime;
-    this->snapshot_04_count = __snapshot_04_count;
-    this->snapshot_04_calc = __snapshot_04_calc;
-    this->snapshot_04_lastValue = __snapshot_04_lastValue;
+    __snapshot_06_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_06_nextTime = __snapshot_06_nextTime;
+    this->snapshot_06_count = __snapshot_06_count;
+    this->snapshot_06_calc = __snapshot_06_calc;
+    this->snapshot_06_lastValue = __snapshot_06_lastValue;
 }
 
-void snapshot_05_perform(const SampleValue * input_signal, Index n) {
-    auto __snapshot_05_lastValue = this->snapshot_05_lastValue;
-    auto __snapshot_05_calc = this->snapshot_05_calc;
-    auto __snapshot_05_count = this->snapshot_05_count;
-    auto __snapshot_05_nextTime = this->snapshot_05_nextTime;
-    auto __snapshot_05_interval = this->snapshot_05_interval;
-    number timeInSamples = this->msToSamps(__snapshot_05_interval, this->sr);
+void snapshot_07_perform(const SampleValue * input_signal, Index n) {
+    auto __snapshot_07_lastValue = this->snapshot_07_lastValue;
+    auto __snapshot_07_calc = this->snapshot_07_calc;
+    auto __snapshot_07_count = this->snapshot_07_count;
+    auto __snapshot_07_nextTime = this->snapshot_07_nextTime;
+    auto __snapshot_07_interval = this->snapshot_07_interval;
+    number timeInSamples = this->msToSamps(__snapshot_07_interval, this->sr);
 
-    if (__snapshot_05_interval > 0) {
+    if (__snapshot_07_interval > 0) {
         for (Index i = 0; i < n; i++) {
-            if (__snapshot_05_nextTime <= __snapshot_05_count + (SampleIndex)(i)) {
+            if (__snapshot_07_nextTime <= __snapshot_07_count + (SampleIndex)(i)) {
                 {
-                    __snapshot_05_calc = input_signal[(Index)i];
+                    __snapshot_07_calc = input_signal[(Index)i];
                 }
 
                 this->getEngine()->scheduleClockEventWithValue(
                     this,
                     -1245190316,
                     this->sampsToMs((SampleIndex)(this->vs)) + this->_currentTime,
-                    __snapshot_05_calc
+                    __snapshot_07_calc
                 );;
 
-                __snapshot_05_calc = 0;
-                __snapshot_05_nextTime += timeInSamples;
+                __snapshot_07_calc = 0;
+                __snapshot_07_nextTime += timeInSamples;
             }
         }
 
-        __snapshot_05_count += this->vs;
+        __snapshot_07_count += this->vs;
     }
 
-    __snapshot_05_lastValue = input_signal[(Index)(n - 1)];
-    this->snapshot_05_nextTime = __snapshot_05_nextTime;
-    this->snapshot_05_count = __snapshot_05_count;
-    this->snapshot_05_calc = __snapshot_05_calc;
-    this->snapshot_05_lastValue = __snapshot_05_lastValue;
+    __snapshot_07_lastValue = input_signal[(Index)(n - 1)];
+    this->snapshot_07_nextTime = __snapshot_07_nextTime;
+    this->snapshot_07_count = __snapshot_07_count;
+    this->snapshot_07_calc = __snapshot_07_calc;
+    this->snapshot_07_lastValue = __snapshot_07_lastValue;
+}
+
+void p_12_perform(const SampleValue * in1, const SampleValue * in2, Index n) {
+    // subpatcher: setTestine
+    ConstSampleArray<2> ins = {in1, in2};
+
+    this->p_12->process(ins, 2, nullptr, 0, n);
+}
+
+void p_18_perform(const SampleValue * in1, const SampleValue * in2, Index n) {
+    // subpatcher: syncPerim
+    ConstSampleArray<2> ins = {in1, in2};
+
+    this->p_18->process(ins, 2, nullptr, 0, n);
 }
 
 void p_26_perform(SampleValue * out1, SampleValue * out2, Index n) {
@@ -167408,84 +167466,84 @@ void gen_04_heldBel_init() {
     this->gen_04_heldBel_value = 0;
 }
 
-number gen_05_hA_getvalue() {
-    return this->gen_05_hA_value;
+number gen_04_tkA_getvalue() {
+    return this->gen_04_tkA_value;
 }
 
-void gen_05_hA_setvalue(number val) {
-    this->gen_05_hA_value = val;
+void gen_04_tkA_setvalue(number val) {
+    this->gen_04_tkA_value = val;
 }
 
-void gen_05_hA_reset() {
-    this->gen_05_hA_value = 0;
+void gen_04_tkA_reset() {
+    this->gen_04_tkA_value = 0;
 }
 
-void gen_05_hA_init() {
-    this->gen_05_hA_value = 0;
+void gen_04_tkA_init() {
+    this->gen_04_tkA_value = 0;
 }
 
-number gen_05_hB_getvalue() {
-    return this->gen_05_hB_value;
+number gen_04_tkH_getvalue() {
+    return this->gen_04_tkH_value;
 }
 
-void gen_05_hB_setvalue(number val) {
-    this->gen_05_hB_value = val;
+void gen_04_tkH_setvalue(number val) {
+    this->gen_04_tkH_value = val;
 }
 
-void gen_05_hB_reset() {
-    this->gen_05_hB_value = 0;
+void gen_04_tkH_reset() {
+    this->gen_04_tkH_value = 0;
 }
 
-void gen_05_hB_init() {
-    this->gen_05_hB_value = 0;
+void gen_04_tkH_init() {
+    this->gen_04_tkH_value = 0;
 }
 
-number gen_05_cA_getvalue() {
-    return this->gen_05_cA_value;
+number gen_04_tcA_getvalue() {
+    return this->gen_04_tcA_value;
 }
 
-void gen_05_cA_setvalue(number val) {
-    this->gen_05_cA_value = val;
+void gen_04_tcA_setvalue(number val) {
+    this->gen_04_tcA_value = val;
 }
 
-void gen_05_cA_reset() {
-    this->gen_05_cA_value = 0;
+void gen_04_tcA_reset() {
+    this->gen_04_tcA_value = 0;
 }
 
-void gen_05_cA_init() {
-    this->gen_05_cA_value = 0;
+void gen_04_tcA_init() {
+    this->gen_04_tcA_value = 0;
 }
 
-number gen_05_cB_getvalue() {
-    return this->gen_05_cB_value;
+number gen_04_tcH_getvalue() {
+    return this->gen_04_tcH_value;
 }
 
-void gen_05_cB_setvalue(number val) {
-    this->gen_05_cB_value = val;
+void gen_04_tcH_setvalue(number val) {
+    this->gen_04_tcH_value = val;
 }
 
-void gen_05_cB_reset() {
-    this->gen_05_cB_value = 0;
+void gen_04_tcH_reset() {
+    this->gen_04_tcH_value = 0;
 }
 
-void gen_05_cB_init() {
-    this->gen_05_cB_value = 0;
+void gen_04_tcH_init() {
+    this->gen_04_tcH_value = 0;
 }
 
-number gen_05_cnt_getvalue() {
-    return this->gen_05_cnt_value;
+number gen_04_tcnt_getvalue() {
+    return this->gen_04_tcnt_value;
 }
 
-void gen_05_cnt_setvalue(number val) {
-    this->gen_05_cnt_value = val;
+void gen_04_tcnt_setvalue(number val) {
+    this->gen_04_tcnt_value = val;
 }
 
-void gen_05_cnt_reset() {
-    this->gen_05_cnt_value = 0;
+void gen_04_tcnt_reset() {
+    this->gen_04_tcnt_value = 0;
 }
 
-void gen_05_cnt_init() {
-    this->gen_05_cnt_value = 0;
+void gen_04_tcnt_init() {
+    this->gen_04_tcnt_value = 0;
 }
 
 number p_17_calcActiveVoices() {
@@ -167513,8 +167571,8 @@ void ip_13_dspsetup(bool force) {
     this->ip_13_setupDone = true;
 }
 
-void change_05_init() {
-    this->change_05_prev = this->change_05_input;
+void change_07_init() {
+    this->change_07_prev = this->change_07_input;
 }
 
 number p_22_calcActiveVoices() {
@@ -167528,74 +167586,6 @@ number p_22_calcActiveVoices() {
 
         return activeVoices;
     }
-}
-
-number numbertilde_01_smooth_d_next(number x) {
-    number temp = (number)(x - this->numbertilde_01_smooth_d_prev);
-    this->numbertilde_01_smooth_d_prev = x;
-    return temp;
-}
-
-void numbertilde_01_smooth_d_dspsetup() {
-    this->numbertilde_01_smooth_d_reset();
-}
-
-void numbertilde_01_smooth_d_reset() {
-    this->numbertilde_01_smooth_d_prev = 0;
-}
-
-number numbertilde_01_smooth_next(number x, number up, number down) {
-    if (this->numbertilde_01_smooth_d_next(x) != 0.) {
-        if (x > this->numbertilde_01_smooth_prev) {
-            number _up = up;
-
-            if (_up < 1)
-                _up = 1;
-
-            this->numbertilde_01_smooth_index = _up;
-            this->numbertilde_01_smooth_increment = (x - this->numbertilde_01_smooth_prev) / _up;
-        } else if (x < this->numbertilde_01_smooth_prev) {
-            number _down = down;
-
-            if (_down < 1)
-                _down = 1;
-
-            this->numbertilde_01_smooth_index = _down;
-            this->numbertilde_01_smooth_increment = (x - this->numbertilde_01_smooth_prev) / _down;
-        }
-    }
-
-    if (this->numbertilde_01_smooth_index > 0) {
-        this->numbertilde_01_smooth_prev += this->numbertilde_01_smooth_increment;
-        this->numbertilde_01_smooth_index -= 1;
-    } else {
-        this->numbertilde_01_smooth_prev = x;
-    }
-
-    return this->numbertilde_01_smooth_prev;
-}
-
-void numbertilde_01_smooth_reset() {
-    this->numbertilde_01_smooth_prev = 0;
-    this->numbertilde_01_smooth_index = 0;
-    this->numbertilde_01_smooth_increment = 0;
-    this->numbertilde_01_smooth_d_reset();
-}
-
-void numbertilde_01_init() {
-    this->numbertilde_01_currentMode = 1;
-    this->getEngine()->sendNumMessage(TAG("setup"), TAG("number~_obj-72"), 1, this->_currentTime);
-}
-
-void numbertilde_01_dspsetup(bool force) {
-    if ((bool)(this->numbertilde_01_setupDone) && (bool)(!(bool)(force)))
-        return;
-
-    this->numbertilde_01_currentIntervalInSamples = this->mstosamps(100);
-    this->numbertilde_01_currentInterval = this->numbertilde_01_currentIntervalInSamples;
-    this->numbertilde_01_rampInSamples = this->mstosamps(this->numbertilde_01_ramp);
-    this->numbertilde_01_setupDone = true;
-    this->numbertilde_01_smooth_d_dspsetup();
 }
 
 void metertilde_01_init() {
@@ -167650,151 +167640,15 @@ void metertilde_04_dspsetup(bool force) {
     this->metertilde_04_setupDone = true;
 }
 
-number numbertilde_02_smooth_d_next(number x) {
-    number temp = (number)(x - this->numbertilde_02_smooth_d_prev);
-    this->numbertilde_02_smooth_d_prev = x;
-    return temp;
+void param_298_getPresetValue(PatcherStateInterface& preset) {
+    preset["value"] = this->param_298_value;
 }
 
-void numbertilde_02_smooth_d_dspsetup() {
-    this->numbertilde_02_smooth_d_reset();
-}
-
-void numbertilde_02_smooth_d_reset() {
-    this->numbertilde_02_smooth_d_prev = 0;
-}
-
-number numbertilde_02_smooth_next(number x, number up, number down) {
-    if (this->numbertilde_02_smooth_d_next(x) != 0.) {
-        if (x > this->numbertilde_02_smooth_prev) {
-            number _up = up;
-
-            if (_up < 1)
-                _up = 1;
-
-            this->numbertilde_02_smooth_index = _up;
-            this->numbertilde_02_smooth_increment = (x - this->numbertilde_02_smooth_prev) / _up;
-        } else if (x < this->numbertilde_02_smooth_prev) {
-            number _down = down;
-
-            if (_down < 1)
-                _down = 1;
-
-            this->numbertilde_02_smooth_index = _down;
-            this->numbertilde_02_smooth_increment = (x - this->numbertilde_02_smooth_prev) / _down;
-        }
-    }
-
-    if (this->numbertilde_02_smooth_index > 0) {
-        this->numbertilde_02_smooth_prev += this->numbertilde_02_smooth_increment;
-        this->numbertilde_02_smooth_index -= 1;
-    } else {
-        this->numbertilde_02_smooth_prev = x;
-    }
-
-    return this->numbertilde_02_smooth_prev;
-}
-
-void numbertilde_02_smooth_reset() {
-    this->numbertilde_02_smooth_prev = 0;
-    this->numbertilde_02_smooth_index = 0;
-    this->numbertilde_02_smooth_increment = 0;
-    this->numbertilde_02_smooth_d_reset();
-}
-
-void numbertilde_02_init() {
-    this->numbertilde_02_currentMode = 1;
-    this->getEngine()->sendNumMessage(TAG("setup"), TAG("number~_obj-71"), 1, this->_currentTime);
-}
-
-void numbertilde_02_dspsetup(bool force) {
-    if ((bool)(this->numbertilde_02_setupDone) && (bool)(!(bool)(force)))
-        return;
-
-    this->numbertilde_02_currentIntervalInSamples = this->mstosamps(100);
-    this->numbertilde_02_currentInterval = this->numbertilde_02_currentIntervalInSamples;
-    this->numbertilde_02_rampInSamples = this->mstosamps(this->numbertilde_02_ramp);
-    this->numbertilde_02_setupDone = true;
-    this->numbertilde_02_smooth_d_dspsetup();
-}
-
-number numbertilde_03_smooth_d_next(number x) {
-    number temp = (number)(x - this->numbertilde_03_smooth_d_prev);
-    this->numbertilde_03_smooth_d_prev = x;
-    return temp;
-}
-
-void numbertilde_03_smooth_d_dspsetup() {
-    this->numbertilde_03_smooth_d_reset();
-}
-
-void numbertilde_03_smooth_d_reset() {
-    this->numbertilde_03_smooth_d_prev = 0;
-}
-
-number numbertilde_03_smooth_next(number x, number up, number down) {
-    if (this->numbertilde_03_smooth_d_next(x) != 0.) {
-        if (x > this->numbertilde_03_smooth_prev) {
-            number _up = up;
-
-            if (_up < 1)
-                _up = 1;
-
-            this->numbertilde_03_smooth_index = _up;
-            this->numbertilde_03_smooth_increment = (x - this->numbertilde_03_smooth_prev) / _up;
-        } else if (x < this->numbertilde_03_smooth_prev) {
-            number _down = down;
-
-            if (_down < 1)
-                _down = 1;
-
-            this->numbertilde_03_smooth_index = _down;
-            this->numbertilde_03_smooth_increment = (x - this->numbertilde_03_smooth_prev) / _down;
-        }
-    }
-
-    if (this->numbertilde_03_smooth_index > 0) {
-        this->numbertilde_03_smooth_prev += this->numbertilde_03_smooth_increment;
-        this->numbertilde_03_smooth_index -= 1;
-    } else {
-        this->numbertilde_03_smooth_prev = x;
-    }
-
-    return this->numbertilde_03_smooth_prev;
-}
-
-void numbertilde_03_smooth_reset() {
-    this->numbertilde_03_smooth_prev = 0;
-    this->numbertilde_03_smooth_index = 0;
-    this->numbertilde_03_smooth_increment = 0;
-    this->numbertilde_03_smooth_d_reset();
-}
-
-void numbertilde_03_init() {
-    this->numbertilde_03_currentMode = 1;
-    this->getEngine()->sendNumMessage(TAG("setup"), TAG("number~_obj-60"), 1, this->_currentTime);
-}
-
-void numbertilde_03_dspsetup(bool force) {
-    if ((bool)(this->numbertilde_03_setupDone) && (bool)(!(bool)(force)))
-        return;
-
-    this->numbertilde_03_currentIntervalInSamples = this->mstosamps(100);
-    this->numbertilde_03_currentInterval = this->numbertilde_03_currentIntervalInSamples;
-    this->numbertilde_03_rampInSamples = this->mstosamps(this->numbertilde_03_ramp);
-    this->numbertilde_03_setupDone = true;
-    this->numbertilde_03_smooth_d_dspsetup();
-}
-
-void param_299_getPresetValue(PatcherStateInterface& preset) {
-    preset["value"] = this->param_299_value;
-}
-
-void param_299_setPresetValue(PatcherStateInterface& preset) {
+void param_298_setPresetValue(PatcherStateInterface& preset) {
     if ((bool)(stateIsEmpty(preset)))
         return;
 
-    this->param_299_value_set(preset["value"]);
+    this->param_298_value_set(preset["value"]);
 }
 
 number p_25_calcActiveVoices() {
@@ -167810,151 +167664,15 @@ number p_25_calcActiveVoices() {
     }
 }
 
-number numbertilde_04_smooth_d_next(number x) {
-    number temp = (number)(x - this->numbertilde_04_smooth_d_prev);
-    this->numbertilde_04_smooth_d_prev = x;
-    return temp;
+void param_299_getPresetValue(PatcherStateInterface& preset) {
+    preset["value"] = this->param_299_value;
 }
 
-void numbertilde_04_smooth_d_dspsetup() {
-    this->numbertilde_04_smooth_d_reset();
-}
-
-void numbertilde_04_smooth_d_reset() {
-    this->numbertilde_04_smooth_d_prev = 0;
-}
-
-number numbertilde_04_smooth_next(number x, number up, number down) {
-    if (this->numbertilde_04_smooth_d_next(x) != 0.) {
-        if (x > this->numbertilde_04_smooth_prev) {
-            number _up = up;
-
-            if (_up < 1)
-                _up = 1;
-
-            this->numbertilde_04_smooth_index = _up;
-            this->numbertilde_04_smooth_increment = (x - this->numbertilde_04_smooth_prev) / _up;
-        } else if (x < this->numbertilde_04_smooth_prev) {
-            number _down = down;
-
-            if (_down < 1)
-                _down = 1;
-
-            this->numbertilde_04_smooth_index = _down;
-            this->numbertilde_04_smooth_increment = (x - this->numbertilde_04_smooth_prev) / _down;
-        }
-    }
-
-    if (this->numbertilde_04_smooth_index > 0) {
-        this->numbertilde_04_smooth_prev += this->numbertilde_04_smooth_increment;
-        this->numbertilde_04_smooth_index -= 1;
-    } else {
-        this->numbertilde_04_smooth_prev = x;
-    }
-
-    return this->numbertilde_04_smooth_prev;
-}
-
-void numbertilde_04_smooth_reset() {
-    this->numbertilde_04_smooth_prev = 0;
-    this->numbertilde_04_smooth_index = 0;
-    this->numbertilde_04_smooth_increment = 0;
-    this->numbertilde_04_smooth_d_reset();
-}
-
-void numbertilde_04_init() {
-    this->numbertilde_04_currentMode = 1;
-    this->getEngine()->sendNumMessage(TAG("setup"), TAG("number~_obj-46"), 1, this->_currentTime);
-}
-
-void numbertilde_04_dspsetup(bool force) {
-    if ((bool)(this->numbertilde_04_setupDone) && (bool)(!(bool)(force)))
-        return;
-
-    this->numbertilde_04_currentIntervalInSamples = this->mstosamps(100);
-    this->numbertilde_04_currentInterval = this->numbertilde_04_currentIntervalInSamples;
-    this->numbertilde_04_rampInSamples = this->mstosamps(this->numbertilde_04_ramp);
-    this->numbertilde_04_setupDone = true;
-    this->numbertilde_04_smooth_d_dspsetup();
-}
-
-number numbertilde_05_smooth_d_next(number x) {
-    number temp = (number)(x - this->numbertilde_05_smooth_d_prev);
-    this->numbertilde_05_smooth_d_prev = x;
-    return temp;
-}
-
-void numbertilde_05_smooth_d_dspsetup() {
-    this->numbertilde_05_smooth_d_reset();
-}
-
-void numbertilde_05_smooth_d_reset() {
-    this->numbertilde_05_smooth_d_prev = 0;
-}
-
-number numbertilde_05_smooth_next(number x, number up, number down) {
-    if (this->numbertilde_05_smooth_d_next(x) != 0.) {
-        if (x > this->numbertilde_05_smooth_prev) {
-            number _up = up;
-
-            if (_up < 1)
-                _up = 1;
-
-            this->numbertilde_05_smooth_index = _up;
-            this->numbertilde_05_smooth_increment = (x - this->numbertilde_05_smooth_prev) / _up;
-        } else if (x < this->numbertilde_05_smooth_prev) {
-            number _down = down;
-
-            if (_down < 1)
-                _down = 1;
-
-            this->numbertilde_05_smooth_index = _down;
-            this->numbertilde_05_smooth_increment = (x - this->numbertilde_05_smooth_prev) / _down;
-        }
-    }
-
-    if (this->numbertilde_05_smooth_index > 0) {
-        this->numbertilde_05_smooth_prev += this->numbertilde_05_smooth_increment;
-        this->numbertilde_05_smooth_index -= 1;
-    } else {
-        this->numbertilde_05_smooth_prev = x;
-    }
-
-    return this->numbertilde_05_smooth_prev;
-}
-
-void numbertilde_05_smooth_reset() {
-    this->numbertilde_05_smooth_prev = 0;
-    this->numbertilde_05_smooth_index = 0;
-    this->numbertilde_05_smooth_increment = 0;
-    this->numbertilde_05_smooth_d_reset();
-}
-
-void numbertilde_05_init() {
-    this->numbertilde_05_currentMode = 1;
-    this->getEngine()->sendNumMessage(TAG("setup"), TAG("number~_obj-51"), 1, this->_currentTime);
-}
-
-void numbertilde_05_dspsetup(bool force) {
-    if ((bool)(this->numbertilde_05_setupDone) && (bool)(!(bool)(force)))
-        return;
-
-    this->numbertilde_05_currentIntervalInSamples = this->mstosamps(100);
-    this->numbertilde_05_currentInterval = this->numbertilde_05_currentIntervalInSamples;
-    this->numbertilde_05_rampInSamples = this->mstosamps(this->numbertilde_05_ramp);
-    this->numbertilde_05_setupDone = true;
-    this->numbertilde_05_smooth_d_dspsetup();
-}
-
-void param_300_getPresetValue(PatcherStateInterface& preset) {
-    preset["value"] = this->param_300_value;
-}
-
-void param_300_setPresetValue(PatcherStateInterface& preset) {
+void param_299_setPresetValue(PatcherStateInterface& preset) {
     if ((bool)(stateIsEmpty(preset)))
         return;
 
-    this->param_300_value_set(preset["value"]);
+    this->param_299_value_set(preset["value"]);
 }
 
 number p_26_calcActiveVoices() {
@@ -167970,8 +167688,19 @@ number p_26_calcActiveVoices() {
     }
 }
 
-void change_06_init() {
-    this->change_06_prev = this->change_06_input;
+void change_08_init() {
+    this->change_08_prev = this->change_08_input;
+}
+
+void param_300_getPresetValue(PatcherStateInterface& preset) {
+    preset["value"] = this->param_300_value;
+}
+
+void param_300_setPresetValue(PatcherStateInterface& preset) {
+    if ((bool)(stateIsEmpty(preset)))
+        return;
+
+    this->param_300_value_set(preset["value"]);
 }
 
 void gen_03_param_renderer_algo_getPresetValue(PatcherStateInterface& preset) {
@@ -168945,6 +168674,7 @@ void assign_defaults()
     gen_04_in1 = 0;
     gen_04_in2 = 0;
     gen_04_in3 = 0;
+    gen_04_in4 = 0;
     gen_04_z1min = 0;
     gen_04_z1max = 0;
     gen_04_z2min = 0;
@@ -168993,68 +168723,69 @@ void assign_defaults()
     gen_04_sweepmode = 0;
     gen_04_tilt = 0;
     p_13_target = 0;
-    receive_10_output_number = 0;
+    receive_12_output_number = 0;
     p_14_target = 0;
     p_15_target = 0;
     p_16_target = 0;
-    gen_05_in1 = 0;
-    gen_05_in2 = 0;
-    gen_05_in3 = 0;
+    snapshot_06_interval = 100;
+    snapshot_06_out = 0;
     p_17_target = 0;
-    receive_11_output_number = 0;
+    gen_05_in1 = 0;
+    receive_13_output_number = 0;
     p_18_target = 0;
-    snapshot_04_interval = 100;
-    snapshot_04_out = 0;
     ip_13_value = 1;
     ip_13_impulse = 0;
     p_19_target = 0;
     p_20_target = 0;
     p_21_target = 0;
-    change_05_input = 1;
-    change_05_out = 0;
-    send_07_input_number = 0;
-    snapshot_05_interval = 10;
-    snapshot_05_out = 0;
+    change_07_input = 1;
+    change_07_out = 0;
+    send_10_input_number = 0;
+    snapshot_07_interval = 10;
+    snapshot_07_out = 0;
     p_22_target = 0;
-    numbertilde_01_input_number = 0;
-    numbertilde_01_ramp = 0;
     p_23_target = 0;
-    numbertilde_02_input_number = 0;
-    numbertilde_02_ramp = 0;
     p_24_target = 0;
-    numbertilde_03_input_number = 0;
-    numbertilde_03_ramp = 0;
-    send_08_input_number = 0;
-    param_299_value = 1;
+    send_11_input_number = 0;
+    param_298_value = 1;
     p_25_target = 0;
-    numbertilde_04_input_number = 0;
-    numbertilde_04_ramp = 0;
-    numbertilde_05_input_number = 0;
-    numbertilde_05_ramp = 0;
-    send_09_input_number = 0;
-    param_300_value = 5;
+    send_12_input_number = 0;
+    param_299_value = 10;
     p_26_target = 0;
-    change_06_input = 0;
-    change_06_out = 0;
-    snapshot_06_interval = 100;
-    snapshot_06_out = 0;
+    change_08_input = 0;
+    change_08_out = 0;
+    snapshot_08_interval = 60;
+    snapshot_08_out = 0;
     pak_03_in1 = 0;
     pak_03_in2 = 0;
     pak_03_in3 = 0;
     pak_03_in4 = 0;
     pak_03_in5 = 0;
     pak_03_in6 = 0;
-    snapshot_07_interval = 60;
-    snapshot_07_out = 0;
-    snapshot_08_interval = 60;
-    snapshot_08_out = 0;
     snapshot_09_interval = 60;
     snapshot_09_out = 0;
     snapshot_10_interval = 60;
     snapshot_10_out = 0;
     snapshot_11_interval = 60;
     snapshot_11_out = 0;
-    receive_12_output_number = 0;
+    receive_14_output_number = 0;
+    select_08_test1 = 1;
+    floatnum_17_input_number = 0;
+    floatnum_17_value = 0;
+    gate_02_onoff = 0;
+    gate_02_out1_number = 0;
+    param_300_value = 0;
+    send_13_input_number = 0;
+    snapshot_12_interval = 60;
+    snapshot_12_out = 0;
+    receive_15_output_number = 0;
+    snapshot_13_interval = 60;
+    snapshot_13_out = 0;
+    receive_16_output_number = 0;
+    expr_28_in1 = 0;
+    expr_28_in2 = 0;
+    expr_28_out1 = 0;
+    receive_17_output_number = 0;
     gen_03_param_renderer_algo_value = 1;
     gen_03_param_renderer_spkAtk_value = 5;
     gen_03_param_renderer_spread_value = 0;
@@ -169265,6 +168996,9 @@ void assign_defaults()
     signals[144] = nullptr;
     signals[145] = nullptr;
     signals[146] = nullptr;
+    signals[147] = nullptr;
+    signals[148] = nullptr;
+    signals[149] = nullptr;
     didAllocateSignals = 0;
     vs = 0;
     maxvs = 0;
@@ -169315,35 +169049,24 @@ void assign_defaults()
     gen_04_heldAel_value = 0;
     gen_04_heldB_value = 0;
     gen_04_heldBel_value = 0;
-    gen_05_hA_value = 0;
-    gen_05_hB_value = 0;
-    gen_05_cA_value = 0;
-    gen_05_cB_value = 0;
-    gen_05_cnt_value = 0;
-    snapshot_04_calc = 0;
-    snapshot_04_nextTime = 0;
-    snapshot_04_count = 0;
-    snapshot_04_lastValue = 0;
+    gen_04_tkA_value = 0;
+    gen_04_tkH_value = 0;
+    gen_04_tcA_value = 0;
+    gen_04_tcH_value = 0;
+    gen_04_tcnt_value = 0;
+    snapshot_06_calc = 0;
+    snapshot_06_nextTime = 0;
+    snapshot_06_count = 0;
+    snapshot_06_lastValue = 0;
     ip_13_lastIndex = 0;
     ip_13_lastValue = 0;
     ip_13_resetCount = 0;
     ip_13_sigbuf = nullptr;
     ip_13_setupDone = false;
-    snapshot_05_calc = 0;
-    snapshot_05_nextTime = 0;
-    snapshot_05_count = 0;
-    snapshot_05_lastValue = 0;
-    numbertilde_01_currentInterval = 0;
-    numbertilde_01_currentIntervalInSamples = 0;
-    numbertilde_01_lastValue = 0;
-    numbertilde_01_outValue = 0;
-    numbertilde_01_rampInSamples = 0;
-    numbertilde_01_currentMode = 0;
-    numbertilde_01_smooth_d_prev = 0;
-    numbertilde_01_smooth_prev = 0;
-    numbertilde_01_smooth_index = 0;
-    numbertilde_01_smooth_increment = 0;
-    numbertilde_01_setupDone = false;
+    snapshot_07_calc = 0;
+    snapshot_07_nextTime = 0;
+    snapshot_07_count = 0;
+    snapshot_07_lastValue = 0;
     metertilde_01_currentPeak = 0;
     metertilde_01_currentInterval = 0;
     metertilde_01_currentIntervalInSamples = 0;
@@ -169360,60 +169083,8 @@ void assign_defaults()
     metertilde_04_currentInterval = 0;
     metertilde_04_currentIntervalInSamples = 0;
     metertilde_04_setupDone = false;
-    numbertilde_02_currentInterval = 0;
-    numbertilde_02_currentIntervalInSamples = 0;
-    numbertilde_02_lastValue = 0;
-    numbertilde_02_outValue = 0;
-    numbertilde_02_rampInSamples = 0;
-    numbertilde_02_currentMode = 0;
-    numbertilde_02_smooth_d_prev = 0;
-    numbertilde_02_smooth_prev = 0;
-    numbertilde_02_smooth_index = 0;
-    numbertilde_02_smooth_increment = 0;
-    numbertilde_02_setupDone = false;
-    numbertilde_03_currentInterval = 0;
-    numbertilde_03_currentIntervalInSamples = 0;
-    numbertilde_03_lastValue = 0;
-    numbertilde_03_outValue = 0;
-    numbertilde_03_rampInSamples = 0;
-    numbertilde_03_currentMode = 0;
-    numbertilde_03_smooth_d_prev = 0;
-    numbertilde_03_smooth_prev = 0;
-    numbertilde_03_smooth_index = 0;
-    numbertilde_03_smooth_increment = 0;
-    numbertilde_03_setupDone = false;
+    param_298_lastValue = 0;
     param_299_lastValue = 0;
-    numbertilde_04_currentInterval = 0;
-    numbertilde_04_currentIntervalInSamples = 0;
-    numbertilde_04_lastValue = 0;
-    numbertilde_04_outValue = 0;
-    numbertilde_04_rampInSamples = 0;
-    numbertilde_04_currentMode = 0;
-    numbertilde_04_smooth_d_prev = 0;
-    numbertilde_04_smooth_prev = 0;
-    numbertilde_04_smooth_index = 0;
-    numbertilde_04_smooth_increment = 0;
-    numbertilde_04_setupDone = false;
-    numbertilde_05_currentInterval = 0;
-    numbertilde_05_currentIntervalInSamples = 0;
-    numbertilde_05_lastValue = 0;
-    numbertilde_05_outValue = 0;
-    numbertilde_05_rampInSamples = 0;
-    numbertilde_05_currentMode = 0;
-    numbertilde_05_smooth_d_prev = 0;
-    numbertilde_05_smooth_prev = 0;
-    numbertilde_05_smooth_index = 0;
-    numbertilde_05_smooth_increment = 0;
-    numbertilde_05_setupDone = false;
-    param_300_lastValue = 0;
-    snapshot_06_calc = 0;
-    snapshot_06_nextTime = 0;
-    snapshot_06_count = 0;
-    snapshot_06_lastValue = 0;
-    snapshot_07_calc = 0;
-    snapshot_07_nextTime = 0;
-    snapshot_07_count = 0;
-    snapshot_07_lastValue = 0;
     snapshot_08_calc = 0;
     snapshot_08_nextTime = 0;
     snapshot_08_count = 0;
@@ -169430,6 +169101,16 @@ void assign_defaults()
     snapshot_11_nextTime = 0;
     snapshot_11_count = 0;
     snapshot_11_lastValue = 0;
+    floatnum_17_stored = 0;
+    param_300_lastValue = 0;
+    snapshot_12_calc = 0;
+    snapshot_12_nextTime = 0;
+    snapshot_12_count = 0;
+    snapshot_12_lastValue = 0;
+    snapshot_13_calc = 0;
+    snapshot_13_nextTime = 0;
+    snapshot_13_count = 0;
+    snapshot_13_lastValue = 0;
     gen_03_param_renderer_algo_lastValue = 0;
     gen_03_param_renderer_spkAtk_lastValue = 0;
     gen_03_param_renderer_spread_lastValue = 0;
@@ -169537,6 +169218,7 @@ void assign_defaults()
     number gen_04_in1;
     number gen_04_in2;
     number gen_04_in3;
+    number gen_04_in4;
     number gen_04_z1min;
     number gen_04_z1max;
     number gen_04_z2min;
@@ -169585,74 +169267,80 @@ void assign_defaults()
     number gen_04_sweepmode;
     number gen_04_tilt;
     number p_13_target;
-    number receive_10_output_number;
-    list receive_10_output_list;
+    number receive_12_output_number;
+    list receive_12_output_list;
     number p_14_target;
     number p_15_target;
     number p_16_target;
-    number gen_05_in1;
-    number gen_05_in2;
-    number gen_05_in3;
+    number snapshot_06_interval;
+    number snapshot_06_out;
     number p_17_target;
-    number receive_11_output_number;
-    list receive_11_output_list;
+    number gen_05_in1;
+    number receive_13_output_number;
+    list receive_13_output_list;
     number p_18_target;
-    number snapshot_04_interval;
-    number snapshot_04_out;
     number ip_13_value;
     number ip_13_impulse;
     number p_19_target;
     number p_20_target;
     number p_21_target;
-    number change_05_input;
-    number change_05_out;
-    number send_07_input_number;
-    list send_07_input_list;
-    number snapshot_05_interval;
-    number snapshot_05_out;
+    number change_07_input;
+    number change_07_out;
+    number send_10_input_number;
+    list send_10_input_list;
+    number snapshot_07_interval;
+    number snapshot_07_out;
     number p_22_target;
-    number numbertilde_01_input_number;
-    number numbertilde_01_ramp;
     number p_23_target;
-    number numbertilde_02_input_number;
-    number numbertilde_02_ramp;
     number p_24_target;
-    number numbertilde_03_input_number;
-    number numbertilde_03_ramp;
-    number send_08_input_number;
-    list send_08_input_list;
-    number param_299_value;
+    number send_11_input_number;
+    list send_11_input_list;
+    number param_298_value;
     number p_25_target;
-    number numbertilde_04_input_number;
-    number numbertilde_04_ramp;
-    number numbertilde_05_input_number;
-    number numbertilde_05_ramp;
-    number send_09_input_number;
-    list send_09_input_list;
-    number param_300_value;
+    number send_12_input_number;
+    list send_12_input_list;
+    number param_299_value;
     number p_26_target;
-    number change_06_input;
-    number change_06_out;
-    number snapshot_06_interval;
-    number snapshot_06_out;
+    number change_08_input;
+    number change_08_out;
+    number snapshot_08_interval;
+    number snapshot_08_out;
     number pak_03_in1;
     number pak_03_in2;
     number pak_03_in3;
     number pak_03_in4;
     number pak_03_in5;
     number pak_03_in6;
-    number snapshot_07_interval;
-    number snapshot_07_out;
-    number snapshot_08_interval;
-    number snapshot_08_out;
     number snapshot_09_interval;
     number snapshot_09_out;
     number snapshot_10_interval;
     number snapshot_10_out;
     number snapshot_11_interval;
     number snapshot_11_out;
-    number receive_12_output_number;
-    list receive_12_output_list;
+    number receive_14_output_number;
+    list receive_14_output_list;
+    number select_08_test1;
+    number floatnum_17_input_number;
+    number floatnum_17_value;
+    number gate_02_onoff;
+    number gate_02_out1_number;
+    list gate_02_out1_list;
+    number param_300_value;
+    number send_13_input_number;
+    list send_13_input_list;
+    number snapshot_12_interval;
+    number snapshot_12_out;
+    number receive_15_output_number;
+    list receive_15_output_list;
+    number snapshot_13_interval;
+    number snapshot_13_out;
+    number receive_16_output_number;
+    list receive_16_output_list;
+    number expr_28_in1;
+    number expr_28_in2;
+    number expr_28_out1;
+    number receive_17_output_number;
+    list receive_17_output_list;
     number gen_03_param_renderer_algo_value;
     number gen_03_param_renderer_spkAtk_value;
     number gen_03_param_renderer_spread_value;
@@ -169716,7 +169404,7 @@ void assign_defaults()
     SampleIndex sampleOffsetIntoNextAudioBuffer;
     signal zeroBuffer;
     signal dummyBuffer;
-    SampleValue * signals[147];
+    SampleValue * signals[150];
     bool didAllocateSignals;
     Index vs;
     Index maxvs;
@@ -169787,6 +169475,7 @@ void assign_defaults()
     Float64BufferRef gen_04_zelmins;
     Float64BufferRef gen_04_zelmaxs;
     Float64BufferRef gen_04_zwgts;
+    Float64BufferRef gen_04_zord;
     number gen_04_prevDeg_value;
     number gen_04_prevEl_value;
     number gen_04_primed_value;
@@ -169805,36 +169494,25 @@ void assign_defaults()
     number gen_04_heldAel_value;
     number gen_04_heldB_value;
     number gen_04_heldBel_value;
-    number gen_05_hA_value;
-    number gen_05_hB_value;
-    number gen_05_cA_value;
-    number gen_05_cB_value;
-    number gen_05_cnt_value;
-    number snapshot_04_calc;
-    number snapshot_04_nextTime;
-    SampleIndex snapshot_04_count;
-    number snapshot_04_lastValue;
+    number gen_04_tkA_value;
+    number gen_04_tkH_value;
+    number gen_04_tcA_value;
+    number gen_04_tcH_value;
+    number gen_04_tcnt_value;
+    number snapshot_06_calc;
+    number snapshot_06_nextTime;
+    SampleIndex snapshot_06_count;
+    number snapshot_06_lastValue;
     SampleIndex ip_13_lastIndex;
     number ip_13_lastValue;
     SampleIndex ip_13_resetCount;
     signal ip_13_sigbuf;
     bool ip_13_setupDone;
-    number change_05_prev;
-    number snapshot_05_calc;
-    number snapshot_05_nextTime;
-    SampleIndex snapshot_05_count;
-    number snapshot_05_lastValue;
-    SampleIndex numbertilde_01_currentInterval;
-    SampleIndex numbertilde_01_currentIntervalInSamples;
-    number numbertilde_01_lastValue;
-    number numbertilde_01_outValue;
-    number numbertilde_01_rampInSamples;
-    Int numbertilde_01_currentMode;
-    number numbertilde_01_smooth_d_prev;
-    number numbertilde_01_smooth_prev;
-    number numbertilde_01_smooth_index;
-    number numbertilde_01_smooth_increment;
-    bool numbertilde_01_setupDone;
+    number change_07_prev;
+    number snapshot_07_calc;
+    number snapshot_07_nextTime;
+    SampleIndex snapshot_07_count;
+    number snapshot_07_lastValue;
     number metertilde_01_currentPeak;
     SampleIndex metertilde_01_currentInterval;
     SampleIndex metertilde_01_currentIntervalInSamples;
@@ -169851,61 +169529,9 @@ void assign_defaults()
     SampleIndex metertilde_04_currentInterval;
     SampleIndex metertilde_04_currentIntervalInSamples;
     bool metertilde_04_setupDone;
-    SampleIndex numbertilde_02_currentInterval;
-    SampleIndex numbertilde_02_currentIntervalInSamples;
-    number numbertilde_02_lastValue;
-    number numbertilde_02_outValue;
-    number numbertilde_02_rampInSamples;
-    Int numbertilde_02_currentMode;
-    number numbertilde_02_smooth_d_prev;
-    number numbertilde_02_smooth_prev;
-    number numbertilde_02_smooth_index;
-    number numbertilde_02_smooth_increment;
-    bool numbertilde_02_setupDone;
-    SampleIndex numbertilde_03_currentInterval;
-    SampleIndex numbertilde_03_currentIntervalInSamples;
-    number numbertilde_03_lastValue;
-    number numbertilde_03_outValue;
-    number numbertilde_03_rampInSamples;
-    Int numbertilde_03_currentMode;
-    number numbertilde_03_smooth_d_prev;
-    number numbertilde_03_smooth_prev;
-    number numbertilde_03_smooth_index;
-    number numbertilde_03_smooth_increment;
-    bool numbertilde_03_setupDone;
+    number param_298_lastValue;
     number param_299_lastValue;
-    SampleIndex numbertilde_04_currentInterval;
-    SampleIndex numbertilde_04_currentIntervalInSamples;
-    number numbertilde_04_lastValue;
-    number numbertilde_04_outValue;
-    number numbertilde_04_rampInSamples;
-    Int numbertilde_04_currentMode;
-    number numbertilde_04_smooth_d_prev;
-    number numbertilde_04_smooth_prev;
-    number numbertilde_04_smooth_index;
-    number numbertilde_04_smooth_increment;
-    bool numbertilde_04_setupDone;
-    SampleIndex numbertilde_05_currentInterval;
-    SampleIndex numbertilde_05_currentIntervalInSamples;
-    number numbertilde_05_lastValue;
-    number numbertilde_05_outValue;
-    number numbertilde_05_rampInSamples;
-    Int numbertilde_05_currentMode;
-    number numbertilde_05_smooth_d_prev;
-    number numbertilde_05_smooth_prev;
-    number numbertilde_05_smooth_index;
-    number numbertilde_05_smooth_increment;
-    bool numbertilde_05_setupDone;
-    number param_300_lastValue;
-    number change_06_prev;
-    number snapshot_06_calc;
-    number snapshot_06_nextTime;
-    SampleIndex snapshot_06_count;
-    number snapshot_06_lastValue;
-    number snapshot_07_calc;
-    number snapshot_07_nextTime;
-    SampleIndex snapshot_07_count;
-    number snapshot_07_lastValue;
+    number change_08_prev;
     number snapshot_08_calc;
     number snapshot_08_nextTime;
     SampleIndex snapshot_08_count;
@@ -169922,6 +169548,16 @@ void assign_defaults()
     number snapshot_11_nextTime;
     SampleIndex snapshot_11_count;
     number snapshot_11_lastValue;
+    number floatnum_17_stored;
+    number param_300_lastValue;
+    number snapshot_12_calc;
+    number snapshot_12_nextTime;
+    SampleIndex snapshot_12_count;
+    number snapshot_12_lastValue;
+    number snapshot_13_calc;
+    number snapshot_13_nextTime;
+    SampleIndex snapshot_13_count;
+    number snapshot_13_lastValue;
     number gen_03_param_renderer_algo_lastValue;
     number gen_03_param_renderer_spkAtk_lastValue;
     number gen_03_param_renderer_spread_lastValue;
@@ -170030,6 +169666,7 @@ void assign_defaults()
     DataRef zelmins;
     DataRef zelmaxs;
     DataRef zwgts;
+    DataRef zord;
     DataRef spk_active;
     DataRef RNBODefaultSinus;
     Index _voiceIndex;
@@ -170037,24 +169674,24 @@ void assign_defaults()
     Index isMuted;
     indexlist paramInitIndices;
     indexlist paramInitOrder;
-    RNBOSubpatcher_61* p_09;
-    RNBOSubpatcher_62* p_10;
-    RNBOSubpatcher_63* p_11;
-    RNBOSubpatcher_64* p_12;
-    RNBOSubpatcher_65* p_13;
-    RNBOSubpatcher_66* p_14;
-    RNBOSubpatcher_67* p_15;
-    RNBOSubpatcher_68* p_16;
-    RNBOSubpatcher_69* p_17[1];
-    RNBOSubpatcher_70* p_18;
-    RNBOSubpatcher_71* p_19;
-    RNBOSubpatcher_72* p_20;
-    RNBOSubpatcher_73* p_21;
-    RNBOSubpatcher_74* p_22[1];
-    RNBOSubpatcher_75* p_23;
-    RNBOSubpatcher_76* p_24;
-    RNBOSubpatcher_77* p_25[1];
-    RNBOSubpatcher_78* p_26[1];
+    RNBOSubpatcher_35* p_09;
+    RNBOSubpatcher_36* p_10;
+    RNBOSubpatcher_37* p_11;
+    RNBOSubpatcher_38* p_12;
+    RNBOSubpatcher_39* p_13;
+    RNBOSubpatcher_40* p_14;
+    RNBOSubpatcher_41* p_15;
+    RNBOSubpatcher_42* p_16;
+    RNBOSubpatcher_43* p_17[1];
+    RNBOSubpatcher_44* p_18;
+    RNBOSubpatcher_45* p_19;
+    RNBOSubpatcher_46* p_20;
+    RNBOSubpatcher_47* p_21;
+    RNBOSubpatcher_48* p_22[1];
+    RNBOSubpatcher_49* p_23;
+    RNBOSubpatcher_50* p_24;
+    RNBOSubpatcher_51* p_25[1];
+    RNBOSubpatcher_52* p_26[1];
 
 };
 

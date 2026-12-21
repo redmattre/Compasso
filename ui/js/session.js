@@ -128,6 +128,10 @@
     // 2. com'era l'interfaccia l'ultima volta
     var salvato = host.loadState ? host.loadState() : null;
     var ripreso = salvato ? restore(salvato) : false;
+    /* 2b. per i parametri che l'automazione puo' aver cambiato a finestra
+       chiusa vale il motore. Solo se c'era uno stato: un'istanza mai aperta
+       ha nel motore i default dell'export, che non sono quelli della pagina. */
+    if (ripreso && window.MaxBridge && window.MaxBridge.adotta) window.MaxBridge.adotta(valori);
 
     // 3. da qui in poi, ogni cambiamento torna a chi ospita la pagina
     setInterval(salvaSeCambiato, OGNI_MS);
@@ -140,6 +144,7 @@
       host.onRestore(function (nuovo, nuoviValori, condivisi) {
         if (nuoviValori && window.MaxBridge && window.MaxBridge.seed) window.MaxBridge.seed(nuoviValori);
         if (nuovo) restore(nuovo);
+        if (nuovo && nuoviValori && window.MaxBridge && window.MaxBridge.adotta) window.MaxBridge.adotta(nuoviValori);
         if (window.GloboGroups) window.GloboGroups.riparti(condivisi);
         ultimoSalvato = prova('snapshot', function () { return JSON.stringify(snapshot()); }) || null;
         if (window.MaxBridge && window.MaxBridge.refresh) window.MaxBridge.refresh();

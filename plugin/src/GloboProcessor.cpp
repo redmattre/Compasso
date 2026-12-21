@@ -6,6 +6,37 @@
  #include <rnbo_description.h>
 #endif
 
+namespace
+{
+    /*  Un parametro con  @meta {"hidden":true}  nel patcher RNBO resta nel
+        motore (la pagina lo scrive per nome, il suo valore finisce nel
+        progetto) ma la DAW non lo vede: niente lane di automazione, niente
+        cursore generico. Serve per quelli che solo l'interfaccia deve
+        toccare: casse, subset, stati interni.
+        L'adapter di RNBO conosce gia' "automate" (false = visibile ma non
+        automatizzabile) e "notify"; "hidden" lo aggiungiamo noi, qui.     */
+    class GloboParameterFactory : public RNBO::JuceAudioParameterFactory
+    {
+    public:
+        using RNBO::JuceAudioParameterFactory::JuceAudioParameterFactory;
+        using RNBO::JuceAudioParameterFactory::create;
+
+    protected:
+        juce::AudioProcessorParameter* create (RNBO::CoreObject& rnboObject,
+                                               RNBO::ParameterIndex index,
+                                               const RNBO::ParameterInfo& info,
+                                               int versionHint,
+                                               const nlohmann::json& meta) override
+        {
+            const std::string key = "hidden";
+            if (meta.is_object() && meta.contains (key) && meta[key].is_boolean() && meta[key].get<bool>())
+                return nullptr;
+
+            return RNBO::JuceAudioParameterFactory::create (rnboObject, index, info, versionHint, meta);
+        }
+    };
+}
+
 GloboProcessor* GloboProcessor::create()
 {
     nlohmann::json description, presets;
@@ -29,7 +60,9 @@ GloboProcessor* GloboProcessor::create()
 GloboProcessor::GloboProcessor (const nlohmann::json& patcherDescription,
                                 const nlohmann::json& presets,
                                 const RNBO::BinaryData& data)
-    : RNBO::JuceAudioProcessor (patcherDescription, presets, data)
+    // la fabbrica serve solo dentro il costruttore della base: un temporaneo basta
+    : RNBO::JuceAudioProcessor (patcherDescription, presets, data,
+                                std::make_unique<GloboParameterFactory> (patcherDescription).get())
 {
     /*  L'elenco nome -> parametro, costruito guardando l'export.
 
@@ -443,6 +476,29 @@ bool GloboProcessor::setParameterByName (const juce::String& name, double value)
         target.hostParameter->sendValueChangedMessageToListeners (
             static_cast<float> (_rnboObject.convertToNormalizedParameterValue (target.index, value)));
 
+    return true;
+}
+
+bool GloboProcessor::getParameterByName (const juce::String& name, double& value)
+{
+    const auto found = parametersByName.find (name.toStdString());
+    if (found == parametersByName.end())
+        return false;
+
+    value = static_cast<double> (_rnboObject.getParameterValue (found->second.index));
+    return true;
+}
+
+bool GloboProcessor::setParameterGesture (const juce::String& name, bool begin)
+{
+    const auto found = parametersByName.find (name.toStdString());
+    if (found == parametersByName.end() || found->second.hostParameter == nullptr)
+        return false;
+
+    if (begin)
+        found->second.hostParameter->beginChangeGesture();
+    else
+        found->second.hostParameter->endChangeGesture();
     return true;
 }
 

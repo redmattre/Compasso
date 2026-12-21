@@ -30,7 +30,7 @@ The parameters that are good candidates for automation are marked ★.
 | `perimetro/active` | **Play** with Perimetro | off / on | set by the transport |
 | `perimetro/velMax` ★ | **Rate** (Perimetro) | 0–10 000 ms | time of one turn; avoid 0 |
 | `perimetro/direction` ★ | **Direction** | 0 = Clk, 1 = AntiClk | |
-| `perimetro/perimetralElevation` ★ | **Elevation** | 0–1 | fraction of the zone's height band |
+| `perimetralElevation` ★ | **Elevation** | 0–1 | fraction of the zone's height band |
 | `perimetro/heightMod` | **Elevation LFO → Enable** | 0 / 1 | |
 | `perimetro/lfo/lfoFrequency` ★ | **LFO Freq** | 0–40 Hz | |
 | `perimetro/lfo/lfoWave` | **LFO Wave** | 0 Sine, 1 Tri, 2 Up, 3 Down, 4 Bin | |
