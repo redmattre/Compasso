@@ -11,6 +11,23 @@ It runs as a VST3 plugin (appearing in your DAW as **{{ plugin }}**) on macOS an
     already know. If you find something else, please
     [tell us](feedback.md): that is the most useful thing you can do.
 
+## Video walkthrough
+
+A guided tour of {{ product }}: the interface, the zones, the movement types
+and the main settings.
+
+<div class="video-wrapper">
+  <iframe src="https://www.youtube-nocookie.com/embed/fiL2qf8C_PU"
+          title="{{ product }}: walkthrough and introduction"
+          frameborder="0" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+</div>
+
+If the video does not load, watch it
+[on YouTube](https://www.youtube.com/watch?v=fiL2qf8C_PU).
+
 ## Where to start
 
 <div class="grid cards" markdown>

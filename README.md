@@ -2,6 +2,10 @@
 
 Prodotto da Tempo Reale, sviluppato da Pierpaolo Ovarini.
 
+[![Compasso: walkthrough e introduzione (video su YouTube)](https://img.youtube.com/vi/fiL2qf8C_PU/maxresdefault.jpg)](https://www.youtube.com/watch?v=fiL2qf8C_PU)
+
+*Video: visita guidata e introduzione a Compasso. Clicca l'immagine per guardarlo su YouTube.*
+
 Panner 3D perifonico con paradigmi di movimento. Il motore audio è un patcher
 RNBO, l'interfaccia è una pagina web, e da queste due cose si ottiene un
 plugin VST3. Un device Max for Live costruito sulle stesse due cose esiste
