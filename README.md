@@ -1,6 +1,7 @@
 # Compasso
 
 Prodotto da Tempo Reale, sviluppato da Pierpaolo Ovarini.
+Software libero sotto licenza GPLv3 (vedi [Licenza](#licenza)).
 
 [![Compasso: walkthrough e introduzione (video su YouTube)](https://img.youtube.com/vi/fiL2qf8C_PU/maxresdefault.jpg)](https://www.youtube.com/watch?v=fiL2qf8C_PU)
 
@@ -466,8 +467,26 @@ cambio di porta.
   sincronizzazione. In `max/` ci sono solo i patcher da cui è nato.
 - Solo VST3.
 
-## Licenze
+## Licenza
 
-L'export RNBO è soggetto alla licenza di Cycling '74 per il codice generato;
-JUCE alla sua (AGPLv3 oppure commerciale); JetBrains Mono (`ui/fonts/`) è
-sotto licenza OFL 1.1.
+Copyright © 2026 Pierpaolo Ovarini. Compasso è software libero, distribuito
+sotto la **GNU General Public License versione 3** (testo completo nel file
+[`LICENSE`](LICENSE)). La licenza copre il lavoro originale di questo
+repository: patcher e codice gen~ (`max/`), interfaccia (`ui/`), codice del
+plugin (`plugin/`), manuale (`docs/`) e script di build.
+
+Componenti di terzi, ciascuno con la sua licenza (elenco completo nel file
+[`NOTICE`](NOTICE)):
+
+- **Codice generato da RNBO** (`export/main.cpp` e i `.json`): copyright
+  Cycling '74, che lo offre con la sua licenza oppure con la GPLv3; qui è
+  usato sotto **GPLv3**.
+- **Motore RNBO** (`export/rnbo/`): Cycling '74, licenza MIT.
+- **JUCE**, scaricato durante la build e compilato nel plugin: usato sotto
+  **AGPLv3**. La GPLv3 (sezione 13) permette di combinarlo con codice GPLv3;
+  la parte di JUCE resta sotto AGPLv3. Una versione chiusa del plugin
+  richiederebbe una licenza JUCE.
+- **SDK VST 3** (dentro JUCE): Steinberg, licenza MIT dalla versione 3.8.
+- **JetBrains Mono** (`ui/fonts/`): SIL Open Font License 1.1.
+- Il **nome e il logo di Tempo Reale** (`ui/media/`) appartengono a Tempo
+  Reale e non sono coperti dalla GPL.
