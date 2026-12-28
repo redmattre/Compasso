@@ -9,13 +9,16 @@ Software libero sotto licenza GPLv3 (vedi [Licenza](#licenza)).
 
 Panner 3D perifonico con paradigmi di movimento. Il motore audio è un patcher
 RNBO, l'interfaccia è una pagina web, e da queste due cose si ottiene un
-plugin VST3. Un device Max for Live costruito sulle stesse due cose esiste
-come prova, ma non è ancora in questo progetto (vedi *Limiti noti*).
+plugin VST3 per macOS e Windows, fino a 64 uscite. Nella DAW compare come
+**Compasso**, produttore Tempo Reale.
 
-Il progetto si chiamava *Smov2*, e il plugin *Globo*. Nel codice alcuni
-nomi interni sono rimasti (le classi `GloboProcessor`, `GloboEditor`,
-`GloboSync`, gli oggetti `Globo...` e gli eventi `globo...` della pagina):
-non si vedono da fuori e cambiarli non serve.
+- **Manuale d'uso** (in inglese): <https://redmattre.github.io/compasso/>
+- **Scaricare il plugin**: <https://github.com/redmattre/compasso/releases/latest>
+- **Segnalare un problema o proporre un'idea**:
+  <https://github.com/redmattre/compasso/issues>
+
+In futuro è prevista anche una versione **Max for Live**, costruita sullo
+stesso motore e sulla stessa interfaccia.
 
 ## Cosa c'è qui dentro
 
@@ -25,6 +28,13 @@ non si vedono da fuori e cambiarli non serve.
 | `ui/` | l'interfaccia: HTML, CSS, JavaScript | chi lavora sull'interfaccia |
 | `export/` | il C++ che RNBO genera dal patcher | nessuno a mano: lo scrive Max |
 | `plugin/` | la colla che tiene insieme motore e interfaccia in un VST3 | nessuno, in condizioni normali |
+| `docs/`, `mkdocs.yml`, `docs-tools/` | il manuale d'uso (sito su GitHub Pages) | chi scrive la documentazione |
+| `.github/` | build e pubblicazione automatiche, modelli per le segnalazioni | nessuno, in condizioni normali |
+
+I file e le classi del plugin (`plugin/src/Globo...`) e alcuni nomi interni
+dell'interfaccia (`GloboHost`, gli eventi `globo...`) portano ancora il
+prefisso del nome di lavoro del progetto: non si vedono da fuori e non
+vanno cambiati.
 
 **`ui/` è l'unica copia dell'interfaccia.** La leggono sia il plugin sia Max,
 dal patcher di lavoro `max/patchers/main_3.maxpat`: lì il jweb la carica con
@@ -41,7 +51,8 @@ C++. Si riesporta e si ricompila.
 
 A ogni push su `main` il plugin viene compilato da solo per Mac e per
 Windows e pubblicato nella pagina **Releases** del repository
-(<https://github.com/redmattre/Compasso/releases/latest>), uno zip per sistema.
+(<https://github.com/redmattre/compasso/releases/latest>): `Compasso-mac.zip`
+e `Compasso-windows.zip`, con dentro `Compasso.vst3`.
 
 La release prende il nome dal **numero di build scritto nell'interfaccia**:
 `ui/index.html`, elemento `id="build-number"` (la finestra dei crediti).
@@ -60,7 +71,7 @@ xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Compasso.vst3
 ## Il manuale
 
 Il manuale per chi usa il plugin (in inglese) è pubblicato su
-GitHub Pages: <https://redmattre.github.io/Compasso/>.
+GitHub Pages: <https://redmattre.github.io/compasso/>.
 
 - Le pagine sono file Markdown in `docs/`, le immagini in `docs/assets/`.
   Il menu è in `mkdocs.yml`.
@@ -161,6 +172,22 @@ Due sole funzioni, le stesse in Max e nel plugin:
   escono dal patcher
 
 In Max le fornisce jweb. Nel plugin le ricrea `ui/js/host-bridge.js`.
+
+## Automazione della DAW
+
+- **Dal motore all'interfaccia.** Il plugin tiene d'occhio una sessantina di
+  volte al secondo i parametri che l'interfaccia gli indica (`DAL_MOTORE` in
+  `ui/js/max-bridge.js`) e le manda quelli cambiati senza passare dalla
+  pagina: automazione, cursori generici dell'host, `setparam` nel patcher.
+  L'interfaccia aggiorna il controllo senza rimandarlo. Alla riapertura
+  della finestra, per quei parametri vale il valore del motore.
+- **Dall'interfaccia alla DAW.** Mentre trascini un controllo l'interfaccia
+  apre un "gesto", così la DAW in Touch/Latch scrive la curva intera.
+  Lo stesso vale per le testine A e H, per registrare il movimento a mano.
+- **Nascondere un parametro alla DAW.** Nel patcher RNBO:
+  `param nome @meta hidden:true`. Resta nel motore e nel progetto, ma la DAW
+  non lo vede. Oltre a questo, l'adattatore di RNBO conosce
+  `@meta automate:false` (visibile ma non automatizzabile).
 
 ## Aggiungere un parametro
 
@@ -311,7 +338,8 @@ i plugin IEM.
 
 In più ci sono tre cose che il formato IEM non prevede, per ritrovare
 l'impianto identico quando lo ricarichi qui: `Name` e `Groups` su ogni
-altoparlante, e i nomi dati ai subset nel blocco `Compasso` in fondo al file (nei file salvati prima si chiamava `Smov2`, e si legge ancora).
+altoparlante, e i nomi dati ai subset nel blocco `Compasso` in fondo al file
+(si leggono anche i file salvati con le versioni precedenti).
 Sono campi aggiunti da noi: Load li rilegge se ci sono, e se mancano o sono
 scritti male li ignora.
 
@@ -438,11 +466,11 @@ cambio di porta.
 
 ## Limiti noti
 
-- Lo stato dell'interfaccia ha la precedenza sui parametri: se l'automazione
-  della DAW cambia un parametro a finestra chiusa, riaprendola l'interfaccia
-  lo riporta al valore che ricordava.
 - Il morph fra preset gira nella pagina: a finestra chiusa non avanza.
-- La DAW vede tutti i parametri RNBO come automabili, casse e subset compresi.
+- La DAW vede come automatizzabili anche i parametri che non dovrebbe (casse,
+  subset, stati interni), finché nel patcher non hanno `@meta hidden:true`.
+- Algoritmo, modalità stereo e zone si possono automatizzare, ma per ora
+  l'interfaccia non segue la loro automazione.
 - *Max Order* vale solo in uscita ambiX: lì lo Spread porta l'ordine da Max
   Order a 0. Col decoder interno il tetto è sempre il settimo ordine.
 - Sincronizzazione: *Max Order* del pannello Audio arriva alle altre istanze
@@ -462,10 +490,7 @@ cambio di porta.
 - Un'istanza la cui finestra non è mai stata aperta, in una sessione dove
   nessuno ha ancora modificato l'impianto, ha l'impianto di default del
   patcher RNBO e non quello di default dell'interfaccia.
-- Max for Live: il device di prova non è in questo progetto, ha una sua
-  copia dell'interfaccia e non ha né il salvataggio dello stato né la
-  sincronizzazione. In `max/` ci sono solo i patcher da cui è nato.
-- Solo VST3.
+- Solo VST3. La versione Max for Live è prevista più avanti.
 
 ## Licenza
 

@@ -13,11 +13,14 @@ use the full internal name.
 - **Every** engine parameter is visible to the DAW, including the 192 speaker
   coordinates and the subset masks. Do not automate those: change the rig
   in the interface.
-- While the plugin window is **open**, automation changes the sound but the
-  controls in the window do not move.
-- When you **reopen** the window, the interface sends again the values it
-  remembers. If automation has moved a parameter in the meantime, the
-  interface value wins until the automation writes it again.
+- While the plugin window is **open**, the controls follow the automation
+  (top bar, Rate, the Perimetro and Aleatorio panels and the Audio
+  settings). Algorithm, stereo mode and zones do not follow it yet.
+- When you **reopen** the window, those controls show the values the
+  automation left, instead of sending back old ones.
+- To **write** automation from the interface, set the lane to Touch, Latch or
+  Write and move the control: the DAW records the whole gesture. This also
+  works with the readheads A and H, to record a movement by hand.
 - Parameters that belong to a movement type are sent by the interface only
   while that movement type is selected.
 

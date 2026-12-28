@@ -101,12 +101,11 @@ reopened.
 
 ## Project and automation
 
-**The interface wins over automation when the window is reopened.** If
-automation changed a parameter while the window was closed, reopening the
-window sends again the value the interface remembers.
+**The DAW sees engine parameters that should not be automated**, such as
+speakers and subsets.
 
-**The DAW sees all the engine parameters**, including speakers and subsets,
-which should not be automated.
+**Algorithm, stereo mode and zones** can be automated, but the interface does
+not follow their automation yet.
 
 **A morph does not advance while the window is closed.**
 
