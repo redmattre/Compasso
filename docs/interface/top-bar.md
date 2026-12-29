@@ -14,7 +14,8 @@ the **build number**. Please include the build number when you
 
 Starts and stops the selected movement type.
 
-- **Play** starts the movement chosen in the menu next to it.
+- **Play** starts the movement chosen at the top of the
+  [movement panel](movement-panel.md#choosing-the-movement-type).
 - **Pause** stops it. The sound stays where it was and you can move it by
   hand (drag it on the circle, or use the readheads).
 - Choosing another movement type **does not start it** by itself; but if the
@@ -22,16 +23,14 @@ Starts and stops the selected movement type.
 
 The play/pause state is saved with the project.
 
-## Movement type
+## Presets
 
-The menu that reads **Perimetro** chooses how the sound moves when you press
-**Play**:
-
-- **Perimetro**: a continuous rotation around the circle;
-- **Aleatorio**: random jumps from point to point.
-
-Each type has its own parameters in the [movement panel](movement-panel.md).
-The movement type is stored in [presets](presets.md).
+In the middle of the transport, the name of the loaded **preset** (with a
+**\*** when you have changed it since). Click it to open the preset menu:
+the preset folders (Rotations, Gestures…), **Save Preset…**,
+**Load Preset…** and **Default**. Moving the mouse over the top bar shows
+two small triangles outside the transport, to go to the previous or next
+preset. Details: [Presets and scenes](presets.md).
 
 ## Speed multiplier
 
@@ -43,7 +42,7 @@ other settings.
 - Drag up or down to change it (++shift++ = fine).
 - Double-click (or triple-click) resets it to **1.00x**.
 
-It is saved with the project but is **not** part of presets. Its tooltip
+It is saved with the project but is **not** part of scenes or presets. Its tooltip
 still says *"Mockup (non collegato)"*: that is out of date, the control works.
 
 ## SUB
@@ -74,7 +73,7 @@ exactly depends on the algorithm: see [Decay](../concepts/rendering.md#decay-how
 - Triple-click resets it to 5 ms.
 
 Values under one second are shown in ms, from one second up in seconds.
-Decay is the same for all movement types and is stored in presets.
+Decay is the same for all movement types and is stored in scenes.
 
 ## Spread
 
@@ -86,7 +85,7 @@ lowers the ambisonic order down to 0 (omnidirectional). Details:
 
 Spread is remembered **separately for each movement type and each
 algorithm**: switching from VBAP to AMBI, or from Perimetro to Aleatorio,
-brings back the value you used there. The current value is stored in presets.
+brings back the value you used there. The current value is stored in scenes.
 
 ## Algorithm
 
@@ -97,7 +96,7 @@ The button that reads **VBAP** chooses the renderer:
   an ambiX signal is chosen in [Settings: Audio](settings-audio.md#output).
 
 The same menu is repeated at the top of the settings window. The algorithm is
-saved with the project but is **not** part of presets. See
+saved with the project but is **not** part of scenes or presets. See
 [The three algorithms](../concepts/rendering.md#the-three-algorithms).
 
 ## Settings

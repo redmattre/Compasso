@@ -30,7 +30,7 @@ decide how often each zone is chosen:
 - all weights at 0: weighting off, wide zones come up more often than narrow
   ones, in proportion to their width.
 
-Weights are stored in presets, so a sequence of presets can shift the
+Weights are stored in scenes, so a sequence of scenes can shift the
 "centre of gravity" of the movement from one area to another.
 
 ## Keeping the points apart

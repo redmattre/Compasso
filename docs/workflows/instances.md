@@ -34,7 +34,8 @@ and another on the dome (subset C). See
 
 ## What each instance keeps for itself
 
-Movement type and its parameters, zones, presets, Spread, Decay, SUB level,
+Movement type and its parameters, zones, scenes and loaded preset, Spread,
+Decay, SUB level,
 algorithm and stereo mode: each sound has its own scene.
 
 ## When it doesn't work

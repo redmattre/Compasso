@@ -5,7 +5,7 @@ left has three pages: **VBAP**, **AMBI** and **Generali** (general). Choosing
 a page only shows its settings: it does **not** change the algorithm in use,
 which is chosen in the top bar.
 
-All the values here are saved with the project, are the same for all
+All the values here are saved with the project, are not part of scenes or
 presets, and are shared between instances when the tab is set to **global**
 (see [Settings: Network](settings-network.md)).
 
@@ -69,7 +69,8 @@ parameter.
 
 ### Preset Interpolation Time
 
-Not connected yet: preset morphs currently always last 800 ms.
+Meant for the morph between [scenes](presets.md#scenes). Not connected yet:
+the morph currently always lasts 800 ms.
 
 ### Interpolation Factor
 

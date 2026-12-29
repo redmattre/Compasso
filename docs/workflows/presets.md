@@ -1,12 +1,13 @@
-# Presets and morphing
+# Scenes, morphing and presets
 
-Presets turn the plugin into an instrument for form: each slot is a state of
+Scenes turn the plugin into an instrument for form: each slot is a state of
 the scene (zones, movement, Spread, Decay), and moving between slots changes
-the scene smoothly.
+the scene smoothly. A set of scenes can then be saved as a preset and
+reused in other projects.
 
 ## Build a set of scenes
 
-1. Show the presets strip (triangle on the left edge of the circle). Slot 1
+1. Show the scenes strip (triangle on the left edge of the circle). Slot 1
    already holds the current scene.
 2. Shape the first scene: zones, movement, Rate, Spread, Decay.
 3. Click the next **empty** slot: the current scene is copied there and that
@@ -38,13 +39,26 @@ switch halfway.
 
 ## Tips
 
-- Zones that move from one preset to the next glide around the circle by the
+- Zones that move from one scene to the next glide around the circle by the
   shortest way: a zone at the front can turn into a zone on the right in one
   smooth gesture.
-- Two presets with the same zones and a different **Spread** give a morph
+- Two scenes with the same zones and a different **Spread** give a morph
   that "opens" and "closes" the sound.
 - A switched-off zone grows out of (or shrinks into) its left edge during a
   morph.
-- Recalling presets from the DAW timeline is not possible yet: presets are
+- Recalling scenes from the DAW timeline is not possible yet: scenes are
   recalled from the plugin window. For time-based changes, automate the
   individual parameters (see [Parameter list](../reference/parameters.md)).
+
+## Keep the set as a preset
+
+1. Click the preset name in the middle of the top bar, then
+   **Save Preset…**.
+2. Choose a folder inside **Documents/Compasso/Presets** (it becomes the
+   category, for example *Gestures*) and a name.
+3. From now on the preset appears in the menu, in that folder. In another
+   project, open the menu and click it: the 16 scenes come back, with the
+   stereo mode.
+
+The rig and the audio settings of the other project are not touched. See
+[Presets and scenes](../interface/presets.md).

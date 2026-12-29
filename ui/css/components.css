@@ -430,46 +430,53 @@ body.dot-dragging, body.dot-dragging * { cursor: grabbing !important; user-selec
   gap: 1px;
 }
 
-/* ── PARADIGM SELECT (now inline in .transport-card, centred — a plain
-   label + text menu instead of unlabeled symbols) ────────────────────────── */
+/* ── PARADIGM SELECT: in testa al pannello dei parametri (.module-head) ──── */
+.module-head {
+  position: relative;
+  flex: 0 0 auto;
+  /* alta come il quadrato del subset a sinistra (top 8px, 26px): il bordo
+     del pannello sta a 8px, quindi la riga sotto cade alla stessa altezza
+     del bordo inferiore del quadrato */
+  height: 25px;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--pad-x) - 4px);
+  border-bottom: 1px solid var(--border);
+}
 .module-select {
   position: relative;
-  flex: 1;
   min-width: 0;
   display: flex;
-  justify-content: center;
 }
 .module-btn {
   max-width: 100%;
-  padding: 0 5px;
+  height: 20px;
+  padding: 0 6px;
   display: inline-flex;
   align-items: center;
-  /* Il max-width da solo limita la SCATOLA, non il testo: a finestra
-     molto stretta "Perimetro" usciva dalla card e si sovrapponeva al
-     tasto play. Cosi' invece viene tagliato con i puntini. */
+  gap: 6px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: var(--sz-md);
-  font-weight: 400;
+  font-size: var(--sz-base);
+  font-weight: 600;
+  line-height: 1;
   color: var(--ink);
   background: transparent;
   border: none;
-  border-radius: var(--r);
+  border-radius: var(--r-sm);
   cursor: pointer;
   transition: background 0.12s;
 }
 .module-btn:hover { background: var(--ink-fill); }
 .module-btn.open  { background: var(--ink-fill); }
+.module-caret { color: var(--text-3); font-size: 9px; font-weight: 400; }
 
-/* Opens downward now that the card lives at the top of the window (used to
-   open upward, back when this dropdown sat at the bottom of the panel). */
 .module-menu {
   position: absolute;
-  top: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 8rem;
+  top: calc(100% + 3px);
+  left: 0;
+  min-width: 10rem;
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -478,12 +485,15 @@ body.dot-dragging, body.dot-dragging * { cursor: grabbing !important; user-selec
   border: 1px solid var(--border-strong);
   border-radius: var(--r);
   box-shadow: 0 2px 8px rgba(26, 25, 23, 0.14);
-  z-index: 20;
+  z-index: 40;
 }
 .module-menu[hidden] { display: none; }
 
 .module-choice {
-  padding: 5px 8px;
+  height: 26px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
   font-size: var(--sz-base);
   color: var(--text);
   text-align: left;
@@ -492,11 +502,150 @@ body.dot-dragging, body.dot-dragging * { cursor: grabbing !important; user-selec
 }
 .module-choice:hover:not(:disabled) { background: var(--ink-fill); }
 .module-choice.active { background: var(--ink-fill); font-weight: 600; }
+.module-choice[hidden] { display: none; }
 .module-choice:disabled {
-  opacity: 0.28;
+  opacity: 0.35;
   pointer-events: none;
-  font-style: italic;
 }
+
+/* Rate e parametri del paradigma in un'unica zona che scorre */
+.params-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.params-scroll .module-params {
+  flex: none;
+  overflow: visible;
+}
+
+/* ── PRESET: nome nel transport, menu con le cartelle ─────────────────────
+   Vedi js/presets.js. */
+.preset-select {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preset-btn {
+  min-width: 0;
+  max-width: 100%;
+  height: 18px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--sz-md);
+  color: var(--ink);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.preset-btn:hover, .preset-btn.open { background: var(--ink-fill); }
+.preset-name { overflow: hidden; text-overflow: ellipsis; }
+.preset-dirty { color: var(--text-3); margin-left: -4px; }
+.preset-dirty[hidden] { display: none; }
+.preset-caret { color: var(--text-3); font-size: 9px; }
+
+.preset-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 11rem;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  box-shadow: 0 2px 8px rgba(26, 25, 23, 0.14);
+  z-index: 40;
+  font-family: var(--font);
+}
+.preset-menu[hidden] { display: none; }
+.pm-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 8px;
+  font-size: var(--sz-base);
+  color: var(--text);
+  text-align: left;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+  cursor: default;
+}
+.pm-item:hover { background: var(--ink-fill); }
+.pm-item.active { font-weight: 600; background: var(--ink-fill); }
+.pm-empty { padding: 5px 8px; font-size: var(--sz-sm); color: var(--text-3); }
+.pm-arrow { color: var(--text-3); font-size: 9px; }
+.pm-sep { height: 1px; margin: 3px 4px; background: var(--border); }
+.pm-submenu {
+  display: none;
+  position: absolute;
+  top: -5px;
+  left: calc(100% + 4px);
+  min-width: 9rem;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 4px;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  box-shadow: 0 2px 8px rgba(26, 25, 23, 0.14);
+}
+.pm-sub.open > .pm-submenu { display: flex; }
+.pm-sub.open { background: var(--ink-fill); }
+/* ponte invisibile fra la voce e il sottomenu: passandoci sopra non si chiude */
+.pm-submenu::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -8px; width: 8px;
+}
+
+/* Preset precedente/successivo: due triangolini appena fuori dalla card del
+   transport. Si vedono solo col mouse sulla barra superiore; l'area
+   cliccabile e' piu' grande del triangolo. */
+.transport-card { position: relative; }
+.preset-arrow {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 22px;
+  margin-top: -11px;
+  padding: 0;
+  background: none;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+.preset-arrow-prev { left: -20px; }
+.preset-arrow-next { right: -20px; }
+.preset-arrow::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  transform: translate(-50%, -50%);
+}
+.preset-arrow-prev::before { border-right: 5px solid var(--text-3); }
+.preset-arrow-next::before { border-left:  5px solid var(--text-3); }
+.preset-arrow-prev:hover::before { border-right-color: var(--text); }
+.preset-arrow-next:hover::before { border-left-color:  var(--text); }
+.panel-header:hover .preset-arrow { opacity: 1; pointer-events: auto; }
 
 /* ── SPREAD MACRO (header, beside the VBAP/DBAP algorithm button) — a
    per-paradigm mockup value (see state.spread / window.SpreadAPI in
@@ -2114,3 +2263,7 @@ body.reordering-preset, body.reordering-preset * { cursor: grabbing !important; 
 .lfo-group.collapsed .lfo-body { display: none; }
 .lfo-body, .lfo-controls { display: flex; flex-direction: column; gap: 6px; }
 .lfo-controls.disabled { opacity: 0.35; pointer-events: none; }
+
+/* Numeri dei parametri che si possono scrivere con un doppio clic
+   (modules.js bindSliders, Rate in app.js) */
+.value-editable { cursor: text; }

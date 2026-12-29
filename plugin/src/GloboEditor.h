@@ -41,6 +41,13 @@
     scritti dalla pagina aggiornano l'ultimo noto, quindi non tornano
     indietro. Anche qui nessun parametro e' nominato.
 
+        "globoPresetList"  {}                     -> "globoPresetItems" { items }
+        "globoPresetRead"  { id }                 -> "globoPresetText"  { ok, text, id, name, category }
+        "globoPresetSave"  { name, text }         -> "globoPresetSaved" { ok, id, name, category }
+        "globoPresetOpen"  {}                     -> "globoPresetText"
+    I preset su file: qui solo elenco, lettura, scrittura e finestre di
+    dialogo (vedi GloboPresets.h); il contenuto lo conosce la pagina.
+
         "globoWatch"    { names: [ ... ] }            la pagina dice cosa guardare
         "globoParams"   { changed: [[nome, valore]] } cosa e' cambiato
         "globoGesture"  { name, on }                  inizio/fine di un gesto */
@@ -63,6 +70,11 @@ private:
     void toPage (const juce::String& tag, const juce::Array<juce::var>& values);
     static juce::var currentStateFor (GloboProcessor&);
     void saveFileFromPage (const juce::var& request);
+    void presetReadFromPage (const juce::var& request);
+    void presetSaveFromPage (const juce::var& request);
+    void presetOpenFromPage();
+    void presetText (bool ok, const juce::String& text, const juce::String& id,
+                     const juce::String& name, const juce::String& category);
     std::optional<Resource> getResource (const juce::String& url);
 
     struct Browser : juce::WebBrowserComponent

@@ -6,7 +6,8 @@
 name: build
 
 # Parte solo se cambia qualcosa che finisce dentro il plugin (vedi
-# plugin/CMakeLists.txt: il C++, l'export RNBO, l'interfaccia) o questo file.
+# plugin/CMakeLists.txt: il C++, l'export RNBO, l'interfaccia, i preset di
+# fabbrica) o questo file.
 # Un push che tocca solo il manuale, il README o le patch Max non compila.
 on:
   push:
@@ -15,12 +16,14 @@ on:
       - 'plugin/**'
       - 'export/**'
       - 'ui/**'
+      - 'presets/**'
       - '.github/workflows/build.yml'
   pull_request:
     paths:
       - 'plugin/**'
       - 'export/**'
       - 'ui/**'
+      - 'presets/**'
       - '.github/workflows/build.yml'
   workflow_dispatch:        # anche a mano, dal bottone "Run workflow"
 

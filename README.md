@@ -28,6 +28,7 @@ stesso motore e sulla stessa interfaccia.
 | `ui/` | l'interfaccia: HTML, CSS, JavaScript | chi lavora sull'interfaccia |
 | `export/` | il C++ che RNBO genera dal patcher | nessuno a mano: lo scrive Max |
 | `plugin/` | la colla che tiene insieme motore e interfaccia in un VST3 | nessuno, in condizioni normali |
+| `presets/` | i preset di fabbrica, una sottocartella per categoria | chi prepara i preset |
 | `docs/`, `mkdocs.yml`, `docs-tools/` | il manuale d'uso (sito su GitHub Pages) | chi scrive la documentazione |
 | `.github/` | build e pubblicazione automatiche, modelli per le segnalazioni | nessuno, in condizioni normali |
 
@@ -296,6 +297,41 @@ nessun `paramId` dell'export. In quel caso la pagina scrive nella console
 
 Lo stesso controllo funziona anche in Max, senza altre modifiche: lì la
 riga `MaxBridge.send` arriva all'oggetto `rnbo~` attraverso il jweb.
+
+## I preset
+
+Due livelli, da non confondere:
+
+- le **scene**: i 16 slot nella colonna a sinistra del cerchio, dentro
+  un'istanza, con il morph (`ui/js/arcs.js`);
+- i **preset**: file `.json` che contengono il banco intero delle 16 scene
+  più la modalità stereo. Si scelgono dal nome al centro della barra
+  superiore (`ui/js/presets.js`).
+
+Un preset non contiene **mai** l'impianto, il subset scelto, le impostazioni
+Audio, l'algoritmo né il moltiplicatore di velocità: caricarlo non cambia
+la sala. Il formato (`"format": "compasso-preset"`, `version`) è descritto
+in testa a `ui/js/presets.js`, e non contiene nomi di parametri RNBO: i
+preset restano validi anche se il patcher cambia.
+
+**Dove stanno.**
+
+- **Di fabbrica:** la cartella `presets/` del progetto, una sottocartella
+  per categoria (`presets/Rotations/Slow orbit.json`). Alla build viene
+  impacchettata dentro il plugin, come l'interfaccia; per l'utente è di sola
+  lettura. Per aggiungerne uno: *Save Preset…* nel plugin, poi si copia il
+  file nella sottocartella giusta e si ricompila.
+- **Dell'utente:** `Documenti/Compasso/Presets/<Categoria>/`, su Mac e su
+  Windows. Ci scrive *Save Preset…*; una cartella nuova creata lì diventa
+  una categoria nel menu.
+
+**Chi fa cosa.** Come per il resto, il C++ si occupa solo dei file
+(`plugin/src/GloboPresets.cpp`: elenco, lettura, cartella dell'utente;
+`GloboEditor.cpp`: le finestre *Save* e *Load*). Il contenuto lo conosce solo
+la pagina. In Max, o in un browser, senza il plugin restano Default e
+Save/Load tramite download e scelta di un file.
+
+La DAW vede un solo *program*, **Init**: lo stato iniziale di RNBO.
 
 ## Caricare e salvare l'impianto su file
 

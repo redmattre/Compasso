@@ -53,6 +53,7 @@
       app:    window.AppBridge && window.AppBridge.getSession ? window.AppBridge.getSession() : null,
       arcs:   window.ArcsAPI   && window.ArcsAPI.getSession   ? window.ArcsAPI.getSession()   : null,
       bridge: window.MaxBridge && window.MaxBridge.getSession ? window.MaxBridge.getSession() : null,
+      preset: window.GloboPresets && window.GloboPresets.getSession ? window.GloboPresets.getSession() : null,
       vista: {
         selected:        cs.selected,
         ghostOpposition: cs.ghostOpposition,
@@ -100,6 +101,8 @@
 
     prova('zone e preset', function () { if (s.arcs && window.ArcsAPI && window.ArcsAPI.setSession) window.ArcsAPI.setSession(s.arcs); });
     prova('ponte',         function () { if (s.bridge && window.MaxBridge && window.MaxBridge.setSession) window.MaxBridge.setSession(s.bridge); });
+    // il nome del preset caricato: per ultimo, dopo che il banco e' tornato
+    prova('preset',        function () { if (s.preset && window.GloboPresets && window.GloboPresets.setSession) window.GloboPresets.setSession(s.preset); });
 
     prova('ridisegno', function () { if (window.CircleAPI) window.CircleAPI.draw(); });
     if (ponte && ponte.hold) ponte.hold(false);

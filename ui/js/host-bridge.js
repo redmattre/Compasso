@@ -115,12 +115,40 @@
       juce.backend.emitEvent('globoSaveFile', { name: String(nome), text: String(testo) });
     },
 
+    /* --- i preset su file (vedi presets.js) --------------------------------
+       Il plugin si occupa solo dei file: elenca i preset di fabbrica (dentro
+       il plugin) e quelli dell'utente (Documenti/Compasso/Presets), legge e
+       scrive testi, apre le finestre di dialogo. Il contenuto lo conosce
+       solo la pagina.
+         presetList(cb)        cb([{ id, name, category, factory }])
+         presetRead(id, cb)    cb({ ok, text, name, category })
+         presetSave(nome, testo, cb)  "Salva con nome" nella cartella dei
+                               preset: cb({ ok, id, name, category })
+         presetOpen(cb)        "Apri" da qualunque cartella: cb come presetRead */
+    presetList: function (cb) { attesa.lista = cb; juce.backend.emitEvent('globoPresetList', {}); },
+    presetRead: function (id, cb) { attesa.testo = cb; juce.backend.emitEvent('globoPresetRead', { id: String(id) }); },
+    presetSave: function (nome, testo, cb) {
+      attesa.salvato = cb;
+      juce.backend.emitEvent('globoPresetSave', { name: String(nome), text: String(testo) });
+    },
+    presetOpen: function (cb) { attesa.testo = cb; juce.backend.emitEvent('globoPresetOpen', {}); },
+
     /* --- la scheda Network ------------------------------------------------ */
     syncInfo: function () { return sincronia; },
     setSync:  function (cfg) {
       juce.backend.emitEvent('globoSyncSet', { enabled: !!cfg.enabled, basePort: cfg.basePort | 0 });
     }
   };
+
+  var attesa = { lista: null, testo: null, salvato: null };
+  function rispondi(chi, valore) {
+    var cb = attesa[chi];
+    attesa[chi] = null;
+    if (cb) cb(valore);
+  }
+  juce.backend.addEventListener('globoPresetItems', function (m) { rispondi('lista', (m && m.items) || []); });
+  juce.backend.addEventListener('globoPresetText',  function (m) { rispondi('testo', m || { ok: false }); });
+  juce.backend.addEventListener('globoPresetSaved', function (m) { rispondi('salvato', m || { ok: false }); });
 
   var attesaSalvataggio = null;
   juce.backend.addEventListener('globoFileSaved', function (r) {

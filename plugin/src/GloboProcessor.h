@@ -129,6 +129,10 @@ public:
     std::function<void()> onSyncInfoChanged;
 
     void handleMessageEvent (const RNBO::MessageEvent& event) override;
+
+    /** L'unico program e' lo stato iniziale di RNBO: la DAW lo mostra come
+        "Init" (l'adattatore di Cycling scrive "inital"). */
+    const juce::String getProgramName (int index) override;
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
 

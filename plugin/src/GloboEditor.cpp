@@ -1,5 +1,6 @@
 #include "GloboEditor.h"
 #include "GloboUIData.h"
+#include "GloboPresets.h"
 
 namespace
 {
@@ -74,6 +75,15 @@ GloboEditor::GloboEditor (GloboProcessor& p)
                    .withEventListener ("globoSaveFile", [this] (juce::var m) { saveFileFromPage (m); })
                    .withEventListener ("globoPageReady", [this] (juce::var) { processor.resendSharedGroups(); })
                    .withEventListener ("globoWatch", [this] (juce::var m) { watchFromPage (m); })
+                   .withEventListener ("globoPresetList", [this] (juce::var)
+                   {
+                       juce::DynamicObject::Ptr message (new juce::DynamicObject());
+                       message->setProperty ("items", GloboPresets::list());
+                       browser.emitEventIfBrowserIsVisible ("globoPresetItems", juce::var (message.get()));
+                   })
+                   .withEventListener ("globoPresetRead", [this] (juce::var m) { presetReadFromPage (m); })
+                   .withEventListener ("globoPresetSave", [this] (juce::var m) { presetSaveFromPage (m); })
+                   .withEventListener ("globoPresetOpen", [this] (juce::var)   { presetOpenFromPage(); })
                    .withEventListener ("globoGesture", [this] (juce::var m)
                    {
                        processor.setParameterGesture (m.getProperty ("name", {}).toString(),
@@ -266,6 +276,99 @@ void GloboEditor::saveFileFromPage (const juce::var& request)
             file = file.withFileExtension (extension);
 
         reply (file.replaceWithText (text), file.getFileName());
+    });
+}
+
+// --- preset su file ---------------------------------------------------------
+
+void GloboEditor::presetText (bool ok, const juce::String& text, const juce::String& id,
+                              const juce::String& name, const juce::String& category)
+{
+    juce::DynamicObject::Ptr message (new juce::DynamicObject());
+    message->setProperty ("ok", ok);
+    message->setProperty ("text", text);
+    message->setProperty ("id", id);
+    message->setProperty ("name", name);
+    message->setProperty ("category", category);
+    browser.emitEventIfBrowserIsVisible ("globoPresetText", juce::var (message.get()));
+}
+
+void GloboEditor::presetReadFromPage (const juce::var& request)
+{
+    const auto id = request.getProperty ("id", {}).toString();
+    juce::String text, name, category;
+    const auto ok = GloboPresets::read (id, text, name, category);
+    presetText (ok, text, id, name, category);
+}
+
+// "Save Preset…": "Salva con nome" che parte dalla cartella dei preset
+// dell'utente. La cartella scelta diventa la categoria.
+void GloboEditor::presetSaveFromPage (const juce::var& request)
+{
+    auto suggested = request.getProperty ("name", "Untitled").toString().trim();
+    suggested = juce::File::createLegalFileName (suggested.isEmpty() ? juce::String ("Untitled") : suggested);
+    const auto text = request.getProperty ("text", {}).toString();
+
+    const auto root = GloboPresets::userRoot();
+    root.createDirectory();
+
+    fileChooser = std::make_unique<juce::FileChooser> ("Save Preset", root.getChildFile (suggested + ".json"), "*.json");
+    juce::Component::SafePointer<GloboEditor> safeThis (this);
+
+    fileChooser->launchAsync (juce::FileBrowserComponent::saveMode
+                                | juce::FileBrowserComponent::canSelectFiles
+                                | juce::FileBrowserComponent::warnAboutOverwriting,
+                              [safeThis, text] (const juce::FileChooser& chooser)
+    {
+        if (safeThis == nullptr)
+            return;
+
+        juce::DynamicObject::Ptr message (new juce::DynamicObject());
+        auto file = chooser.getResult();
+        bool ok = false;
+        if (file != juce::File())
+        {
+            if (file.getFileExtension().isEmpty())
+                file = file.withFileExtension ("json");
+            ok = file.replaceWithText (text);
+        }
+
+        juce::String id, name, category;
+        if (ok)
+            GloboPresets::describe (file, id, name, category);
+
+        message->setProperty ("ok", ok);
+        message->setProperty ("id", id);
+        message->setProperty ("name", name);
+        message->setProperty ("category", category);
+        safeThis->browser.emitEventIfBrowserIsVisible ("globoPresetSaved", juce::var (message.get()));
+    });
+}
+
+// "Load Preset…": un file .json da qualunque cartella
+void GloboEditor::presetOpenFromPage()
+{
+    const auto root = GloboPresets::userRoot();
+    fileChooser = std::make_unique<juce::FileChooser> ("Load Preset",
+        root.isDirectory() ? root : juce::File::getSpecialLocation (juce::File::userDocumentsDirectory), "*.json");
+    juce::Component::SafePointer<GloboEditor> safeThis (this);
+
+    fileChooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
+                              [safeThis] (const juce::FileChooser& chooser)
+    {
+        if (safeThis == nullptr)
+            return;
+
+        const auto file = chooser.getResult();
+        if (! file.existsAsFile())
+        {
+            safeThis->presetText (false, {}, {}, {}, {});
+            return;
+        }
+
+        juce::String id, name, category;
+        GloboPresets::describe (file, id, name, category);
+        safeThis->presetText (true, file.loadFileAsString(), id, name, category);
     });
 }
 

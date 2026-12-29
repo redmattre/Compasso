@@ -14,7 +14,7 @@ Here's the list:
 |---|---|---|
 | 1 | Logo: credits and build number | [Top bar](top-bar.md#version-and-credits) |
 | 2 | **Play / Pause** | [Top bar](top-bar.md#play-pause) |
-| 3 | Movement type menu (**Perimetro**, **Aleatorio**) | [Top bar](top-bar.md#movement-type) |
+| 3 | Preset menu (name of the loaded preset) | [Presets and scenes](presets.md) |
 | 4 | Speed multiplier (**1.00x**) | [Top bar](top-bar.md#speed-multiplier) |
 | 5 | **SUB** level | [Top bar](top-bar.md#sub) |
 | 6 | **Decay** | [Top bar](top-bar.md#decay) |
@@ -27,14 +27,14 @@ Here's the list:
 | 13 | A zone | [The circle](circle.md#zones) |
 | 14 | Show / hide the speakers | [The circle](circle.md#view-buttons) |
 | 15 | **3D** view | [The circle](circle.md#the-3d-view) |
-| 16 | Presets strip (hidden: click the triangle on the edge) | [Presets](presets.md) |
+| 16 | Scenes strip (hidden: click the triangle on the edge) | [Presets and scenes](presets.md#scenes) |
 | 17 | Zone buttons (hidden: click the triangle on the edge) | [The circle](circle.md#zone-buttons) |
 | 18 | Readhead **A** (position along the zones) | [The circle](circle.md#readheads) |
 | 19 | Readhead **H** (height inside the zone) | [The circle](circle.md#readheads) |
 | 20 | Height band of the selected zone, hemisphere / sphere | [The circle](circle.md#height-band) |
 | 21 | Sphere/Semisphere visualization | [The circle](circle.md#height-band) |
 | 22 | **Rate**: speed of the movement | [Movement panel](movement-panel.md#rate) |
-| 23 | Parameters of the movement type | [Movement panel](movement-panel.md) |
+| 23 | Movement type menu and its parameters | [Movement panel](movement-panel.md) |
 
 ## General conventions
 

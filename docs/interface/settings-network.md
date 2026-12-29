@@ -16,7 +16,7 @@ switch at the bottom of the Rig and Audio tabs decides what is shared.
 **stray** means: this instance keeps its own. Both are **global** by default.
 
 Not shared: the subset selected in the top bar, the movement, zones and
-presets, Spread, Decay, the SUB level, the algorithm and the stereo mode.
+scenes, the loaded preset, Spread, Decay, the SUB level, the algorithm and the stereo mode.
 Each instance keeps its own scene.
 
 How it behaves:

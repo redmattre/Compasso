@@ -38,7 +38,8 @@ front, the rim is the horizon, the centre is straight up.
 
 ## 4. Choose a movement and press Play
 
-Next to the **Play** button in the tranport-like UI element, the menu that reads **Perimetro** chooses the movement type:
+At the top of the panel on the right, the menu that reads **Perimetro**
+chooses the movement type:
 
 - **Perimetro**: a continuous rotation.
 - **Aleatorio**: random jumps from point to point.
@@ -85,9 +86,11 @@ You have also controls over the rendering of the sound object:
 ## 8. Save it
 
 Everything is saved with your DAW project automatically. To keep several
-versions within the same istance of the plugin, open the **presets** strip (the small
-triangle on the left edge of the circle) and click an empty slot.
-More: [Presets](../interface/presets.md).
+versions within the same instance of the plugin, open the **scenes** strip
+(the small triangle on the left edge of the circle) and click an empty slot.
+To reuse the whole set of scenes in other projects, save it as a preset: click
+the name in the middle of the top bar, then **Save Preset…**.
+More: [Presets and scenes](../interface/presets.md).
 
 ## Next steps
 

@@ -51,7 +51,7 @@ If the video does not load, watch it
 - Define up to 8 zones, each with its own azimuth range and elevation band, determining where the chosen paradigm will be moving in space.
 - Choose between three rendering modes: VBAP or Ambisonics (7th order) decoded directly over the speaker system, or a raw ambiX signal (up to 7th order) for external decoding or recording.
 - Control Spread (the apparent width of the sound source) and Decay (the duration of its spatial trail). Both parameters are visualized in real time and available in different implementations across all three rendering modes.
-- Store up to 16 presets per instance and morph between them in various ways.
+- Store up to 16 scenes per instance and morph between them; save the whole set as a preset, organised in folders, and reuse it in any project.
 - Multiple instances running in the same project automatically share the speaker configuration and audio settings.
 
 ## This manual

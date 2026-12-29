@@ -674,6 +674,29 @@
     getInterpolationTime: function ()   { return interpolationMs; },
     setInterpolationTime: function (ms) { interpolationMs = Math.max(0, ms); },
 
+    /* Il banco delle 16 scene, per i preset su file (vedi presets.js). */
+    getBank: function () {
+      return {
+        scenes:  JSON.parse(JSON.stringify(patterns)),
+        current: Math.round(patternPos),
+      };
+    },
+    /** Sostituisce le 16 scene e richiama `current` senza morph. Le scene
+     *  vuote restano vuote; ne serve almeno una piena. */
+    setBank: function (scenes, current) {
+      if (!Array.isArray(scenes) || !scenes.some(Boolean)) return false;
+      cancelAnimation();
+      for (var i = 0; i < 16; i++) patterns[i] = scenes[i] ? JSON.parse(JSON.stringify(scenes[i])) : null;
+      // niente buchi: le scene piene stanno sempre dall'inizio
+      var piene = patterns.filter(Boolean);
+      for (var j = 0; j < 16; j++) patterns[j] = piene[j] || null;
+      var n = piene.length;
+      var c = Math.max(0, Math.min(n - 1, Math.round(+current || 0)));
+      switchPresetInstant(c);
+      updatePatternSlider();
+      return true;
+    },
+
     /* Sessione (vedi session.js): i 16 preset, il punto in cui sta il
        cursore dei preset, e lo stato VIVO — che non coincide per forza con
        un preset: a meta' di un morph sta fra due. */

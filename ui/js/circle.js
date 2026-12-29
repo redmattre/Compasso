@@ -1139,7 +1139,7 @@
     wrap.id = 'circle-handle-editor';
     wrap.innerHTML =
       '<span class="che-label">' + opts.label + '</span>' +
-      '<input class="che-input mono" type="number" step="0.5" min="' + opts.min +
+      '<input class="che-input mono" type="number" step="' + (opts.step || 0.5) + '" min="' + opts.min +
       '" max="' + opts.max + '" value="' + opts.value + '" autocomplete="off">';
 
     document.body.appendChild(wrap);

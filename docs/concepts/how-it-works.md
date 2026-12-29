@@ -22,8 +22,8 @@ the sphere, and your speakers render it from there.
 
 At any moment, the position comes from one of two places.
 
-**A movement type** (the code calls them *paradigms*), chosen in the top bar
-and started with **Play**:
+**A movement type** (the code calls them *paradigms*), chosen at the top of
+the panel on the right and started with **Play**:
 
 | Movement | What it does |
 |---|---|
@@ -107,7 +107,7 @@ only, without touching the rig.
 
 ## What is saved
 
-Everything you set (rig, zones, movement, presets, settings) is stored in the
+Everything you set (rig, zones, movement, scenes, settings) is stored in the
 plugin and saved with the DAW project. Closing and reopening the plugin
 window does not lose anything. Several instances in the same project can
 share the rig and the audio settings: see

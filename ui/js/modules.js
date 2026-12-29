@@ -309,6 +309,37 @@
         valEl.textContent = fmtSlider(slider);
         if (window.ArcsAPI) window.ArcsAPI.autosave();
       });
+
+      /* Doppio clic sul numero: si scrive il valore esatto. Stesso campo
+         delle maniglie delle zone (ValueEditorAPI in circle.js). Il valore
+         passa per il cursore e per il suo evento 'input', quindi da li' in
+         poi e' come averlo trascinato: testo, scena e motore si aggiornano. */
+      const box = valEl.closest('.param-value') || valEl;
+      box.classList.add('value-editable');
+      box.title = 'Double-click to type a value';
+      box.addEventListener('dblclick', e => {
+        e.stopPropagation();
+        if (!window.ValueEditorAPI) return;
+        const curva = curvaDi(slider);
+        const lo   = curva ? parseFloat(slider.dataset.vmin) : parseFloat(slider.min);
+        const hi   = curva ? parseFloat(slider.dataset.vmax) : parseFloat(slider.max);
+        const step = curva ? 0.01 : (parseFloat(slider.step) || 1);
+        const row  = slider.closest('.param-row');
+        const nome = row && row.querySelector('.param-name') ? row.querySelector('.param-name').textContent.trim() : '';
+        const unit = slider.dataset.unit || '';
+        window.ValueEditorAPI.open({
+          label: nome + (unit ? ' (' + unit + ')' : ''),
+          min: lo, max: hi, step: step,
+          value: curva ? rangeValue(slider) : Number(slider.value),
+          screenX: e.clientX, screenY: e.clientY,
+          onApply(v) {
+            v = Math.max(lo, Math.min(hi, v));
+            if (!curva) v = Math.round((v - lo) / step) * step + lo;
+            setRangeValue(slider, v);
+            slider.dispatchEvent(new Event('input', { bubbles: true }));
+          },
+        });
+      });
     });
   }
 

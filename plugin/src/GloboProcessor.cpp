@@ -502,6 +502,11 @@ bool GloboProcessor::setParameterGesture (const juce::String& name, bool begin)
     return true;
 }
 
+const juce::String GloboProcessor::getProgramName (int index)
+{
+    return index == 0 ? juce::String ("Init") : RNBO::JuceAudioProcessor::getProgramName (index);
+}
+
 void GloboProcessor::handleMessageEvent (const RNBO::MessageEvent& event)
 {
     // l'adapter usa questo canale anche per conto suo (la latenza): prima lui

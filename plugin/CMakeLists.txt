@@ -119,6 +119,35 @@ juce_add_binary_data(GloboUIData
   HEADER_NAME GloboUIData.h
   SOURCES "${COMPASSO_UI_ZIP}")
 
+# --- i preset di fabbrica: la cartella presets/ in un solo zip, nel binario --
+# Stessa idea dell'interfaccia: aggiungere un preset (o una cartella, cioe'
+# una categoria) non richiede di toccare questo file.
+set(COMPASSO_PRESETS_DIR "${CMAKE_CURRENT_LIST_DIR}/../presets" CACHE PATH
+    "Cartella dei preset di fabbrica (una sottocartella per categoria)")
+get_filename_component(COMPASSO_PRESETS_DIR "${COMPASSO_PRESETS_DIR}" ABSOLUTE)
+file(GLOB_RECURSE _preset_files RELATIVE "${COMPASSO_PRESETS_DIR}" CONFIGURE_DEPENDS "${COMPASSO_PRESETS_DIR}/*")
+list(FILTER _preset_files EXCLUDE REGEX "(^|/)\\.")
+if(NOT _preset_files)
+  message(FATAL_ERROR "\nLa cartella dei preset e' vuota o manca:\n  ${COMPASSO_PRESETS_DIR}\n(deve esserci almeno il README.md)\n")
+endif()
+set(_preset_deps "")
+foreach(f IN LISTS _preset_files)
+  list(APPEND _preset_deps "${COMPASSO_PRESETS_DIR}/${f}")
+endforeach()
+set(COMPASSO_PRESETS_ZIP "${CMAKE_BINARY_DIR}/compasso_presets.zip")
+add_custom_command(
+  OUTPUT "${COMPASSO_PRESETS_ZIP}"
+  COMMAND "${CMAKE_COMMAND}" -E rm -f "${COMPASSO_PRESETS_ZIP}"
+  COMMAND "${CMAKE_COMMAND}" -E tar cf "${COMPASSO_PRESETS_ZIP}" --format=zip -- ${_preset_files}
+  WORKING_DIRECTORY "${COMPASSO_PRESETS_DIR}"
+  DEPENDS ${_preset_deps}
+  COMMENT "Impacchetto i preset di fabbrica"
+  VERBATIM)
+juce_add_binary_data(CompassoPresetData
+  NAMESPACE CompassoPresetData
+  HEADER_NAME CompassoPresetData.h
+  SOURCES "${COMPASSO_PRESETS_ZIP}")
+
 # --- il plugin ---------------------------------------------------------------
 set(_formats VST3)
 
@@ -147,6 +176,7 @@ target_sources(CompassoPlugin PRIVATE
   src/Plugin.cpp
   src/GloboProcessor.cpp
   src/GloboEditor.cpp
+  src/GloboPresets.cpp
   src/GloboSync.cpp)
 
 # l'adapter di Cycling include <JuceHeader.h>
@@ -189,6 +219,7 @@ endif()
 target_link_libraries(CompassoPlugin
   PRIVATE
     GloboUIData
+    CompassoPresetData
     juce::juce_audio_utils
     juce::juce_gui_extra
   PUBLIC

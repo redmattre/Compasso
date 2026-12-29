@@ -144,7 +144,8 @@ The button in the **top-left corner** chooses what happens to the two input
 channels: **Single (mono sum)**, **Stereo small**, **Stereo large**, **Double
 mirrored**, **Double opposite**. Its icon changes with the mode. See
 [Stereo sources](../concepts/rendering.md#stereo-sources). The stereo mode is
-saved with the project but is not part of presets.
+saved with the project and in [preset files](presets.md), but is not part of
+scenes.
 
 ## Speaker subset
 
@@ -157,4 +158,5 @@ selected at a time.
 
 The subset changes which speakers play, which speakers are drawn on the
 circle and the width of the **Stereo small/large** pairs. It is stored in
-presets.
+scenes, but not in preset files: loading a preset keeps the subset you have
+chosen.

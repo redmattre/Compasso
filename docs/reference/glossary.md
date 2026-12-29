@@ -35,8 +35,13 @@ Perimetro (rotation) or Aleatorio (random jumps).
 orders are sharper and need more channels, (order + 1)². Order 0 is
 omnidirectional.
 
-**Preset** — A stored state of the scene: zones, movement, Spread, Decay.
-16 per instance.
+**Preset** — A file with a whole set of up to 16 scenes and the stereo mode.
+Presets are organised in folders (categories) and can be loaded in any
+project. They never contain the rig or the audio settings.
+
+**Scene** — A stored state within an instance: zones, subset, movement,
+Rate, Spread, Decay. Up to 16, in the strip on the left of the circle; you
+can morph between them.
 
 **Readhead** — The two controls that place the sound by hand: A (along the
 zones) and H (height inside the zone).

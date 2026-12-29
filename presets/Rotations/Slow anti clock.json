@@ -1,0 +1,103 @@
+{
+  "format": "compasso-preset",
+  "version": 1,
+  "name": "Untitled",
+  "category": "",
+  "scenes": [
+    {
+      "arcs": [
+        {
+          "left": 0,
+          "right": 359.9,
+          "heightMin": 0,
+          "heightMax": 90,
+          "heightMode": "hemisphere"
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "heightMin": 0,
+          "heightMax": 90,
+          "heightMode": "hemisphere"
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "heightMin": 0,
+          "heightMax": 90,
+          "heightMode": "hemisphere"
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "heightMin": 0,
+          "heightMax": 90,
+          "heightMode": "hemisphere"
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "heightMin": 0,
+          "heightMax": 90,
+          "heightMode": "hemisphere"
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "heightMin": 0,
+          "heightMax": 90,
+          "heightMode": "hemisphere"
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "heightMin": 0,
+          "heightMax": 90,
+          "heightMode": "hemisphere"
+        },
+        {
+          "left": 0,
+          "right": 0,
+          "heightMin": 0,
+          "heightMax": 90,
+          "heightMode": "hemisphere"
+        }
+      ],
+      "module": "perimetro",
+      "moduleParams": {
+        "p-elevation": "0",
+        "p-tilt": "0",
+        "p-lfo-freq": 1,
+        "p-lfo-depth": "0.5",
+        "p-direction": "anticlk",
+        "p-lfo": "off",
+        "p-lfo-wave": "sine"
+      },
+      "speed": {
+        "min": 0,
+        "max": 3041.7391318419986
+      },
+      "spread": 0,
+      "decay": 0.5
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "current": 0,
+  "settings": {
+    "pair": "single"
+  }
+}

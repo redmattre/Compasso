@@ -1129,11 +1129,14 @@
       if (colore) { c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '0.9'); }
       else { c.removeAttribute('stroke'); c.removeAttribute('stroke-width'); }
     }
-    c.setAttribute('r', (raggio || 4.5).toFixed(2));
-    c.setAttribute('cx', x.toFixed(2));
-    c.setAttribute('cy', y.toFixed(2));
-    c.setAttribute('opacity', String(opacita));
-    c.style.display = '';
+    /* solo cio' che cambia: vedi la nota in aggiornaBarra (presets.js),
+       ogni scrittura nel DOM puo' rimettere il cursore a freccia */
+    const r = (raggio || 4.5).toFixed(2), cx = x.toFixed(2), cy = y.toFixed(2), op = String(opacita);
+    if (c.__r  !== r)  { c.setAttribute('r', r);         c.__r  = r;  }
+    if (c.__cx !== cx) { c.setAttribute('cx', cx);       c.__cx = cx; }
+    if (c.__cy !== cy) { c.setAttribute('cy', cy);       c.__cy = cy; }
+    if (c.__op !== op) { c.setAttribute('opacity', op);  c.__op = op; }
+    if (c.style.display !== '') c.style.display = '';
   }
 
   // vista piatta: stesse costanti di circle.js (CX 100, CY 100, R 80)
@@ -1181,7 +1184,8 @@
       const q = in3D ? API.worldToScreen(p.az, p.el, R0) : puntoPiatto(p.az, p.el);
       pallino(g, i, q.x, q.y, p.op, p.r, p.colore);
     });
-    for (let i = punti.length; i < g.childNodes.length; i++) g.childNodes[i].style.display = 'none';
+    for (let i = punti.length; i < g.childNodes.length; i++)
+      if (g.childNodes[i].style.display !== 'none') g.childNodes[i].style.display = 'none';
   }
 
   /* =======================================================================

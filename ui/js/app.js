@@ -1430,6 +1430,34 @@
       toggleMerge();
       e.preventDefault();
     });
+
+    /* Doppio clic su uno dei due numeri: si scrive il valore esatto, in ms.
+       In Perimetro (un solo valore) il minimo non si vede; con le due
+       maniglie unite si scrive un valore solo, per tutte e due. */
+    function editaVelocita(quale, e) {
+      e.stopPropagation();
+      if (!window.ValueEditorAPI) return;
+      window.ValueEditorAPI.open({
+        label: (locked || merged) ? 'Rate (ms)' : (quale === 'min' ? 'Rate min (ms)' : 'Rate max (ms)'),
+        min: ABS_MIN, max: ABS_MAX, step: 1,
+        value: Math.round(quale === 'min' ? min : max),
+        screenX: e.clientX, screenY: e.clientY,
+        onApply(v) {
+          v = Math.max(ABS_MIN, Math.min(ABS_MAX, v));
+          if (locked)               window.SpeedRangeAPI.setValues({ min: min, max: v });
+          else if (merged)          { min = max = v; render(); }    // setValues le separerebbe
+          else if (quale === 'min') window.SpeedRangeAPI.setValues({ min: Math.min(v, max), max: Math.max(max, v) });
+          else                      window.SpeedRangeAPI.setValues({ min: Math.min(min, v), max: v });
+          if (window.ArcsAPI) window.ArcsAPI.autosave();
+        },
+      });
+    }
+    [['min', lblMin], ['max', lblMax]].forEach(([q, el]) => {
+      if (!el) return;
+      el.classList.add('value-editable');
+      el.title = 'Double-click to type a value';
+      el.addEventListener('dblclick', e => editaVelocita(q, e));
+    });
     window.addEventListener('mousemove', e => { if (dragging) moveTo(posFromEvent(e)); });
     window.addEventListener('mouseup',   () => {
       if (dragging && window.ArcsAPI) window.ArcsAPI.autosave();

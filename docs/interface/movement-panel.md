@@ -1,10 +1,25 @@
 # Movement panel
 
-The right side of the window shows the parameters of the movement type
-selected in the top bar. The **Rate** row at the top is shared; the rows
-below it change with the movement type.
+The right side of the window shows the movement type and its parameters.
+The **Rate** row is shared; the rows below it change with the movement type.
 
-All the values on this page are stored in [presets](presets.md). Each movement
+!!! tip "Typing an exact value"
+    **Double-click the number** next to any slider in this panel (Rate
+    included) to type an exact value. **Enter** confirms, **Esc** cancels.
+    Rate is typed in milliseconds.
+
+## Choosing the movement type
+
+The menu at the top of the panel (it reads **Perimetro**) chooses how the
+sound moves when you press **Play**:
+
+- **Perimetro**: a continuous rotation around the circle;
+- **Aleatorio**: random jumps from point to point.
+
+Choosing another movement type does not start it by itself; if the transport
+is already playing, the new movement takes over at once.
+
+All the values on this page are stored in [scenes](presets.md#scenes). Each movement
 type also remembers its own parameters: switching from Perimetro to Aleatorio
 and back brings back the values you had. **Rate** is the exception: it is one
 value shared by all movement types.

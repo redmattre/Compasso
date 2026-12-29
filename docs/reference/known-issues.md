@@ -46,8 +46,8 @@ at least a few milliseconds.
 
 ## Interface
 
-**Preset Interpolation Time is not connected.** Preset morphs always last
-800 ms.
+**Preset Interpolation Time is not connected.** Morphs between scenes always
+last 800 ms.
 
 **Dragging the sound while a movement plays.** The dot follows the mouse, but
 the sound keeps following the movement: hand control works only with the
@@ -65,7 +65,7 @@ horizon), the drawing from all the speakers of the subset. On rigs with
 elevated speakers the drawn width may differ from the heard one.
 
 **A morph can make zones overlap.** Direct edits never let zones overlap; a
-morph between two presets does not check it.
+morph between two scenes does not check it.
 
 **Rate is a time, not a speed.** The label says *Rate*, but a larger value
 means a slower movement. The unit is written only once (`200–1.0 s` means

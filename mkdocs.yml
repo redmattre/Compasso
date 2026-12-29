@@ -106,7 +106,7 @@ nav:
       - Top bar: interface/top-bar.md
       - The circle: interface/circle.md
       - Movement panel: interface/movement-panel.md
-      - Presets: interface/presets.md
+      - Presets and scenes: interface/presets.md
       - "Settings: Rig": interface/settings-rig.md
       - "Settings: Audio": interface/settings-audio.md
       - "Settings: Network": interface/settings-network.md
@@ -116,7 +116,7 @@ nav:
       - Random movement with Aleatorio: workflows/aleatorio.md
       - Ambisonic output for an external decoder: workflows/ambisonic.md
       - Several instances: workflows/instances.md
-      - Presets and morphing: workflows/presets.md
+      - Scenes, morphing and presets: workflows/presets.md
   - Reference:
       - Parameter list: reference/parameters.md
       - Known issues: reference/known-issues.md

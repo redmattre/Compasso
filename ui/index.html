@@ -35,6 +35,10 @@
                morph bar, which is now the vertical sidebar on the circle's
                left edge (see .pattern-sidebar in .circle-section). -->
           <div class="transport-card" id="transport-card">
+          <!-- Preset precedente/successivo: appena fuori dalla card, visibili
+               solo col mouse sulla barra superiore (vedi .preset-arrow). -->
+          <button class="preset-arrow preset-arrow-prev" id="preset-prev" title="Previous preset" aria-label="Previous preset"></button>
+          <button class="preset-arrow preset-arrow-next" id="preset-next" title="Next preset" aria-label="Next preset"></button>
           <button class="transport-toggle" id="transport-toggle" data-state="paused" title="Play">
             <svg class="ico ico-play" viewBox="0 0 18 18" aria-hidden="true">
               <path d="M5 3.5 L14 9 L5 14.5 Z" fill="currentColor"/>
@@ -45,22 +49,14 @@
             </svg>
           </button>
 
-          <div class="module-select" id="module-select">
-            <button class="module-btn mono" id="module-btn">
-              <span id="module-btn-label">Perimetro</span>
+          <!-- Preset: il nome di quello caricato (con * se modificato) e il
+               menu con le cartelle, Save/Load e Default. Vedi js/presets.js. -->
+          <div class="preset-select" id="preset-select">
+            <button class="preset-btn mono" id="preset-btn" title="Presets">
+              <span class="preset-name" id="preset-name">Default</span><span class="preset-dirty" id="preset-dirty" hidden>*</span>
+              <span class="preset-caret">▾</span>
             </button>
-            <div class="module-menu" id="module-menu" hidden>
-              <button class="module-choice active" data-module="perimetro">Perimetro</button>
-              <button class="module-choice"        data-module="aleatorio">Aleatorio</button>
-              <!-- Segmento fuori dalla prima versione: nascosto qui, ma
-                   renderSegmento e tutto il resto restano al loro posto. -->
-              <button class="module-choice"        data-module="segmento" hidden>Segmento</button>
-              <!-- Hidden from the UI for now — logic (renderTraversa/
-                   renderDiretto, setDirettoMode, etc.) stays fully intact,
-                   just unreachable through this picker. -->
-              <button class="module-choice"        data-module="traversa" hidden>Traversa</button>
-              <button class="module-choice"        data-module="diretto" hidden>Diretto</button>
-            </div>
+            <div class="preset-menu" id="preset-menu" hidden></div>
           </div>
 
           <div class="transport-group-mini" id="transport-group-mini">
@@ -328,6 +324,31 @@
                Perimetro has only one speed, so the min handle auto-locks to 0.
                Persistent (not re-rendered by modules.js), so it's not wiped
                when the paradigm's own param list below is swapped out. -->
+          <!-- Il paradigma, in testa al pannello: una banda alta quanto il
+               quadrato del subset a sinistra. -->
+          <div class="module-head" id="module-head">
+            <div class="module-select" id="module-select">
+              <button class="module-btn" id="module-btn" title="Movement type">
+                <span id="module-btn-label">Perimetro</span><span class="module-caret">▾</span>
+              </button>
+              <div class="module-menu" id="module-menu" hidden>
+                <button class="module-choice active" data-module="perimetro">Perimetro</button>
+                <button class="module-choice"        data-module="aleatorio">Aleatorio</button>
+                <!-- Segmento fuori dalla prima versione: nascosto qui, ma
+                     renderSegmento e tutto il resto restano al loro posto. -->
+                <button class="module-choice"        data-module="segmento" hidden>Segmento</button>
+                <!-- Hidden from the UI for now — logic (renderTraversa/
+                     renderDiretto, setDirettoMode, etc.) stays fully intact,
+                     just unreachable through this picker. -->
+                <button class="module-choice"        data-module="traversa" hidden>Traversa</button>
+                <button class="module-choice"        data-module="diretto" hidden>Diretto</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Rate e parametri del paradigma scorrono insieme -->
+          <div class="params-scroll">
           <div class="params-speed-row" id="params-speed-row">
             <span class="param-name" id="speed-label">Rate</span>
             <div class="dslider-track" id="speed-track" title="Doppio click per unire/separare i due limiti">
@@ -342,6 +363,7 @@
 
           <div class="module-params" id="module-params" role="tabpanel">
             <!-- populated by modules.js -->
+          </div>
           </div>
 
           <!-- Slave indicator: diagonal lines in bottom-right corner -->
@@ -428,6 +450,7 @@
   <script src="js/rig.js"></script>
   <script src="js/arcs.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/presets.js"></script>
   <!-- session.js: salva e ripristina lo stato dell'interfaccia (dopo app, prima dei ponti) -->
   <script src="js/session.js"></script>
   <!-- groups.js: le impostazioni "global", tenute uguali fra le istanze -->
